@@ -1,0 +1,29 @@
+# Datos generados: se reproducen con el generador y su semilla (hash en el manifiesto)
+dataset/data/
+
+# Secretos: llaves SSH, contraseñas de los motores, variables de entorno
+.env
+*.pem
+id_*
+!*.pub
+
+# Entorno de Python
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/
+
+# LaTeX (Tectonic deja pocos, pero por si se usa latexmk)
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+
+# Sistema operativo y editores
+.DS_Store
+.vscode/
+.idea/
+
+# Configuración personal de Claude Code
+.claude/settings.local.json
