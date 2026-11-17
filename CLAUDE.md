@@ -1,0 +1,87 @@
+# EDGE-DB — reglas de trabajo
+
+Experimento de **Bases de Datos en la Nube** (IT2iD, UPChiapas, 2026): caracterizar rendimiento,
+estabilidad y huella de recursos de **MongoDB** y **PostgreSQL JSONB** en una **Raspberry Pi Zero 2 W**
+(512 MB), un motor a la vez, considerando la condición térmica. Trabajo individual con apoyo de IA.
+
+La entrega se **invalida** si hay código clonado o archivos copiados entre entregas, resultados falsos,
+texto generado por IA sin auditar o texto genérico en el reporte. Estas reglas existen para evitarlo.
+
+## Sesiones: retomar y cerrar
+
+- **Retomar** (`/retomar`, o «verifica dónde lo dejamos»): lee solo `protocol/HANDOFF.md` y verifica el
+  estado con `git`. Sigue `.claude/commands/retomar.md`.
+- **Cerrar** (`/cerrar`, o cuando el usuario dé la sesión por terminada): reescribe el HANDOFF con lo
+  vigente, mueve lo resuelto a `protocol/HISTORIAL.md` y registra el uso de IA. Sigue
+  `.claude/commands/cerrar.md`.
+- **Lectura económica:** el playbook, el plan y el antecedente son largos. Usa `grep -n` y lee por rango.
+
+## Fuentes de verdad (en orden de precedencia)
+
+1. Instrucciones del profesor y su respuesta sobre el dataset: `protocol/README.md` §Fuentes.
+2. Playbook: `protocol/EDGE_DB_Playbook_Raspberry_Pi_Zero_2W.pdf` (§12.2 esquema CSV, §13 estructura).
+3. Decisiones (ADR): `protocol/decisiones/`. Una decisión nueva se escribe **antes** de implementarla.
+4. Plan: `protocol/plan-implementacion.md` (tareas T-01 a T-12 con criterios de cierre).
+5. Análisis y supuestos: `protocol/analisis-inicial.md` (S1–S10, riesgos).
+6. Antecedente (solo consulta, **fuera del repo**): `../Anterior experimento/Experimento/experimento/`.
+   Lo útil está en `docs/bitacora.md` y `docs/decisiones.md`.
+
+## Reglas del experimento (no negociables)
+
+1. **Nada se copia del antecedente.** Se reutiliza el *conocimiento* (método, trampas encontradas), no los
+   archivos. Todo código se escribe para este contexto (sin Docker en la Pi, sin cgroups, otro CSV).
+2. **Ninguna cifra obtenida en Docker o QEMU es un resultado.** Va a `results/entorno_prueba/` y, si se
+   menciona, se etiqueta como prueba del entorno.
+3. **CSV con las 35 columnas exactas del playbook §12.2**, en ese orden, sin agregar ni renombrar. Lo
+   adicional va en `results/raw/<run_id>/meta.json`.
+4. **Cero números escritos a mano en el reporte.** Tablas y figuras se generan desde `results/`.
+5. **No se eliminan corridas** fallidas ni valores extremos sin causa documentada. Una celda que no
+   termina es un resultado (`interrupted`/`failed`) con su causa.
+6. **Parámetros dependientes del hardware no se adivinan:** tamaños, tiempos de warm-up, medición y
+   cooldown, concurrencias y umbrales viven en `runner/config.yaml` y se fijan con el piloto.
+7. **Un motor no viable se reporta**, no se sustituye en silencio (playbook §7).
+8. **Un motor a la vez:** ningún script deja ambos motores instalados o activos.
+9. **Nada pesado en la Pi:** en la tarjeta solo corren el motor y el muestreador; todo lo demás, en la Mac.
+   Si algo corre en la Pi, se mide su overhead.
+10. **Texto del reporte:** cada afirmación cita su evidencia (tabla, figura, archivo de `results/`). Antes
+    de dar por terminada una sección, pásala por el agente `auditor-reporte`. Prohibidas las conclusiones
+    genéricas («Mongo es mejor», «depende del caso») sin la condición y el dato que las sostienen.
+
+## Cómo trabajar
+
+- **Recomienda, no enumeres.** Cada decisión lleva opciones con pros y contras y **una** recomendación. Los
+  detalles menores los decides tú y los declaras.
+- **Detente y pregunta** en las decisiones que son del usuario: versión de MongoDB, formación de los
+  subconjuntos del dataset, umbrales de parada, cualquier desviación del playbook y el texto diagnóstico.
+- **Trazabilidad:** cita IDs en commits, ADR y reporte: `T-xx` (tareas), `ADR-xxx`, `S-xx` (supuestos),
+  `M1–M5` (preguntas), `Q1/Q2`, `§n` (playbook).
+- **Bitácora:** cada paso relevante va a `protocol/bitacora.md` (fecha — paso · resultado · decisión ·
+  evidencia), incluidos errores y alternativas descartadas.
+- **Registro de IA:** cada prompt relevante del usuario y su resultado va a `ia/registro-prompts.md`; el
+  modelo usado en cada tarea, a `ia/modelos.md`. Usa la skill `registro-ia`.
+- **Idioma:** documentos, comentarios y mensajes en español. Identificadores de código, nombres de archivo
+  de código y columnas del CSV, como los define el playbook (inglés) o en español sin acentos.
+
+## Git
+
+- **Ramas (git flow):** `main` (solo entregas etiquetadas, `v0.1.0`…), `develop` (integración),
+  `feature/T-xx-<descripcion-corta>` (sale de `develop` y vuelve por pull request), `release/x.y.z`,
+  `hotfix/x.y.z`. Antes de tocar archivos verifica la rama; si estás en `main` o `develop`, crea la rama.
+- **Commits atómicos** en Conventional Commits en español:
+  `tipo(alcance): descripción en imperativo (T-xx, ADR-xxx)`. Tipos: `feat`, `fix`, `docs`, `test`,
+  `refactor`, `chore`, `perf`, `build`, `ci`, `style`, `revert`, y `data` para resultados generados.
+- **Sin coautoría de IA:** los commits y PR **nunca** llevan `Co-Authored-By` de Claude ni de ninguna IA,
+  ni «Generated with Claude Code». El uso de IA se documenta en `ia/`, no en los commits.
+- **No hagas commit ni push sin que el usuario lo pida.** Nunca hagas push directo a `main` ni a `develop`.
+- **Nunca subas secretos** (llaves SSH, contraseñas de los motores, `.env`) ni datos generados (`dataset/data/`).
+
+## Entorno
+
+- Mac (Apple Silicon) con Docker Desktop, Python 3.13 y Tectonic (`brew`). La Raspberry A (con disipador)
+  aún no está disponible; la microSD sí (`hardware/README.md`).
+- `qemu-aarch64` (modo usuario) **no existe en macOS**: las pruebas de MongoDB con `-cpu cortex-a53` se
+  hacen dentro de un contenedor Linux ARM64 con `qemu-user`.
+
+## Comandos
+
+Pendiente: se agregan conforme se crean (generador, runner, consolidación, reporte).
