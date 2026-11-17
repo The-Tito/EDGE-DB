@@ -1,0 +1,39 @@
+# Bitácora del experimento
+
+Registro cronológico de cada paso: qué se hizo, qué resultó, qué se decidió y dónde está la evidencia.
+Incluye errores y alternativas descartadas. Lo más reciente va al final.
+
+Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
+
+---
+
+## 2026-11-15 — Análisis del playbook y del antecedente
+- **Resultado:** análisis con lo que se pide, diferencias con el experimento anterior (Docker/cgroups en
+  Mac), supuestos S1–S10 y riesgos. El riesgo principal es S1: los binarios oficiales de MongoDB ≥ 5.0
+  exigen ARMv8.2-A y el Cortex-A53 de la Zero 2 W es ARMv8.0.
+- **Evidencia:** `protocol/analisis-inicial.md`.
+
+## 2026-11-16 — microSD de la tarjeta A
+- **Resultado:** comprada el 2026-11-08: ADATA microSDHC 32 GB, UHS-I, Class 10, V10, A1.
+- **Pendiente:** número de modelo del empaque y la misma tarjeta para la Raspberry B.
+- **Evidencia:** `hardware/README.md`.
+
+## 2026-11-16 — Dataset: consulta al profesor
+- **Resultado:** respuesta «Lógico… tenemos unos datos, los metemos en la bd luego consultamos».
+- **Decisión (alumno):** esquema lógico de `visitas` (Bariatría), datos generados de nuevo. Motivos:
+  es el antecedente propio, su forma cumple lo que piden Q1 y Q2, diferencia la entrega de las demás y da
+  una motivación de cómputo de borde más fuerte (clínica pequeña, datos de salud locales) para una posible
+  publicación.
+- **Alternativas descartadas:** `orders` del playbook (cumple la letra, pero es el mismo dataset que el
+  resto del grupo y su motivación en el borde es débil); un caso nuevo (contradice «conservar el esquema»).
+- **Evidencia:** `protocol/README.md` §Fuentes; `protocol/evidencia/2026-11-16-respuesta-profesor-dataset.png`.
+
+## 2026-11-16 — Plan y metodología
+- **Resultado:** plan de implementación (T-01 a T-12), reglas del proyecto (`CLAUDE.md`) adaptadas de la
+  metodología del alumno en otro proyecto (sesiones con HANDOFF/HISTORIAL, git flow, Conventional
+  Commits, sin coautoría de IA), comandos `/retomar` y `/cerrar`, agente `auditor-reporte`, skills
+  `factibilidad-motor` y `registro-ia`.
+- **Decisión (alumno):** estructura de carpetas del playbook §13 más `ia/`, `provision/` y `simulator/`
+  (descartadas: carpetas numeradas por fase y estructura de paquete de Python). Trabajo individual.
+  Implementación con Claude Fable 5.2.
+- **Evidencia:** `protocol/plan-implementacion.md`, `CLAUDE.md`, `.claude/`.
