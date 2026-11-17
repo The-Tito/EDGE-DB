@@ -1,0 +1,64 @@
+# Registro de prompts
+
+Peticiones relevantes del alumno al asistente y su resultado. Formato y reglas: skill `registro-ia`.
+
+## 2026-11-15 — Análisis del experimento
+**Modelo:** Claude Opus 5.5
+**Prompt (resumen fiel):** se comparten las instrucciones del profesor y el playbook; se pide guardar el
+playbook, analizar qué se va a realizar, qué implica y qué problemas pueden ocurrir, y revisar el
+experimento anterior (Docker) como antecedente.
+**Resultado:** `protocol/analisis-inicial.md` (objetivo, entregables, cambios respecto al antecedente,
+supuestos S1–S10, riesgos, decisiones abiertas).
+**Revisión humana:** el alumno pidió aclarar la parte del dataset y qué es un dataset.
+
+## 2026-11-16 — Dataset: ¿playbook, antecedente u otro caso?
+**Modelo:** Claude Opus 5.5
+**Prompt:** «la parte del dataset no comprendo, se solicita usar el mismo del anterior, se puede buscar
+otro caso, se usa el que viene en el playbook, seria mejor preguntar?, explicame»
+**Resultado:** explicación de la ambigüedad de «antecedente», tres opciones con pros y contras, y un
+mensaje sugerido para el profesor.
+**Revisión humana:** el alumno envió la pregunta al profesor con sus propias palabras.
+
+## 2026-11-16 — Interpretación de la respuesta del profesor
+**Modelo:** Claude Opus 5.5
+**Prompt (resumen fiel):** se comparte la captura de la respuesta del profesor.
+**Resultado:** interpretación («se conserva el esquema lógico, los datos se generan de nuevo») registrada
+en `protocol/README.md`.
+**Revisión humana:** el alumno decidió usar el esquema de `visitas` (Bariatría).
+
+## 2026-11-16 — Dataset pensando en una publicación
+**Modelo:** Claude Opus 5.5
+**Prompt:** «si tengo en mente como practica o solo como para probar crear un paper o publicacion o algo
+para dar a conocer el resultado de este experimento cual de las dos opciones es mejor, usar la del
+playbook o el de bariatria»
+**Resultado:** comparación por motivación, novedad, validez externa y reproducibilidad; recomendación de
+Bariatría presentada como patrón de carga genérico con tabla de equivalencias.
+**Revisión humana:** aceptada.
+
+## 2026-11-16 — Avanzar sin la Raspberry
+**Modelo:** Claude Opus 5.5
+**Prompt (resumen fiel):** el alumno no tiene aún la Raspberry (será la A, con disipador), muestra la
+microSD comprada y propone avanzar con Docker todo lo posible para que, al tener la tarjeta, solo haya
+que probar, ajustar y finalizar.
+**Resultado:** separación entre lo que se puede preparar (Pi simulada, runner, telemetría, generador,
+consultas, reporte) y lo que solo se obtiene en hardware; regla de no reportar cifras de Docker.
+**Revisión humana:** aceptada.
+
+## 2026-11-16 — Plan para implementar con Fable 5.2 y metodología propia
+**Modelo:** Claude Opus 5.5
+**Prompt:** «sí, escribe el plan y luego cambiamos a Fable aquí, de este proyecto de hidama extrae las
+reglas o lo que pueda ser util para que Fable trabaje segun mi metodologia, indicame que vez y que
+recomiendas incluir y te confirmo»
+**Resultado:** `protocol/plan-implementacion.md` (T-01 a T-12) y propuesta de qué adoptar de la
+metodología del alumno (sesiones con HANDOFF, git flow, commits sin coautoría de IA, ADR) y qué agregar
+(reglas del experimento, agente auditor, skills).
+**Revisión humana:** aprobada al indicar el repositorio y pedir empezar.
+
+## 2026-11-16 — Repositorio y estructura
+**Modelo:** Claude Opus 5.5
+**Prompt:** «aqui el repositorio: git@github.com:The-Tito/EDGE-DB.git — puedes empezar a trabajar
+subiendo lo que creemos, proponme 3 estructuras de carpetas (arquitectura) quiero un trabajo ordenado»
+**Resultado:** tres estructuras propuestas (playbook §13, fases numeradas, paquete de Python); el alumno
+eligió la del playbook §13 y confirmó trabajo individual. Estructura, `CLAUDE.md`, `.claude/`, `ia/` y
+`protocol/` creados y subidos.
+**Revisión humana:** elección de estructura y modalidad por el alumno.

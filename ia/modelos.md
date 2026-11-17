@@ -1,0 +1,27 @@
+# Modelos de IA utilizados
+
+Registro de los modelos de IA generativa usados en el experimento, para qué y cuándo. El detalle de cada
+petición está en `registro-prompts.md`; las revisiones del texto generado, en `auditorias/`.
+
+| Modelo | Identificador | Herramienta | Periodo | Tareas |
+|---|---|---|---|---|
+| Claude Opus 5.5 | `claude-opus-5-5` | Claude Code (app de escritorio) | 2026-11-15 a 2026-11-16 | Análisis del playbook y del antecedente, supuestos y riesgos, plan de implementación, metodología (`CLAUDE.md`, `.claude/`), estructura del repositorio |
+| Claude Fable 5.2 | `claude-fable-5-2` | Claude Code (app de escritorio) | Desde 2026-11-16 | Implementación de las tareas T-01 a T-12 (previsto) |
+
+## Configuración del asistente
+
+El comportamiento del asistente está definido en archivos versionados, que forman parte del proceso:
+
+| Archivo | Tipo | Función |
+|---|---|---|
+| `CLAUDE.md` | Reglas | Reglas del experimento, fuentes de verdad, flujo de git |
+| `.claude/commands/retomar.md`, `cerrar.md` | Comandos | Continuidad entre sesiones con `protocol/HANDOFF.md` |
+| `.claude/agents/auditor-reporte.md` | Agente | Audita el reporte contra los datos medidos |
+| `.claude/skills/factibilidad-motor/` | Skill | Procedimiento de factibilidad de cada motor (playbook §7) |
+| `.claude/skills/registro-ia/` | Skill | Mantiene este registro |
+
+## Criterio de uso
+
+- La IA propone; el alumno decide. Las decisiones del alumno quedan marcadas como tales en la bitácora.
+- Ninguna cifra del reporte la escribe la IA: se generan desde `results/`.
+- Todo texto del reporte asistido por IA pasa por el agente `auditor-reporte` y por revisión del alumno.
