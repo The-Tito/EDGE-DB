@@ -6,7 +6,6 @@ petición está en `registro-prompts.md`; las revisiones del texto generado, en 
 | Modelo | Identificador | Herramienta | Periodo | Tareas |
 |---|---|---|---|---|
 | Claude Opus 5.5 | `claude-opus-5-5` | Claude Code (app de escritorio) | 2026-11-15 a 2026-11-16 | Análisis del playbook y del antecedente, supuestos y riesgos, plan de implementación, metodología (`CLAUDE.md`, `.claude/`), estructura del repositorio |
-| Claude Fable 5.2 | `claude-fable-5-2` | Claude Code (app de escritorio) | Desde 2026-11-16 | Implementación de las tareas T-01 a T-12 (previsto) |
 
 ## Configuración del asistente
 
@@ -22,6 +21,9 @@ El comportamiento del asistente está definido en archivos versionados, que form
 
 ## Criterio de uso
 
+- El experimento se construye **paso a paso**: una tarea o subpaso a la vez, explicado, y auditado por el
+  alumno antes de avanzar. Se descartó delegar la implementación completa a un modelo (2026-11-16) para
+  que el alumno entienda y pueda defender cada parte.
 - La IA propone; el alumno decide. Las decisiones del alumno quedan marcadas como tales en la bitácora.
 - Ninguna cifra del reporte la escribe la IA: se generan desde `results/`.
 - Todo texto del reporte asistido por IA pasa por el agente `auditor-reporte` y por revisión del alumno.
