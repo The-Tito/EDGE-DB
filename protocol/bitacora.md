@@ -37,3 +37,11 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
   (descartadas: carpetas numeradas por fase y estructura de paquete de Python). Trabajo individual.
   Implementación con Claude Fable 5.2.
 - **Evidencia:** `protocol/plan-implementacion.md`, `CLAUDE.md`, `.claude/`.
+
+## 2026-11-16 — Cambio de modo de trabajo
+- **Decisión (alumno):** se descarta implementar todo con Claude Fable 5.2. El experimento se construye
+  paso a paso, con explicación de cada paso y auditoría del alumno antes de avanzar, para aprenderlo y
+  poder defenderlo.
+- **Consecuencia:** nueva sección «Trabajo paso a paso» en `CLAUDE.md`; el plan y el HANDOFF ya no
+  mencionan un ejecutor automático; cada tarea cerrada deja preguntas «Para defender» en la bitácora.
+- **Evidencia:** `CLAUDE.md`, `protocol/HANDOFF.md`, `ia/modelos.md`.

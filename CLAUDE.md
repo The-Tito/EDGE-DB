@@ -47,6 +47,21 @@ texto generado por IA sin auditar o texto genérico en el reporte. Estas reglas 
     de dar por terminada una sección, pásala por el agente `auditor-reporte`. Prohibidas las conclusiones
     genéricas («Mongo es mejor», «depende del caso») sin la condición y el dato que las sostienen.
 
+## Trabajo paso a paso (aprendizaje y auditoría)
+
+El alumno construye el experimento para **aprenderlo y poder defenderlo**. El asistente no avanza por su
+cuenta a través de varias tareas.
+
+1. **Un paso a la vez.** Cada tarea T-xx se divide en pasos pequeños (un script, una consulta, un ADR).
+   Antes de cada paso explica **qué** se va a hacer, **por qué** y qué concepto hay detrás.
+2. **Mostrar, no solo hacer.** Después del paso, muestra lo creado y cómo comprobar que funciona (el
+   comando a correr y el resultado esperado). Cuando sea útil, propone que el alumno lo ejecute o escriba él.
+3. **Auditoría del alumno antes de avanzar.** Detente y espera su revisión. Una tarea no se da por
+   cerrada sin que el alumno confirme sus criterios de cierre; esa confirmación se anota en la bitácora.
+4. **Preguntas de comprensión.** Al cerrar una tarea, deja 2 o 3 preguntas que el profesor podría hacer
+   sobre ella, con la respuesta basada en lo construido (sección «Para defender» de la entrada de bitácora).
+5. **Commits pequeños** que el alumno pueda leer, uno por paso lógico.
+
 ## Cómo trabajar
 
 - **Recomienda, no enumeres.** Cada decisión lleva opciones con pros y contras y **una** recomendación. Los

@@ -62,3 +62,11 @@ subiendo lo que creemos, proponme 3 estructuras de carpetas (arquitectura) quier
 eligió la del playbook §13 y confirmó trabajo individual. Estructura, `CLAUDE.md`, `.claude/`, `ia/` y
 `protocol/` creados y subidos.
 **Revisión humana:** elección de estructura y modalidad por el alumno.
+
+## 2026-11-16 — Avanzar paso a paso en lugar de delegar a Fable
+**Modelo:** Claude Opus 5.5
+**Prompt:** «cambio de planes, por temas de aprendizajes quiero ir realizando poco a poco el experimento,
+paso a paso e ir auditoriando el avance, entonces quita de los planes realizarlo con Fable»
+**Resultado:** se quitó Fable 5.2 del plan, de `ia/modelos.md` y del HANDOFF; se agregó a `CLAUDE.md` la
+forma de trabajo paso a paso (explicar, mostrar, esperar auditoría, preguntas para defender).
+**Revisión humana:** pendiente.

@@ -8,4 +8,5 @@
 - Análisis del playbook y del antecedente (`analisis-inicial.md`), decisión del dataset con respuesta del
   profesor, plan de implementación y metodología.
 - Repositorio creado en GitHub (`The-Tito/EDGE-DB`, privado) con la estructura del playbook §13.
-- Modelo: Claude Opus 5.5. A partir de la siguiente sesión se implementa con Claude Fable 5.2.
+- Modelo: Claude Opus 5.5. Se planeó implementar todo con Claude Fable 5.2; el mismo día el alumno lo
+  descartó para avanzar paso a paso y auditar cada avance (ver bitácora).

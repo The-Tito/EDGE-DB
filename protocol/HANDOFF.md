@@ -2,7 +2,10 @@
 
 > **Es lo único que se lee al retomar** (`/retomar`). Se reescribe al cerrar cada sesión (`/cerrar`): solo
 > lo vigente. Lo resuelto pasa a `HISTORIAL.md`.
-> Última actualización: 2026-11-16 (arranque del repositorio).
+> Última actualización: 2026-11-16 (arranque del repositorio; se descarta implementar con Fable).
+>
+> **Modo de trabajo:** paso a paso, con explicación y auditoría del alumno antes de avanzar
+> (`CLAUDE.md` §Trabajo paso a paso). Nunca encadenar varias tareas sin su revisión.
 
 ## 1. Estado
 
@@ -16,6 +19,10 @@
 ## 2. Siguiente tarea: cerrar T-01 y hacer T-02 (protocolo)
 
 **Rama:** `feature/T-01-pre-commit`, luego `feature/T-02-protocolo`.
+
+**Pasos sugeridos (uno a la vez, con revisión):** (1) qué es pre-commit y qué revisa cada hook;
+(2) instalar herramientas y escribir la configuración; (3) probarla con un secreto falso para ver que
+gitleaks lo bloquea; (4) T-02: un ADR de ejemplo revisado por el alumno antes de escribir los demás.
 
 **T-01 (resto):** `.pre-commit-config.yaml` con `pre-commit-hooks`, `gitleaks` (llaves SSH de la Pi),
 `ruff` (check + format) y `shellcheck`. Versiones fijas y verificadas (al menos dos semanas de
