@@ -2,27 +2,30 @@
 
 > **Es lo único que se lee al retomar** (`/retomar`). Se reescribe al cerrar cada sesión (`/cerrar`): solo
 > lo vigente. Lo resuelto pasa a `HISTORIAL.md`.
-> Última actualización: 2026-11-16 (arranque del repositorio; se descarta implementar con Fable).
+> Última actualización: 2026-11-19 (planeación completa por etapas 0–6 aprobada; decisiones A-01 a A-12 abiertas).
 >
 > **Modo de trabajo:** paso a paso, con explicación y auditoría del alumno antes de avanzar
 > (`CLAUDE.md` §Trabajo paso a paso). Nunca encadenar varias tareas sin su revisión.
 
 ## 1. Estado
 
-- Repositorio `The-Tito/EDGE-DB` (privado): `main` con la estructura inicial y `develop` creada desde ahí.
-  Sin PR abiertos. A partir de ahora todo entra por `feature/T-xx-…` → PR a `develop`.
+- Repositorio `The-Tito/EDGE-DB` (privado). `develop` incluye el PR #1 (trabajo paso a paso). Todo entra
+  por rama → PR a `develop`.
+- **Plan paso a paso por etapas 0 a 6:** `protocol/plan-implementacion.md` §3. Etapa actual: **0, paso 0.1**.
+- **Decisiones abiertas A-01 a A-12** (ninguna cerrada; cada una se analiza en su paso): tabla en §3.
 - **T-01 en curso:** hechos la estructura, `CLAUDE.md`, `.claude/`, `ia/` y `protocol/` (playbook,
   análisis, plan, bitácora, evidencia del profesor). Falta pre-commit.
-- Hardware: Raspberry A (con disipador) **no disponible aún**; microSD ADATA 32 GB A1 ya comprada.
+- Hardware: **Raspberry A (con disipador) disponible desde 2026-11-19**; microSD ADATA 32 GB A1.
   Raspberry B: sin información.
 
-## 2. Siguiente tarea: cerrar T-01 y hacer T-02 (protocolo)
+## 2. Siguiente tarea: etapa 0, pasos 0.1 a 0.3 (pre-commit, ADR esenciales, supuestos)
 
 **Rama:** `feature/T-01-pre-commit`, luego `feature/T-02-protocolo`.
 
-**Pasos sugeridos (uno a la vez, con revisión):** (1) qué es pre-commit y qué revisa cada hook;
-(2) instalar herramientas y escribir la configuración; (3) probarla con un secreto falso para ver que
-gitleaks lo bloquea; (4) T-02: un ADR de ejemplo revisado por el alumno antes de escribir los demás.
+**Pasos (uno a la vez, con revisión):** 0.1 qué es pre-commit y qué revisa cada hook → instalar y
+configurar → probar con un secreto falso que gitleaks lo bloquea · 0.2 un ADR de ejemplo revisado por el
+alumno antes de escribir los demás, incluido el análisis de **A-01** (retirar la Pi simulada y QEMU) ·
+0.3 `supuestos.md` y `desviaciones.md`.
 
 **T-01 (resto):** `.pre-commit-config.yaml` con `pre-commit-hooks`, `gitleaks` (llaves SSH de la Pi),
 `ruff` (check + format) y `shellcheck`. Versiones fijas y verificadas (al menos dos semanas de
@@ -35,6 +38,7 @@ publicadas). Instalar `pre-commit` y `shellcheck` con `brew` si no están.
 
 | Tema | Comando |
 |---|---|
+| Pasos de la etapa 0 | `sed -n '/### Etapa 0/,/### Etapa 1/p' protocol/plan-implementacion.md` |
 | Criterios de T-01 y T-02 | `grep -n "### T-0[12]" -A 12 protocol/plan-implementacion.md` |
 | Decisiones D-01 a D-08 | `sed -n '/## 0. Decisiones/,/## 1. Estructura/p' protocol/plan-implementacion.md` |
 | Supuestos S1–S10 | `sed -n '/## 4. Supuestos/,/## 5. Riesgos/p' protocol/analisis-inicial.md` |
@@ -49,10 +53,13 @@ publicadas). Instalar `pre-commit` y `shellcheck` con `brew` si no están.
 
 ## 3. Después (en orden)
 
-1. **T-05** Factibilidad previa de MongoDB con QEMU (`-cpu cortex-a53`) y la Pi simulada: define qué
-   versión de MongoDB llevar preparada y condiciona T-07.
-2. **T-06** Generador del dataset (preguntar cómo formar los subconjuntos).
-3. **T-07** Cargas de trabajo y verificación de equivalencia.
+1. **Etapa 1 · Sistema operativo (T-13, A-02, A-03):** investigación y descartes argumentados (escritorio
+   gráfico sin medir, Alpine, 32 bits), protocolo de medición en reposo, medir Raspberry Pi OS Lite 64,
+   DietPi 64 y Ubuntu Server LTS arm64, decidir y luego analizar y medir ajustes.
+2. **Etapa 2 · Hardware y Fase 0 (A-04, A-05):** inventario, SSH, análisis de telemetría y de red/reloj,
+   línea base de 10 min.
+3. **Etapa 3 · Factibilidad (T-14, A-06 a A-08):** MongoDB y sus variantes, alternativas documentales
+   (FerretDB u otras, solo como extensión) y PostgreSQL.
 
 ## 4. Cómo levantar el entorno
 
