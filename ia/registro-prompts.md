@@ -70,3 +70,32 @@ paso a paso e ir auditoriando el avance, entonces quita de los planes realizarlo
 **Resultado:** se quitó Fable 5.2 del plan, de `ia/modelos.md` y del HANDOFF; se agregó a `CLAUDE.md` la
 forma de trabajo paso a paso (explicar, mostrar, esperar auditoría, preguntas para defender).
 **Revisión humana:** pendiente.
+
+## 2026-11-19 — Plan de acción con la Raspberry en mano
+**Modelo:** Claude Opus 5.5
+**Prompt:** «fusionado, hagamos un plan de accion que debemos hacer, paso a paso, ya tengo en mis manos
+la rasp»
+**Resultado:** plan en etapas con qué se aprende y cómo se verifica cada paso; propuesta de retirar la
+Pi simulada y QEMU.
+**Revisión humana:** el alumno pidió agregar la selección del sistema operativo (siguiente entrada).
+
+## 2026-11-19 — Selección del sistema operativo como fase propia
+**Modelo:** Claude Opus 5.5
+**Prompt:** «una cosa, debemos instalarle el sistema a la rasp, hay que evaluar distintas opciones,
+sabemos que esta limitado, graficos, sin graficos, solo terminal o hasta modificar una version existente
+buscando un mejor performance. Agregalo en alguna fase o una propia que debemos hacer esa busqueda y
+analisis»
+**Resultado:** tarea T-13 y etapa 1 «Sistema operativo» en el plan: criterios de descarte, candidatos,
+medición en reposo, elección por ADR y ajustes medidos antes y después.
+**Revisión humana:** pendiente.
+
+## 2026-11-19 — Planeación completa paso a paso
+**Modelo:** Claude Opus 5.5 (modo de planeación)
+**Prompt:** «realiza la planeacion completa, del paso a paso, recuerda que haremos analisis tanto del
+sistema como del mongo o alternativas, aun no cerramos nada en ese momento haremos el analisis de cada
+cosa»
+**Resultado:** plan por etapas 0–6 con decisiones abiertas A-01 a A-12 y T-14, guardado en
+`protocol/plan-implementacion.md` §3. Antes de escribirlo se preguntó al alumno el alcance de las
+alternativas a MongoDB y si medir un SO con escritorio.
+**Revisión humana:** el alumno eligió analizar otros motores documentales, descartó medir el SO gráfico y
+aprobó el plan.

@@ -45,3 +45,21 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
 - **Consecuencia:** nueva sección «Trabajo paso a paso» en `CLAUDE.md`; el plan y el HANDOFF ya no
   mencionan un ejecutor automático; cada tarea cerrada deja preguntas «Para defender» en la bitácora.
 - **Evidencia:** `CLAUDE.md`, `protocol/HANDOFF.md`, `ia/modelos.md`.
+
+## 2026-11-19 — Raspberry A disponible y plan por etapas
+- **Resultado:** el alumno tiene la Raspberry A (con disipador). Plan de acción en 7 etapas (0 a 6) en
+  `protocol/plan-implementacion.md` §3.
+- **Decisión (alumno):** agregar una etapa propia para **buscar, medir y elegir el sistema operativo**
+  (T-13): con o sin entorno gráfico, solo terminal, distribuciones mínimas o una versión ajustada para
+  mejor rendimiento. Va antes del inventario porque la línea base depende del SO.
+- **Propuesta pendiente:** retirar la Pi simulada y QEMU (T-05); se decide en un ADR de la etapa 0.
+- **Evidencia:** `protocol/plan-implementacion.md` (T-13 y §3), `protocol/HANDOFF.md`.
+
+## 2026-11-19 — Planeación completa por etapas
+- **Resultado:** plan paso a paso en 7 etapas (0 a 6) con 12 decisiones abiertas (A-01 a A-12), cada una
+  con su ciclo de análisis: opciones → criterios → medición → comparación → recomendación → decisión del
+  alumno → ADR. Nueva tarea T-14 (MongoDB y alternativas documentales).
+- **Decisiones (alumno):** si MongoDB oficial no corre, se analizan también **otros motores documentales**
+  (p. ej., FerretDB), solo como extensión etiquetada y sin sustituir a MongoDB; el SO con escritorio
+  gráfico se **descarta con argumentos, sin medirlo**.
+- **Evidencia:** `protocol/plan-implementacion.md` §3, T-13 y T-14; `protocol/HANDOFF.md`.
