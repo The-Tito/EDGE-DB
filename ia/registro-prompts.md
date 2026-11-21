@@ -197,3 +197,10 @@ documentado; mensaje al profesor apoyado en que M5 es condicional en el playbook
 con candidatos investigados y corrección de la justificación de Ubuntu.
 **Revisión humana:** el alumno pidió investigar y justificar los candidatos antes de aceptarlos; eligió
 Wi-Fi, hotspot y 3 arranques, y confirmó los candidatos.
+
+## 2026-11-21 — Paso 1.1: investigación del sistema operativo (T-13)
+**Modelo:** Claude Opus 5.5 (con búsqueda web)
+**Prompt:** «ya fusioné el PR, sigue con el paso 1.1»
+**Resultado:** `protocol/sistema-operativo.md` §1–§5 con fuentes oficiales y secundarias marcadas; los
+datos no confirmados quedan como «a verificar en la Pi» con su comando.
+**Revisión humana:** pendiente (revisión del PR).

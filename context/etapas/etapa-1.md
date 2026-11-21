@@ -138,7 +138,7 @@ igual a ambas tarjetas y ambos motores. Una imagen a medida (`pi-gen`) solo si e
 
 ## Criterios de cierre de la etapa
 
-- [ ] `protocol/sistema-operativo.md` con descartes y candidatos (con fuentes), protocolo y comparación.
+- [ ] `protocol/sistema-operativo.md` con descartes y candidatos (con fuentes; §1–§5 hechos en 1.1), protocolo y comparación.
 - [ ] Tres candidatos medidos con el mismo protocolo; datos y hashes en `results/raw/analisis/so/`.
 - [ ] A-02 decidida por el alumno, con ADR, y la versión e imagen fijadas.
 - [ ] A-03 decidida: ajustes medidos uno por uno, script `provision/ajustes_so.sh` y ADR.

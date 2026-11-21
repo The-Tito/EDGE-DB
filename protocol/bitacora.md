@@ -229,3 +229,15 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
   solo arranque por candidato; Debian oficial, Arch Linux ARM, Armbian, 64/32 bits mixto y Ubuntu 20.04.
 - **Mensaje al profesor:** el alumno enviará la consulta sobre M5 (excluir, préstamo o compra de medidor).
 - **Evidencia:** `context/etapas/etapa-1.md`, `context/decisiones.md` (D-31 a D-33).
+
+## 2026-11-21 — Paso 1.1: investigación documental del sistema operativo
+- **Resultado:** `protocol/sistema-operativo.md` §1–§5: criterios de descarte, ocho opciones descartadas
+  con argumento y fuente, tabla de los tres candidatos (imagen, base, kernel, PostgreSQL, glibc,
+  OpenSSL, `vcgencmd`, configuración sin pantalla, Ethernet por USB, cómo fijar la versión, memoria
+  reportada por terceros), la nota de MongoDB y la lista de lo que se verifica en la Pi en 1.3.
+- **Hallazgos:** PostgreSQL disponible: 17 en Raspberry Pi OS y DietPi (Debian 13) y 18 en Ubuntu 26.04;
+  Raspberry Pi OS trae `rpi-usb-gadget` para Ethernet por USB (útil para A-04); **DietPi se actualiza a sí
+  misma en el primer arranque**, lo que complica fijar su versión; en Ubuntu el Ethernet por USB es
+  manual. Cada dato marca si viene de documentación oficial, de una fuente secundaria o si se verifica en
+  la Pi.
+- **Evidencia:** `protocol/sistema-operativo.md`.
