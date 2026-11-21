@@ -168,3 +168,20 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
   forma de verificarse»).
 - **Evidencia:** `protocol/supuestos.md`, `protocol/desviaciones.md`, nodos S1–S10 y DV-01 en
   `context/kg.json`.
+
+## 2026-11-21 — T-02 y etapa 0 cerradas
+- **Resultado:** criterios de la etapa 0 cumplidos (`context/etapas/etapa-0.md`): pre-commit verificado,
+  ADR-001 a ADR-004 aceptados, A-01 cerrada (D-28), `supuestos.md` y `desviaciones.md` con DV-01, grafo al
+  día. `equivalencias-orders.md` pasó a la etapa 4 (D-22).
+- **Confirmación del alumno:** 2026-11-21, «sí, cierra T-02 y la etapa 0».
+- **Para defender:**
+  1. *¿Por qué no usaste el dataset `orders` del playbook?* El playbook pide el esquema lógico del
+     experimento antecedente y el del alumno es `visitas` (confirmado por el profesor, EV-01). Lo que se
+     mide es el trabajo del motor (desanidar, filtrar, calcular, agrupar, ordenar), equivalente consulta
+     por consulta; la única diferencia, la geolocalización, está declarada como DV-01 (ADR-001).
+  2. *¿Cómo garantizas que ninguna cifra viene de Docker o de un emulador?* Lo medido fuera de la Pi va a
+     `results/entorno_prueba/`, que el reporte nunca lee, y el runner rechaza corridas cuyo `hostname` no
+     sea la Raspberry (ADR-003, D-27).
+  3. *¿Por qué no hay simulador si estaba en el plan?* Con la tarjeta disponible, el simulador respondía
+     peor y más tarde lo que la Pi responde con certeza; QEMU no reproduce memoria, microSD ni
+     temperatura (ADR-004, alternativas b y c descartadas).

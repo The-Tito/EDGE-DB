@@ -7,9 +7,10 @@
    "id": "E0",
    "tipo": "etapa",
    "titulo": "Base del repositorio",
-   "estado": "en_curso",
+   "estado": "cerrada",
    "ruta": "context/etapas/etapa-0.md",
-   "buscar": "## "
+   "buscar": "## ",
+   "fecha": "2026-11-21"
   },
   {
    "id": "E1",
@@ -72,9 +73,10 @@
    "id": "T-02",
    "tipo": "tarea",
    "titulo": "Protocolo",
-   "estado": "pendiente",
+   "estado": "cerrada",
    "ruta": "context/plan-implementacion.md",
-   "buscar": "### T-02"
+   "buscar": "### T-02",
+   "fecha": "2026-11-21"
   },
   {
    "id": "T-03",

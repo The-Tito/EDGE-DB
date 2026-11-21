@@ -1,6 +1,6 @@
 # Etapa 0 · Base del repositorio — análisis y plan
 
-> Estado: **aprobado por el alumno el 2026-11-21** (regla D-18), con las decisiones D-20 a D-24.
+> Estado: **cerrada el 2026-11-21** con la confirmación del alumno. Análisis aprobado el mismo día (D-18), decisiones D-20 a D-28.
 > Pasos en `context/plan-implementacion.md` (`sed -n '/### Etapa 0/,/### Etapa 1/p'`). Tareas: T-01 (resto)
 > y T-02. Decisión abierta que toca: **A-01**.
 
@@ -120,5 +120,5 @@ Sigue abierta **A-01**, con recomendación preliminar (a) retirar; se decide al 
 - [x] ADR-001 a ADR-004 revisados y aprobados por el alumno; A-01 cerrada con D-28.
 - [x] `protocol/supuestos.md` con S1–S10 (estado y forma de verificarse) y `protocol/desviaciones.md`
       con su formato y DV-01.
-- [ ] `context/kg.json` y `context/decisiones.md` al día (nodos ADR, T-01 y T-02 cerradas).
-- [ ] Bitácora con la confirmación del alumno y 2 o 3 preguntas «Para defender»; registro de IA.
+- [x] `context/kg.json` y `context/decisiones.md` al día (nodos ADR, T-01 y T-02 cerradas).
+- [x] Bitácora con la confirmación del alumno y 2 o 3 preguntas «Para defender»; registro de IA.
