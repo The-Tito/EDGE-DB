@@ -3,7 +3,7 @@
 > Fecha: 2026-11-16. Autor del plan: Claude Opus 5.5 (revisado por el alumno). Ejecución: el alumno,
 > **paso a paso y con auditoría de cada avance**, con apoyo del asistente (ver `CLAUDE.md` §Trabajo paso
 > a paso). Insumos: `protocol/EDGE_DB_Playbook_Raspberry_Pi_Zero_2W.pdf` y
-> `protocol/analisis-inicial.md` (supuestos S1–S10 y riesgos). Antecedente: `Anterior experimento/`.
+> `context/analisis-inicial.md` (supuestos S1–S10 y riesgos). Antecedente: `Anterior experimento/`.
 
 **Meta:** dejar el experimento listo para que, cuando llegue la Raspberry A, solo haya que grabar el SO,
 conectarla, correr el piloto, ajustar parámetros y ejecutar la matriz. Todo lo que dependa del hardware

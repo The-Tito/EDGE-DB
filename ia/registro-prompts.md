@@ -7,7 +7,7 @@ Peticiones relevantes del alumno al asistente y su resultado. Formato y reglas: 
 **Prompt (resumen fiel):** se comparten las instrucciones del profesor y el playbook; se pide guardar el
 playbook, analizar qué se va a realizar, qué implica y qué problemas pueden ocurrir, y revisar el
 experimento anterior (Docker) como antecedente.
-**Resultado:** `protocol/analisis-inicial.md` (objetivo, entregables, cambios respecto al antecedente,
+**Resultado:** `context/analisis-inicial.md` (objetivo, entregables, cambios respecto al antecedente,
 supuestos S1–S10, riesgos, decisiones abiertas).
 **Revisión humana:** el alumno pidió aclarar la parte del dataset y qué es un dataset.
 
@@ -49,7 +49,7 @@ consultas, reporte) y lo que solo se obtiene en hardware; regla de no reportar c
 **Prompt:** «sí, escribe el plan y luego cambiamos a Fable aquí, de este proyecto de hidama extrae las
 reglas o lo que pueda ser util para que Fable trabaje segun mi metodologia, indicame que vez y que
 recomiendas incluir y te confirmo»
-**Resultado:** `protocol/plan-implementacion.md` (T-01 a T-12) y propuesta de qué adoptar de la
+**Resultado:** `context/plan-implementacion.md` (T-01 a T-12) y propuesta de qué adoptar de la
 metodología del alumno (sesiones con HANDOFF, git flow, commits sin coautoría de IA, ADR) y qué agregar
 (reglas del experimento, agente auditor, skills).
 **Revisión humana:** aprobada al indicar el repositorio y pedir empezar.
@@ -95,7 +95,7 @@ medición en reposo, elección por ADR y ajustes medidos antes y después.
 sistema como del mongo o alternativas, aun no cerramos nada en ese momento haremos el analisis de cada
 cosa»
 **Resultado:** plan por etapas 0–6 con decisiones abiertas A-01 a A-12 y T-14, guardado en
-`protocol/plan-implementacion.md` §3. Antes de escribirlo se preguntó al alumno el alcance de las
+`context/plan-implementacion.md` §3. Antes de escribirlo se preguntó al alumno el alcance de las
 alternativas a MongoDB y si medir un SO con escritorio.
 **Revisión humana:** el alumno eligió analizar otros motores documentales, descartó medir el SO gráfico y
 aprobó el plan.

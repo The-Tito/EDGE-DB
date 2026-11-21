@@ -20,7 +20,7 @@ Retoma la sesión de trabajo de EDGE-DB. Sé económico: **no leas documentos co
    paso a la vez, explicado, con la forma de verificarlo y su auditoría antes de avanzar.
 5. Al implementar, lee solo las fuentes de la tabla «Qué leer» del HANDOFF, con `grep -n` y lectura por
    rango (`sed -n X,Yp`). Si algo no está ahí, búscalo con `grep -rn` antes de abrir un archivo entero.
-   El criterio de cierre de cada tarea está en `protocol/plan-implementacion.md`
-   (`grep -n "### T-xx" -A 12 protocol/plan-implementacion.md`).
+   El criterio de cierre de cada tarea está en `context/plan-implementacion.md`
+   (`grep -n "### T-xx" -A 12 context/plan-implementacion.md`).
 
 Contexto adicional del usuario (puede venir vacío): $ARGUMENTS

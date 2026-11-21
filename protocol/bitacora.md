@@ -11,7 +11,7 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
 - **Resultado:** análisis con lo que se pide, diferencias con el experimento anterior (Docker/cgroups en
   Mac), supuestos S1–S10 y riesgos. El riesgo principal es S1: los binarios oficiales de MongoDB ≥ 5.0
   exigen ARMv8.2-A y el Cortex-A53 de la Zero 2 W es ARMv8.0.
-- **Evidencia:** `protocol/analisis-inicial.md`.
+- **Evidencia:** `context/analisis-inicial.md`.
 
 ## 2026-11-16 — microSD de la tarjeta A
 - **Resultado:** comprada el 2026-11-08: ADATA microSDHC 32 GB, UHS-I, Class 10, V10, A1.
@@ -36,7 +36,7 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
 - **Decisión (alumno):** estructura de carpetas del playbook §13 más `ia/`, `provision/` y `simulator/`
   (descartadas: carpetas numeradas por fase y estructura de paquete de Python). Trabajo individual.
   Implementación con Claude Fable 5.2.
-- **Evidencia:** `protocol/plan-implementacion.md`, `CLAUDE.md`, `.claude/`.
+- **Evidencia:** `context/plan-implementacion.md`, `CLAUDE.md`, `.claude/`.
 
 ## 2026-11-16 — Cambio de modo de trabajo
 - **Decisión (alumno):** se descarta implementar todo con Claude Fable 5.2. El experimento se construye
@@ -48,12 +48,12 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
 
 ## 2026-11-19 — Raspberry A disponible y plan por etapas
 - **Resultado:** el alumno tiene la Raspberry A (con disipador). Plan de acción en 7 etapas (0 a 6) en
-  `protocol/plan-implementacion.md` §3.
+  `context/plan-implementacion.md` §3.
 - **Decisión (alumno):** agregar una etapa propia para **buscar, medir y elegir el sistema operativo**
   (T-13): con o sin entorno gráfico, solo terminal, distribuciones mínimas o una versión ajustada para
   mejor rendimiento. Va antes del inventario porque la línea base depende del SO.
 - **Propuesta pendiente:** retirar la Pi simulada y QEMU (T-05); se decide en un ADR de la etapa 0.
-- **Evidencia:** `protocol/plan-implementacion.md` (T-13 y §3), `protocol/HANDOFF.md`.
+- **Evidencia:** `context/plan-implementacion.md` (T-13 y §3), `protocol/HANDOFF.md`.
 
 ## 2026-11-19 — Planeación completa por etapas
 - **Resultado:** plan paso a paso en 7 etapas (0 a 6) con 12 decisiones abiertas (A-01 a A-12), cada una
@@ -62,7 +62,7 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
 - **Decisiones (alumno):** si MongoDB oficial no corre, se analizan también **otros motores documentales**
   (p. ej., FerretDB), solo como extensión etiquetada y sin sustituir a MongoDB; el SO con escritorio
   gráfico se **descarta con argumentos, sin medirlo**.
-- **Evidencia:** `protocol/plan-implementacion.md` §3, T-13 y T-14; `protocol/HANDOFF.md`.
+- **Evidencia:** `context/plan-implementacion.md` §3, T-13 y T-14; `protocol/HANDOFF.md`.
 
 ## 2026-11-21 — Metodología de sesiones con HANDOFF e HISTORIAL locales
 - **Resultado:** `HANDOFF.md` (solo lo vigente, ~120 líneas como máximo) e `HISTORIAL.md` (lo que dejó de

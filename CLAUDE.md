@@ -17,8 +17,8 @@ texto generado por IA sin auditar o texto genérico en el reporte. Estas reglas 
 - **Cerrar** (`/cerrar`, o cuando el usuario dé la sesión por terminada): reescribe `HANDOFF.md` con lo
   vigente, mueve lo resuelto a `HISTORIAL.md` (`## Sesión AAAA-MM-DD: tema`), completa la bitácora y
   registra el uso de IA. Sigue `.claude/commands/cerrar.md`.
-- **Lectura económica:** los documentos largos (playbook, `protocol/plan-implementacion.md`,
-  `protocol/analisis-inicial.md`, `ia/registro-prompts.md`, el antecedente) no se abren completos: primero
+- **Lectura económica:** los documentos largos (playbook, `context/plan-implementacion.md`,
+  `context/analisis-inicial.md`, `ia/registro-prompts.md`, el antecedente) no se abren completos: primero
   `grep -n "^#"` o `grep -n "<término>"` para ubicar, luego lectura por rango (`sed -n X,Yp` o
   `sed -n '/inicio/,/fin/p'`). `HISTORIAL.md` se consulta igual, solo cuando una tarea lo necesita.
 
@@ -27,8 +27,8 @@ texto generado por IA sin auditar o texto genérico en el reporte. Estas reglas 
 1. Instrucciones del profesor y su respuesta sobre el dataset: `protocol/README.md` §Fuentes.
 2. Playbook: `protocol/EDGE_DB_Playbook_Raspberry_Pi_Zero_2W.pdf` (§12.2 esquema CSV, §13 estructura).
 3. Decisiones (ADR): `protocol/decisiones/`. Una decisión nueva se escribe **antes** de implementarla.
-4. Plan: `protocol/plan-implementacion.md` (tareas T-01 a T-12 con criterios de cierre).
-5. Análisis y supuestos: `protocol/analisis-inicial.md` (S1–S10, riesgos).
+4. Plan: `context/plan-implementacion.md` (tareas T-01 a T-12 con criterios de cierre).
+5. Análisis y supuestos: `context/analisis-inicial.md` (S1–S10, riesgos).
 6. Antecedente (solo consulta, **fuera del repo**): `../Anterior experimento/Experimento/experimento/`.
    Lo útil está en `docs/bitacora.md` y `docs/decisiones.md`.
 

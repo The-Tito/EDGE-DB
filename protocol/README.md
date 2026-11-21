@@ -1,12 +1,11 @@
 # Protocolo
 
-Especificación, decisiones y registro del experimento.
+Especificación, decisiones (ADR) y registro del experimento, según el playbook §13. El plan, el análisis
+inicial y la memoria de trabajo (grafo de conocimiento, análisis por etapa) están en `../context/`.
 
 | Archivo | Contenido |
 |---|---|
 | `EDGE_DB_Playbook_Raspberry_Pi_Zero_2W.pdf` | Playbook del profesor (especificación) |
-| `analisis-inicial.md` | Análisis del playbook: qué se pide, cambios respecto al antecedente, supuestos S1–S10, riesgos |
-| `plan-implementacion.md` | Tareas T-01 a T-12 con criterios de cierre |
 | `decisiones/` | Decisiones de diseño (ADR) |
 | `evidencia/` | Capturas y documentos que respaldan decisiones externas (profesor, compras) |
 | `bitacora.md` | Registro cronológico: paso · resultado · decisión · evidencia |
