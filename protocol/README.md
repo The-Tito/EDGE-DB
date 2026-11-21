@@ -10,8 +10,9 @@ inicial y la memoria de trabajo (grafo de conocimiento, análisis por etapa) est
 | `evidencia/` | Capturas y documentos que respaldan decisiones externas (profesor, compras) |
 | `bitacora.md` | Registro cronológico: paso · resultado · decisión · evidencia |
 | `supuestos.md` | Supuestos S1–S10 del playbook con estado, forma de verificarse, etapa y evidencia |
+| `desviaciones.md` | Diferencias con el playbook (DV-xx): motivo, impacto y ADR |
 
-Se agregarán: `desviaciones.md`, `equivalencias-orders.md`, `factibilidad.md` y
+Se agregarán: `equivalencias-orders.md` (etapa 4, D-22), `factibilidad.md` y
 `runbook-dia-pi.md` (ver el plan).
 
 ## Fuentes

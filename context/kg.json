@@ -646,6 +646,15 @@
    "ruta": "context/decisiones.md",
    "buscar": "| D-28 |",
    "fecha": "2026-11-21"
+  },
+  {
+   "id": "DV-01",
+   "tipo": "desviacion",
+   "titulo": "Dataset visitas en lugar de orders; sin geolocalización (Q1 por año × medicamento)",
+   "estado": "vigente",
+   "ruta": "protocol/desviaciones.md",
+   "buscar": "| DV-01 |",
+   "fecha": "2026-11-21"
   }
  ],
  "aristas": [
@@ -1023,6 +1032,16 @@
    "de": "ADR-001",
    "rel": "afecta",
    "a": "S7"
+  },
+  {
+   "de": "ADR-001",
+   "rel": "afecta",
+   "a": "DV-01"
+  },
+  {
+   "de": "D-26",
+   "rel": "afecta",
+   "a": "DV-01"
   }
  ]
 }
