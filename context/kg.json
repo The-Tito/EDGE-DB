@@ -7,9 +7,10 @@
    "id": "E0",
    "tipo": "etapa",
    "titulo": "Base del repositorio",
-   "estado": "en_curso",
+   "estado": "cerrada",
    "ruta": "context/etapas/etapa-0.md",
-   "buscar": "## "
+   "buscar": "## ",
+   "fecha": "2026-11-21"
   },
   {
    "id": "E1",
@@ -72,9 +73,10 @@
    "id": "T-02",
    "tipo": "tarea",
    "titulo": "Protocolo",
-   "estado": "pendiente",
+   "estado": "cerrada",
    "ruta": "context/plan-implementacion.md",
-   "buscar": "### T-02"
+   "buscar": "### T-02",
+   "fecha": "2026-11-21"
   },
   {
    "id": "T-03",
@@ -446,7 +448,7 @@
    "tipo": "supuesto",
    "titulo": "MongoDB corre en ARM64 de la Pi Zero 2 W",
    "estado": "por_verificar",
-   "ruta": "context/analisis-inicial.md",
+   "ruta": "protocol/supuestos.md",
    "buscar": "| S1 |"
   },
   {
@@ -454,7 +456,7 @@
    "tipo": "supuesto",
    "titulo": "512 MB alcanzan para SO + motor + carga",
    "estado": "por_verificar",
-   "ruta": "context/analisis-inicial.md",
+   "ruta": "protocol/supuestos.md",
    "buscar": "| S2 |"
   },
   {
@@ -462,7 +464,7 @@
    "tipo": "supuesto",
    "titulo": "Ambas tarjetas son equivalentes salvo el disipador",
    "estado": "falso_por_diseno",
-   "ruta": "context/analisis-inicial.md",
+   "ruta": "protocol/supuestos.md",
    "buscar": "| S3 |"
   },
   {
@@ -470,7 +472,7 @@
    "tipo": "supuesto",
    "titulo": "Los disipadores se pueden intercambiar",
    "estado": "por_verificar",
-   "ruta": "context/analisis-inicial.md",
+   "ruta": "protocol/supuestos.md",
    "buscar": "| S4 |"
   },
   {
@@ -478,7 +480,7 @@
    "tipo": "supuesto",
    "titulo": "Hay medidor USB de energía",
    "estado": "por_verificar",
-   "ruta": "context/analisis-inicial.md",
+   "ruta": "protocol/supuestos.md",
    "buscar": "| S5 |"
   },
   {
@@ -486,7 +488,7 @@
    "tipo": "supuesto",
    "titulo": "Mismo SO, microSD y fuente en ambas tarjetas",
    "estado": "por_verificar",
-   "ruta": "context/analisis-inicial.md",
+   "ruta": "protocol/supuestos.md",
    "buscar": "| S6 |"
   },
   {
@@ -494,7 +496,7 @@
    "tipo": "supuesto",
    "titulo": "El esquema del antecedente es orders",
    "estado": "resuelto",
-   "ruta": "context/analisis-inicial.md",
+   "ruta": "protocol/supuestos.md",
    "buscar": "| S7 |"
   },
   {
@@ -502,7 +504,7 @@
    "tipo": "supuesto",
    "titulo": "Los tamaños 1k–50k son adecuados",
    "estado": "por_verificar",
-   "ruta": "context/analisis-inicial.md",
+   "ruta": "protocol/supuestos.md",
    "buscar": "| S8 |"
   },
   {
@@ -510,7 +512,7 @@
    "tipo": "supuesto",
    "titulo": "Tiempos de warm-up, medición y cooldown",
    "estado": "por_verificar",
-   "ruta": "context/analisis-inicial.md",
+   "ruta": "protocol/supuestos.md",
    "buscar": "| S9 |"
   },
   {
@@ -518,7 +520,7 @@
    "tipo": "supuesto",
    "titulo": "Q2 estresa memoria e I/O",
    "estado": "por_verificar",
-   "ruta": "context/analisis-inicial.md",
+   "ruta": "protocol/supuestos.md",
    "buscar": "| S10 |"
   },
   {
@@ -645,6 +647,15 @@
    "estado": "tomada",
    "ruta": "context/decisiones.md",
    "buscar": "| D-28 |",
+   "fecha": "2026-11-21"
+  },
+  {
+   "id": "DV-01",
+   "tipo": "desviacion",
+   "titulo": "Dataset visitas en lugar de orders; sin geolocalización (Q1 por año × medicamento)",
+   "estado": "vigente",
+   "ruta": "protocol/desviaciones.md",
+   "buscar": "| DV-01 |",
    "fecha": "2026-11-21"
   }
  ],
@@ -1018,6 +1029,21 @@
    "de": "D-28",
    "rel": "afecta",
    "a": "T-05"
+  },
+  {
+   "de": "ADR-001",
+   "rel": "afecta",
+   "a": "S7"
+  },
+  {
+   "de": "ADR-001",
+   "rel": "afecta",
+   "a": "DV-01"
+  },
+  {
+   "de": "D-26",
+   "rel": "afecta",
+   "a": "DV-01"
   }
  ]
 }

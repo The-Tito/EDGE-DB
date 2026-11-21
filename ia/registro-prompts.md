@@ -155,3 +155,10 @@ ADR-002 a ADR-004 con el mismo formato; retiro de `simulator/`.
 **Revisión humana:** el alumno cuestionó la tabla de equivalencia y la falta de geolocalización antes de
 aprobar ADR-001; aprobó ADR-002 y ADR-003 (incluido el rechazo de corridas por `hostname`) y eligió
 retirar el simulador (A-01).
+
+## 2026-11-21 — Paso 0.3: supuestos y desviaciones (T-02)
+**Modelo:** Claude Opus 5.5
+**Prompt:** «ya fusioné el PR, sigue con el paso 0.3»
+**Resultado:** `protocol/supuestos.md` (S1–S10 desde `context/analisis-inicial.md` §4 y §5.1, actualizados
+con ADR-001 a ADR-004) y `protocol/desviaciones.md` con DV-01.
+**Revisión humana:** pendiente (revisión del PR y confirmación del cierre de T-02 y de la etapa 0).
