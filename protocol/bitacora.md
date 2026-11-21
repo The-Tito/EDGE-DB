@@ -77,3 +77,21 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
   una regla del repositorio.
 - **Evidencia:** `.claude/commands/retomar.md`, `.claude/commands/cerrar.md`, `CLAUDE.md` §Sesiones. La
   última copia versionada del HANDOFF es `0d45c69:protocol/HANDOFF.md`.
+
+## 2026-11-21 — Análisis por etapa, commits por implementación y carpeta `context/`
+- **Resultado:** nueva carpeta `context/` (memoria de trabajo versionada) con el plan y el análisis
+  inicial movidos desde `protocol/` (`git mv`, conservan su historial), un registro de **todas** las
+  decisiones (`context/decisiones.md`, D-01 a D-19 y A-01 a A-12) y un grafo de conocimiento
+  (`context/kg.json`, 63 nodos y 48 aristas) consultable con `jq`. `CLAUDE.md` y los comandos de sesión
+  incorporan las reglas.
+- **Decisiones (alumno):** D-16 `context/` como memoria de trabajo y `protocol/` solo con lo del
+  playbook §13; D-17 grafo como índice ligero (los documentos siguen siendo la fuente de verdad); D-15
+  HANDOFF/HISTORIAL se quedan locales en la raíz; D-18 cada etapa empieza con un análisis y plan breve
+  aprobado; D-19 rama por paso, un commit por implementación y PR tras la auditoría.
+- **Alternativas descartadas:** mover también ADR, bitácora y supuestos a `context/` (se sale de la
+  estructura del playbook §13 y sería una desviación); grafo completo con el contenido de los documentos
+  (duplica la información y se desincroniza); versionar el HANDOFF en `context/`.
+- **Nota:** las decisiones previas (D-09 a D-14) se reconstruyeron desde esta bitácora; D-10 (implementar
+  con Fable 5.2) queda como `reemplazada` por D-11, no se borra.
+- **Evidencia:** `context/README.md`, `context/decisiones.md`, `context/kg.json`, `CLAUDE.md`
+  §Trabajo paso a paso y §Git.

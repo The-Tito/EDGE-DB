@@ -111,3 +111,19 @@ propuso moverlos a la raíz y excluirlos. Se actualizaron los comandos, `CLAUDE.
 e `ia/modelos.md`, en la rama `feature/T-01-sesiones`.
 **Revisión humana:** el alumno eligió mover y excluir los archivos y crear rama nueva, revisó los archivos
 y pidió agregar la bitácora, hacer el commit y abrir el PR.
+
+## 2026-11-21 — Análisis por etapa, commits y carpeta context/ con grafo de conocimiento (T-01)
+**Modelo:** Claude Opus 5.5
+**Prompt:** «antes, en cada paso realizaras un analisis y breve planeacion, no tiene que ser en cada 0.1,
+0,2, etc pero si por lo menos en cada 1, 2, en el cual se requiera realizar un analisis, deja esto
+registrado, tambien utilizaremos una correcta metodologia de commits, usando gitflow, y commits por
+implementacion, y consideras buena estrategia crear un KN (grafo de conocimiento) en .json para optimizar
+consultas de informacion e ir registrando todo ahi, de igual manera no quiero perder decisciones,
+manejaremos una carpeta /context la cual guardara todos los registros, en el caso de hacer el KG aqui
+estara, planes, etc etc»
+**Resultado:** análisis con recomendación (grafo como índice ligero para evitar dos fuentes de verdad;
+`context/` sin romper la estructura del playbook §13). Se crearon `context/` (plan y análisis movidos,
+`decisiones.md`, `kg.json`, `README.md`) y las reglas en `CLAUDE.md`, `/retomar` y `/cerrar`, en cuatro
+commits en `feature/T-01-context`.
+**Revisión humana:** el alumno eligió las tres opciones recomendadas (alcance de `context/`, grafo ligero,
+HANDOFF local); revisión del PR pendiente.
