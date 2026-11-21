@@ -608,6 +608,24 @@
    "ruta": "protocol/decisiones/ADR-002-arquitectura-ejecucion.md",
    "buscar": "## Decisión",
    "fecha": "2026-11-21"
+  },
+  {
+   "id": "ADR-003",
+   "tipo": "adr",
+   "titulo": "Integridad de resultados: solo cuenta lo medido en la Pi; código propio",
+   "estado": "aceptado",
+   "ruta": "protocol/decisiones/ADR-003-integridad-resultados.md",
+   "buscar": "## Decisión",
+   "fecha": "2026-11-21"
+  },
+  {
+   "id": "D-27",
+   "tipo": "decision",
+   "titulo": "El runner rechaza consolidar corridas cuyo origen (hostname, modelo) no sea la Raspberry",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-27 |",
+   "fecha": "2026-11-21"
   }
  ],
  "aristas": [
@@ -945,6 +963,26 @@
    "de": "ADR-002",
    "rel": "afecta",
    "a": "S2"
+  },
+  {
+   "de": "ADR-003",
+   "rel": "documenta",
+   "a": "D-07"
+  },
+  {
+   "de": "ADR-003",
+   "rel": "documenta",
+   "a": "D-03"
+  },
+  {
+   "de": "ADR-003",
+   "rel": "documenta",
+   "a": "D-27"
+  },
+  {
+   "de": "D-27",
+   "rel": "afecta",
+   "a": "T-09"
   }
  ]
 }
