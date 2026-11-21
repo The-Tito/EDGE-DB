@@ -96,9 +96,10 @@
    "id": "T-05",
    "tipo": "tarea",
    "titulo": "Pi simulada y factibilidad previa de MongoDB",
-   "estado": "pendiente",
+   "estado": "descartada",
    "ruta": "context/plan-implementacion.md",
-   "buscar": "### T-05"
+   "buscar": "### T-05",
+   "fecha": "2026-11-21"
   },
   {
    "id": "T-06",
@@ -347,9 +348,10 @@
    "id": "A-01",
    "tipo": "decision",
    "titulo": "¿Se retira la Pi simulada y QEMU (T-05)?",
-   "estado": "abierta",
+   "estado": "cerrada",
    "ruta": "context/decisiones.md",
-   "buscar": "| A-01 |"
+   "buscar": "| A-01 |",
+   "fecha": "2026-11-21"
   },
   {
    "id": "A-02",
@@ -625,6 +627,24 @@
    "estado": "tomada",
    "ruta": "context/decisiones.md",
    "buscar": "| D-27 |",
+   "fecha": "2026-11-21"
+  },
+  {
+   "id": "ADR-004",
+   "tipo": "adr",
+   "titulo": "Retiro de la Pi simulada y de las pruebas con QEMU",
+   "estado": "aceptado",
+   "ruta": "protocol/decisiones/ADR-004-retiro-simulador.md",
+   "buscar": "## Decisión",
+   "fecha": "2026-11-21"
+  },
+  {
+   "id": "D-28",
+   "tipo": "decision",
+   "titulo": "Retirar la Pi simulada y QEMU (T-05); la factibilidad se prueba en la Raspberry",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-28 |",
    "fecha": "2026-11-21"
   }
  ],
@@ -983,6 +1003,21 @@
    "de": "D-27",
    "rel": "afecta",
    "a": "T-09"
+  },
+  {
+   "de": "ADR-004",
+   "rel": "documenta",
+   "a": "D-28"
+  },
+  {
+   "de": "D-28",
+   "rel": "cierra",
+   "a": "A-01"
+  },
+  {
+   "de": "D-28",
+   "rel": "afecta",
+   "a": "T-05"
   }
  ]
 }

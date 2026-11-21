@@ -41,6 +41,7 @@ decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y s
 | D-25 | 2026-11-21 | `validar-kg` corre con `python3` del sistema (`language: system`); `check-added-large-files` con 500 KB | asistente (declarada) | tomada | `protocol/bitacora.md` 2026-11-21, paso 0.1 |
 | D-26 | 2026-11-21 | Sin geolocalización: no se inventa un campo de ubicación; Q1 agrupa por año × medicamento y se reporta el número de grupos por tamaño | alumno | tomada | ADR-001 |
 | D-27 | 2026-11-21 | Cada corrida registra `hostname`, arquitectura y modelo de tarjeta en `meta.json`; el runner rechaza consolidar corridas que no vengan de la Raspberry | alumno | tomada | ADR-003 |
+| D-28 | 2026-11-21 | Retirar la Pi simulada y QEMU (T-05 descartada); la factibilidad y el desarrollo se hacen contra la Raspberry (cierra A-01) | alumno | tomada | ADR-004 |
 
 ## Abiertas
 
@@ -49,7 +50,7 @@ decisión del alumno y su ADR; entonces pasan a «Tomadas» con un nuevo D-xx qu
 
 | ID | Decisión | Se analiza en | Depende de |
 |---|---|---|---|
-| A-01 | ¿Se retira la Pi simulada y QEMU (T-05)? | 0.2 | — |
+| ~~A-01~~ | ¿Se retira la Pi simulada y QEMU (T-05)? **Cerrada el 2026-11-21 por D-28 (ADR-004): sí** | 0.2 | — |
 | A-02 | Sistema operativo y versión | 1.1–1.4 | — |
 | A-03 | Ajustes del SO (servicios, GPU, swap/zram) | 1.5–1.6 | A-02 |
 | A-04 | Conexión Mac–Pi (Wi-Fi o Ethernet por USB) y sincronización del reloj | 2.5 | — |
