@@ -119,4 +119,11 @@ cuenta a través de varias tareas.
 
 ## Comandos
 
-Pendiente: se agregan conforme se crean (generador, runner, consolidación, reporte).
+| Qué | Comando |
+|---|---|
+| Activar las revisiones (una vez por clon) | `brew install pre-commit && pre-commit install` |
+| Revisar todo el repositorio | `pre-commit run --all-files` |
+| Validar el grafo de conocimiento | `python3 context/validar_kg.py` |
+
+Nunca uses `git commit --no-verify` para saltarte las revisiones; si un hook falla, se corrige la causa.
+Se agregan más conforme se crean (generador, runner, consolidación, reporte).

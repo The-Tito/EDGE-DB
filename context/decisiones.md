@@ -38,6 +38,7 @@ decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y s
 | D-22 | 2026-11-21 | `protocol/equivalencias-orders.md` se escribe en la etapa 4, cuando existan esquema y consultas | alumno | tomada | `context/etapas/etapa-0.md` §0.3 |
 | D-23 | 2026-11-21 | Hook local `validar-kg` que revisa IDs, aristas y estados de `context/kg.json` | alumno | tomada | `context/etapas/etapa-0.md` §0.1 |
 | D-24 | 2026-11-21 | `shellcheck` como hook `shellcheck-py` con versión fija, sin `brew` | alumno | tomada | `context/etapas/etapa-0.md` §0.1 |
+| D-25 | 2026-11-21 | `validar-kg` corre con `python3` del sistema (`language: system`); `check-added-large-files` con 500 KB | asistente (declarada) | tomada | `protocol/bitacora.md` 2026-11-21, paso 0.1 |
 
 ## Abiertas
 

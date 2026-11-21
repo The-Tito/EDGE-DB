@@ -571,6 +571,15 @@
    "ruta": "context/decisiones.md",
    "buscar": "| D-24 |",
    "fecha": "2026-11-21"
+  },
+  {
+   "id": "D-25",
+   "tipo": "decision",
+   "titulo": "validar-kg con python3 del sistema; límite de archivos grandes de 500 KB",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-25 |",
+   "fecha": "2026-11-21"
   }
  ],
  "aristas": [
@@ -848,6 +857,11 @@
    "de": "D-21",
    "rel": "afecta",
    "a": "A-01"
+  },
+  {
+   "de": "D-25",
+   "rel": "afecta",
+   "a": "T-01"
   }
  ]
 }
