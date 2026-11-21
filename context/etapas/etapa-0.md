@@ -116,8 +116,8 @@ Sigue abierta **A-01**, con recomendación preliminar (a) retirar; se decide al 
 
 ## Criterios de cierre de la etapa
 
-- [ ] `pre-commit` instalado; una llave falsa queda bloqueada; `pre-commit run --all-files` pasa limpio.
-- [ ] ADR-001 a ADR-004 revisados y aprobados por el alumno; A-01 cerrada con su D-xx.
+- [x] `pre-commit` instalado; una llave falsa queda bloqueada; `pre-commit run --all-files` pasa limpio.
+- [x] ADR-001 a ADR-004 revisados y aprobados por el alumno; A-01 cerrada con D-28.
 - [ ] `protocol/supuestos.md` con S1–S10 (estado y forma de verificarse) y `protocol/desviaciones.md`
       con su formato y DV-01.
 - [ ] `context/kg.json` y `context/decisiones.md` al día (nodos ADR, T-01 y T-02 cerradas).
