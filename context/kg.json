@@ -479,9 +479,10 @@
    "id": "S5",
    "tipo": "supuesto",
    "titulo": "Hay medidor USB de energía",
-   "estado": "por_verificar",
+   "estado": "refutado",
    "ruta": "protocol/supuestos.md",
-   "buscar": "| S5 |"
+   "buscar": "| S5 |",
+   "fecha": "2026-11-21"
   },
   {
    "id": "S6",
@@ -674,6 +675,24 @@
    "estado": "tomada",
    "ruta": "context/decisiones.md",
    "buscar": "| D-29 |",
+   "fecha": "2026-11-21"
+  },
+  {
+   "id": "D-30",
+   "tipo": "decision",
+   "titulo": "Excluir M5 (energía) por no tener medidor USB; reversible si se consigue antes de la etapa 6",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-30 |",
+   "fecha": "2026-11-21"
+  },
+  {
+   "id": "DV-02",
+   "tipo": "desviacion",
+   "titulo": "M5 (energía) excluida por no tener medidor USB",
+   "estado": "vigente",
+   "ruta": "protocol/desviaciones.md",
+   "buscar": "| DV-02 |",
    "fecha": "2026-11-21"
   }
  ],
@@ -1087,6 +1106,21 @@
    "de": "D-29",
    "rel": "afecta",
    "a": "S6"
+  },
+  {
+   "de": "D-30",
+   "rel": "afecta",
+   "a": "S5"
+  },
+  {
+   "de": "D-30",
+   "rel": "afecta",
+   "a": "DV-02"
+  },
+  {
+   "de": "EV-02",
+   "rel": "respalda",
+   "a": "D-30"
   }
  ]
 }

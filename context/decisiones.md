@@ -43,6 +43,7 @@ decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y s
 | D-27 | 2026-11-21 | Cada corrida registra `hostname`, arquitectura y modelo de tarjeta en `meta.json`; el runner rechaza consolidar corridas que no vengan de la Raspberry | alumno | tomada | ADR-003 |
 | D-28 | 2026-11-21 | Retirar la Pi simulada y QEMU (T-05 descartada); la factibilidad y el desarrollo se hacen contra la Raspberry (cierra A-01) | alumno | tomada | ADR-004 |
 | D-29 | 2026-11-21 | A-04 se amplía a la **alimentación**: el alumno planea alimentar la Pi desde la Mac por el puerto «USB» y usar el mismo cable como conexión (Ethernet por USB); se analiza en la etapa 2 con `vcgencmd get_throttled` bajo carga | asistente (declarada) | tomada | `hardware/inventario.md` §Lo que falta |
+| D-30 | 2026-11-21 | Excluir M5 (energía): sin medidor USB no se mide ni se estima el consumo; columnas de energía vacías; reversible si se consigue un medidor antes de la etapa 6 | alumno | tomada | DV-02 |
 
 ## Abiertas
 
