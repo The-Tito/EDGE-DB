@@ -95,3 +95,13 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
   con Fable 5.2) queda como `reemplazada` por D-11, no se borra.
 - **Evidencia:** `context/README.md`, `context/decisiones.md`, `context/kg.json`, `CLAUDE.md`
   §Trabajo paso a paso y §Git.
+
+## 2026-11-21 — Análisis y plan de la etapa 0
+- **Resultado:** `context/etapas/etapa-0.md` con el objetivo, el análisis de los pasos 0.1 a 0.3 (opciones
+  y criterios), los riesgos, el plan por ramas y los criterios de cierre de la etapa.
+- **Decisiones (alumno):** D-20 framework `pre-commit`; D-21 cuatro ADR por tema; D-22
+  `equivalencias-orders.md` pasa a la etapa 4; D-23 hook `validar-kg`; D-24 `shellcheck-py`. A-01 sigue
+  abierta (recomendación preliminar: retirar la Pi simulada y QEMU), se decide con ADR-004.
+- **Alternativas descartadas:** hooks de git a mano (no se versionan) y solo CI (revisa cuando el secreto
+  ya está en GitHub); un ADR por cada D-01 a D-08.
+- **Evidencia:** `context/etapas/etapa-0.md`, `context/decisiones.md` (D-20 a D-24).
