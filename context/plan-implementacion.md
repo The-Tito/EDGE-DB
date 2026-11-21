@@ -195,6 +195,9 @@ el SO con escritorio gráfico se descarta con argumentos, sin medirlo.
 
 ### Decisiones abiertas (ninguna está cerrada)
 
+> El estado vigente de cada decisión está en `context/decisiones.md` y `context/kg.json`; esta tabla
+> solo fija en qué paso se analiza.
+
 | ID | Decisión | Se analiza en |
 |---|---|---|
 | A-01 | ¿Se retira la Pi simulada y QEMU (T-05)? | 0.2 |
