@@ -38,7 +38,7 @@ revisa en cada commit (hook `validar-kg`, D-23). Si se agrega uno, se cambia all
 
 | Relación | Significado |
 |---|---|
-| `pertenece_a` | tarea → etapa |
+| `pertenece_a` | tarea o ADR → etapa |
 | `se_analiza_en` | decisión abierta → etapa |
 | `depende_de` | decisión → decisión que debe cerrarse antes |
 | `afecta` | decisión → supuesto, tarea o decisión que cambia |

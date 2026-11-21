@@ -143,3 +143,15 @@ versiones, «sí, empieza con la instalación».
 (`context/validar_kg.py`) y pruebas de bloqueo (llave falsa, token falso, arista rota), todas rechazadas.
 **Revisión humana:** el alumno aprobó la explicación y la instalación; revisión del PR y confirmación del
 cierre de T-01 pendientes.
+
+## 2026-11-21 — Paso 0.2: ADR esenciales (T-02)
+**Modelo:** Claude Opus 5.5
+**Prompt:** «sí, cierra T-01, ya fusioné el PR, sigue con el paso 0.2»; durante la revisión: «que es lo
+que debo aprobar? y explicame mejor la parte de la tabla de equivalencia», «no es necesario o afecta no
+tener la parte de geolocalizacion?», «sí, ajústalo así y apruébalo».
+**Resultado:** ADR-001 de ejemplo escrito desde el playbook §5 y §6, la respuesta del profesor y el
+antecedente (`docs/decisiones.md` §1, §4, §8, leídos por rango); reorganizado por consulta tras la revisión.
+ADR-002 a ADR-004 con el mismo formato; retiro de `simulator/`.
+**Revisión humana:** el alumno cuestionó la tabla de equivalencia y la falta de geolocalización antes de
+aprobar ADR-001; aprobó ADR-002 y ADR-003 (incluido el rechazo de corridas por `hostname`) y eligió
+retirar el simulador (A-01).

@@ -14,13 +14,13 @@ decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y s
 
 | ID | Fecha | Decisión | Quién | Estado | ADR / evidencia |
 |---|---|---|---|---|---|
-| D-01 | 2026-11-16 | Esquema lógico de `visitas` (Bariatría): `medicamentos[]` homogéneo, ~3 por visita | alumno | tomada | ADR pendiente (0.2); `protocol/evidencia/2026-11-16-respuesta-profesor-dataset.png` |
-| D-02 | 2026-11-16 | Datos generados de nuevo; no se reutiliza el archivo de 500k del antecedente | alumno | tomada | ADR pendiente (0.2); misma evidencia que D-01 |
-| D-03 | 2026-11-16 | Código reescrito para este contexto; el antecedente es referencia de método, no de archivos | alumno (plan) | tomada | `CLAUDE.md` §Reglas 1 |
+| D-01 | 2026-11-16 | Esquema lógico de `visitas` (Bariatría): `medicamentos[]` homogéneo, ~3 por visita | alumno | tomada | ADR-001; `protocol/evidencia/2026-11-16-respuesta-profesor-dataset.png` |
+| D-02 | 2026-11-16 | Datos generados de nuevo; no se reutiliza el archivo de 500k del antecedente | alumno | tomada | ADR-001; misma evidencia que D-01 |
+| D-03 | 2026-11-16 | Código reescrito para este contexto; el antecedente es referencia de método, no de archivos | alumno (plan) | tomada | ADR-003 (también `CLAUDE.md` §Reglas 1) |
 | D-04 | 2026-11-16 | Q1 = P15 (medicación crónica por año y fármaco); Q2 = P14 (Top-1000 por IMC, visitas cerradas) | alumno (plan) | tomada | `context/plan-implementacion.md` §0 |
-| D-05 | 2026-11-16 | Un motor instalado a la vez, instalación nativa sin Docker en la Pi | alumno (plan) | tomada | ADR pendiente (0.2) |
-| D-06 | 2026-11-16 | Carga, telemetría externa y resultados en la Mac; en la Pi solo motor y muestreador | alumno (plan) | tomada | `CLAUDE.md` §Reglas 9 |
-| D-07 | 2026-11-16 | Cifras de Docker o QEMU nunca se reportan como resultados (`entorno_prueba`) | alumno (plan) | tomada | ADR pendiente (0.2) |
+| D-05 | 2026-11-16 | Un motor instalado a la vez, instalación nativa sin Docker en la Pi | alumno (plan) | tomada | ADR-002 |
+| D-06 | 2026-11-16 | Carga, telemetría externa y resultados en la Mac; en la Pi solo motor y muestreador | alumno (plan) | tomada | ADR-002 (también `CLAUDE.md` §Reglas 9) |
+| D-07 | 2026-11-16 | Cifras de Docker o QEMU nunca se reportan como resultados (`entorno_prueba`) | alumno (plan) | tomada | ADR-003 |
 | D-08 | 2026-11-16 | Reporte en LaTeX con tablas y figuras generadas desde los CSV | alumno (plan) | tomada | `context/plan-implementacion.md` §0 |
 | D-09 | 2026-11-16 | Estructura del playbook §13 más carpetas de apoyo; trabajo individual | alumno | tomada | `protocol/bitacora.md` 2026-11-16 |
 | D-10 | 2026-11-16 | Implementar todo con Claude Fable 5.2 | alumno | reemplazada por D-11 | `protocol/bitacora.md` 2026-11-16 |
@@ -39,6 +39,9 @@ decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y s
 | D-23 | 2026-11-21 | Hook local `validar-kg` que revisa IDs, aristas y estados de `context/kg.json` | alumno | tomada | `context/etapas/etapa-0.md` §0.1 |
 | D-24 | 2026-11-21 | `shellcheck` como hook `shellcheck-py` con versión fija, sin `brew` | alumno | tomada | `context/etapas/etapa-0.md` §0.1 |
 | D-25 | 2026-11-21 | `validar-kg` corre con `python3` del sistema (`language: system`); `check-added-large-files` con 500 KB | asistente (declarada) | tomada | `protocol/bitacora.md` 2026-11-21, paso 0.1 |
+| D-26 | 2026-11-21 | Sin geolocalización: no se inventa un campo de ubicación; Q1 agrupa por año × medicamento y se reporta el número de grupos por tamaño | alumno | tomada | ADR-001 |
+| D-27 | 2026-11-21 | Cada corrida registra `hostname`, arquitectura y modelo de tarjeta en `meta.json`; el runner rechaza consolidar corridas que no vengan de la Raspberry | alumno | tomada | ADR-003 |
+| D-28 | 2026-11-21 | Retirar la Pi simulada y QEMU (T-05 descartada); la factibilidad y el desarrollo se hacen contra la Raspberry (cierra A-01) | alumno | tomada | ADR-004 |
 
 ## Abiertas
 
@@ -47,7 +50,7 @@ decisión del alumno y su ADR; entonces pasan a «Tomadas» con un nuevo D-xx qu
 
 | ID | Decisión | Se analiza en | Depende de |
 |---|---|---|---|
-| A-01 | ¿Se retira la Pi simulada y QEMU (T-05)? | 0.2 | — |
+| ~~A-01~~ | ¿Se retira la Pi simulada y QEMU (T-05)? **Cerrada el 2026-11-21 por D-28 (ADR-004): sí** | 0.2 | — |
 | A-02 | Sistema operativo y versión | 1.1–1.4 | — |
 | A-03 | Ajustes del SO (servicios, GPU, swap/zram) | 1.5–1.6 | A-02 |
 | A-04 | Conexión Mac–Pi (Wi-Fi o Ethernet por USB) y sincronización del reloj | 2.5 | — |

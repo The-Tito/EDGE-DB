@@ -121,3 +121,37 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
   Mac (solo biblioteca estándar, sin entorno extra); `check-added-large-files` con el límite por omisión
   de 500 KB (el archivo más grande del repo, el playbook, pesa 185 KB).
 - **Evidencia:** `.pre-commit-config.yaml`, `context/validar_kg.py`, `CLAUDE.md` §Comandos.
+
+## 2026-11-21 — T-01 cerrada
+- **Resultado:** criterios de T-01 cumplidos: estructura del repositorio, `CLAUDE.md`, `.claude/`, `ia/` con
+  las entradas desde 2026-11-15, `context/` y pre-commit verificado (PR #6).
+- **Confirmación del alumno:** 2026-11-21, «sí, cierra T-01».
+- **Para defender:**
+  1. *¿Por qué pre-commit y no una revisión en GitHub Actions?* Porque un secreto que llega a un commit
+     queda en el historial; si llega al remoto hay que rotarlo. pre-commit lo detiene en la Mac antes de
+     que exista el commit (prueba: llave SSH y token falsos rechazados, `HEAD` sin cambios).
+  2. *¿Qué garantiza que el grafo de conocimiento no se contradiga con los documentos?* Que es un índice
+     (id, estado y dónde leer), no una copia del contenido, y que `validar-kg` rechaza IDs repetidos,
+     estados inválidos y aristas hacia nodos inexistentes en cada commit.
+  3. *¿Cómo se demuestra el uso de IA en el proyecto?* `ia/modelos.md` (modelo y periodo),
+     `ia/registro-prompts.md` (cada petición relevante y su revisión) y `.claude/` versionado; los
+     commits no llevan coautoría de IA por regla del alumno.
+
+## 2026-11-21 — Paso 0.2: ADR esenciales y A-01
+- **Resultado:** cuatro ADR aceptados en `protocol/decisiones/`: ADR-001 dataset `visitas` con datos
+  regenerados (D-01, D-02); ADR-002 arquitectura de ejecución, un motor a la vez y nativo, con carga y
+  telemetría desde la Mac (D-05, D-06); ADR-003 integridad de resultados y código propio (D-03, D-07);
+  ADR-004 retiro de la Pi simulada y QEMU. `simulator/` eliminado y los criterios de cierre de T-03, T-04,
+  T-06, T-08, T-09 y T-12 pasan a verificarse en la Raspberry A.
+- **Decisiones (alumno):** D-26 no inventar un campo de ubicación: Q1 agrupa por año × medicamento y se
+  reportará el número de grupos por tamaño de dataset; D-27 el runner rechaza consolidar corridas que no
+  vengan de la Raspberry (`hostname` y modelo en `meta.json`); **D-28 cierra A-01: se retira T-05**.
+- **Revisión del alumno:** pidió que se explicara qué se aprueba en un ADR y la tabla de equivalencia; a
+  partir de eso la tabla de ADR-001 se reorganizó por lo que hace cada consulta (Q1 y Q2 del playbook §6)
+  y se aclaró que la geolocalización solo era la clave de agrupación de Q1 (DV-01). Al releer Q2 se
+  corrigió una apreciación previa del asistente: `payment` → `resumen.imc` y `metadata` → `estado` sí
+  tienen equivalencia por su papel en la consulta.
+- **Alternativas descartadas:** `orders`, un caso nuevo o reutilizar el archivo del antecedente (ADR-001);
+  Docker en la Pi, ambos motores instalados o cliente en la Pi (ADR-002); citar cifras de ensayo «como
+  referencia» o adaptar el código del antecedente (ADR-003); conservar QEMU o ambas (ADR-004).
+- **Evidencia:** `protocol/decisiones/ADR-001` a `ADR-004`, `context/decisiones.md` (D-26 a D-28).

@@ -36,7 +36,6 @@ EDGE-DB/
 ├── protocol/                 playbook, supuestos, decisiones (ADR), desviaciones, runbook, bitácora
 ├── hardware/                 inventario (script + salidas), fotos, microSD
 ├── provision/                bootstrap de la Pi, instalar/desinstalar/verificar motores
-├── simulator/                Pi simulada (Docker) y pruebas QEMU de MongoDB
 ├── dataset/                  generador, manifiestos, hashes (datos fuera de git)
 ├── workloads/                Q1/Q2 MongoDB y SQL, esquemas, índices, verificador de equivalencia
 ├── runner/                   orquestador externo, clientes, validación, checkpoints
@@ -67,18 +66,18 @@ Cada tarea tiene criterios de cierre verificables. Orden sugerido: T-01 → T-12
 ### T-03 · Inventario de hardware **[Pi]**
 - `hardware/inventario.sh`: SO, kernel, arquitectura, `lscpu`, `/proc/cpuinfo` (modelo de placa), RAM, swap/zram, `gpu_mem`, microSD (`/sys/block/mmcblk0/device/{name,manfid,oemid,serial}`, tamaño), `vcgencmd` (temp, clock, volts, `get_throttled`), versión de firmware, IP/RSSI de Wi-Fi. Salida JSON + texto.
 - Prueba rápida de microSD (lectura/escritura secuencial y aleatoria pequeña) con parámetros fijos.
-- **Cierre:** corre en la Pi simulada (con campos `vcgencmd` vacíos sin fallar).
+- **Cierre:** corre en la Raspberry A con todos los campos, incluidos los de `vcgencmd`.
 
 ### T-04 · Aprovisionamiento **[Pi]**
 - `provision/bootstrap.sh`: hostname por dispositivo (`edge-a`, `edge-b`), llave SSH, `gpu_mem=16`, swap según decisión (por defecto: desactivar swap en microSD y documentar), chrony/NTP, deshabilitar servicios innecesarios, `tmpfs` para telemetría.
 - `provision/{mongo,postgres}/instalar.sh`, `desinstalar.sh`, `verificar_limpieza.sh` (sin procesos, servicios, puertos ni paquetes del motor), `configurar.sh` (archivos de configuración versionados: caché de WiredTiger, `shared_buffers`, `work_mem`, paralelismo, escucha en la red).
 - Prueba de humo por motor (Fase 1 del playbook): iniciar, insertar, consultar, reiniciar, verificar persistencia, apagar.
-- **Cierre:** ciclo completo instalar → humo → desinstalar → limpieza → otro motor, en la Pi simulada, con log exportado a la Mac.
+- **Cierre:** ciclo completo instalar → humo → desinstalar → limpieza → otro motor, en la Raspberry A, con log exportado a la Mac.
 
-### T-05 · Pi simulada y factibilidad previa de MongoDB
+### T-05 · Pi simulada y factibilidad previa de MongoDB **[descartada]**
 
-> **Propuesta (2026-11-19): retirar.** Con la Raspberry disponible, la factibilidad se prueba
-> directamente en hardware y la Pi simulada ya no aporta lo suficiente. Se decide en el ADR del paso 0.2.
+> **Descartada el 2026-11-21 (D-28, ADR-004):** con la Raspberry disponible, la factibilidad de MongoDB se
+> prueba en el hardware (T-14). El texto original se conserva como registro.
 - `simulator/`: contenedor Debian ARM64 (misma base que Raspberry Pi OS fijada), `--memory 512m`, sshd, sin swap. Permite probar provisión, runner y telemetría por SSH igual que en la Pi.
 - `simulator/qemu/`: ejecutar `mongod --version` y una prueba de arranque con `qemu-aarch64 -cpu cortex-a53` para: MongoDB 4.4.x oficial, 7.0/8.0 oficial y al menos un build comunitario para Raspberry Pi. Registrar cuál da *Illegal instruction*.
 - **Cierre:** tabla de factibilidad previa en `protocol/` marcada como «emulación, a confirmar en hardware».
@@ -87,7 +86,7 @@ Cada tarea tiene criterios de cierre verificables. Orden sugerido: T-01 → T-12
 - `dataset/generador.py`: esquema lógico de `visitas` (D-01), semilla fija, tamaños parametrizables (candidatos 1k, 5k, 10k, 25k, 50k). Decidir y documentar cómo se forman los subconjuntos (recomendado: misma distribución, pacientes proporcionales al tamaño, periodo y fecha final fijos).
 - Manifiesto por tamaño: documentos, total de medicamentos, bytes JSON, distribución de tamaños, filas que pasan el filtro de Q1, candidatos de Q2, semilla, sha256.
 - `dataset/cargar.py`: carga el mismo archivo en el motor activo; registra tamaño almacenado por motor y tiempo de carga.
-- **Cierre:** generar dos veces da el mismo sha256; carga verificada en ambos motores en la Pi simulada.
+- **Cierre:** generar dos veces da el mismo sha256; carga verificada en ambos motores en la Raspberry A.
 
 ### T-07 · Cargas de trabajo
 - `workloads/mongo/q1.json`, `q2.json`, índices, validador; `workloads/postgres/schema.sql`, `q1.sql`, `q2.sql`, índices.
@@ -102,7 +101,7 @@ Cada tarea tiene criterios de cierre verificables. Orden sugerido: T-01 → T-12
 - `telemetry/overhead.md`: medición del costo del muestreador en reposo (CPU y RSS).
 - `telemetry/red.py`: RTT (ping/TCP al puerto del motor) y desfase de reloj antes de cada corrida.
 - `telemetry/energia/`: importador del CSV del medidor USB (si existe) e integración de potencia en el tiempo; energía total e incremental respecto al reposo.
-- **Cierre:** en la Pi simulada produce series válidas; los campos exclusivos de la Pi quedan vacíos, no en cero.
+- **Cierre:** en la Raspberry A produce series válidas, incluidos los campos de `vcgencmd`.
 
 ### T-09 · Runner
 - `runner/` en la Mac: para cada corrida → verificación previa (dispositivo, dataset y hash, temperatura bajo umbral, flags de throttling, memoria libre, RTT, reloj) → iniciar muestreador → warm-up → medición → cooldown → recoger telemetría → validar resultado → escribir fila → respaldar.
@@ -111,7 +110,7 @@ Cada tarea tiene criterios de cierre verificables. Orden sugerido: T-01 → T-12
 - Criterios de parada (playbook §11): reinicio, OOM, corrupción, pérdida de conexión, alimentación inestable (bit de bajo voltaje), temperatura no segura. La corrida queda `interrupted` o `failed` con causa.
 - Checkpoints: estado de la matriz en disco; relanzar continúa donde se quedó; una repetición no duplica filas.
 - CSV con las **35 columnas exactas** del playbook §12.2 (sin agregar ni renombrar); detalles extra en `results/raw/<run_id>/meta.json`.
-- **Cierre:** matriz reducida completa en la Pi simulada, con una interrupción provocada (matar SSH) y recuperación.
+- **Cierre:** matriz reducida completa en la Raspberry A, con una interrupción provocada (matar SSH) y recuperación.
 
 ### T-10 · Análisis
 - `runner/consolidar.py` (o `analysis/`): por celda → mediana, IQR, n válidas, corridas fallidas; sin eliminar extremos sin causa documentada.
@@ -126,7 +125,7 @@ Cada tarea tiene criterios de cierre verificables. Orden sugerido: T-01 → T-12
 
 ### T-12 · Ensayo general y runbook
 - `protocol/runbook-dia-pi.md`: pasos exactos desde grabar la microSD hasta respaldar resultados, con tiempos estimados y qué revisar en cada paso.
-- Ensayo de punta a punta en la Pi simulada.
+- Ensayo de punta a punta en la Raspberry A.
 - **Cierre:** otra persona podría seguir el runbook sin preguntar.
 
 ### T-13 · Selección y ajuste del sistema operativo **[Pi]**
@@ -200,7 +199,7 @@ el SO con escritorio gráfico se descarta con argumentos, sin medirlo.
 
 | ID | Decisión | Se analiza en |
 |---|---|---|
-| A-01 | ¿Se retira la Pi simulada y QEMU (T-05)? | 0.2 |
+| A-01 | ¿Se retira la Pi simulada y QEMU (T-05)? **Cerrada: sí (D-28, ADR-004)** | 0.2 |
 | A-02 | Sistema operativo y versión | 1.1–1.4 |
 | A-03 | Ajustes del SO (servicios, GPU, swap/zram) | 1.5–1.6 |
 | A-04 | Conexión Mac–Pi (Wi-Fi o Ethernet por USB) y sincronización del reloj | 2.5 |
@@ -290,7 +289,7 @@ el SO con escritorio gráfico se descarta con argumentos, sin medirlo.
 
 | Riesgo | Mitigación |
 |---|---|
-| La Pi simulada no reproduce systemd, `vcgencmd` ni la microSD | Los scripts detectan el entorno y degradan sin fallar; nada medido ahí se reporta |
+| Sin simulador (ADR-004), el desarrollo del runner y la telemetría ocupa la Raspberry | Pruebas de desarrollo cortas; lo medido fuera del protocolo de una corrida no es un resultado (ADR-003) |
 | MongoDB solo viable en 4.4 | Consultas compatibles con 4.4 desde el diseño; diferencias documentadas |
 | Wi-Fi inestable | RTT por corrida; evaluar Ethernet sobre USB (gadget OTG) en el runbook |
 | Tiempo de la matriz | Configuración por celda; las dos tarjetas en paralelo si hay B |

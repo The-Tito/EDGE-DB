@@ -112,10 +112,10 @@ cuenta a través de varias tareas.
 
 ## Entorno
 
-- Mac (Apple Silicon) con Docker Desktop, Python 3.13 y Tectonic (`brew`). La Raspberry A (con disipador)
-  aún no está disponible; la microSD sí (`hardware/README.md`).
-- `qemu-aarch64` (modo usuario) **no existe en macOS**: las pruebas de MongoDB con `-cpu cortex-a53` se
-  hacen dentro de un contenedor Linux ARM64 con `qemu-user`.
+- Mac (Apple Silicon) con Python 3.13, Tectonic y pre-commit (`brew`). Docker Desktop está instalado, pero
+  nada medido en él es un resultado (ADR-003).
+- Raspberry A (con disipador) disponible desde 2026-11-19, con microSD ADATA 32 GB (`hardware/README.md`).
+  No hay Pi simulada ni pruebas con QEMU (ADR-004): todo se prueba en la tarjeta.
 
 ## Comandos
 
