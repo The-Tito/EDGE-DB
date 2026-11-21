@@ -1,6 +1,10 @@
 # Datos generados: se reproducen con el generador y su semilla (hash en el manifiesto)
 dataset/data/
 
+# Fotos originales del material: pueden traer tickets, datos personales o ubicación GPS (EXIF).
+# Solo se suben las copias revisadas en hardware/fotos/ (recortadas, <500 KB, sin metadatos).
+hardware/fotos/entrada/
+
 # Secretos: llaves SSH, contraseñas de los motores, variables de entorno
 .env
 *.pem
