@@ -121,3 +121,18 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
   Mac (solo biblioteca estándar, sin entorno extra); `check-added-large-files` con el límite por omisión
   de 500 KB (el archivo más grande del repo, el playbook, pesa 185 KB).
 - **Evidencia:** `.pre-commit-config.yaml`, `context/validar_kg.py`, `CLAUDE.md` §Comandos.
+
+## 2026-11-21 — T-01 cerrada
+- **Resultado:** criterios de T-01 cumplidos: estructura del repositorio, `CLAUDE.md`, `.claude/`, `ia/` con
+  las entradas desde 2026-11-15, `context/` y pre-commit verificado (PR #6).
+- **Confirmación del alumno:** 2026-11-21, «sí, cierra T-01».
+- **Para defender:**
+  1. *¿Por qué pre-commit y no una revisión en GitHub Actions?* Porque un secreto que llega a un commit
+     queda en el historial; si llega al remoto hay que rotarlo. pre-commit lo detiene en la Mac antes de
+     que exista el commit (prueba: llave SSH y token falsos rechazados, `HEAD` sin cambios).
+  2. *¿Qué garantiza que el grafo de conocimiento no se contradiga con los documentos?* Que es un índice
+     (id, estado y dónde leer), no una copia del contenido, y que `validar-kg` rechaza IDs repetidos,
+     estados inválidos y aristas hacia nodos inexistentes en cada commit.
+  3. *¿Cómo se demuestra el uso de IA en el proyecto?* `ia/modelos.md` (modelo y periodo),
+     `ia/registro-prompts.md` (cada petición relevante y su revisión) y `.claude/` versionado; los
+     commits no llevan coautoría de IA por regla del alumno.

@@ -63,9 +63,10 @@
    "id": "T-01",
    "tipo": "tarea",
    "titulo": "Repositorio y metodología",
-   "estado": "en_curso",
+   "estado": "cerrada",
    "ruta": "context/plan-implementacion.md",
-   "buscar": "### T-01"
+   "buscar": "### T-01",
+   "fecha": "2026-11-21"
   },
   {
    "id": "T-02",
