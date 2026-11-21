@@ -657,6 +657,15 @@
    "ruta": "protocol/desviaciones.md",
    "buscar": "| DV-01 |",
    "fecha": "2026-11-21"
+  },
+  {
+   "id": "EV-02",
+   "tipo": "evidencia",
+   "titulo": "Fotos e inventario del material de la Raspberry A",
+   "estado": "vigente",
+   "ruta": "hardware/inventario.md",
+   "buscar": "## HW-",
+   "fecha": "2026-11-21"
   }
  ],
  "aristas": [
@@ -1044,6 +1053,21 @@
    "de": "D-26",
    "rel": "afecta",
    "a": "DV-01"
+  },
+  {
+   "de": "EV-02",
+   "rel": "respalda",
+   "a": "S4"
+  },
+  {
+   "de": "EV-02",
+   "rel": "respalda",
+   "a": "S5"
+  },
+  {
+   "de": "EV-02",
+   "rel": "respalda",
+   "a": "S6"
   }
  ]
 }
