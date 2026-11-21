@@ -22,12 +22,17 @@ leerlo. Sirve para responder preguntas de estado sin abrir documentos largos.
 | Tipo | IDs | Estados |
 |---|---|---|
 | `etapa` | E0–E6 | `pendiente`, `en_curso`, `cerrada` |
-| `tarea` | T-01–T-14 | `pendiente`, `en_curso`, `cerrada` |
-| `decision` | D-xx, A-xx | `abierta`, `tomada`, `reemplazada`, `descartada` |
+| `tarea` | T-01–T-14 | `pendiente`, `en_curso`, `cerrada`, `descartada` |
+| `decision` | D-xx, A-xx | `abierta`, `cerrada` (A-xx ya decidida), `tomada`, `reemplazada`, `descartada` |
 | `supuesto` | S1–S10 | `por_verificar`, `confirmado`, `refutado`, `resuelto`, `falso_por_diseno` |
 | `evidencia` | EV-xx | `vigente` |
 
-Se agregarán `adr` (ADR-xxx), `corrida` (run_id) y `desviacion` (DV-xx) cuando existan.
+| `adr` | ADR-xxx | `propuesto`, `aceptado`, `reemplazado` |
+| `desviacion` | DV-xx | `vigente`, `retirada` |
+| `corrida` | run_id | `ok`, `interrupted`, `failed` |
+
+Los tipos, formatos de ID, estados y relaciones válidos están en `context/validar_kg.py`, que los
+revisa en cada commit (hook `validar-kg`, D-23). Si se agrega uno, se cambia allí y en esta tabla.
 
 **Arista:** `{"de", "rel", "a"}` con `rel` en:
 
@@ -40,7 +45,8 @@ Se agregarán `adr` (ADR-xxx), `corrida` (run_id) y `desviacion` (DV-xx) cuando 
 | `respalda` | evidencia → decisión |
 | `reemplaza` | decisión nueva → decisión anterior |
 | `implementa` | tarea → decisión |
-| `documenta` | ADR → decisión (cuando haya ADR) |
+| `documenta` | ADR → decisión |
+| `cierra` | decisión tomada (D-xx) → decisión abierta (A-xx) que resuelve |
 
 ### Consultas útiles
 
@@ -66,4 +72,5 @@ jq -r '.nodos[] | select(.tipo=="supuesto" and .estado=="por_verificar") | "\(.i
 - Se actualiza **en el mismo commit** que el cambio que describe (decisión nueva, tarea cerrada, ADR,
   supuesto verificado) y se revisa en cada `/cerrar`.
 - Nunca se borra un nodo de decisión: se cambia su estado y se agrega la arista `reemplaza`.
-- Toda arista apunta a IDs existentes; el JSON se valida en pre-commit (`check-json`, paso 0.1).
+- Toda arista apunta a IDs existentes. Pre-commit valida la sintaxis (`check-json`) y el contenido
+  (`validar-kg`); a mano: `python3 context/validar_kg.py`.
