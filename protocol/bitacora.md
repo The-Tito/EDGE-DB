@@ -241,3 +241,17 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
   manual. Cada dato marca si viene de documentación oficial, de una fuente secundaria o si se verifica en
   la Pi.
 - **Evidencia:** `protocol/sistema-operativo.md`.
+
+## 2026-11-21 — Paso 1.2: protocolo y script de medición en reposo
+- **Resultado:** `protocol/sistema-operativo.md` §6 (condiciones fijas, procedimiento por candidato,
+  archivos que produce cada arranque, cómo se comparará, costo propio) y `provision/medir_reposo.sh`: corre
+  en la Pi, espera a que systemd termine el arranque más 60 s, toma una muestra cada 5 s durante 10 min y
+  guarda todo en RAM (`/dev/shm`) sin usar la red ni la microSD. Lee `/proc` y `/sys` con funciones de
+  bash; solo crea `vcgencmd` y `sleep` por muestra.
+- **Revisión:** shellcheck sin avisos. Al revisar se detectó que con `set -e` un comando informativo
+  ausente en algún SO detendría toda la medición; se hicieron tolerantes. No se pudo probar en contenedor
+  (Docker no estaba corriendo); el protocolo incluye una corrida de prueba de 20 s en la Pi.
+- **Decisiones:** D-34 alimentación por «PWR IN» en la etapa 1 (propuesta del asistente aprobada por el
+  alumno); D-35 temperatura ambiente no medida por falta de instrumento, con los tres candidatos en la
+  misma franja horaria. Queda pendiente analizar la temperatura ambiente para M4 en la etapa 2.
+- **Evidencia:** `protocol/sistema-operativo.md` §6, `provision/medir_reposo.sh`.

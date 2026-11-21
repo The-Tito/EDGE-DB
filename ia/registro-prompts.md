@@ -204,3 +204,12 @@ Wi-Fi, hotspot y 3 arranques, y confirmó los candidatos.
 **Resultado:** `protocol/sistema-operativo.md` §1–§5 con fuentes oficiales y secundarias marcadas; los
 datos no confirmados quedan como «a verificar en la Pi» con su comando.
 **Revisión humana:** pendiente (revisión del PR).
+
+## 2026-11-21 — Paso 1.2: protocolo y script de medición (T-13)
+**Modelo:** Claude Opus 5.5
+**Prompt:** «ya fusioné el PR, sigue con el paso 1.2»; después, «sí, apruebo el protocolo y D-34, haz los
+commits y el PR, de la parte de la temperatura no cuento como medirlo».
+**Resultado:** protocolo de medición en reposo y `provision/medir_reposo.sh`, explicados parte por parte
+antes de aprobarse; D-34 y D-35.
+**Revisión humana:** el alumno revisó y aprobó el protocolo, el script y D-34; indicó que no tiene cómo
+medir la temperatura ambiente (D-35).
