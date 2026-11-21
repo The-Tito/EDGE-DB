@@ -202,7 +202,7 @@ el SO con escritorio gráfico se descarta con argumentos, sin medirlo.
 | A-01 | ¿Se retira la Pi simulada y QEMU (T-05)? **Cerrada: sí (D-28, ADR-004)** | 0.2 |
 | A-02 | Sistema operativo y versión | 1.1–1.4 |
 | A-03 | Ajustes del SO (servicios, GPU, swap/zram) | 1.5–1.6 |
-| A-04 | Conexión Mac–Pi (Wi-Fi o Ethernet por USB) y sincronización del reloj | 2.5 |
+| A-04 | Conexión y alimentación Mac–Pi (Wi-Fi o Ethernet por USB; fuente dedicada o la Mac, D-29) y sincronización del reloj | 2.5 |
 | A-05 | Cómo se mide la telemetría (frecuencia, herramientas, dónde se guarda) | 2.4 |
 | A-06 | MongoDB: versión o build a usar, o declarar no viable | 3.1–3.3 |
 | A-07 | Motor documental alternativo como extensión (si A-06 lo requiere) | 3.4 |

@@ -374,7 +374,7 @@
   {
    "id": "A-04",
    "tipo": "decision",
-   "titulo": "Conexión Mac–Pi y sincronización del reloj",
+   "titulo": "Conexión y alimentación Mac–Pi, y sincronización del reloj",
    "estado": "abierta",
    "ruta": "context/decisiones.md",
    "buscar": "| A-04 |"
@@ -665,6 +665,15 @@
    "estado": "vigente",
    "ruta": "hardware/inventario.md",
    "buscar": "## HW-",
+   "fecha": "2026-11-21"
+  },
+  {
+   "id": "D-29",
+   "tipo": "decision",
+   "titulo": "A-04 incluye la alimentación: se analiza junto con la conexión (intención del alumno: Mac por el puerto USB)",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-29 |",
    "fecha": "2026-11-21"
   }
  ],
@@ -1067,6 +1076,16 @@
   {
    "de": "EV-02",
    "rel": "respalda",
+   "a": "S6"
+  },
+  {
+   "de": "D-29",
+   "rel": "afecta",
+   "a": "A-04"
+  },
+  {
+   "de": "D-29",
+   "rel": "afecta",
    "a": "S6"
   }
  ]
