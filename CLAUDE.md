@@ -9,12 +9,18 @@ texto generado por IA sin auditar o texto genérico en el reporte. Estas reglas 
 
 ## Sesiones: retomar y cerrar
 
-- **Retomar** (`/retomar`, o «verifica dónde lo dejamos»): lee solo `protocol/HANDOFF.md` y verifica el
-  estado con `git`. Sigue `.claude/commands/retomar.md`.
-- **Cerrar** (`/cerrar`, o cuando el usuario dé la sesión por terminada): reescribe el HANDOFF con lo
-  vigente, mueve lo resuelto a `protocol/HISTORIAL.md` y registra el uso de IA. Sigue
-  `.claude/commands/cerrar.md`.
-- **Lectura económica:** el playbook, el plan y el antecedente son largos. Usa `grep -n` y lee por rango.
+- `HANDOFF.md` y `HISTORIAL.md` viven en la raíz del repo, son **locales** (`.git/info/exclude`) y no se
+  suben. El HANDOFF guarda solo lo vigente (~120 líneas como máximo); el HISTORIAL, lo que dejó de serlo.
+- **Retomar** (`/retomar`, o «verifica dónde lo dejamos»): lee **solo** `HANDOFF.md` y verifica el estado
+  real con `git` (rama, `status`, últimos commits) y `gh pr list`. Nunca leas `HISTORIAL.md` al retomar.
+  Sigue `.claude/commands/retomar.md`.
+- **Cerrar** (`/cerrar`, o cuando el usuario dé la sesión por terminada): reescribe `HANDOFF.md` con lo
+  vigente, mueve lo resuelto a `HISTORIAL.md` (`## Sesión AAAA-MM-DD: tema`), completa la bitácora y
+  registra el uso de IA. Sigue `.claude/commands/cerrar.md`.
+- **Lectura económica:** los documentos largos (playbook, `protocol/plan-implementacion.md`,
+  `protocol/analisis-inicial.md`, `ia/registro-prompts.md`, el antecedente) no se abren completos: primero
+  `grep -n "^#"` o `grep -n "<término>"` para ubicar, luego lectura por rango (`sed -n X,Yp` o
+  `sed -n '/inicio/,/fin/p'`). `HISTORIAL.md` se consulta igual, solo cuando una tarea lo necesita.
 
 ## Fuentes de verdad (en orden de precedencia)
 

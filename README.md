@@ -18,7 +18,7 @@ Sigue el playbook §13, más tres carpetas de apoyo (`ia/`, `provision/`, `simul
 
 | Carpeta | Contenido |
 |---|---|
-| `protocol/` | Playbook, análisis, plan, supuestos, decisiones (ADR), desviaciones, runbook, bitácora, HANDOFF |
+| `protocol/` | Playbook, análisis, plan, supuestos, decisiones (ADR), desviaciones, runbook, bitácora |
 | `ia/` | Modelos de IA usados, registro de prompts y auditorías del texto asistido |
 | `.claude/` | Comandos, agentes y skills con que se trabajó (parte del proceso documentado) |
 | `hardware/` | Inventario de las tarjetas, microSD, alimentación y fotografías |
@@ -33,4 +33,5 @@ Sigue el playbook §13, más tres carpetas de apoyo (`ia/`, `provision/`, `simul
 
 ## Estado
 
-En construcción. El avance y la siguiente tarea están en [`protocol/HANDOFF.md`](protocol/HANDOFF.md).
+En construcción. El avance se registra en [`protocol/bitacora.md`](protocol/bitacora.md) y el plan en
+[`protocol/plan-implementacion.md`](protocol/plan-implementacion.md).

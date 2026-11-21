@@ -10,8 +10,6 @@ Especificación, decisiones y registro del experimento.
 | `decisiones/` | Decisiones de diseño (ADR) |
 | `evidencia/` | Capturas y documentos que respaldan decisiones externas (profesor, compras) |
 | `bitacora.md` | Registro cronológico: paso · resultado · decisión · evidencia |
-| `HANDOFF.md` | Estado vigente y siguiente tarea (se lee al retomar una sesión) |
-| `HISTORIAL.md` | Lo que dejó de ser vigente en el HANDOFF |
 
 Se agregarán: `supuestos.md`, `desviaciones.md`, `equivalencias-orders.md`, `factibilidad.md` y
 `runbook-dia-pi.md` (ver el plan).
