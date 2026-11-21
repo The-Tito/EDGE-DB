@@ -581,6 +581,24 @@
    "ruta": "context/decisiones.md",
    "buscar": "| D-25 |",
    "fecha": "2026-11-21"
+  },
+  {
+   "id": "ADR-001",
+   "tipo": "adr",
+   "titulo": "Dataset: esquema lógico de visitas con datos generados de nuevo",
+   "estado": "aceptado",
+   "ruta": "protocol/decisiones/ADR-001-dataset-visitas.md",
+   "buscar": "## Decisión",
+   "fecha": "2026-11-21"
+  },
+  {
+   "id": "D-26",
+   "tipo": "decision",
+   "titulo": "Sin geolocalización; Q1 por año × medicamento; reportar número de grupos",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-26 |",
+   "fecha": "2026-11-21"
   }
  ],
  "aristas": [
@@ -863,6 +881,36 @@
    "de": "D-25",
    "rel": "afecta",
    "a": "T-01"
+  },
+  {
+   "de": "ADR-001",
+   "rel": "documenta",
+   "a": "D-01"
+  },
+  {
+   "de": "ADR-001",
+   "rel": "documenta",
+   "a": "D-02"
+  },
+  {
+   "de": "ADR-001",
+   "rel": "documenta",
+   "a": "D-26"
+  },
+  {
+   "de": "EV-01",
+   "rel": "respalda",
+   "a": "ADR-001"
+  },
+  {
+   "de": "D-26",
+   "rel": "afecta",
+   "a": "T-07"
+  },
+  {
+   "de": "ADR-001",
+   "rel": "pertenece_a",
+   "a": "E0"
   }
  ]
 }

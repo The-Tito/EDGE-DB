@@ -14,8 +14,8 @@ decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y s
 
 | ID | Fecha | Decisión | Quién | Estado | ADR / evidencia |
 |---|---|---|---|---|---|
-| D-01 | 2026-11-16 | Esquema lógico de `visitas` (Bariatría): `medicamentos[]` homogéneo, ~3 por visita | alumno | tomada | ADR pendiente (0.2); `protocol/evidencia/2026-11-16-respuesta-profesor-dataset.png` |
-| D-02 | 2026-11-16 | Datos generados de nuevo; no se reutiliza el archivo de 500k del antecedente | alumno | tomada | ADR pendiente (0.2); misma evidencia que D-01 |
+| D-01 | 2026-11-16 | Esquema lógico de `visitas` (Bariatría): `medicamentos[]` homogéneo, ~3 por visita | alumno | tomada | ADR-001; `protocol/evidencia/2026-11-16-respuesta-profesor-dataset.png` |
+| D-02 | 2026-11-16 | Datos generados de nuevo; no se reutiliza el archivo de 500k del antecedente | alumno | tomada | ADR-001; misma evidencia que D-01 |
 | D-03 | 2026-11-16 | Código reescrito para este contexto; el antecedente es referencia de método, no de archivos | alumno (plan) | tomada | `CLAUDE.md` §Reglas 1 |
 | D-04 | 2026-11-16 | Q1 = P15 (medicación crónica por año y fármaco); Q2 = P14 (Top-1000 por IMC, visitas cerradas) | alumno (plan) | tomada | `context/plan-implementacion.md` §0 |
 | D-05 | 2026-11-16 | Un motor instalado a la vez, instalación nativa sin Docker en la Pi | alumno (plan) | tomada | ADR pendiente (0.2) |
@@ -39,6 +39,7 @@ decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y s
 | D-23 | 2026-11-21 | Hook local `validar-kg` que revisa IDs, aristas y estados de `context/kg.json` | alumno | tomada | `context/etapas/etapa-0.md` §0.1 |
 | D-24 | 2026-11-21 | `shellcheck` como hook `shellcheck-py` con versión fija, sin `brew` | alumno | tomada | `context/etapas/etapa-0.md` §0.1 |
 | D-25 | 2026-11-21 | `validar-kg` corre con `python3` del sistema (`language: system`); `check-added-large-files` con 500 KB | asistente (declarada) | tomada | `protocol/bitacora.md` 2026-11-21, paso 0.1 |
+| D-26 | 2026-11-21 | Sin geolocalización: no se inventa un campo de ubicación; Q1 agrupa por año × medicamento y se reporta el número de grupos por tamaño | alumno | tomada | ADR-001 |
 
 ## Abiertas
 
