@@ -33,6 +33,11 @@ decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y s
 | D-17 | 2026-11-21 | Grafo de conocimiento como índice ligero (`context/kg.json`); los documentos son la fuente de verdad | alumno | tomada | `context/README.md` |
 | D-18 | 2026-11-21 | Cada etapa empieza con un análisis y un plan breve (`context/etapas/etapa-N.md`) aprobado por el alumno | alumno | tomada | `CLAUDE.md` §Trabajo paso a paso |
 | D-19 | 2026-11-21 | Git flow con una rama por paso con entregable, un commit por implementación y PR tras la auditoría | alumno | tomada | `CLAUDE.md` §Git |
+| D-20 | 2026-11-21 | Framework `pre-commit` para revisar antes de cada commit (descartados: hooks a mano y solo CI) | alumno (plan) | tomada | `context/etapas/etapa-0.md` §0.1 |
+| D-21 | 2026-11-21 | Cuatro ADR por tema en la etapa 0 (dataset; arquitectura de ejecución; integridad de resultados; A-01); D-04 en la etapa 4 y D-08 en la etapa 6 | alumno | tomada | `context/etapas/etapa-0.md` §0.2 |
+| D-22 | 2026-11-21 | `protocol/equivalencias-orders.md` se escribe en la etapa 4, cuando existan esquema y consultas | alumno | tomada | `context/etapas/etapa-0.md` §0.3 |
+| D-23 | 2026-11-21 | Hook local `validar-kg` que revisa IDs, aristas y estados de `context/kg.json` | alumno | tomada | `context/etapas/etapa-0.md` §0.1 |
+| D-24 | 2026-11-21 | `shellcheck` como hook `shellcheck-py` con versión fija, sin `brew` | alumno | tomada | `context/etapas/etapa-0.md` §0.1 |
 
 ## Abiertas
 
