@@ -2,7 +2,7 @@
 
 - **Estado:** aceptado (revisado y aprobado por el alumno el 2026-11-21)
 - **Fecha:** 2026-11-21 (decisiones tomadas con el plan el 2026-11-16)
-- **Decisiones:** D-07, D-03 · **Reglas relacionadas:** `CLAUDE.md` §Reglas del experimento 1 a 5
+- **Decisiones:** D-07, D-03, D-27 · **Reglas relacionadas:** `CLAUDE.md` §Reglas del experimento 1 a 5
 - **Instrucciones del profesor:** `protocol/README.md` §Fuentes, puntos 2 y 3
 
 ## Contexto
