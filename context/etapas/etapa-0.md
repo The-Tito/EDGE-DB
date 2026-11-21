@@ -118,7 +118,7 @@ Sigue abierta **A-01**, con recomendación preliminar (a) retirar; se decide al 
 
 - [x] `pre-commit` instalado; una llave falsa queda bloqueada; `pre-commit run --all-files` pasa limpio.
 - [x] ADR-001 a ADR-004 revisados y aprobados por el alumno; A-01 cerrada con D-28.
-- [ ] `protocol/supuestos.md` con S1–S10 (estado y forma de verificarse) y `protocol/desviaciones.md`
+- [x] `protocol/supuestos.md` con S1–S10 (estado y forma de verificarse) y `protocol/desviaciones.md`
       con su formato y DV-01.
 - [ ] `context/kg.json` y `context/decisiones.md` al día (nodos ADR, T-01 y T-02 cerradas).
 - [ ] Bitácora con la confirmación del alumno y 2 o 3 preguntas «Para defender»; registro de IA.

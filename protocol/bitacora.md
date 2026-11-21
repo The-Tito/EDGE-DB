@@ -155,3 +155,16 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
   Docker en la Pi, ambos motores instalados o cliente en la Pi (ADR-002); citar cifras de ensayo «como
   referencia» o adaptar el código del antecedente (ADR-003); conservar QEMU o ambas (ADR-004).
 - **Evidencia:** `protocol/decisiones/ADR-001` a `ADR-004`, `context/decisiones.md` (D-26 a D-28).
+
+## 2026-11-21 — Paso 0.3: supuestos y desviaciones
+- **Resultado:** `protocol/supuestos.md` con S1–S10: estado, cómo se verifica (con criterio concreto),
+  etapa del plan, evidencia y decisiones relacionadas. Estados: S7 `resuelto` (ADR-001), S3
+  `falso_por_diseno` (se mitiga con diseño cruzado, A-12), los demás `por_verificar`.
+  `protocol/desviaciones.md` con su formato y **DV-01** (dataset `visitas`, sin geolocalización), más la
+  lista de desviaciones previstas que aún no se deciden (versión de MongoDB, caché de WiredTiger, tiempos,
+  M5 sin medidor).
+- **Decisión menor (asistente, declarada):** el responsable de cada supuesto es el alumno (trabajo
+  individual); la columna «Etapa» indica dónde se verifica, que es lo que pide el cierre de T-02 («dueño y
+  forma de verificarse»).
+- **Evidencia:** `protocol/supuestos.md`, `protocol/desviaciones.md`, nodos S1–S10 y DV-01 en
+  `context/kg.json`.
