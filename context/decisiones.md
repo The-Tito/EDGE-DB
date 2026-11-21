@@ -42,6 +42,8 @@ decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y s
 | D-26 | 2026-11-21 | Sin geolocalización: no se inventa un campo de ubicación; Q1 agrupa por año × medicamento y se reporta el número de grupos por tamaño | alumno | tomada | ADR-001 |
 | D-27 | 2026-11-21 | Cada corrida registra `hostname`, arquitectura y modelo de tarjeta en `meta.json`; el runner rechaza consolidar corridas que no vengan de la Raspberry | alumno | tomada | ADR-003 |
 | D-28 | 2026-11-21 | Retirar la Pi simulada y QEMU (T-05 descartada); la factibilidad y el desarrollo se hacen contra la Raspberry (cierra A-01) | alumno | tomada | ADR-004 |
+| D-29 | 2026-11-21 | A-04 se amplía a la **alimentación**: el alumno planea alimentar la Pi desde la Mac por el puerto «USB» y usar el mismo cable como conexión (Ethernet por USB); se analiza en la etapa 2 con `vcgencmd get_throttled` bajo carga | asistente (declarada) | tomada | `hardware/inventario.md` §Lo que falta |
+| D-30 | 2026-11-21 | Excluir M5 (energía): sin medidor USB no se mide ni se estima el consumo; columnas de energía vacías; reversible si se consigue un medidor antes de la etapa 6 | alumno | tomada | DV-02 |
 
 ## Abiertas
 
@@ -53,7 +55,7 @@ decisión del alumno y su ADR; entonces pasan a «Tomadas» con un nuevo D-xx qu
 | ~~A-01~~ | ¿Se retira la Pi simulada y QEMU (T-05)? **Cerrada el 2026-11-21 por D-28 (ADR-004): sí** | 0.2 | — |
 | A-02 | Sistema operativo y versión | 1.1–1.4 | — |
 | A-03 | Ajustes del SO (servicios, GPU, swap/zram) | 1.5–1.6 | A-02 |
-| A-04 | Conexión Mac–Pi (Wi-Fi o Ethernet por USB) y sincronización del reloj | 2.5 | — |
+| A-04 | Conexión y **alimentación** Mac–Pi (Wi-Fi o Ethernet por USB; fuente dedicada o la Mac, D-29) y sincronización del reloj | 2.5 | — |
 | A-05 | Cómo se mide la telemetría (frecuencia, herramientas, dónde se guarda) | 2.4 | — |
 | A-06 | MongoDB: versión o build a usar, o declarar no viable | 3.1–3.3 | A-02 |
 | A-07 | Motor documental alternativo como extensión (si A-06 lo requiere) | 3.4 | A-06 |

@@ -162,3 +162,25 @@ retirar el simulador (A-01).
 **Resultado:** `protocol/supuestos.md` (S1–S10 desde `context/analisis-inicial.md` §4 y §5.1, actualizados
 con ADR-001 a ADR-004) y `protocol/desviaciones.md` con DV-01.
 **Revisión humana:** pendiente (revisión del PR y confirmación del cierre de T-02 y de la etapa 0).
+
+## 2026-11-21 — Inventario del material con fotos (T-03, paso 1.0)
+**Modelo:** Claude Opus 5.5
+**Prompt:** «crea una carpeta donde te adjuntare fotos de todo lo que tengo, asi tambien creamos como un
+"inventario" y me ayudas a conocer bien que es cada cosa y sus especificaciones»; después, respuestas del
+alumno sobre la alimentación (desde la Mac), la carcasa (metálica, entregada como disipador), el cable con
+interruptor y el multímetro.
+**Resultado:** identificación de cada pieza con explicación de su papel en el experimento,
+`hardware/inventario.md`, fotos limpias de metadatos con `hardware/limpiar_foto.swift` y actualización de
+S4, S5 y S6.
+**Revisión humana:** el alumno corrigió y completó la identificación (carcasa metálica, extremos del cable
+con interruptor, origen del material); revisión del inventario pendiente en el PR.
+
+## 2026-11-21 — Medidor, cable y computadora externa (T-03)
+**Modelo:** Claude Opus 5.5
+**Prompt:** «no puedo conseguir un medidor USB, en el caso de que en los proximos dias lo haga te lo
+comento, el cable si lleva datos, tengo un macbook pro m4 con 24gb de ram, el adaptador es de tipo a c a
+tres conexciones, USB, mircro-sd, SD. No se si entendi mal, pero la rasp no tiene puero usb solo dos
+micro-USB»
+**Resultado:** aclaración de los dos micro-USB de la Pi; inventario con HW-09 (Mac) y la cadena de
+conexión; M5 excluida como DV-02 (D-30), con las columnas del CSV verificadas en el playbook §12.2.
+**Revisión humana:** el alumno detectó la ambigüedad «puerto USB» y aportó los datos del material.
