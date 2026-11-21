@@ -99,3 +99,15 @@ cosa»
 alternativas a MongoDB y si medir un SO con escritorio.
 **Revisión humana:** el alumno eligió analizar otros motores documentales, descartó medir el SO gráfico y
 aprobó el plan.
+
+## 2026-11-21 — Metodología de sesiones con /retomar y /cerrar (T-01)
+**Modelo:** Claude Opus 5.5
+**Prompt (resumen fiel):** configurar las sesiones con dos comandos, `/retomar` y `/cerrar`: un
+`HANDOFF.md` de no más de ~120 líneas que sea lo único que se lee al retomar, un `HISTORIAL.md` que nunca
+se lee al retomar, ambos fuera del repositorio vía `.git/info/exclude`; revisar el proyecto con comandos
+baratos y presentar un plan antes de escribir; sin commit.
+**Resultado:** se encontró que la metodología ya existía, con los archivos versionados en `protocol/`; se
+propuso moverlos a la raíz y excluirlos. Se actualizaron los comandos, `CLAUDE.md` §Sesiones, los README
+e `ia/modelos.md`, en la rama `feature/T-01-sesiones`.
+**Revisión humana:** el alumno eligió mover y excluir los archivos y crear rama nueva, revisó los archivos
+y pidió agregar la bitácora, hacer el commit y abrir el PR.

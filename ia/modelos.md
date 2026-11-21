@@ -5,7 +5,7 @@ petición está en `registro-prompts.md`; las revisiones del texto generado, en 
 
 | Modelo | Identificador | Herramienta | Periodo | Tareas |
 |---|---|---|---|---|
-| Claude Opus 5.5 | `claude-opus-5-5` | Claude Code (app de escritorio) | 2026-11-15 a 2026-11-16 | Análisis del playbook y del antecedente, supuestos y riesgos, plan de implementación, metodología (`CLAUDE.md`, `.claude/`), estructura del repositorio |
+| Claude Opus 5.5 | `claude-opus-5-5` | Claude Code (app de escritorio) | 2026-11-15 a 2026-11-21 | Análisis del playbook y del antecedente, supuestos y riesgos, plan de implementación y plan por etapas, metodología (`CLAUDE.md`, `.claude/`, sesiones con `/retomar` y `/cerrar`), estructura del repositorio |
 
 ## Configuración del asistente
 
@@ -14,7 +14,7 @@ El comportamiento del asistente está definido en archivos versionados, que form
 | Archivo | Tipo | Función |
 |---|---|---|
 | `CLAUDE.md` | Reglas | Reglas del experimento, fuentes de verdad, flujo de git |
-| `.claude/commands/retomar.md`, `cerrar.md` | Comandos | Continuidad entre sesiones con `protocol/HANDOFF.md` |
+| `.claude/commands/retomar.md`, `cerrar.md` | Comandos | Continuidad entre sesiones con `HANDOFF.md` local (no versionado) |
 | `.claude/agents/auditor-reporte.md` | Agente | Audita el reporte contra los datos medidos |
 | `.claude/skills/factibilidad-motor/` | Skill | Procedimiento de factibilidad de cada motor (playbook §7) |
 | `.claude/skills/registro-ia/` | Skill | Mantiene este registro |

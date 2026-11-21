@@ -63,3 +63,17 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
   (p. ej., FerretDB), solo como extensión etiquetada y sin sustituir a MongoDB; el SO con escritorio
   gráfico se **descarta con argumentos, sin medirlo**.
 - **Evidencia:** `protocol/plan-implementacion.md` §3, T-13 y T-14; `protocol/HANDOFF.md`.
+
+## 2026-11-21 — Metodología de sesiones con HANDOFF e HISTORIAL locales
+- **Resultado:** `HANDOFF.md` (solo lo vigente, ~120 líneas como máximo) e `HISTORIAL.md` (lo que dejó de
+  ser vigente) pasan de `protocol/` a la raíz del repo como archivos locales, excluidos en
+  `.git/info/exclude` y retirados del control de versiones con `git rm --cached`. Se actualizaron
+  `/retomar` y `/cerrar` (verificación con `git` y `gh`, orden de fusión de los PR, recomendación en cada
+  decisión pendiente, secciones `## Sesión AAAA-MM-DD: tema` en el historial) y `CLAUDE.md` §Sesiones con
+  la regla de lectura económica (`grep -n` y lectura por rango).
+- **Decisiones (alumno):** moverlos a la raíz y excluirlos, en lugar de dejarlos en `protocol/` o seguir
+  versionándolos; trabajar en una rama nueva (`feature/T-01-sesiones`) en vez de la ya fusionada.
+- **Alternativa descartada:** `.gitignore`, porque la exclusión es una preferencia local de trabajo y no
+  una regla del repositorio.
+- **Evidencia:** `.claude/commands/retomar.md`, `.claude/commands/cerrar.md`, `CLAUDE.md` §Sesiones. La
+  última copia versionada del HANDOFF es `0d45c69:protocol/HANDOFF.md`.
