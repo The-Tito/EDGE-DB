@@ -16,9 +16,9 @@
    "id": "E1",
    "tipo": "etapa",
    "titulo": "Sistema operativo",
-   "estado": "pendiente",
-   "ruta": "context/plan-implementacion.md",
-   "buscar": "### Etapa 1"
+   "estado": "en_curso",
+   "ruta": "context/etapas/etapa-1.md",
+   "buscar": "## "
   },
   {
    "id": "E2",
@@ -163,7 +163,7 @@
    "id": "T-13",
    "tipo": "tarea",
    "titulo": "Selección y ajuste del sistema operativo",
-   "estado": "pendiente",
+   "estado": "en_curso",
    "ruta": "context/plan-implementacion.md",
    "buscar": "### T-13"
   },
@@ -694,6 +694,33 @@
    "ruta": "protocol/desviaciones.md",
    "buscar": "| DV-02 |",
    "fecha": "2026-11-21"
+  },
+  {
+   "id": "D-31",
+   "tipo": "decision",
+   "titulo": "Wi-Fi (hotspot 2.4 GHz) durante las mediciones de la etapa 1; alimentación desde la Mac",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-31 |",
+   "fecha": "2026-11-21"
+  },
+  {
+   "id": "D-32",
+   "tipo": "decision",
+   "titulo": "3 arranques de 10 min por candidato de SO",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-32 |",
+   "fecha": "2026-11-21"
+  },
+  {
+   "id": "D-33",
+   "tipo": "decision",
+   "titulo": "Candidatos de SO: Raspberry Pi OS Lite 64, DietPi 64, Ubuntu Server 26.04 LTS",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-33 |",
+   "fecha": "2026-11-21"
   }
  ],
  "aristas": [
@@ -1121,6 +1148,26 @@
    "de": "EV-02",
    "rel": "respalda",
    "a": "D-30"
+  },
+  {
+   "de": "D-31",
+   "rel": "afecta",
+   "a": "A-02"
+  },
+  {
+   "de": "D-32",
+   "rel": "afecta",
+   "a": "A-02"
+  },
+  {
+   "de": "D-33",
+   "rel": "afecta",
+   "a": "A-02"
+  },
+  {
+   "de": "D-31",
+   "rel": "afecta",
+   "a": "A-04"
   }
  ]
 }

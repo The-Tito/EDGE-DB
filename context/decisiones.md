@@ -44,6 +44,9 @@ decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y s
 | D-28 | 2026-11-21 | Retirar la Pi simulada y QEMU (T-05 descartada); la factibilidad y el desarrollo se hacen contra la Raspberry (cierra A-01) | alumno | tomada | ADR-004 |
 | D-29 | 2026-11-21 | A-04 se amplía a la **alimentación**: el alumno planea alimentar la Pi desde la Mac por el puerto «USB» y usar el mismo cable como conexión (Ethernet por USB); se analiza en la etapa 2 con `vcgencmd get_throttled` bajo carga | asistente (declarada) | tomada | `hardware/inventario.md` §Lo que falta |
 | D-30 | 2026-11-21 | Excluir M5 (energía): sin medidor USB no se mide ni se estima el consumo; columnas de energía vacías; reversible si se consigue un medidor antes de la etapa 6 | alumno | tomada | DV-02 |
+| D-31 | 2026-11-21 | Conexión por Wi-Fi (hotspot del celular, 2.4 GHz) durante las mediciones de la etapa 1, igual para los tres candidatos; alimentación desde la Mac. El Ethernet por USB se prueba en la etapa 2 | alumno | tomada | `context/etapas/etapa-1.md` §1.2 |
+| D-32 | 2026-11-21 | 3 arranques de 10 min por candidato de SO, para separar la diferencia entre sistemas de la variación entre arranques | alumno | tomada | `context/etapas/etapa-1.md` §1.2 |
+| D-33 | 2026-11-21 | Candidatos de SO: Raspberry Pi OS Lite 64, DietPi 64 y Ubuntu Server 26.04 LTS (alternativa oficial con otra pila, no por MongoDB); descartados con argumento: Debian oficial, Arch Linux ARM, Armbian, 64/32 bits mixto, Ubuntu 20.04 | alumno | tomada | `context/etapas/etapa-1.md` §1.1 |
 
 ## Abiertas
 
