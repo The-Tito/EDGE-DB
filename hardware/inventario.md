@@ -70,7 +70,7 @@ lo real se mide en la Pi. Para la tarjeta B se necesita la misma: mismo código 
 |---|---|---|
 | Conectores | USB-A macho a micro-USB macho | F |
 | Especificaciones | Ninguna impresa; genérico, entregado con la Raspberry | A |
-| ¿Lleva datos o solo carga? | **Pendiente de probar** (conectarlo a la Mac con un celular y ver si la Mac lo reconoce) | — |
+| ¿Lleva datos o solo carga? | **Lleva datos**: la Mac reconoció un celular conectado con este cable (2026-11-21) | A |
 
 **En el experimento:** un cable no tiene voltaje propio; lleva la corriente de la fuente. Un cable largo y
 delgado pierde voltaje en el camino, y si el voltaje en la Pi baja de ~4.63 V se activa la bandera de
@@ -91,10 +91,11 @@ decir, más caída de voltaje: si se usa, se usa siempre y se verifica con `vcge
 | Dato | Valor | Origen |
 |---|---|---|
 | Ranuras | microSD («TF»), SD y un puerto USB-A | F |
-| Conector a la computadora | USB-C (aparenta; confirmar) | F |
+| Conector a la computadora | USB-C: adaptador de USB-C a tres conexiones (USB-A, microSD y SD) | F, A |
 
 **En el experimento:** graba el sistema operativo en la microSD desde la Mac (paso 1.0) y respalda la
-tarjeta antes de regrabarla (paso 1.3).
+tarjeta antes de regrabarla (paso 1.3). Su puerto USB-A es el que permite conectar el cable HW-04 a la
+Mac, que solo tiene USB-C (HW-09).
 
 ## HW-07 · Adaptador mini-HDMI a HDMI y adaptador OTG
 
@@ -107,6 +108,24 @@ tarjeta antes de regrabarla (paso 1.3).
 
 **En el experimento:** no se usan en las mediciones (todo es por SSH, sin monitor ni teclado). Sirven
 de respaldo si la Pi no aparece en la red y hay que ver qué pasa en pantalla.
+
+## HW-09 · MacBook Pro M4 (computadora externa, del alumno)
+
+| Dato | Valor | Origen |
+|---|---|---|
+| Modelo | MacBook Pro con chip M4 y 24 GB de RAM | A |
+| Puertos | Thunderbolt / USB-C, HDMI y ranura para tarjetas SD | Fab |
+| Modelo exacto, macOS y número de serie | Pendiente: «Acerca de esta Mac» o `system_profiler SPHardwareDataType` (sin publicar el número de serie) | T-03 |
+
+**En el experimento:** es la computadora externa del playbook §10: corre el generador de carga, el
+runner, la telemetría externa y guarda los resultados (ADR-002). Si el alumno usa el plan de la etapa 2,
+también **alimenta** a la Pi. La ranura SD integrada, con el adaptador SD de la microSD (HW-03), es una
+segunda forma de grabar la tarjeta.
+
+**Cómo se conecta con la Pi** (plan del alumno, a analizar en A-04): Mac (USB-C) → adaptador HW-06
+(puerto USB-A) → cable HW-04 → micro-USB **«USB»** de la Pi (el del centro). La Pi tiene dos micro-USB:
+«USB» lleva datos y alimentación; «PWR IN» (el de la orilla) solo alimentación. Cada adaptador y cable
+del camino agrega caída de voltaje, por eso la combinación se verifica bajo carga.
 
 ## HW-08 · Multímetro (del alumno)
 
@@ -124,7 +143,6 @@ circuito del cable.
 
 | Falta | Por qué importa | Relacionado |
 |---|---|---|
-| **Fuente de alimentación** | El alumno planea alimentar la Pi desde la Mac por el puerto «USB» y usar el mismo cable como conexión de red (Ethernet por USB). Se analiza en la etapa 2 junto con la conexión; se verifica con `vcgencmd get_throttled` bajo carga | A-04, S6 |
-| **Medidor USB de energía** | Sin él, M5 se excluye y se declara como desviación (no se estima el consumo) | S5, M5 |
-| Cable USB-C a micro-USB o adaptador USB-C a USB-A | La Mac tiene USB-C y el cable es USB-A | A-04 |
+| **Fuente de alimentación** | El alumno planea alimentar la Pi desde la Mac por el micro-USB «USB» y usar el mismo cable como conexión de red (Ethernet por USB). Se analiza en la etapa 2 junto con la conexión; se verifica con `vcgencmd get_throttled` bajo carga | A-04, S6 |
+| **Medidor USB de energía** | El alumno no puede conseguirlo por ahora: M5 queda excluida (DV-02). Si lo consigue, se retoma | S5, M5, DV-02 |
 | Raspberry B, su microSD, carcasa y cables | Diseño cruzado y comparación térmica | S3, S4, S6, A-12 |
