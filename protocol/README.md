@@ -9,8 +9,9 @@ inicial y la memoria de trabajo (grafo de conocimiento, análisis por etapa) est
 | `decisiones/` | Decisiones de diseño (ADR) |
 | `evidencia/` | Capturas y documentos que respaldan decisiones externas (profesor, compras) |
 | `bitacora.md` | Registro cronológico: paso · resultado · decisión · evidencia |
+| `supuestos.md` | Supuestos S1–S10 del playbook con estado, forma de verificarse, etapa y evidencia |
 
-Se agregarán: `supuestos.md`, `desviaciones.md`, `equivalencias-orders.md`, `factibilidad.md` y
+Se agregarán: `desviaciones.md`, `equivalencias-orders.md`, `factibilidad.md` y
 `runbook-dia-pi.md` (ver el plan).
 
 ## Fuentes
