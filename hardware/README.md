@@ -23,7 +23,9 @@ El detalle de cada pieza (qué es, especificaciones, para qué sirve en el exper
    celular guarda dentro del archivo (EXIF).
 2. **Revisión:** se identifica cada pieza y se anotan sus especificaciones en `inventario.md`.
 3. **Copias que se suben** a `hardware/fotos/`: solo el hardware, recortadas, en JPEG de menos de 500 KB
-   (límite de pre-commit) y **sin metadatos**. Nombre: `<pieza>[-<vista>].jpg` (por ejemplo,
+   (límite de pre-commit) y **sin metadatos**, con
+   `swift hardware/limpiar_foto.swift <entrada> <salida.jpg> [x y ancho alto]` (recorte en fracciones).
+   `sips` no sirve para esto: conserva el EXIF con la ubicación. Nombre: `<pieza>[-<vista>].jpg` (por ejemplo,
    `pi-zero-2w-a-frente.jpg`, `microsd-a-empaque-reverso.jpg`).
 
 Se agregarán: `inventario.sh` (levanta el inventario en la tarjeta, T-03) y sus salidas por dispositivo.
