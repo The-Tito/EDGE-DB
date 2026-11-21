@@ -5,7 +5,8 @@ petición está en `registro-prompts.md`; las revisiones del texto generado, en 
 
 | Modelo | Identificador | Herramienta | Periodo | Tareas |
 |---|---|---|---|---|
-| Claude Opus 5.5 | `claude-opus-5-5` | Claude Code (app de escritorio) | 2026-11-15 a 2026-11-21 | Análisis del playbook y del antecedente, supuestos y riesgos, plan de implementación y plan por etapas, metodología (`CLAUDE.md`, `.claude/`, sesiones con `/retomar` y `/cerrar`), estructura del repositorio |
+| Claude Opus 5.5 | `claude-opus-5-5` | Claude Code (app de escritorio) | 2026-11-15 a 2026-11-19 | Análisis del playbook y del antecedente, supuestos y riesgos, plan de implementación y plan por etapas, metodología (`CLAUDE.md`, `.claude/`, sesiones con `/retomar` y `/cerrar`), estructura del repositorio |
+| Claude Opus 5.5 | `claude-opus-5-5` | Claude Code (extensión de VS Code), con búsqueda web | 2026-11-21 | Sesiones locales y carpeta `context/` con grafo de conocimiento; etapa 0 (pre-commit, `validar_kg.py`, ADR-001 a ADR-004, supuestos y desviaciones); inventario del material con identificación de piezas en fotos y `limpiar_foto.swift`; búsqueda de medidores USB y precios en México; etapa 1: análisis, investigación documental de SO con fuentes, protocolo y `medir_reposo.sh` |
 
 ## Configuración del asistente
 
