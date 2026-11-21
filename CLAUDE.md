@@ -21,13 +21,16 @@ texto generado por IA sin auditar o texto genérico en el reporte. Estas reglas 
   `context/analisis-inicial.md`, `ia/registro-prompts.md`, el antecedente) no se abren completos: primero
   `grep -n "^#"` o `grep -n "<término>"` para ubicar, luego lectura por rango (`sed -n X,Yp` o
   `sed -n '/inicio/,/fin/p'`). `HISTORIAL.md` se consulta igual, solo cuando una tarea lo necesita.
+  Para preguntas de estado (qué decisiones siguen abiertas, de qué depende algo, dónde está) consulta
+  primero `context/kg.json` con `jq` (consultas en `context/README.md`).
 
 ## Fuentes de verdad (en orden de precedencia)
 
 1. Instrucciones del profesor y su respuesta sobre el dataset: `protocol/README.md` §Fuentes.
 2. Playbook: `protocol/EDGE_DB_Playbook_Raspberry_Pi_Zero_2W.pdf` (§12.2 esquema CSV, §13 estructura).
 3. Decisiones (ADR): `protocol/decisiones/`. Una decisión nueva se escribe **antes** de implementarla.
-4. Plan: `context/plan-implementacion.md` (tareas T-01 a T-12 con criterios de cierre).
+4. Plan: `context/plan-implementacion.md` (tareas T-01 a T-14 con criterios de cierre; etapas en §3).
+   Registro de decisiones: `context/decisiones.md`; índice de todo: `context/kg.json`.
 5. Análisis y supuestos: `context/analisis-inicial.md` (S1–S10, riesgos).
 6. Antecedente (solo consulta, **fuera del repo**): `../Anterior experimento/Experimento/experimento/`.
    Lo útil está en `docs/bitacora.md` y `docs/decisiones.md`.
@@ -58,6 +61,10 @@ texto generado por IA sin auditar o texto genérico en el reporte. Estas reglas 
 El alumno construye el experimento para **aprenderlo y poder defenderlo**. El asistente no avanza por su
 cuenta a través de varias tareas.
 
+0. **Análisis y plan por etapa.** Antes del primer paso de cada etapa del plan (§3) se escribe
+   `context/etapas/etapa-N.md`: objetivo, análisis (opciones, criterios, riesgos, decisiones A-xx que toca),
+   plan breve de pasos y criterios de cierre. El alumno lo aprueba antes de empezar. Dentro de la etapa,
+   cada paso que requiera analizar algo lleva su propio análisis corto antes de implementarse.
 1. **Un paso a la vez.** Cada tarea T-xx se divide en pasos pequeños (un script, una consulta, un ADR).
    Antes de cada paso explica **qué** se va a hacer, **por qué** y qué concepto hay detrás.
 2. **Mostrar, no solo hacer.** Después del paso, muestra lo creado y cómo comprobar que funciona (el
@@ -66,7 +73,9 @@ cuenta a través de varias tareas.
    cerrada sin que el alumno confirme sus criterios de cierre; esa confirmación se anota en la bitácora.
 4. **Preguntas de comprensión.** Al cerrar una tarea, deja 2 o 3 preguntas que el profesor podría hacer
    sobre ella, con la respuesta basada en lo construido (sección «Para defender» de la entrada de bitácora).
-5. **Commits pequeños** que el alumno pueda leer, uno por paso lógico.
+5. **Commits pequeños** que el alumno pueda leer, uno por implementación (ver §Git).
+6. **Ninguna decisión se pierde.** Toda decisión, incluida la menor, va a `context/decisiones.md` y a
+   `context/kg.json` en el mismo commit que la implementa; las importantes llevan además su ADR.
 
 ## Cómo trabajar
 
@@ -88,6 +97,11 @@ cuenta a través de varias tareas.
 - **Ramas (git flow):** `main` (solo entregas etiquetadas, `v0.1.0`…), `develop` (integración),
   `feature/T-xx-<descripcion-corta>` (sale de `develop` y vuelve por pull request), `release/x.y.z`,
   `hotfix/x.y.z`. Antes de tocar archivos verifica la rama; si estás en `main` o `develop`, crea la rama.
+- **Una rama por paso con entregable** (`feature/T-xx-<paso>`), con PR a `develop` que se fusiona solo
+  después de la auditoría del alumno.
+- **Un commit por implementación:** cada commit hace una sola cosa (mover archivos, agregar una
+  herramienta, escribir un ADR, registrar en la bitácora) y no mezcla temas. `context/kg.json` y
+  `context/decisiones.md` se actualizan en el commit del cambio que describen.
 - **Commits atómicos** en Conventional Commits en español:
   `tipo(alcance): descripción en imperativo (T-xx, ADR-xxx)`. Tipos: `feat`, `fix`, `docs`, `test`,
   `refactor`, `chore`, `perf`, `build`, `ci`, `style`, `revert`, y `data` para resultados generados.
