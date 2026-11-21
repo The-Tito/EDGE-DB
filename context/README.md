@@ -26,7 +26,6 @@ leerlo. Sirve para responder preguntas de estado sin abrir documentos largos.
 | `decision` | D-xx, A-xx | `abierta`, `cerrada` (A-xx ya decidida), `tomada`, `reemplazada`, `descartada` |
 | `supuesto` | S1–S10 | `por_verificar`, `confirmado`, `refutado`, `resuelto`, `falso_por_diseno` |
 | `evidencia` | EV-xx | `vigente` |
-
 | `adr` | ADR-xxx | `propuesto`, `aceptado`, `reemplazado` |
 | `desviacion` | DV-xx | `vigente`, `retirada` |
 | `corrida` | run_id | `ok`, `interrupted`, `failed` |
