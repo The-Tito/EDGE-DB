@@ -599,6 +599,15 @@
    "ruta": "context/decisiones.md",
    "buscar": "| D-26 |",
    "fecha": "2026-11-21"
+  },
+  {
+   "id": "ADR-002",
+   "tipo": "adr",
+   "titulo": "Arquitectura de ejecución: un motor a la vez, nativo, carga y telemetría desde la Mac",
+   "estado": "aceptado",
+   "ruta": "protocol/decisiones/ADR-002-arquitectura-ejecucion.md",
+   "buscar": "## Decisión",
+   "fecha": "2026-11-21"
   }
  ],
  "aristas": [
@@ -911,6 +920,31 @@
    "de": "ADR-001",
    "rel": "pertenece_a",
    "a": "E0"
+  },
+  {
+   "de": "ADR-002",
+   "rel": "documenta",
+   "a": "D-05"
+  },
+  {
+   "de": "ADR-002",
+   "rel": "documenta",
+   "a": "D-06"
+  },
+  {
+   "de": "ADR-002",
+   "rel": "afecta",
+   "a": "A-04"
+  },
+  {
+   "de": "ADR-002",
+   "rel": "afecta",
+   "a": "A-05"
+  },
+  {
+   "de": "ADR-002",
+   "rel": "afecta",
+   "a": "S2"
   }
  ]
 }
