@@ -105,3 +105,19 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
 - **Alternativas descartadas:** hooks de git a mano (no se versionan) y solo CI (revisa cuando el secreto
   ya está en GitHub); un ADR por cada D-01 a D-08.
 - **Evidencia:** `context/etapas/etapa-0.md`, `context/decisiones.md` (D-20 a D-24).
+
+## 2026-11-21 — Paso 0.1: pre-commit
+- **Resultado:** `pre-commit` 4.7.0 (`brew`) y `.pre-commit-config.yaml` con versiones fijas verificadas
+  en GitHub (al menos dos semanas de publicadas): `pre-commit-hooks` v6.0.0, `gitleaks` v8.30.1,
+  `ruff-pre-commit` v0.17.4 (se descartaron v0.17.5 y v0.17.6 por recientes) y `shellcheck-py` v0.11.0.1.
+  Hook local `validar-kg` (`context/validar_kg.py`): IDs únicos y con el formato de su tipo, estados
+  válidos y aristas que apuntan a nodos existentes. `pre-commit run --all-files` pasó limpio sin
+  modificar archivos.
+- **Verificación (tres intentos de commit, todos rechazados, `HEAD` sin cambios):** (1) llave SSH ed25519
+  falsa generada para la prueba → `detect-private-key` y `gitleaks` (`private-key`); (2) token con
+  formato de GitHub y caracteres aleatorios → `gitleaks` (`github-pat`); (3) arista hacia un nodo
+  inexistente (`A-99`) en `kg.json` → `validar-kg`. Los archivos de prueba se borraron.
+- **Decisión menor (asistente, declarada):** `validar-kg` corre con `language: system` y `python3` de la
+  Mac (solo biblioteca estándar, sin entorno extra); `check-added-large-files` con el límite por omisión
+  de 500 KB (el archivo más grande del repo, el playbook, pesa 185 KB).
+- **Evidencia:** `.pre-commit-config.yaml`, `context/validar_kg.py`, `CLAUDE.md` §Comandos.

@@ -134,3 +134,12 @@ HANDOFF local); revisión del PR pendiente.
 **Resultado:** `context/etapas/etapa-0.md`: análisis de pre-commit (tres opciones), agrupación de ADR,
 análisis previo de A-01, supuestos y desviaciones (DV-01), riesgos, plan por ramas y criterios de cierre.
 **Revisión humana:** el alumno aprobó el análisis y eligió las cuatro opciones recomendadas (D-21 a D-24).
+
+## 2026-11-21 — Paso 0.1: pre-commit (T-01)
+**Modelo:** Claude Opus 5.5
+**Prompt:** «ya fusioné el PR, empieza con el paso 0.1» y, tras la explicación de cada hook y sus
+versiones, «sí, empieza con la instalación».
+**Resultado:** versiones verificadas en GitHub con fecha; `.pre-commit-config.yaml`, validador del grafo
+(`context/validar_kg.py`) y pruebas de bloqueo (llave falsa, token falso, arista rota), todas rechazadas.
+**Revisión humana:** el alumno aprobó la explicación y la instalación; revisión del PR y confirmación del
+cierre de T-01 pendientes.
