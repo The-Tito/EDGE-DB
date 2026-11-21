@@ -185,3 +185,18 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
   3. *¿Por qué no hay simulador si estaba en el plan?* Con la tarjeta disponible, el simulador respondía
      peor y más tarde lo que la Pi responde con certeza; QEMU no reproduce memoria, microSD ni
      temperatura (ADR-004, alternativas b y c descartadas).
+
+## 2026-11-21 — Paso 1.0 (material): inventario de la Raspberry A
+- **Resultado:** `hardware/inventario.md` con 8 piezas (HW-01 a HW-08): Pi Zero 2 WH, disipador
+  (carcasa metálica con tornillos, almohadilla térmica y placa de cobre), microSD ADATA de 32 GB A1, cable
+  USB-A a micro-USB genérico, cable con interruptor, lector de tarjetas USB-C, adaptadores mini-HDMI y
+  OTG, y el multímetro del alumno. Cada dato marca su origen (foto, empaque, fabricante o alumno).
+- **Hallazgos:** no hay **fuente de alimentación** (solo el cable) ni **medidor USB de energía** (S5).
+  Las 7 fotos originales del celular traían la **ubicación GPS** en su EXIF, y la del empaque incluía el
+  ticket de pago. `sips` conserva el EXIF, así que se escribió `hardware/limpiar_foto.swift` (ImageIO):
+  las 8 fotos publicadas no tienen campos de ubicación, fecha ni dispositivo (verificado una por una) y
+  el empaque se recortó sin el ticket.
+- **Decisión menor (asistente, declarada):** D-29, A-04 se amplía a la alimentación por la intención del
+  alumno de alimentar y conectar la Pi desde la Mac con un solo cable.
+- **Pendiente del alumno:** conseguir un medidor USB o excluir M5; probar si el cable lleva datos.
+- **Evidencia:** `hardware/inventario.md`, `hardware/fotos/`, EV-02; S4, S5 y S6 actualizados.

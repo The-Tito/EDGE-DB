@@ -162,3 +162,15 @@ retirar el simulador (A-01).
 **Resultado:** `protocol/supuestos.md` (S1–S10 desde `context/analisis-inicial.md` §4 y §5.1, actualizados
 con ADR-001 a ADR-004) y `protocol/desviaciones.md` con DV-01.
 **Revisión humana:** pendiente (revisión del PR y confirmación del cierre de T-02 y de la etapa 0).
+
+## 2026-11-21 — Inventario del material con fotos (T-03, paso 1.0)
+**Modelo:** Claude Opus 5.5
+**Prompt:** «crea una carpeta donde te adjuntare fotos de todo lo que tengo, asi tambien creamos como un
+"inventario" y me ayudas a conocer bien que es cada cosa y sus especificaciones»; después, respuestas del
+alumno sobre la alimentación (desde la Mac), la carcasa (metálica, entregada como disipador), el cable con
+interruptor y el multímetro.
+**Resultado:** identificación de cada pieza con explicación de su papel en el experimento,
+`hardware/inventario.md`, fotos limpias de metadatos con `hardware/limpiar_foto.swift` y actualización de
+S4, S5 y S6.
+**Revisión humana:** el alumno corrigió y completó la identificación (carcasa metálica, extremos del cable
+con interruptor, origen del material); revisión del inventario pendiente en el PR.
