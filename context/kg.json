@@ -8,8 +8,8 @@
    "tipo": "etapa",
    "titulo": "Base del repositorio",
    "estado": "en_curso",
-   "ruta": "context/plan-implementacion.md",
-   "buscar": "### Etapa 0"
+   "ruta": "context/etapas/etapa-0.md",
+   "buscar": "## "
   },
   {
    "id": "E1",
@@ -526,6 +526,51 @@
    "ruta": "protocol/evidencia/2026-11-16-respuesta-profesor-dataset.png",
    "buscar": "",
    "fecha": "2026-11-16"
+  },
+  {
+   "id": "D-20",
+   "tipo": "decision",
+   "titulo": "Framework pre-commit para revisar antes de cada commit",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-20 |",
+   "fecha": "2026-11-21"
+  },
+  {
+   "id": "D-21",
+   "tipo": "decision",
+   "titulo": "Cuatro ADR por tema en la etapa 0; D-04 en etapa 4, D-08 en etapa 6",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-21 |",
+   "fecha": "2026-11-21"
+  },
+  {
+   "id": "D-22",
+   "tipo": "decision",
+   "titulo": "equivalencias-orders.md se escribe en la etapa 4",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-22 |",
+   "fecha": "2026-11-21"
+  },
+  {
+   "id": "D-23",
+   "tipo": "decision",
+   "titulo": "Hook local validar-kg para el grafo",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-23 |",
+   "fecha": "2026-11-21"
+  },
+  {
+   "id": "D-24",
+   "tipo": "decision",
+   "titulo": "shellcheck como hook shellcheck-py, sin brew",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-24 |",
+   "fecha": "2026-11-21"
   }
  ],
  "aristas": [
@@ -768,6 +813,41 @@
    "de": "T-14",
    "rel": "implementa",
    "a": "D-13"
+  },
+  {
+   "de": "D-20",
+   "rel": "afecta",
+   "a": "T-01"
+  },
+  {
+   "de": "D-23",
+   "rel": "afecta",
+   "a": "T-01"
+  },
+  {
+   "de": "D-24",
+   "rel": "afecta",
+   "a": "T-01"
+  },
+  {
+   "de": "D-21",
+   "rel": "afecta",
+   "a": "T-02"
+  },
+  {
+   "de": "D-22",
+   "rel": "afecta",
+   "a": "T-02"
+  },
+  {
+   "de": "D-22",
+   "rel": "afecta",
+   "a": "T-07"
+  },
+  {
+   "de": "D-21",
+   "rel": "afecta",
+   "a": "A-01"
   }
  ]
 }

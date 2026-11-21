@@ -60,7 +60,7 @@ Cada tarea tiene criterios de cierre verificables. Orden sugerido: T-01 → T-12
 - `protocol/supuestos.md` (S1–S10 con estado: pendiente/confirmado/refutado y evidencia).
 - `protocol/decisiones/ADR-xxx.md` para D-01…D-08 y las que surjan.
 - `protocol/desviaciones.md`: diferencias con el playbook (dataset, versión de MongoDB, caché de WiredTiger, tiempos, etc.).
-- `protocol/equivalencias-orders.md`: campo a campo y consulta a consulta.
+- `protocol/equivalencias-orders.md`: campo a campo y consulta a consulta. **Pasa a la etapa 4 (D-22).**
 - `protocol/bitacora.md`: fecha — paso · resultado · decisión · evidencia.
 - **Cierre:** cada supuesto tiene dueño y forma de verificarse.
 

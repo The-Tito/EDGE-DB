@@ -127,3 +127,10 @@ estara, planes, etc etc»
 commits en `feature/T-01-context`.
 **Revisión humana:** el alumno eligió las tres opciones recomendadas (alcance de `context/`, grafo ligero,
 HANDOFF local); revisión del PR pendiente.
+
+## 2026-11-21 — Análisis de la etapa 0 (T-01, T-02)
+**Modelo:** Claude Opus 5.5
+**Prompt:** «ya fusioné el PR, empieza con el análisis de la etapa 0»
+**Resultado:** `context/etapas/etapa-0.md`: análisis de pre-commit (tres opciones), agrupación de ADR,
+análisis previo de A-01, supuestos y desviaciones (DV-01), riesgos, plan por ramas y criterios de cierre.
+**Revisión humana:** el alumno aprobó el análisis y eligió las cuatro opciones recomendadas (D-21 a D-24).
