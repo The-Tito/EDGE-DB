@@ -21,8 +21,11 @@ Cierra la sesión de trabajo para que la próxima empiece con `/retomar` sin rel
 3. Mueve a `HISTORIAL.md` lo que dejó de ser vigente, en una sección nueva al final con el formato
    `## Sesión AAAA-MM-DD: tema`: resumen de lo hecho, trampas ya resueltas y detalles que solo sirven
    como referencia.
-4. Agrega a `protocol/bitacora.md` las entradas de la sesión que falten (este archivo sí se versiona).
-5. Usa la skill `registro-ia`: prompts relevantes de la sesión en `ia/registro-prompts.md` y el modelo
+4. Verifica que `context/decisiones.md` y `context/kg.json` tengan las decisiones de la sesión y el
+   estado actual de etapas, tareas y supuestos (`jq empty context/kg.json` para validar el JSON). Si falta
+   algo, agrégalo y pide permiso para el commit.
+5. Agrega a `protocol/bitacora.md` las entradas de la sesión que falten (este archivo sí se versiona).
+6. Usa la skill `registro-ia`: prompts relevantes de la sesión en `ia/registro-prompts.md` y el modelo
    usado en `ia/modelos.md`.
-6. Detén los servicios que se levantaron en la sesión (contenedores, motores, procesos en la Pi) y resume
+7. Detén los servicios que se levantaron en la sesión (contenedores, motores, procesos en la Pi) y resume
    en 3 a 5 líneas cómo quedó todo.

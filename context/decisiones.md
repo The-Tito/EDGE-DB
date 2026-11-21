@@ -1,0 +1,55 @@
+# Registro de decisiones
+
+Todas las decisiones del experimento, incluidas las menores, para que ninguna se pierda. Una decisión
+importante o que afecta al método lleva además un ADR en `protocol/decisiones/` (columna «ADR»). Las
+decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y se agrega una nueva.
+
+- **D-xx:** decisión tomada. **A-xx:** decisión abierta (se analiza en su etapa; ciclo en
+  `context/plan-implementacion.md` §3 «Principios»).
+- **Quién:** `alumno` (decide el alumno), `alumno (plan)` (propuesta del asistente aprobada con el plan),
+  `asistente (declarada)` (detalle menor que decide el asistente y lo declara, `CLAUDE.md` §Cómo trabajar).
+- Cada fila tiene su nodo en `context/kg.json` con el mismo ID. Buscar: `grep -n "| D-07 |" context/decisiones.md`.
+
+## Tomadas
+
+| ID | Fecha | Decisión | Quién | Estado | ADR / evidencia |
+|---|---|---|---|---|---|
+| D-01 | 2026-11-16 | Esquema lógico de `visitas` (Bariatría): `medicamentos[]` homogéneo, ~3 por visita | alumno | tomada | ADR pendiente (0.2); `protocol/evidencia/2026-11-16-respuesta-profesor-dataset.png` |
+| D-02 | 2026-11-16 | Datos generados de nuevo; no se reutiliza el archivo de 500k del antecedente | alumno | tomada | ADR pendiente (0.2); misma evidencia que D-01 |
+| D-03 | 2026-11-16 | Código reescrito para este contexto; el antecedente es referencia de método, no de archivos | alumno (plan) | tomada | `CLAUDE.md` §Reglas 1 |
+| D-04 | 2026-11-16 | Q1 = P15 (medicación crónica por año y fármaco); Q2 = P14 (Top-1000 por IMC, visitas cerradas) | alumno (plan) | tomada | `context/plan-implementacion.md` §0 |
+| D-05 | 2026-11-16 | Un motor instalado a la vez, instalación nativa sin Docker en la Pi | alumno (plan) | tomada | ADR pendiente (0.2) |
+| D-06 | 2026-11-16 | Carga, telemetría externa y resultados en la Mac; en la Pi solo motor y muestreador | alumno (plan) | tomada | `CLAUDE.md` §Reglas 9 |
+| D-07 | 2026-11-16 | Cifras de Docker o QEMU nunca se reportan como resultados (`entorno_prueba`) | alumno (plan) | tomada | ADR pendiente (0.2) |
+| D-08 | 2026-11-16 | Reporte en LaTeX con tablas y figuras generadas desde los CSV | alumno (plan) | tomada | `context/plan-implementacion.md` §0 |
+| D-09 | 2026-11-16 | Estructura del playbook §13 más carpetas de apoyo; trabajo individual | alumno | tomada | `protocol/bitacora.md` 2026-11-16 |
+| D-10 | 2026-11-16 | Implementar todo con Claude Fable 5.2 | alumno | reemplazada por D-11 | `protocol/bitacora.md` 2026-11-16 |
+| D-11 | 2026-11-16 | Trabajo paso a paso, con explicación y auditoría del alumno antes de avanzar | alumno | tomada | `CLAUDE.md` §Trabajo paso a paso |
+| D-12 | 2026-11-19 | Etapa propia para buscar, medir y elegir el SO (T-13), antes del inventario | alumno | tomada | `protocol/bitacora.md` 2026-11-19 |
+| D-13 | 2026-11-19 | Si MongoDB oficial no corre, analizar otros motores documentales solo como extensión etiquetada | alumno | tomada | `protocol/bitacora.md` 2026-11-19 |
+| D-14 | 2026-11-19 | El SO con escritorio gráfico se descarta con argumentos, sin medirlo | alumno | tomada | `protocol/bitacora.md` 2026-11-19 |
+| D-15 | 2026-11-21 | `HANDOFF.md` e `HISTORIAL.md` locales en la raíz (`.git/info/exclude`), no se versionan | alumno | tomada | `CLAUDE.md` §Sesiones |
+| D-16 | 2026-11-21 | `context/` guarda la memoria de trabajo (plan, análisis, etapas, decisiones, grafo); `protocol/` conserva lo del playbook §13 | alumno | tomada | `context/README.md` |
+| D-17 | 2026-11-21 | Grafo de conocimiento como índice ligero (`context/kg.json`); los documentos son la fuente de verdad | alumno | tomada | `context/README.md` |
+| D-18 | 2026-11-21 | Cada etapa empieza con un análisis y un plan breve (`context/etapas/etapa-N.md`) aprobado por el alumno | alumno | tomada | `CLAUDE.md` §Trabajo paso a paso |
+| D-19 | 2026-11-21 | Git flow con una rama por paso con entregable, un commit por implementación y PR tras la auditoría | alumno | tomada | `CLAUDE.md` §Git |
+
+## Abiertas
+
+Se analizan en el paso indicado del plan (`context/plan-implementacion.md` §3) y se cierran con una
+decisión del alumno y su ADR; entonces pasan a «Tomadas» con un nuevo D-xx que cite el A-xx.
+
+| ID | Decisión | Se analiza en | Depende de |
+|---|---|---|---|
+| A-01 | ¿Se retira la Pi simulada y QEMU (T-05)? | 0.2 | — |
+| A-02 | Sistema operativo y versión | 1.1–1.4 | — |
+| A-03 | Ajustes del SO (servicios, GPU, swap/zram) | 1.5–1.6 | A-02 |
+| A-04 | Conexión Mac–Pi (Wi-Fi o Ethernet por USB) y sincronización del reloj | 2.5 | — |
+| A-05 | Cómo se mide la telemetría (frecuencia, herramientas, dónde se guarda) | 2.4 | — |
+| A-06 | MongoDB: versión o build a usar, o declarar no viable | 3.1–3.3 | A-02 |
+| A-07 | Motor documental alternativo como extensión (si A-06 lo requiere) | 3.4 | A-06 |
+| A-08 | PostgreSQL: versión (distro o PGDG) y configuración de memoria | 3.5–3.6 | A-02 |
+| A-09 | Formación de los subconjuntos del dataset (1k–50k) | 4.1 | — |
+| A-10 | ¿Q2 (Top-1000) sigue teniendo sentido con pocos documentos? | 4.3 | A-09 |
+| A-11 | Tamaños, tiempos, concurrencias y umbrales de parada | 5.3 (piloto) | A-06, A-08 |
+| A-12 | Diseño cruzado de disipadores / Raspberry B | 6.4 | — |

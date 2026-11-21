@@ -1,0 +1,773 @@
+{
+ "version": 1,
+ "actualizado": "2026-11-21",
+ "descripcion": "Índice del conocimiento de EDGE-DB. Los documentos son la fuente de verdad; aquí solo id, estado, título de una línea y dónde buscar (grep -n \"<buscar>\" <ruta>). Esquema y consultas: context/README.md.",
+ "nodos": [
+  {
+   "id": "E0",
+   "tipo": "etapa",
+   "titulo": "Base del repositorio",
+   "estado": "en_curso",
+   "ruta": "context/plan-implementacion.md",
+   "buscar": "### Etapa 0"
+  },
+  {
+   "id": "E1",
+   "tipo": "etapa",
+   "titulo": "Sistema operativo",
+   "estado": "pendiente",
+   "ruta": "context/plan-implementacion.md",
+   "buscar": "### Etapa 1"
+  },
+  {
+   "id": "E2",
+   "tipo": "etapa",
+   "titulo": "Hardware y Fase 0",
+   "estado": "pendiente",
+   "ruta": "context/plan-implementacion.md",
+   "buscar": "### Etapa 2"
+  },
+  {
+   "id": "E3",
+   "tipo": "etapa",
+   "titulo": "Factibilidad de los motores",
+   "estado": "pendiente",
+   "ruta": "context/plan-implementacion.md",
+   "buscar": "### Etapa 3"
+  },
+  {
+   "id": "E4",
+   "tipo": "etapa",
+   "titulo": "Dataset y consultas",
+   "estado": "pendiente",
+   "ruta": "context/plan-implementacion.md",
+   "buscar": "### Etapa 4"
+  },
+  {
+   "id": "E5",
+   "tipo": "etapa",
+   "titulo": "Runner y piloto",
+   "estado": "pendiente",
+   "ruta": "context/plan-implementacion.md",
+   "buscar": "### Etapa 5"
+  },
+  {
+   "id": "E6",
+   "tipo": "etapa",
+   "titulo": "Matriz, análisis y reporte",
+   "estado": "pendiente",
+   "ruta": "context/plan-implementacion.md",
+   "buscar": "### Etapa 6"
+  },
+  {
+   "id": "T-01",
+   "tipo": "tarea",
+   "titulo": "Repositorio y metodología",
+   "estado": "en_curso",
+   "ruta": "context/plan-implementacion.md",
+   "buscar": "### T-01"
+  },
+  {
+   "id": "T-02",
+   "tipo": "tarea",
+   "titulo": "Protocolo",
+   "estado": "pendiente",
+   "ruta": "context/plan-implementacion.md",
+   "buscar": "### T-02"
+  },
+  {
+   "id": "T-03",
+   "tipo": "tarea",
+   "titulo": "Inventario de hardware",
+   "estado": "pendiente",
+   "ruta": "context/plan-implementacion.md",
+   "buscar": "### T-03"
+  },
+  {
+   "id": "T-04",
+   "tipo": "tarea",
+   "titulo": "Aprovisionamiento",
+   "estado": "pendiente",
+   "ruta": "context/plan-implementacion.md",
+   "buscar": "### T-04"
+  },
+  {
+   "id": "T-05",
+   "tipo": "tarea",
+   "titulo": "Pi simulada y factibilidad previa de MongoDB",
+   "estado": "pendiente",
+   "ruta": "context/plan-implementacion.md",
+   "buscar": "### T-05"
+  },
+  {
+   "id": "T-06",
+   "tipo": "tarea",
+   "titulo": "Dataset",
+   "estado": "pendiente",
+   "ruta": "context/plan-implementacion.md",
+   "buscar": "### T-06"
+  },
+  {
+   "id": "T-07",
+   "tipo": "tarea",
+   "titulo": "Cargas de trabajo",
+   "estado": "pendiente",
+   "ruta": "context/plan-implementacion.md",
+   "buscar": "### T-07"
+  },
+  {
+   "id": "T-08",
+   "tipo": "tarea",
+   "titulo": "Telemetría",
+   "estado": "pendiente",
+   "ruta": "context/plan-implementacion.md",
+   "buscar": "### T-08"
+  },
+  {
+   "id": "T-09",
+   "tipo": "tarea",
+   "titulo": "Runner",
+   "estado": "pendiente",
+   "ruta": "context/plan-implementacion.md",
+   "buscar": "### T-09"
+  },
+  {
+   "id": "T-10",
+   "tipo": "tarea",
+   "titulo": "Análisis",
+   "estado": "pendiente",
+   "ruta": "context/plan-implementacion.md",
+   "buscar": "### T-10"
+  },
+  {
+   "id": "T-11",
+   "tipo": "tarea",
+   "titulo": "Reporte",
+   "estado": "pendiente",
+   "ruta": "context/plan-implementacion.md",
+   "buscar": "### T-11"
+  },
+  {
+   "id": "T-12",
+   "tipo": "tarea",
+   "titulo": "Ensayo general y runbook",
+   "estado": "pendiente",
+   "ruta": "context/plan-implementacion.md",
+   "buscar": "### T-12"
+  },
+  {
+   "id": "T-13",
+   "tipo": "tarea",
+   "titulo": "Selección y ajuste del sistema operativo",
+   "estado": "pendiente",
+   "ruta": "context/plan-implementacion.md",
+   "buscar": "### T-13"
+  },
+  {
+   "id": "T-14",
+   "tipo": "tarea",
+   "titulo": "Análisis de MongoDB y alternativas documentales",
+   "estado": "pendiente",
+   "ruta": "context/plan-implementacion.md",
+   "buscar": "### T-14"
+  },
+  {
+   "id": "D-01",
+   "tipo": "decision",
+   "titulo": "Esquema lógico de visitas (Bariatría)",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-01 |",
+   "fecha": "2026-11-16"
+  },
+  {
+   "id": "D-02",
+   "tipo": "decision",
+   "titulo": "Datos generados de nuevo, no se reutiliza el archivo de 500k",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-02 |",
+   "fecha": "2026-11-16"
+  },
+  {
+   "id": "D-03",
+   "tipo": "decision",
+   "titulo": "Código reescrito; el antecedente es referencia de método",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-03 |",
+   "fecha": "2026-11-16"
+  },
+  {
+   "id": "D-04",
+   "tipo": "decision",
+   "titulo": "Q1 = P15 (medicación crónica), Q2 = P14 (Top-1000 por IMC)",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-04 |",
+   "fecha": "2026-11-16"
+  },
+  {
+   "id": "D-05",
+   "tipo": "decision",
+   "titulo": "Un motor a la vez, instalación nativa sin Docker en la Pi",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-05 |",
+   "fecha": "2026-11-16"
+  },
+  {
+   "id": "D-06",
+   "tipo": "decision",
+   "titulo": "Carga, telemetría externa y resultados en la Mac; en la Pi solo motor y muestreador",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-06 |",
+   "fecha": "2026-11-16"
+  },
+  {
+   "id": "D-07",
+   "tipo": "decision",
+   "titulo": "Cifras de Docker o QEMU nunca se reportan como resultados",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-07 |",
+   "fecha": "2026-11-16"
+  },
+  {
+   "id": "D-08",
+   "tipo": "decision",
+   "titulo": "Reporte en LaTeX con tablas y figuras generadas desde los CSV",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-08 |",
+   "fecha": "2026-11-16"
+  },
+  {
+   "id": "D-09",
+   "tipo": "decision",
+   "titulo": "Estructura del playbook §13 más carpetas de apoyo; trabajo individual",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-09 |",
+   "fecha": "2026-11-16"
+  },
+  {
+   "id": "D-10",
+   "tipo": "decision",
+   "titulo": "Implementar todo con Claude Fable 5.2",
+   "estado": "reemplazada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-10 |",
+   "fecha": "2026-11-16"
+  },
+  {
+   "id": "D-11",
+   "tipo": "decision",
+   "titulo": "Trabajo paso a paso con explicación y auditoría del alumno",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-11 |",
+   "fecha": "2026-11-16"
+  },
+  {
+   "id": "D-12",
+   "tipo": "decision",
+   "titulo": "Etapa propia para elegir el SO (T-13) antes del inventario",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-12 |",
+   "fecha": "2026-11-19"
+  },
+  {
+   "id": "D-13",
+   "tipo": "decision",
+   "titulo": "Si MongoDB no corre, analizar otros motores documentales solo como extensión",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-13 |",
+   "fecha": "2026-11-19"
+  },
+  {
+   "id": "D-14",
+   "tipo": "decision",
+   "titulo": "SO con escritorio gráfico descartado con argumentos, sin medirlo",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-14 |",
+   "fecha": "2026-11-19"
+  },
+  {
+   "id": "D-15",
+   "tipo": "decision",
+   "titulo": "HANDOFF.md e HISTORIAL.md locales en la raíz (.git/info/exclude)",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-15 |",
+   "fecha": "2026-11-21"
+  },
+  {
+   "id": "D-16",
+   "tipo": "decision",
+   "titulo": "context/ como memoria de trabajo; protocol/ conserva lo del playbook §13",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-16 |",
+   "fecha": "2026-11-21"
+  },
+  {
+   "id": "D-17",
+   "tipo": "decision",
+   "titulo": "Grafo de conocimiento como índice ligero en context/kg.json",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-17 |",
+   "fecha": "2026-11-21"
+  },
+  {
+   "id": "D-18",
+   "tipo": "decision",
+   "titulo": "Análisis y plan breve por etapa, aprobado antes de su primer paso",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-18 |",
+   "fecha": "2026-11-21"
+  },
+  {
+   "id": "D-19",
+   "tipo": "decision",
+   "titulo": "Git flow con rama por paso, un commit por implementación y PR tras auditoría",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-19 |",
+   "fecha": "2026-11-21"
+  },
+  {
+   "id": "A-01",
+   "tipo": "decision",
+   "titulo": "¿Se retira la Pi simulada y QEMU (T-05)?",
+   "estado": "abierta",
+   "ruta": "context/decisiones.md",
+   "buscar": "| A-01 |"
+  },
+  {
+   "id": "A-02",
+   "tipo": "decision",
+   "titulo": "Sistema operativo y versión",
+   "estado": "abierta",
+   "ruta": "context/decisiones.md",
+   "buscar": "| A-02 |"
+  },
+  {
+   "id": "A-03",
+   "tipo": "decision",
+   "titulo": "Ajustes del SO (servicios, GPU, swap/zram)",
+   "estado": "abierta",
+   "ruta": "context/decisiones.md",
+   "buscar": "| A-03 |"
+  },
+  {
+   "id": "A-04",
+   "tipo": "decision",
+   "titulo": "Conexión Mac–Pi y sincronización del reloj",
+   "estado": "abierta",
+   "ruta": "context/decisiones.md",
+   "buscar": "| A-04 |"
+  },
+  {
+   "id": "A-05",
+   "tipo": "decision",
+   "titulo": "Cómo se mide la telemetría",
+   "estado": "abierta",
+   "ruta": "context/decisiones.md",
+   "buscar": "| A-05 |"
+  },
+  {
+   "id": "A-06",
+   "tipo": "decision",
+   "titulo": "MongoDB: versión o build, o declarar no viable",
+   "estado": "abierta",
+   "ruta": "context/decisiones.md",
+   "buscar": "| A-06 |"
+  },
+  {
+   "id": "A-07",
+   "tipo": "decision",
+   "titulo": "Motor documental alternativo como extensión",
+   "estado": "abierta",
+   "ruta": "context/decisiones.md",
+   "buscar": "| A-07 |"
+  },
+  {
+   "id": "A-08",
+   "tipo": "decision",
+   "titulo": "PostgreSQL: versión y configuración de memoria",
+   "estado": "abierta",
+   "ruta": "context/decisiones.md",
+   "buscar": "| A-08 |"
+  },
+  {
+   "id": "A-09",
+   "tipo": "decision",
+   "titulo": "Formación de los subconjuntos del dataset (1k–50k)",
+   "estado": "abierta",
+   "ruta": "context/decisiones.md",
+   "buscar": "| A-09 |"
+  },
+  {
+   "id": "A-10",
+   "tipo": "decision",
+   "titulo": "¿Q2 (Top-1000) tiene sentido con pocos documentos?",
+   "estado": "abierta",
+   "ruta": "context/decisiones.md",
+   "buscar": "| A-10 |"
+  },
+  {
+   "id": "A-11",
+   "tipo": "decision",
+   "titulo": "Tamaños, tiempos, concurrencias y umbrales de parada",
+   "estado": "abierta",
+   "ruta": "context/decisiones.md",
+   "buscar": "| A-11 |"
+  },
+  {
+   "id": "A-12",
+   "tipo": "decision",
+   "titulo": "Diseño cruzado de disipadores / Raspberry B",
+   "estado": "abierta",
+   "ruta": "context/decisiones.md",
+   "buscar": "| A-12 |"
+  },
+  {
+   "id": "S1",
+   "tipo": "supuesto",
+   "titulo": "MongoDB corre en ARM64 de la Pi Zero 2 W",
+   "estado": "por_verificar",
+   "ruta": "context/analisis-inicial.md",
+   "buscar": "| S1 |"
+  },
+  {
+   "id": "S2",
+   "tipo": "supuesto",
+   "titulo": "512 MB alcanzan para SO + motor + carga",
+   "estado": "por_verificar",
+   "ruta": "context/analisis-inicial.md",
+   "buscar": "| S2 |"
+  },
+  {
+   "id": "S3",
+   "tipo": "supuesto",
+   "titulo": "Ambas tarjetas son equivalentes salvo el disipador",
+   "estado": "falso_por_diseno",
+   "ruta": "context/analisis-inicial.md",
+   "buscar": "| S3 |"
+  },
+  {
+   "id": "S4",
+   "tipo": "supuesto",
+   "titulo": "Los disipadores se pueden intercambiar",
+   "estado": "por_verificar",
+   "ruta": "context/analisis-inicial.md",
+   "buscar": "| S4 |"
+  },
+  {
+   "id": "S5",
+   "tipo": "supuesto",
+   "titulo": "Hay medidor USB de energía",
+   "estado": "por_verificar",
+   "ruta": "context/analisis-inicial.md",
+   "buscar": "| S5 |"
+  },
+  {
+   "id": "S6",
+   "tipo": "supuesto",
+   "titulo": "Mismo SO, microSD y fuente en ambas tarjetas",
+   "estado": "por_verificar",
+   "ruta": "context/analisis-inicial.md",
+   "buscar": "| S6 |"
+  },
+  {
+   "id": "S7",
+   "tipo": "supuesto",
+   "titulo": "El esquema del antecedente es orders",
+   "estado": "resuelto",
+   "ruta": "context/analisis-inicial.md",
+   "buscar": "| S7 |"
+  },
+  {
+   "id": "S8",
+   "tipo": "supuesto",
+   "titulo": "Los tamaños 1k–50k son adecuados",
+   "estado": "por_verificar",
+   "ruta": "context/analisis-inicial.md",
+   "buscar": "| S8 |"
+  },
+  {
+   "id": "S9",
+   "tipo": "supuesto",
+   "titulo": "Tiempos de warm-up, medición y cooldown",
+   "estado": "por_verificar",
+   "ruta": "context/analisis-inicial.md",
+   "buscar": "| S9 |"
+  },
+  {
+   "id": "S10",
+   "tipo": "supuesto",
+   "titulo": "Q2 estresa memoria e I/O",
+   "estado": "por_verificar",
+   "ruta": "context/analisis-inicial.md",
+   "buscar": "| S10 |"
+  },
+  {
+   "id": "EV-01",
+   "tipo": "evidencia",
+   "titulo": "Respuesta del profesor sobre el dataset («Lógico…»)",
+   "estado": "vigente",
+   "ruta": "protocol/evidencia/2026-11-16-respuesta-profesor-dataset.png",
+   "buscar": "",
+   "fecha": "2026-11-16"
+  }
+ ],
+ "aristas": [
+  {
+   "de": "T-01",
+   "rel": "pertenece_a",
+   "a": "E0"
+  },
+  {
+   "de": "T-02",
+   "rel": "pertenece_a",
+   "a": "E0"
+  },
+  {
+   "de": "T-13",
+   "rel": "pertenece_a",
+   "a": "E1"
+  },
+  {
+   "de": "T-03",
+   "rel": "pertenece_a",
+   "a": "E2"
+  },
+  {
+   "de": "T-08",
+   "rel": "pertenece_a",
+   "a": "E2"
+  },
+  {
+   "de": "T-04",
+   "rel": "pertenece_a",
+   "a": "E3"
+  },
+  {
+   "de": "T-14",
+   "rel": "pertenece_a",
+   "a": "E3"
+  },
+  {
+   "de": "T-06",
+   "rel": "pertenece_a",
+   "a": "E4"
+  },
+  {
+   "de": "T-07",
+   "rel": "pertenece_a",
+   "a": "E4"
+  },
+  {
+   "de": "T-09",
+   "rel": "pertenece_a",
+   "a": "E5"
+  },
+  {
+   "de": "T-10",
+   "rel": "pertenece_a",
+   "a": "E6"
+  },
+  {
+   "de": "T-11",
+   "rel": "pertenece_a",
+   "a": "E6"
+  },
+  {
+   "de": "A-01",
+   "rel": "se_analiza_en",
+   "a": "E0"
+  },
+  {
+   "de": "A-02",
+   "rel": "se_analiza_en",
+   "a": "E1"
+  },
+  {
+   "de": "A-03",
+   "rel": "se_analiza_en",
+   "a": "E1"
+  },
+  {
+   "de": "A-04",
+   "rel": "se_analiza_en",
+   "a": "E2"
+  },
+  {
+   "de": "A-05",
+   "rel": "se_analiza_en",
+   "a": "E2"
+  },
+  {
+   "de": "A-06",
+   "rel": "se_analiza_en",
+   "a": "E3"
+  },
+  {
+   "de": "A-07",
+   "rel": "se_analiza_en",
+   "a": "E3"
+  },
+  {
+   "de": "A-08",
+   "rel": "se_analiza_en",
+   "a": "E3"
+  },
+  {
+   "de": "A-09",
+   "rel": "se_analiza_en",
+   "a": "E4"
+  },
+  {
+   "de": "A-10",
+   "rel": "se_analiza_en",
+   "a": "E4"
+  },
+  {
+   "de": "A-11",
+   "rel": "se_analiza_en",
+   "a": "E5"
+  },
+  {
+   "de": "A-12",
+   "rel": "se_analiza_en",
+   "a": "E6"
+  },
+  {
+   "de": "A-06",
+   "rel": "depende_de",
+   "a": "A-02"
+  },
+  {
+   "de": "A-08",
+   "rel": "depende_de",
+   "a": "A-02"
+  },
+  {
+   "de": "A-03",
+   "rel": "depende_de",
+   "a": "A-02"
+  },
+  {
+   "de": "A-07",
+   "rel": "depende_de",
+   "a": "A-06"
+  },
+  {
+   "de": "A-10",
+   "rel": "depende_de",
+   "a": "A-09"
+  },
+  {
+   "de": "A-11",
+   "rel": "depende_de",
+   "a": "A-06"
+  },
+  {
+   "de": "A-11",
+   "rel": "depende_de",
+   "a": "A-08"
+  },
+  {
+   "de": "A-06",
+   "rel": "afecta",
+   "a": "S1"
+  },
+  {
+   "de": "A-02",
+   "rel": "afecta",
+   "a": "S2"
+  },
+  {
+   "de": "A-03",
+   "rel": "afecta",
+   "a": "S2"
+  },
+  {
+   "de": "A-12",
+   "rel": "afecta",
+   "a": "S3"
+  },
+  {
+   "de": "A-12",
+   "rel": "afecta",
+   "a": "S4"
+  },
+  {
+   "de": "A-09",
+   "rel": "afecta",
+   "a": "S8"
+  },
+  {
+   "de": "A-11",
+   "rel": "afecta",
+   "a": "S9"
+  },
+  {
+   "de": "A-10",
+   "rel": "afecta",
+   "a": "S10"
+  },
+  {
+   "de": "D-01",
+   "rel": "afecta",
+   "a": "S7"
+  },
+  {
+   "de": "A-01",
+   "rel": "afecta",
+   "a": "T-05"
+  },
+  {
+   "de": "D-13",
+   "rel": "afecta",
+   "a": "A-07"
+  },
+  {
+   "de": "D-14",
+   "rel": "afecta",
+   "a": "A-02"
+  },
+  {
+   "de": "EV-01",
+   "rel": "respalda",
+   "a": "D-01"
+  },
+  {
+   "de": "EV-01",
+   "rel": "respalda",
+   "a": "D-02"
+  },
+  {
+   "de": "D-11",
+   "rel": "reemplaza",
+   "a": "D-10"
+  },
+  {
+   "de": "T-13",
+   "rel": "implementa",
+   "a": "D-12"
+  },
+  {
+   "de": "T-14",
+   "rel": "implementa",
+   "a": "D-13"
+  }
+ ]
+}

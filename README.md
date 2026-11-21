@@ -14,11 +14,12 @@ Práctica de Bases de Datos en la Nube (IT2iD, Universidad Politécnica de Chiap
 
 ## Estructura
 
-Sigue el playbook §13, más tres carpetas de apoyo (`ia/`, `provision/`, `simulator/`).
+Sigue el playbook §13, más cuatro carpetas de apoyo (`context/`, `ia/`, `provision/`, `simulator/`).
 
 | Carpeta | Contenido |
 |---|---|
-| `protocol/` | Playbook, análisis, plan, supuestos, decisiones (ADR), desviaciones, runbook, bitácora |
+| `protocol/` | Playbook, supuestos, decisiones (ADR), desviaciones, runbook, bitácora |
+| `context/` | Memoria de trabajo: plan, análisis inicial, análisis por etapa, registro de decisiones y grafo de conocimiento (`kg.json`) |
 | `ia/` | Modelos de IA usados, registro de prompts y auditorías del texto asistido |
 | `.claude/` | Comandos, agentes y skills con que se trabajó (parte del proceso documentado) |
 | `hardware/` | Inventario de las tarjetas, microSD, alimentación y fotografías |
@@ -34,4 +35,4 @@ Sigue el playbook §13, más tres carpetas de apoyo (`ia/`, `provision/`, `simul
 ## Estado
 
 En construcción. El avance se registra en [`protocol/bitacora.md`](protocol/bitacora.md) y el plan en
-[`protocol/plan-implementacion.md`](protocol/plan-implementacion.md).
+[`context/plan-implementacion.md`](context/plan-implementacion.md).

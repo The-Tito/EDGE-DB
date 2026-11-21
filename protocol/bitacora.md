@@ -11,7 +11,7 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
 - **Resultado:** análisis con lo que se pide, diferencias con el experimento anterior (Docker/cgroups en
   Mac), supuestos S1–S10 y riesgos. El riesgo principal es S1: los binarios oficiales de MongoDB ≥ 5.0
   exigen ARMv8.2-A y el Cortex-A53 de la Zero 2 W es ARMv8.0.
-- **Evidencia:** `protocol/analisis-inicial.md`.
+- **Evidencia:** `context/analisis-inicial.md`.
 
 ## 2026-11-16 — microSD de la tarjeta A
 - **Resultado:** comprada el 2026-11-08: ADATA microSDHC 32 GB, UHS-I, Class 10, V10, A1.
@@ -36,7 +36,7 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
 - **Decisión (alumno):** estructura de carpetas del playbook §13 más `ia/`, `provision/` y `simulator/`
   (descartadas: carpetas numeradas por fase y estructura de paquete de Python). Trabajo individual.
   Implementación con Claude Fable 5.2.
-- **Evidencia:** `protocol/plan-implementacion.md`, `CLAUDE.md`, `.claude/`.
+- **Evidencia:** `context/plan-implementacion.md`, `CLAUDE.md`, `.claude/`.
 
 ## 2026-11-16 — Cambio de modo de trabajo
 - **Decisión (alumno):** se descarta implementar todo con Claude Fable 5.2. El experimento se construye
@@ -48,12 +48,12 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
 
 ## 2026-11-19 — Raspberry A disponible y plan por etapas
 - **Resultado:** el alumno tiene la Raspberry A (con disipador). Plan de acción en 7 etapas (0 a 6) en
-  `protocol/plan-implementacion.md` §3.
+  `context/plan-implementacion.md` §3.
 - **Decisión (alumno):** agregar una etapa propia para **buscar, medir y elegir el sistema operativo**
   (T-13): con o sin entorno gráfico, solo terminal, distribuciones mínimas o una versión ajustada para
   mejor rendimiento. Va antes del inventario porque la línea base depende del SO.
 - **Propuesta pendiente:** retirar la Pi simulada y QEMU (T-05); se decide en un ADR de la etapa 0.
-- **Evidencia:** `protocol/plan-implementacion.md` (T-13 y §3), `protocol/HANDOFF.md`.
+- **Evidencia:** `context/plan-implementacion.md` (T-13 y §3), `protocol/HANDOFF.md`.
 
 ## 2026-11-19 — Planeación completa por etapas
 - **Resultado:** plan paso a paso en 7 etapas (0 a 6) con 12 decisiones abiertas (A-01 a A-12), cada una
@@ -62,7 +62,7 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
 - **Decisiones (alumno):** si MongoDB oficial no corre, se analizan también **otros motores documentales**
   (p. ej., FerretDB), solo como extensión etiquetada y sin sustituir a MongoDB; el SO con escritorio
   gráfico se **descarta con argumentos, sin medirlo**.
-- **Evidencia:** `protocol/plan-implementacion.md` §3, T-13 y T-14; `protocol/HANDOFF.md`.
+- **Evidencia:** `context/plan-implementacion.md` §3, T-13 y T-14; `protocol/HANDOFF.md`.
 
 ## 2026-11-21 — Metodología de sesiones con HANDOFF e HISTORIAL locales
 - **Resultado:** `HANDOFF.md` (solo lo vigente, ~120 líneas como máximo) e `HISTORIAL.md` (lo que dejó de
@@ -77,3 +77,21 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
   una regla del repositorio.
 - **Evidencia:** `.claude/commands/retomar.md`, `.claude/commands/cerrar.md`, `CLAUDE.md` §Sesiones. La
   última copia versionada del HANDOFF es `0d45c69:protocol/HANDOFF.md`.
+
+## 2026-11-21 — Análisis por etapa, commits por implementación y carpeta `context/`
+- **Resultado:** nueva carpeta `context/` (memoria de trabajo versionada) con el plan y el análisis
+  inicial movidos desde `protocol/` (`git mv`, conservan su historial), un registro de **todas** las
+  decisiones (`context/decisiones.md`, D-01 a D-19 y A-01 a A-12) y un grafo de conocimiento
+  (`context/kg.json`, 63 nodos y 48 aristas) consultable con `jq`. `CLAUDE.md` y los comandos de sesión
+  incorporan las reglas.
+- **Decisiones (alumno):** D-16 `context/` como memoria de trabajo y `protocol/` solo con lo del
+  playbook §13; D-17 grafo como índice ligero (los documentos siguen siendo la fuente de verdad); D-15
+  HANDOFF/HISTORIAL se quedan locales en la raíz; D-18 cada etapa empieza con un análisis y plan breve
+  aprobado; D-19 rama por paso, un commit por implementación y PR tras la auditoría.
+- **Alternativas descartadas:** mover también ADR, bitácora y supuestos a `context/` (se sale de la
+  estructura del playbook §13 y sería una desviación); grafo completo con el contenido de los documentos
+  (duplica la información y se desincroniza); versionar el HANDOFF en `context/`.
+- **Nota:** las decisiones previas (D-09 a D-14) se reconstruyeron desde esta bitácora; D-10 (implementar
+  con Fable 5.2) queda como `reemplazada` por D-11, no se borra.
+- **Evidencia:** `context/README.md`, `context/decisiones.md`, `context/kg.json`, `CLAUDE.md`
+  §Trabajo paso a paso y §Git.
