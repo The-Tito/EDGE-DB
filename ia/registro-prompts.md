@@ -174,3 +174,13 @@ interruptor y el multímetro.
 S4, S5 y S6.
 **Revisión humana:** el alumno corrigió y completó la identificación (carcasa metálica, extremos del cable
 con interruptor, origen del material); revisión del inventario pendiente en el PR.
+
+## 2026-11-21 — Medidor, cable y computadora externa (T-03)
+**Modelo:** Claude Opus 5.5
+**Prompt:** «no puedo conseguir un medidor USB, en el caso de que en los proximos dias lo haga te lo
+comento, el cable si lleva datos, tengo un macbook pro m4 con 24gb de ram, el adaptador es de tipo a c a
+tres conexciones, USB, mircro-sd, SD. No se si entendi mal, pero la rasp no tiene puero usb solo dos
+micro-USB»
+**Resultado:** aclaración de los dos micro-USB de la Pi; inventario con HW-09 (Mac) y la cadena de
+conexión; M5 excluida como DV-02 (D-30), con las columnas del CSV verificadas en el playbook §12.2.
+**Revisión humana:** el alumno detectó la ambigüedad «puerto USB» y aportó los datos del material.

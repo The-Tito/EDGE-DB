@@ -200,3 +200,16 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
   alumno de alimentar y conectar la Pi desde la Mac con un solo cable.
 - **Pendiente del alumno:** conseguir un medidor USB o excluir M5; probar si el cable lleva datos.
 - **Evidencia:** `hardware/inventario.md`, `hardware/fotos/`, EV-02; S4, S5 y S6 actualizados.
+
+## 2026-11-21 — Material: cable con datos, Mac y exclusión de M5
+- **Resultado:** el cable HW-04 **lleva datos** (la Mac reconoció un celular conectado con él). La
+  computadora externa es una MacBook Pro M4 con 24 GB (HW-09). El lector HW-06 es un adaptador USB-C con
+  USB-A, microSD y SD; con su puerto USB-A se conecta el cable a la Mac. Cadena prevista para A-04: Mac →
+  adaptador → cable → micro-USB «USB» de la Pi.
+- **Aclaración al alumno:** la Pi no tiene puerto USB estándar, sino dos micro-USB: «USB» (datos y
+  alimentación) y «PWR IN» (solo alimentación). El asistente había escrito «puerto USB» refiriéndose a
+  la etiqueta; el inventario ahora lo dice explícito.
+- **Decisión (alumno):** D-30, excluir M5 porque no puede conseguir un medidor USB (S5 `refutado`). Se
+  declara como **DV-02**, reversible si consigue uno antes de la etapa 6; las columnas `power_w_mean`,
+  `energy_wh` y `energy_j_per_1000_docs` quedan vacías.
+- **Evidencia:** `hardware/inventario.md` (HW-04, HW-06, HW-09), `protocol/desviaciones.md` (DV-02).
