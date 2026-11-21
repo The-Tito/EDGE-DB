@@ -14,7 +14,7 @@ Práctica de Bases de Datos en la Nube (IT2iD, Universidad Politécnica de Chiap
 
 ## Estructura
 
-Sigue el playbook §13, más cuatro carpetas de apoyo (`context/`, `ia/`, `provision/`, `simulator/`).
+Sigue el playbook §13, más tres carpetas de apoyo (`context/`, `ia/`, `provision/`).
 
 | Carpeta | Contenido |
 |---|---|
@@ -24,7 +24,6 @@ Sigue el playbook §13, más cuatro carpetas de apoyo (`context/`, `ia/`, `provi
 | `.claude/` | Comandos, agentes y skills con que se trabajó (parte del proceso documentado) |
 | `hardware/` | Inventario de las tarjetas, microSD, alimentación y fotografías |
 | `provision/` | Preparación de la Pi e instalación, desinstalación y verificación de cada motor |
-| `simulator/` | Pi simulada en Docker y pruebas de factibilidad con QEMU (no producen resultados) |
 | `dataset/` | Generador, manifiestos y hashes (los datos se regeneran con la semilla) |
 | `workloads/` | Q1 y Q2 en MongoDB y SQL, esquemas, índices y verificación de equivalencia |
 | `runner/` | Orquestador externo, configuración, validación y consolidación |
