@@ -213,3 +213,19 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
   declara como **DV-02**, reversible si consigue uno antes de la etapa 6; las columnas `power_w_mean`,
   `energy_wh` y `energy_j_per_1000_docs` quedan vacías.
 - **Evidencia:** `hardware/inventario.md` (HW-04, HW-06, HW-09), `protocol/desviaciones.md` (DV-02).
+
+## 2026-11-21 — Análisis y plan de la etapa 1 (sistema operativo)
+- **Resultado:** `context/etapas/etapa-1.md` con objetivo, candidatos investigados (versiones vigentes y
+  fuentes), descartes con argumento, protocolo de medición en reposo, riesgos, plan por ramas y criterios
+  de cierre.
+- **Hallazgos de la investigación:** (1) la justificación de Ubuntu en T-13 («binarios de MongoDB para
+  Ubuntu») solo valía para 18.04 y 20.04, sin soporte estándar; Ubuntu 26.04 se queda como alternativa
+  oficial con otra pila. (2) MongoDB 4.4 depende de `libssl1.1`, ausente en los tres candidatos (OpenSSL 3):
+  no los distingue, pero eleva el riesgo de S1 para la etapa 3.
+- **Decisiones (alumno):** D-31 Wi-Fi por hotspot del celular (2.4 GHz) durante las mediciones, con
+  alimentación desde la Mac; D-32 tres arranques de 10 min por candidato; D-33 candidatos Raspberry Pi OS
+  Lite 64, DietPi 64 y Ubuntu Server 26.04 LTS.
+- **Alternativas descartadas:** Ethernet por USB durante la etapa 1 (cada SO se configura distinto); un
+  solo arranque por candidato; Debian oficial, Arch Linux ARM, Armbian, 64/32 bits mixto y Ubuntu 20.04.
+- **Mensaje al profesor:** el alumno enviará la consulta sobre M5 (excluir, préstamo o compra de medidor).
+- **Evidencia:** `context/etapas/etapa-1.md`, `context/decisiones.md` (D-31 a D-33).

@@ -139,8 +139,8 @@ no tiene el motor, así que la elección se **mide**, no se supone.
   PostgreSQL en sus repositorios, soportar oficialmente la Zero 2 W (firmware, Wi-Fi, `vcgencmd`) y tener
   soporte vigente.
 - **Candidatos a evaluar:** Raspberry Pi OS Lite 64 bits (referencia), DietPi 64 bits (mínima,
-  orientada a placas pequeñas), Ubuntu Server LTS arm64 (más pesada, pero con los binarios oficiales de
-  MongoDB pensados para Ubuntu). Se documentan como **descartadas sin medir**, con argumentos y fuentes:
+  orientada a placas pequeñas), Ubuntu Server 26.04 LTS arm64 (más pesada; se evalúa como la alternativa
+  oficial con otra pila, no por MongoDB: D-33). Se documentan como **descartadas sin medir**, con argumentos y fuentes:
   las versiones con escritorio gráfico (decisión del alumno, 2026-11-19), Alpine y las de 32 bits.
 - **Medición por candidato** (misma microSD, misma fuente, recién arrancado, 10 min de reposo):
   memoria usada y disponible, swap, CPU en reposo, número de procesos y servicios activos, tiempo de
@@ -230,7 +230,7 @@ el SO con escritorio gráfico se descarta con argumentos, sin medirlo.
 | 1.0 | **Material:** lector de microSD, fuente (voltaje/amperaje), cable, red de 2.4 GHz que permita comunicación entre equipos (no la de la universidad), Raspberry Pi Imager | Lista en `hardware/README.md` |
 | 1.1 | **Investigación documental:** requisitos (64 bits, glibc, PostgreSQL en repos, soporte oficial de la Zero 2 W, `vcgencmd`, soporte vigente). Descartes argumentados: **escritorio gráfico** (consumo de RAM documentado por el fabricante y la comunidad), **Alpine** (musl), **32 bits** (sin MongoDB) | `protocol/sistema-operativo.md` §Descartes, con fuentes citadas |
 | 1.2 | **Protocolo de medición en reposo** (igual para cada candidato): misma microSD, fuente, ubicación y conexión; arranque limpio; 10 min de reposo; script de lectura (`free`, `/proc/meminfo`, `vmstat`, `systemctl list-units --state=running`, `ps`, `systemd-analyze`, `df`, `vcgencmd`, versión de kernel, glibc y PostgreSQL disponible) | Script en `provision/medir_reposo.sh`, revisado antes de usarlo |
-| 1.3 | **Medir candidatos**, uno por grabación: Raspberry Pi OS Lite 64, DietPi 64, Ubuntu Server LTS arm64. Antes de regrabar, copiar todo a la Mac | `results/raw/analisis/so/<candidato>/` + hash de cada imagen |
+| 1.3 | **Medir candidatos**, uno por grabación: Raspberry Pi OS Lite 64, DietPi 64, Ubuntu Server 26.04 LTS arm64 (D-33), 3 arranques cada uno (D-32). Antes de regrabar, copiar todo a la Mac | `results/raw/analisis/so/<candidato>/` + hash de cada imagen |
 | 1.4 | **Comparar y decidir A-02:** tabla (RAM disponible, servicios, CPU en reposo, arranque, disco, temperatura, versiones, soporte, facilidad para MongoDB). Recomendación y decisión del alumno | `sistema-operativo.md` §Comparación + ADR |
 | 1.5 | **Análisis de ajustes (A-03):** lista de ajustes posibles (servicios, `gpu_mem`, Wi-Fi power save, swap en microSD / zram / ninguno, `journald` en RAM, actualizaciones automáticas). Para cada uno: qué hace, riesgo y si puede favorecer a un motor. Imagen a medida (`pi-gen`) solo si el alumno lo decide | Tabla de ajustes con recomendación |
 | 1.6 | **Aplicar y medir ajustes** uno por uno (antes/después con el protocolo 1.2); quedarse solo con los que aportan; script `provision/ajustes_so.sh` | Tabla antes/después + ADR |

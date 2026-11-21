@@ -184,3 +184,16 @@ micro-USB»
 **Resultado:** aclaración de los dos micro-USB de la Pi; inventario con HW-09 (Mac) y la cadena de
 conexión; M5 excluida como DV-02 (D-30), con las columnas del CSV verificadas en el playbook §12.2.
 **Revisión humana:** el alumno detectó la ambigüedad «puerto USB» y aportó los datos del material.
+
+## 2026-11-21 — Medidor de energía, mensaje al profesor y análisis de la etapa 1 (T-13)
+**Modelo:** Claude Opus 5.5 (con búsqueda web)
+**Prompt:** «no es posible medir la energia de otra manera?», «busca en linea el mejor modelo calidad
+precio que pueda comprar aqui en mexico», «antes de ver si comprarlo dame un mensaje para enviarselo al
+profesor…», «sigue con el análisis de la etapa 1» y, sobre los candidatos, «investiga y confirmas si son
+las mejores opciones, ademas justifica el por que».
+**Resultado:** comparación de alternativas para medir energía (solo un medidor con registro cumple §10);
+recomendación del FNIRSI FNB58 con precios en México y la advertencia de que su registro en macOS no está
+documentado; mensaje al profesor apoyado en que M5 es condicional en el playbook; `context/etapas/etapa-1.md`
+con candidatos investigados y corrección de la justificación de Ubuntu.
+**Revisión humana:** el alumno pidió investigar y justificar los candidatos antes de aceptarlos; eligió
+Wi-Fi, hotspot y 3 arranques, y confirmó los candidatos.
