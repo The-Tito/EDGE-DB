@@ -1,6 +1,6 @@
 # Etapa 1 · Sistema operativo — análisis y plan
 
-> Estado: **aprobado por el alumno el 2026-11-21** (regla D-18), con las decisiones D-31 a D-33.
+> Estado: **aprobado por el alumno el 2026-11-21** (regla D-18), con las decisiones D-31 a D-35.
 > Pasos en `context/plan-implementacion.md` (`sed -n '/### Etapa 1/,/### Etapa 2/p'`). Tarea: T-13
 > (`grep -n "### T-13" -A 26 context/plan-implementacion.md`). Decisiones abiertas: **A-02** (SO y
 > versión) y **A-03** (ajustes). Supuesto: S2 (512 MB alcanzan).
@@ -135,10 +135,12 @@ igual a ambas tarjetas y ambos motores. Una imagen a medida (`pi-gen`) solo si e
 | D-32 | **3 arranques de 10 min** por candidato |
 
 | D-33 | Candidatos: **Raspberry Pi OS Lite 64**, **DietPi 64** y **Ubuntu Server 26.04 LTS** (este último por ser la alternativa oficial con otra pila, no por MongoDB); descartados con argumento: Debian oficial, Arch Linux ARM, Armbian, kernel de 64 bits con programas de 32 bits y Ubuntu 20.04 |
+| D-34 | Alimentación por «PWR IN» durante la etapa 1 (solo energía) |
+| D-35 | Temperatura ambiente no medida (sin instrumento); misma franja horaria para los tres candidatos |
 
 ## Criterios de cierre de la etapa
 
-- [ ] `protocol/sistema-operativo.md` con descartes y candidatos (con fuentes; §1–§5 hechos en 1.1), protocolo y comparación.
+- [ ] `protocol/sistema-operativo.md` con descartes y candidatos (§1–§5, paso 1.1), protocolo (§6, paso 1.2) y comparación.
 - [ ] Tres candidatos medidos con el mismo protocolo; datos y hashes en `results/raw/analisis/so/`.
 - [ ] A-02 decidida por el alumno, con ADR, y la versión e imagen fijadas.
 - [ ] A-03 decidida: ajustes medidos uno por uno, script `provision/ajustes_so.sh` y ADR.

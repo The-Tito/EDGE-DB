@@ -7,7 +7,7 @@ no tiene el motor, así que la elección se **mide** (`context/etapas/etapa-1.md
 | Sección | Paso | Estado |
 |---|---|---|
 | Criterios, descartes y candidatos | 1.1 | Este documento, 2026-11-21 |
-| Protocolo de medición en reposo | 1.2 | Pendiente |
+| Protocolo de medición en reposo | 1.2 | §6, 2026-11-21 |
 | Comparación y decisión (A-02) | 1.3–1.4 | Pendiente |
 | Ajustes (A-03) | 1.5–1.6 | Pendiente |
 
@@ -85,3 +85,71 @@ adelante traen OpenSSL 3 y no la incluyen ([MongoDB SERVER-86032](https://jira.m
 | `vcgencmd` | `vcgencmd version && vcgencmd get_throttled` |
 | Versión de DietPi | `cat /boot/dietpi/.version` |
 | Hash de la imagen | `shasum -a 256 <imagen>` en la Mac, antes de grabar |
+
+## 6. Protocolo de medición en reposo (paso 1.2)
+
+Objetivo: medir cuánto ocupa cada sistema operativo **tal como viene**, en las mismas condiciones, para
+compararlos (A-02). Los ajustes se miden después (1.5–1.6). Lo medido aquí es evidencia de una decisión,
+no un resultado del benchmark (`context/plan-implementacion.md` §3, principio 3).
+
+### 6.1 Condiciones fijas (iguales para los tres candidatos)
+
+| Condición | Valor |
+|---|---|
+| Tarjeta | Raspberry A con la carcasa disipadora cerrada (HW-01, HW-02), en la misma ubicación |
+| Almacenamiento | La misma microSD (HW-03), regrabada por candidato |
+| Alimentación | Mac → adaptador HW-06 (USB-A) → cable HW-04 → micro-USB **«PWR IN»**: solo alimentación, para que el puerto de datos no intervenga en esta etapa (D-34). Sin el cable con interruptor (HW-05) |
+| Red | Wi-Fi del hotspot del celular en 2.4 GHz (D-31); la Mac en la misma red |
+| Configuración inicial | Hostname `edge-a`, usuario `edge`, acceso por llave SSH dedicada (`~/.ssh/edge_db` en la Mac; nunca en el repositorio), zona horaria `America/Mexico_City`, sin contraseña de Wi-Fi en el repositorio |
+| Estado medido | Sin actualizar paquetes ni instalar nada; **arranques 2, 3 y 4** (el primero hace la configuración inicial y no se mide) |
+| Medición | `provision/medir_reposo.sh`: espera a que systemd termine el arranque, 60 s de estabilización, 10 min con una muestra cada 5 s (D-32: 3 arranques por candidato) |
+| Ambiente | Temperatura ambiente **no medida**: no hay instrumento (D-35). Mitigación: medir los tres candidatos en la misma franja horaria y anotar la hora de cada arranque; la temperatura del SoC sí se registra |
+
+### 6.2 Procedimiento por candidato
+
+1. **Imagen:** descargar, calcular `shasum -a 256 <imagen>` en la Mac, compararlo con el publicado y anotar
+   nombre, URL, fecha y hash en `results/raw/analisis/so/<candidato>/imagen.txt`.
+2. **Grabar** con Raspberry Pi Imager (anotar su versión) aplicando la configuración de 6.1. En DietPi, la
+   configuración va en `dietpi.txt` y `dietpi-wifi.txt` de la partición de arranque (incluido, si existe,
+   desactivar la autoactualización: §3).
+3. **Primer arranque:** dejar que termine la configuración inicial; anotar la versión final del SO; no
+   correr `apt upgrade`; `sudo reboot`.
+4. **Encontrar la Pi:** `ping edge-a.local` (funciona si el SO trae mDNS); si no, buscar su IP en la red
+   del hotspot con `arp -a` desde la Mac. Anotar la IP.
+5. **Solo la primera vez (prueba del script):** correrlo 20 s con `ESTABILIZACION=5` y revisar que
+   `muestras.csv` tenga filas y `estatico.txt` sus secciones. Esa salida se descarta.
+6. **Arranques medidos (N = 1, 2, 3):**
+   1. `sudo reboot` y esperar a que responda SSH.
+   2. `scp provision/medir_reposo.sh edge@<ip>:/dev/shm/`
+   3. `ssh edge@<ip> 'sudo setsid bash /dev/shm/medir_reposo.sh <candidato> N </dev/null >/dev/null 2>&1 &'`
+      y **salir de inmediato** (la sesión SSH ocupa memoria).
+   4. Esperar al menos 12 min sin conectarse; anotar la hora de inicio.
+   5. `scp -r edge@<ip>:/dev/shm/medir_reposo/<candidato>-arranqueN results/raw/analisis/so/<candidato>/`
+      y verificar que existe el archivo `listo`. **Copiar antes de reiniciar:** `/dev/shm` se borra.
+7. **Después del arranque 3:** `sudo apt-get update && apt-cache policy postgresql` y guardar la salida en
+   `results/raw/analisis/so/<candidato>/postgresql.txt` (antes de esto las listas de paquetes pueden estar
+   vacías; se hace al final para no alterar las mediciones).
+8. Con todo copiado y revisado, regrabar la microSD con el siguiente candidato.
+
+### 6.3 Qué produce cada arranque
+
+| Archivo | Contenido |
+|---|---|
+| `estatico.txt` | Modelo, número de serie, SO, kernel, arquitectura, glibc, OpenSSL, PostgreSQL disponible, tiempo de arranque, servicios y timers activos, swap, zram, disco, reloj, red, `vcgencmd` (versión, reparto de memoria ARM/GPU, banderas), errores de `dmesg` |
+| `muestras.csv` | Cada 5 s: memoria (total, disponible, libre, buffers, caché, swap), contadores de CPU, carga, hilos, temperatura, frecuencia y banderas de throttling |
+| `meminfo_*.txt`, `procesos_*.txt` | `/proc/meminfo` y procesos ordenados por memoria, al inicio y al final |
+| `throttled_fin.txt`, `errores.log`, `listo` | Banderas al final, errores del script y hora de término |
+
+### 6.4 Cómo se comparará (1.4)
+
+Por candidato y arranque: mediana y rango de la memoria disponible, porcentaje de CPU en reposo
+(diferencias de los contadores entre muestras), servicios activos, tiempo de arranque, disco ocupado,
+temperatura media y cualquier bandera de bajo voltaje o throttling. Si un arranque muestra bajo voltaje,
+se repite. Los tres arranques permiten ver si la diferencia entre sistemas es mayor que la variación de
+un mismo sistema (D-32).
+
+### 6.5 Costo propio de la medición
+
+El script lee `/proc` y `/sys` con funciones internas de bash y crea dos procesos por muestra
+(`vcgencmd` y `sleep`); sus archivos van a RAM (`/dev/shm`, del orden de decenas de KB por arranque). No usa
+la red ni la microSD mientras mide. Se declara en el reporte.
