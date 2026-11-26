@@ -7,6 +7,7 @@ petición está en `registro-prompts.md`; las revisiones del texto generado, en 
 |---|---|---|---|---|
 | Claude Opus 5.5 | `claude-opus-5-5` | Claude Code (app de escritorio) | 2026-11-15 a 2026-11-19 | Análisis del playbook y del antecedente, supuestos y riesgos, plan de implementación y plan por etapas, metodología (`CLAUDE.md`, `.claude/`, sesiones con `/retomar` y `/cerrar`), estructura del repositorio |
 | Claude Opus 5.5 | `claude-opus-5-5` | Claude Code (extensión de VS Code), con búsqueda web | 2026-11-21 | Sesiones locales y carpeta `context/` con grafo de conocimiento; etapa 0 (pre-commit, `validar_kg.py`, ADR-001 a ADR-004, supuestos y desviaciones); inventario del material con identificación de piezas en fotos y `limpiar_foto.swift`; búsqueda de medidores USB y precios en México; etapa 1: análisis, investigación documental de SO con fuentes, protocolo y `medir_reposo.sh` |
+| Claude Opus 5.5 | `claude-opus-5-5` | Claude Code (extensión de VS Code) | 2026-11-26 | Resumen del estado del experimento; transición a Codex (D-36): `AGENTS.md` y paso de las memorias del asistente a `CLAUDE.md` |
 
 ## Configuración del asistente
 
@@ -15,6 +16,7 @@ El comportamiento del asistente está definido en archivos versionados, que form
 | Archivo | Tipo | Función |
 |---|---|---|
 | `CLAUDE.md` | Reglas | Reglas del experimento, fuentes de verdad, flujo de git |
+| `AGENTS.md` | Reglas | Desde 2026-11-26 (D-36): remite a `CLAUDE.md` y traduce a Codex los comandos, skills y agente de `.claude/` |
 | `.claude/commands/retomar.md`, `cerrar.md` | Comandos | Continuidad entre sesiones con `HANDOFF.md` local (no versionado) |
 | `.claude/agents/auditor-reporte.md` | Agente | Audita el reporte contra los datos medidos |
 | `.claude/skills/factibilidad-motor/` | Skill | Procedimiento de factibilidad de cada motor (playbook §7) |
@@ -28,3 +30,5 @@ El comportamiento del asistente está definido en archivos versionados, que form
 - La IA propone; el alumno decide. Las decisiones del alumno quedan marcadas como tales en la bitácora.
 - Ninguna cifra del reporte la escribe la IA: se generan desde `results/`.
 - Todo texto del reporte asistido por IA pasa por el agente `auditor-reporte` y por revisión del alumno.
+- A partir del 2026-11-26 el trabajo continúa con Codex (D-36) por falta de límite semanal en Claude
+  Code. Cada agente se registra con su modelo y herramienta reales; las reglas de `CLAUDE.md` no cambian.

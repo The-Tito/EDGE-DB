@@ -213,3 +213,13 @@ commits y el PR, de la parte de la temperatura no cuento como medirlo».
 antes de aprobarse; D-34 y D-35.
 **Revisión humana:** el alumno revisó y aprobó el protocolo, el script y D-34; indicó que no tiene cómo
 medir la temperatura ambiente (D-35).
+
+## 2026-11-26 — Estado del experimento y transición a Codex (T-01, D-36)
+**Modelo:** Claude Opus 5.5
+**Prompt:** «dime el estado actual del experimento»; después, «ya no tenemos suficiente limite semanal…
+quiero continuar con el experimento usando codex, que implicaria esto, hay cosas que actualmente solo tu
+sepas, como nuestra metodologia, estado del proyecto o algo asi?» y «hazlo».
+**Resultado:** resumen del estado (etapa 1, sigue el paso 1.3); análisis de qué depende de Claude Code
+(`CLAUDE.md` no lo lee Codex, comandos y skills de `.claude/`, dos memorias privadas del asistente fuera
+del repo); `AGENTS.md`, las memorias pasadas a `CLAUDE.md` y D-36.
+**Revisión humana:** pendiente (revisión del PR).
