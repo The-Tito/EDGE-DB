@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-11-21",
+ "actualizado": "2026-11-26",
  "descripcion": "Índice del conocimiento de EDGE-DB. Los documentos son la fuente de verdad; aquí solo id, estado, título de una línea y dónde buscar (grep -n \"<buscar>\" <ruta>). Esquema y consultas: context/README.md.",
  "nodos": [
   {
@@ -739,6 +739,15 @@
    "ruta": "context/decisiones.md",
    "buscar": "| D-35 |",
    "fecha": "2026-11-21"
+  },
+  {
+   "id": "D-36",
+   "tipo": "decision",
+   "titulo": "Cambio de agente a Codex; AGENTS.md traduce .claude/ y el uso se registra en ia/",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-36 |",
+   "fecha": "2026-11-26"
   }
  ],
  "aristas": [
@@ -1196,6 +1205,11 @@
    "de": "D-35",
    "rel": "afecta",
    "a": "T-13"
+  },
+  {
+   "de": "D-36",
+   "rel": "afecta",
+   "a": "T-01"
   }
  ]
 }

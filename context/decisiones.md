@@ -49,6 +49,7 @@ decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y s
 | D-33 | 2026-11-21 | Candidatos de SO: Raspberry Pi OS Lite 64, DietPi 64 y Ubuntu Server 26.04 LTS (alternativa oficial con otra pila, no por MongoDB); descartados con argumento: Debian oficial, Arch Linux ARM, Armbian, 64/32 bits mixto, Ubuntu 20.04 | alumno | tomada | `context/etapas/etapa-1.md` §1.1 |
 | D-34 | 2026-11-21 | En la etapa 1 la Pi se alimenta desde la Mac por el micro-USB «PWR IN» (solo energía), para que el puerto de datos y el modo gadget no intervengan en la comparación de SO | alumno (aprobó la propuesta del asistente) | tomada | `protocol/sistema-operativo.md` §6.1 |
 | D-35 | 2026-11-21 | Temperatura ambiente no medida en la etapa 1 (no hay instrumento); mitigación: los tres candidatos en la misma franja horaria y hora anotada. Para M4 (etapa 2 en adelante) se vuelve a analizar | alumno | tomada | `protocol/sistema-operativo.md` §6.1 |
+| D-36 | 2026-11-26 | Cambio de agente: el experimento continúa con Codex por falta de límite semanal en Claude Code. Las reglas siguen en `CLAUDE.md`; `AGENTS.md` traduce a Codex los comandos, skills y agente de `.claude/`; el uso de cada agente se registra en `ia/` | alumno | tomada | `AGENTS.md`, `ia/modelos.md` |
 
 ## Abiertas
 

@@ -71,8 +71,11 @@ cuenta a través de varias tareas.
    comando a correr y el resultado esperado). Cuando sea útil, propone que el alumno lo ejecute o escriba él.
 3. **Auditoría del alumno antes de avanzar.** Detente y espera su revisión. Una tarea no se da por
    cerrada sin que el alumno confirme sus criterios de cierre; esa confirmación se anota en la bitácora.
-4. **Preguntas de comprensión.** Al cerrar una tarea, deja 2 o 3 preguntas que el profesor podría hacer
-   sobre ella, con la respuesta basada en lo construido (sección «Para defender» de la entrada de bitácora).
+4. **Preguntas de comprensión.** Al cerrar una tarea o etapa, deja 2 o 3 preguntas que el profesor podría
+   hacer sobre ella, con la respuesta basada en lo construido (sección «Para defender» de la entrada de
+   bitácora). Cada respuesta cita sus IDs (ADR-xxx, D-xx, DV-xx, archivo de evidencia), nunca texto
+   genérico. Se muestran primero en el mensaje de cierre y se anotan en la bitácora cuando el alumno
+   confirma el cierre: el alumno estudia con ellas para defender el experimento.
 5. **Commits pequeños** que el alumno pueda leer, uno por implementación (ver §Git).
 6. **Ninguna decisión se pierde.** Toda decisión, incluida la menor, va a `context/decisiones.md` y a
    `context/kg.json` en el mismo commit que la implementa; las importantes llevan además su ADR.
@@ -114,8 +117,14 @@ cuenta a través de varias tareas.
 
 - Mac (Apple Silicon) con Python 3.13, Tectonic y pre-commit (`brew`). Docker Desktop está instalado, pero
   nada medido en él es un resultado (ADR-003).
-- Raspberry A (con disipador) disponible desde 2026-11-19, con microSD ADATA 32 GB (`hardware/README.md`).
+- Raspberry A (con carcasa metálica disipadora, prestada por el profesor) disponible desde 2026-11-19, con
+  microSD ADATA 32 GB (`hardware/README.md`). Raspberry B (sin disipador): sin información aún (S3, S4, S6).
   No hay Pi simulada ni pruebas con QEMU (ADR-004): todo se prueba en la tarjeta.
+- El dataset reproduce el esquema lógico de `visitas` del antecedente del alumno (Bariatría) con datos
+  regenerados (ADR-001, DV-01). El alumno podría publicar un artículo después: cuidar la trazabilidad.
+- **Agentes de IA:** el trabajo empezó con Claude Code y continúa con Codex desde 2026-11-26 (D-36).
+  Estas reglas valen igual para cualquier agente; `AGENTS.md` explica cómo usar desde Codex lo que vive
+  en `.claude/`.
 
 ## Comandos
 
