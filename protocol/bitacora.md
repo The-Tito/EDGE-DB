@@ -255,3 +255,13 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
   alumno); D-35 temperatura ambiente no medida por falta de instrumento, con los tres candidatos en la
   misma franja horaria. Queda pendiente analizar la temperatura ambiente para M4 en la etapa 2.
 - **Evidencia:** `protocol/sistema-operativo.md` §6, `provision/medir_reposo.sh`.
+
+## 2026-11-26 — Transición de Claude Code a Codex (T-01)
+- **Resultado:** `AGENTS.md` (Codex lee ese archivo, no `CLAUDE.md`): remite a `CLAUDE.md`, resume las
+  reglas indispensables y explica cómo seguir desde Codex `/retomar`, `/cerrar`, las skills `registro-ia` y
+  `factibilidad-motor` y el agente `auditor-reporte`. Se pasaron a `CLAUDE.md` dos datos que solo estaban
+  en la memoria privada de Claude Code: el formato de las preguntas «Para defender» (con IDs citados,
+  mostradas antes de anotarlas) y el contexto del material, el dataset y un posible artículo.
+- **Decisión:** D-36 cambio de agente por falta de límite semanal (decisión del alumno). La primera sesión
+  con Codex registra su modelo exacto en `ia/modelos.md`.
+- **Evidencia:** `AGENTS.md`, `CLAUDE.md` §Trabajo paso a paso y §Entorno, `ia/modelos.md`.
