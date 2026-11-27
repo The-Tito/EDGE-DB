@@ -205,6 +205,16 @@ Wi-Fi, hotspot y 3 arranques, y confirmó los candidatos.
 datos no confirmados quedan como «a verificar en la Pi» con su comando.
 **Revisión humana:** pendiente (revisión del PR).
 
+## 2026-11-26 — Inicio de la etapa 2 e inventario (T-03)
+
+**Modelo:** GPT-6 (Codex, identificador exacto sin confirmar).
+**Prompt:** «aprobamos», en respuesta al plan de la etapa 2 y la propuesta de empezar por el paso 2.1.
+**Resultado:** Se completaron los datos observables de la Mac y la microSD en `hardware/inventario.md`.
+Se guardaron los parámetros en `hardware/microsd.fio` y el resultado crudo de la prueba de E/S en
+`results/raw/analisis/microsd/edge-a-20261126/`.
+**Revisión humana:** Plan aprobado. Al recibir la prueba el alumno indicó «continuamos» y se tomó
+como visto bueno para pasar al acceso SSH.
+
 ## 2026-11-21 — Paso 1.2: protocolo y script de medición (T-13)
 **Modelo:** Claude Opus 5.5
 **Prompt:** «ya fusioné el PR, sigue con el paso 1.2»; después, «sí, apruebo el protocolo y D-34, haz los

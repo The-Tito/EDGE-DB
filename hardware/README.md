@@ -9,7 +9,7 @@ Inventario del material del experimento: tarjetas, microSD, alimentación, conex
 |---|---|---|
 | Dispositivo | Pi Zero 2 WH (GPIO soldado), disponible desde 2026-11-19 (HW-01) | Sin información |
 | Condición térmica | Con disipador: carcasa metálica con almohadilla térmica y placa de cobre, con tornillos (HW-02) | Sin disipador |
-| microSD | ADATA microSDHC 32 GB, UHS-I, Class 10, V10, A1 (empaque: hasta 100 MB/s de lectura; 1,500/500 IOPS aleatorios). Comprada el 2026-11-08. Código de producto `471321846192` (HW-03) | Pendiente (debe ser idéntica a la de A, S6) |
+| microSD | ADATA microSDHC 32 GB, UHS-I, Class 10, V10, A1. Capacidad detectada de 31.27 GB. Código de producto `471321846192` (HW-03). [Prueba de E/S en la Pi](inventario.md#prueba-de-es-en-raspberry-a-paso-21) | Pendiente (debe ser idéntica a la de A, S6) |
 | Sistema operativo | Se decide en la etapa 1 (A-02) | Pendiente |
 | Alimentación | Cable USB-A a micro-USB genérico (HW-04) y cable con interruptor (HW-05); **sin fuente**: se analiza en la etapa 2 (A-04) | Pendiente |
 

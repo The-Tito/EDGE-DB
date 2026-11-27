@@ -265,3 +265,15 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
 - **Decisión:** D-36 cambio de agente por falta de límite semanal (decisión del alumno). La primera sesión
   con Codex registra su modelo exacto en `ia/modelos.md`.
 - **Evidencia:** `AGENTS.md`, `CLAUDE.md` §Trabajo paso a paso y §Entorno, `ia/modelos.md`.
+
+## 2026-11-26 — Inventario físico y prueba de microSD (T-03, paso 2.1)
+
+- El alumno aprobó el plan de la etapa 2. Se reutilizaron las fotos y el inventario de materiales.
+  La Mac se identificó como `Mac16,8`, M4 Pro, 24 GB y macOS 27.2.1 (`26B131`).
+- Linux detectó 31 268 536 320 bytes en `mmcblk0`. Con `fio` 3.39 se midieron lectura y escritura
+  secuencial y aleatoria sobre un archivo de 64 MiB en la microSD. El ejecutable se extrajo en RAM
+  junto con sus bibliotecas y se retiró al terminar, junto con el archivo temporal.
+- Los cuatro trabajos completaron sus operaciones sin errores. `get_throttled=0x0` antes y después.
+  La capacidad completa queda sin verificar. La prueba de alimentación corresponde a A-04.
+- Parámetros en `hardware/microsd.fio` y datos crudos en `results/raw/analisis/microsd/edge-a-20261126/`.
+  El alumno indicó «continuamos» tras recibir el resultado y se tomó como visto bueno para pasar a 2.2.
