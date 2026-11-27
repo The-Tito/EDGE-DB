@@ -56,6 +56,7 @@ decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y s
 | D-40 | 2026-11-26 | Elegir DietPi 10.9.3 arm64 por el margen de memoria disponible en reposo (cierra A-02) | alumno | tomada | ADR-005 |
 | D-41 | 2026-11-26 | Mantener DietPi sin intercambio para la línea base en reposo de A-03. La política definitiva queda pendiente de la evidencia bajo carga | alumno (aprobó continuar con la propuesta del asistente) | tomada | `protocol/sistema-operativo.md` §8 |
 | D-42 | 2026-11-26 | Adoptar el muestreador a 1 Hz en tmpfs para Fase 0 y piloto. Verificar el RSS del motor y el costo bajo carga en el piloto | alumno (revisó y pasó al paso 2.5) | tomada | `telemetry/overhead.md` |
+| D-43 | 2026-11-26 | Usar Ethernet USB directo para Fase 0 sin depender del hotspot. La Mac alimenta la Raspberry A por el mismo cable. Medir el desfase antes de la corrida | alumno (solicitó prescindir del hotspot) | tomada | `telemetry/conexion.md` |
 
 ## Abiertas
 
@@ -67,7 +68,7 @@ decisión del alumno y su ADR; entonces pasan a «Tomadas» con un nuevo D-xx qu
 | ~~A-01~~ | ¿Se retira la Pi simulada y QEMU (T-05)? **Cerrada el 2026-11-21 por D-28 (ADR-004): sí** | 0.2 | — |
 | ~~A-02~~ | DietPi 10.9.3 arm64. Cerrada por D-40 (ADR-005) | 1.1–1.4 | — |
 | A-03 | Ajustes del SO (servicios, GPU, swap/zram) | 1.5–1.6 | A-02 |
-| A-04 | Conexión y **alimentación** Mac–Pi (Wi-Fi o Ethernet por USB; fuente dedicada o la Mac, D-29) y sincronización del reloj | 2.5 | — |
+| ~~A-04~~ | Ethernet USB directo y alimentación desde la Mac para la Fase 0. Medir el desfase por USB. Cerrada por D-43 | 2.5 | — |
 | ~~A-05~~ | Muestreador a 1 Hz en tmpfs para Fase 0 y piloto. Cerrada por D-42 | 2.4 | — |
 | A-06 | MongoDB: versión o build a usar, o declarar no viable | 3.1–3.3 | A-02 |
 | A-07 | Motor documental alternativo como extensión (si A-06 lo requiere) | 3.4 | A-06 |

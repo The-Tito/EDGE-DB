@@ -376,9 +376,9 @@
    "id": "A-04",
    "tipo": "decision",
    "titulo": "Conexión y alimentación Mac–Pi, y sincronización del reloj",
-   "estado": "abierta",
+   "estado": "cerrada",
    "ruta": "context/decisiones.md",
-   "buscar": "| A-04 |"
+   "buscar": "| ~~A-04~~ |"
   },
   {
    "id": "A-05",
@@ -811,6 +811,14 @@
    "estado": "tomada",
    "ruta": "context/decisiones.md",
    "buscar": "| D-42 |"
+  },
+  {
+   "id": "D-43",
+   "tipo": "decision",
+   "titulo": "Ethernet USB directo para Fase 0",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-43 |"
   }
  ],
  "aristas": [
@@ -1321,6 +1329,16 @@
   },
   {
    "de": "D-42",
+   "rel": "afecta",
+   "a": "T-08"
+  },
+  {
+   "de": "D-43",
+   "rel": "cierra",
+   "a": "A-04"
+  },
+  {
+   "de": "D-43",
    "rel": "afecta",
    "a": "T-08"
   }

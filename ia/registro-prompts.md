@@ -302,3 +302,28 @@ archivos pendiente.
 **Resultado:** Se registró la revisión del inventario y se comparó el muestreador a 1 Hz con el
 reposo y con vmstat. Método y archivos de la prueba en `telemetry/overhead.md`.
 **Revisión humana:** Inventario del paso 2.3 revisado. El alumno revisó también el muestreador y después solicitó el paso 2.5.
+
+## 2026-11-26 — Inicio de la comparación de enlaces (T-08, paso 2.5)
+
+**Modelo:** gpt-6.2-sol (Codex).
+**Prompt:** «continuamos con el pas 2.5».
+**Resultado:** Medición de red, copia, reloj y alimentación por hotspot. Diagnóstico de
+Ethernet por USB descrito en `telemetry/conexion.md`.
+**Revisión humana:** El alumno confirmó el montaje físico y que no vio un aviso de conexión
+USB en la Mac. Revisión de resultados pendiente.
+
+## 2026-11-26 — Corrección del montaje USB (T-08, paso 2.5)
+
+**Modelo:** gpt-6.2-sol (Codex).
+**Prompt (resumen):** El alumno tiene otro cable y confirmó que el cortacorriente HW-05 estaba
+entre el cable de la Mac y la Pi. Preguntó si podía afectar la conexión.
+**Resultado:** Se corrigió el montaje registrado y se documentó la prueba directa como diagnóstico.
+**Revisión humana:** El alumno confirmó la presencia de HW-05. Prueba directa pendiente.
+
+## 2026-11-26 — Comparación con cable directo (T-08, paso 2.5)
+
+**Modelo:** gpt-6.2-sol (Codex).
+**Prompt:** «ya esta conectado directamente».
+**Resultado:** La Mac enumeró la Pi sin HW-05. Se verificó SSH por USB y se midieron ambos
+enlaces con el mismo cable y alimentación. Los datos quedaron en `telemetry/conexion.md`.
+**Revisión humana:** El alumno realizó el cambio físico. Comparación pendiente de revisión.

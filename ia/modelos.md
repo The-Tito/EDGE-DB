@@ -13,6 +13,7 @@ petición está en `registro-prompts.md`; las revisiones del texto generado, en 
 | GPT-6 (Codex) | Versión exacta sin confirmar | Codex | 2026-11-26 | T-03, inventario físico y prueba de E/S de la microSD en Raspberry A |
 | GPT-6 (Codex) | Versión exacta sin confirmar | Codex | 2026-11-26 | T-03, script y verificación del inventario automático de Raspberry A |
 | GPT-6 (Codex) | Versión exacta sin confirmar | Codex | 2026-11-26 | T-08, muestreador y comparación de costo en Raspberry A |
+| GPT-6.2 Sol | `gpt-6.2-sol` | Codex | 2026-11-26 | T-08, conexión, alimentación y reloj |
 
 ## Configuración del asistente
 

@@ -1,0 +1,7 @@
+edge-a
+usb0             UP             fe80::c89c:edff:fee1:68aa/64
+function=g_ether
+state=configured
+current_speed=high-speed
+throttled=0x0
+  | +-o RNDIS/Ethernet Gadget@02100000  <class IOUSBHostDevice, id 0x10005e100, registered, matched, active, busy 0 (62 ms), retain 96>

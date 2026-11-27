@@ -1,0 +1,45 @@
+PING 172.20.10.3 (172.20.10.3): 56 data bytes
+64 bytes from 172.20.10.3: icmp_seq=0 ttl=64 time=20.630 ms
+64 bytes from 172.20.10.3: icmp_seq=1 ttl=64 time=8.981 ms
+64 bytes from 172.20.10.3: icmp_seq=2 ttl=64 time=12.789 ms
+64 bytes from 172.20.10.3: icmp_seq=3 ttl=64 time=6.134 ms
+64 bytes from 172.20.10.3: icmp_seq=4 ttl=64 time=7.650 ms
+64 bytes from 172.20.10.3: icmp_seq=5 ttl=64 time=8.422 ms
+64 bytes from 172.20.10.3: icmp_seq=6 ttl=64 time=11.896 ms
+64 bytes from 172.20.10.3: icmp_seq=7 ttl=64 time=36.635 ms
+64 bytes from 172.20.10.3: icmp_seq=8 ttl=64 time=25.956 ms
+64 bytes from 172.20.10.3: icmp_seq=9 ttl=64 time=8.401 ms
+64 bytes from 172.20.10.3: icmp_seq=10 ttl=64 time=10.641 ms
+64 bytes from 172.20.10.3: icmp_seq=11 ttl=64 time=10.096 ms
+64 bytes from 172.20.10.3: icmp_seq=12 ttl=64 time=6.080 ms
+64 bytes from 172.20.10.3: icmp_seq=13 ttl=64 time=12.625 ms
+64 bytes from 172.20.10.3: icmp_seq=14 ttl=64 time=14.240 ms
+64 bytes from 172.20.10.3: icmp_seq=15 ttl=64 time=5.954 ms
+64 bytes from 172.20.10.3: icmp_seq=16 ttl=64 time=20.070 ms
+64 bytes from 172.20.10.3: icmp_seq=17 ttl=64 time=6.566 ms
+64 bytes from 172.20.10.3: icmp_seq=18 ttl=64 time=28.698 ms
+64 bytes from 172.20.10.3: icmp_seq=19 ttl=64 time=6.138 ms
+64 bytes from 172.20.10.3: icmp_seq=20 ttl=64 time=12.921 ms
+64 bytes from 172.20.10.3: icmp_seq=21 ttl=64 time=5.451 ms
+64 bytes from 172.20.10.3: icmp_seq=22 ttl=64 time=40.720 ms
+64 bytes from 172.20.10.3: icmp_seq=23 ttl=64 time=7.799 ms
+64 bytes from 172.20.10.3: icmp_seq=24 ttl=64 time=12.243 ms
+64 bytes from 172.20.10.3: icmp_seq=25 ttl=64 time=6.358 ms
+64 bytes from 172.20.10.3: icmp_seq=26 ttl=64 time=10.377 ms
+64 bytes from 172.20.10.3: icmp_seq=27 ttl=64 time=27.714 ms
+64 bytes from 172.20.10.3: icmp_seq=28 ttl=64 time=24.626 ms
+64 bytes from 172.20.10.3: icmp_seq=29 ttl=64 time=8.148 ms
+64 bytes from 172.20.10.3: icmp_seq=30 ttl=64 time=7.087 ms
+64 bytes from 172.20.10.3: icmp_seq=31 ttl=64 time=15.150 ms
+64 bytes from 172.20.10.3: icmp_seq=32 ttl=64 time=6.717 ms
+64 bytes from 172.20.10.3: icmp_seq=33 ttl=64 time=7.815 ms
+64 bytes from 172.20.10.3: icmp_seq=34 ttl=64 time=7.781 ms
+64 bytes from 172.20.10.3: icmp_seq=35 ttl=64 time=6.026 ms
+64 bytes from 172.20.10.3: icmp_seq=36 ttl=64 time=10.007 ms
+64 bytes from 172.20.10.3: icmp_seq=37 ttl=64 time=7.370 ms
+64 bytes from 172.20.10.3: icmp_seq=38 ttl=64 time=6.954 ms
+64 bytes from 172.20.10.3: icmp_seq=39 ttl=64 time=12.211 ms
+
+--- 172.20.10.3 ping statistics ---
+40 packets transmitted, 40 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 5.451/12.802/40.720/8.596 ms

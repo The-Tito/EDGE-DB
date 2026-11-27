@@ -1,0 +1,12 @@
+[Unit]
+Description=Ethernet por USB de Raspberry A
+After=systemd-modules-load.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/modprobe g_ether dev_addr=ca:9c:ed:e1:68:aa host_addr=be:31:42:9d:e8:51
+ExecStart=/usr/sbin/ip link set usb0 up
+
+[Install]
+WantedBy=multi-user.target

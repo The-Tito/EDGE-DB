@@ -542,3 +542,30 @@ El alumno aprobó el plan con «aprobamos». Se abrió `feature/T-03-inventario-
   0.67 puntos de CPU global y 5504 KiB de RSS del proceso principal. RSS del motor pendiente.
 - Se verificaron en la Mac los cuatro hashes SHA-256. Método, límites y evidencia en
   `telemetry/overhead.md`. El alumno revisó el paso y pidió pasar al 2.5. Se registró D-42, que cierra A-05.
+
+## 2026-11-26 — Conexión, alimentación y reloj de Raspberry A (T-08, paso 2.5)
+
+- El alumno confirmó la alimentación desde la Mac por su adaptador USB-C y el cable
+  micro-USB, con el cortacorriente HW-05 en línea antes del puerto USB de datos de la Pi.
+  Se midieron RTT, jitter, pérdida,
+  copia verificada y desfase de reloj por hotspot. La prueba de carga de CPU registró
+  14 lecturas de flags 0x0.
+- Se respaldó la configuración de arranque y se habilitó el controlador USB en modo
+  periférico. La Pi creó usb0 con g_ether, pero el controlador quedó en estado
+  `not attached` y la Mac no enumeró el dispositivo. A-04 sigue abierta.
+- Los datos y el método se guardaron en `telemetry/conexion.md` y en la carpeta
+  `results/raw/analisis/conexion/edge-a-20261126/`.
+
+- Identificado el cortacorriente HW-05, queda pendiente probar la enumeración con el cable
+  directo y repetir la comprobación de alimentación para ese montaje si se adopta.
+- Tras el apagado, se quitó HW-05 y se usó el mismo cable directo. La Pi volvió al
+  hotspot y la Mac enumeró la Pi como RNDIS/Ethernet Gadget. SSH por USB funcionó.
+  Evidencia en `usb-sin-cortacorriente.txt`.
+- Con el mismo montaje directo y en el mismo arranque, el RTT medio pasó de 15.239 ms
+  por hotspot a 0.882 ms por USB. Se confirmaron las dos rutas SSH y ambos enlaces
+  dieron 40 de 40 respuestas y copias con SHA-256 coincidente. Se registraron 14
+  comprobaciones con flags 0x0 en la carga breve por USB. A-04 pendiente de auditoría.
+
+- El alumno solicitó completar la Fase 0 sin hotspot. Se habilitó el servicio USB de
+  arranque, se verificó el alias `edge-a-usb` tras el reinicio y se comprobó una sesión
+  nueva por USB con `wlan0` abajo. D-43 cierra A-04 para este montaje.
