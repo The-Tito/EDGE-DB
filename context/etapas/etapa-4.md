@@ -1,6 +1,7 @@
 # Etapa 4 · Dataset y consultas
 
-> Propuesta del 2026-11-27 para revisión. Tareas T-06 y T-07. Decisiones abiertas A-09 y A-10.
+> Plan validado con el playbook e integrado en `develop` con el PR #27.
+> Tareas T-06 y T-07. Decisiones abiertas A-09 y A-10.
 > [Plan de implementación](../plan-implementacion.md#etapa-4--dataset-y-consultas)
 
 ## Objetivo
@@ -41,27 +42,12 @@ páginas 2–4, y [aclaración del profesor](../../protocol/README.md#pregunta-s
 
 ## Opciones y recomendación
 
-**A-09.** Generar cada tamaño de forma independiente permite controlar cuántos
-pacientes tiene cada archivo y mantenerlos proporcionales al tamaño con el mismo
-modelo de generación. Usar una semilla derivada por tamaño hace reproducible cada
-archivo. La selectividad y los grupos observados pueden variar entre tamaños.
-Generar una vez el conjunto máximo y extraer subconjuntos anidados permite que cada visita del conjunto pequeño
-permanezca en el siguiente. Recomiendo la segunda opción con un orden de selección
-determinista e independiente de la fecha. Seleccionar por prefijos cronológicos
-podría dejar al tamaño pequeño sin visitas en el periodo de Q2.
-
-En 4.1 se decidirá si conviene seleccionar visitas o grupos de visitas por paciente.
-La primera opción facilita alcanzar tamaños exactos. La segunda conserva el historial
-completo de cada paciente seleccionado y puede dificultar alcanzar los tamaños
-exactos si los historiales tienen diferentes longitudes. Antes de fijar el método
-se comprobará la cobertura temporal, los pacientes distintos y las visitas por
-paciente, la proporción de medicamentos que califican para Q1 y la cantidad y
-proporción de visitas candidatas de Q2. Si el anidamiento altera demasiado las
-visitas por paciente o la selectividad de los tamaños pequeños, conviene usar
-generaciones independientes con pacientes proporcionales y un periodo común. Esa
-opción se evaluará frente al requisito de subconjuntos progresivos del §5 y se
-documentará en A-09 si se adopta. El orden de carga será común a ambos motores
-por tamaño y quedará registrado en el manifiesto.
+**A-09.** El paso 4.1 propone tamaños anidados por paciente, generados a
+partir de una base maestra sintética. El periodo de generación y el orden de
+carga quedan fijados en la propuesta. Los conjuntos se verificarán por cantidad
+exacta de visitas, pertenencia, cobertura y selectividad. La decisión sigue
+abierta a la revisión del alumno.
+[ADR-008](../../protocol/decisiones/ADR-008-subconjuntos-visitas.md)
 
 **A-10.** Mantener inicialmente Top-1000 y un periodo fijo permite comparar resultados
 bajo la misma consulta. Se registrará cuántas visitas pasan los filtros antes del

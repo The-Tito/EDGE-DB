@@ -484,3 +484,11 @@ de la etapa 4 pendiente.
 incorporó el promedio a Q1 y se precisaron Q2, los manifiestos y la validación
 entre motores.
 **Revisión humana:** Pendiente.
+
+## 2026-11-27 — Analizar subconjuntos progresivos (T-06, paso 4.1)
+
+**Modelo:** GPT-6.2 Sol en Codex, con revisión técnica del subagente `analisis`.
+**Prompt (resumen):** El alumno confirmó que fusionó el PR #27 y pidió avanzar.
+**Resultado:** Cierre de factibilidad y ADR-008 propuesto con método de selección,
+periodo, orden de carga y controles de reproducibilidad.
+**Revisión humana:** Fusión del plan confirmada por el alumno. A-09 queda para revisión.
