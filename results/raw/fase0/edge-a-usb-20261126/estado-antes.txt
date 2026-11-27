@@ -1,0 +1,23 @@
+edge-a
+2026-11-26T22:29:34-06:00
+Linux 6.18.60+rpt-rpi-v8 aarch64 GNU/Linux
+G_DIETPI_VERSION_CORE=10
+G_DIETPI_VERSION_SUB=9
+G_DIETPI_VERSION_RC=3
+G_GITBRANCH='master'
+G_GITOWNER='MichaIng'
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+wlan0            DOWN           172.20.10.3/28
+usb0             UP             fe80::c89c:edff:fee1:68aa/64
+Filesystem     Type   Size  Used Avail Use% Mounted on
+/dev/root      ext4    29G  805M   27G   3% /
+tmpfs          tmpfs  232M  4.0K  232M   1% /dev/shm
+               total        used        free      shared  buff/cache   available
+Mem:          473668       74576      315824        1976       96600      399092
+Swap:              0           0           0
+Filename				Type		Size		Used		Priority
+NAME           SIZE TYPE
+mmcblk0 31268536320 disk
+throttled=0x0
+temp=40.2'C
+Nov 26 22:28:56 edge-a systemd-timesyncd[483]: Initial clock synchronization to Thu 2026-11-26 22:28:56.786967 CST.

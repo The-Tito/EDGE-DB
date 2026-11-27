@@ -1,0 +1,25 @@
+PING6(56=40+8+8 bytes) fe80::4fe:e86f:5be0:aadb%en10 --> fe80::c89c:edff:fee1:68aa%en10
+16 bytes from fe80::c89c:edff:fee1:68aa%en10, icmp_seq=0 hlim=64 time=0.454 ms
+16 bytes from fe80::c89c:edff:fee1:68aa%en10, icmp_seq=1 hlim=64 time=0.935 ms
+16 bytes from fe80::c89c:edff:fee1:68aa%en10, icmp_seq=2 hlim=64 time=0.614 ms
+16 bytes from fe80::c89c:edff:fee1:68aa%en10, icmp_seq=3 hlim=64 time=0.944 ms
+16 bytes from fe80::c89c:edff:fee1:68aa%en10, icmp_seq=4 hlim=64 time=1.003 ms
+16 bytes from fe80::c89c:edff:fee1:68aa%en10, icmp_seq=5 hlim=64 time=0.601 ms
+16 bytes from fe80::c89c:edff:fee1:68aa%en10, icmp_seq=6 hlim=64 time=0.696 ms
+16 bytes from fe80::c89c:edff:fee1:68aa%en10, icmp_seq=7 hlim=64 time=0.943 ms
+16 bytes from fe80::c89c:edff:fee1:68aa%en10, icmp_seq=8 hlim=64 time=0.957 ms
+16 bytes from fe80::c89c:edff:fee1:68aa%en10, icmp_seq=9 hlim=64 time=0.688 ms
+16 bytes from fe80::c89c:edff:fee1:68aa%en10, icmp_seq=10 hlim=64 time=0.616 ms
+16 bytes from fe80::c89c:edff:fee1:68aa%en10, icmp_seq=11 hlim=64 time=0.758 ms
+16 bytes from fe80::c89c:edff:fee1:68aa%en10, icmp_seq=12 hlim=64 time=0.543 ms
+16 bytes from fe80::c89c:edff:fee1:68aa%en10, icmp_seq=13 hlim=64 time=0.642 ms
+16 bytes from fe80::c89c:edff:fee1:68aa%en10, icmp_seq=14 hlim=64 time=0.609 ms
+16 bytes from fe80::c89c:edff:fee1:68aa%en10, icmp_seq=15 hlim=64 time=0.518 ms
+16 bytes from fe80::c89c:edff:fee1:68aa%en10, icmp_seq=16 hlim=64 time=0.697 ms
+16 bytes from fe80::c89c:edff:fee1:68aa%en10, icmp_seq=17 hlim=64 time=0.854 ms
+16 bytes from fe80::c89c:edff:fee1:68aa%en10, icmp_seq=18 hlim=64 time=0.842 ms
+16 bytes from fe80::c89c:edff:fee1:68aa%en10, icmp_seq=19 hlim=64 time=0.843 ms
+
+--- fe80::c89c:edff:fee1:68aa%en10 ping6 statistics ---
+20 packets transmitted, 20 packets received, 0.0% packet loss
+round-trip min/avg/max/std-dev = 0.454/0.738/1.003/0.162 ms

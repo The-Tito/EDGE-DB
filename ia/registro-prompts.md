@@ -327,3 +327,12 @@ entre el cable de la Mac y la Pi. Preguntó si podía afectar la conexión.
 **Resultado:** La Mac enumeró la Pi sin HW-05. Se verificó SSH por USB y se midieron ambos
 enlaces con el mismo cable y alimentación. Los datos quedaron en `telemetry/conexion.md`.
 **Revisión humana:** El alumno realizó el cambio físico. Comparación pendiente de revisión.
+
+## 2026-11-26 — Fase 0 por USB sin depender del hotspot (T-08, paso 2.6)
+
+**Modelo:** gpt-6.2-sol (Codex).
+**Prompt:** «continuamos, una aclaracion se me complica mantener la conexion por el hostpot,
+no podemos no usarlo?».
+**Resultado:** Se comprobó Ethernet USB tras reiniciar y con Wi-Fi de la Pi desactivado.
+Se capturaron y verificaron 602 muestras de reposo por USB sin motor.
+**Revisión humana:** El alumno confirmó la revisión de la Fase 0.

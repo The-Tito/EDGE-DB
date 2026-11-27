@@ -1,0 +1,31 @@
+{
+  "muestras": 602,
+  "duracion_entre_muestras_s": 601.01,
+  "intervalo_s": {
+    "min": 0.99,
+    "mediana": 1.0,
+    "max": 1.01
+  },
+  "cpu_ocupada_pct_media": 0.853,
+  "mem_available_mib": {
+    "min": 331.1953125,
+    "mediana": 401.92578125,
+    "max": 403.5546875
+  },
+  "temp_soc_c": {
+    "min": 36.476,
+    "mediana": 38.09,
+    "max": 40.242
+  },
+  "arm_hz": {
+    "min": 699998000,
+    "mediana": 700000000.0,
+    "max": 1000104000
+  },
+  "microsd_bytes_leidos": 151552,
+  "microsd_bytes_escritos": 0,
+  "throttled": [
+    "0x0"
+  ],
+  "oom_kill_delta": 0
+}

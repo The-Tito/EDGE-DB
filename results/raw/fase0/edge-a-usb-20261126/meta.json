@@ -1,0 +1,21 @@
+{
+  "fase": 0,
+  "dispositivo": "Raspberry A, Raspberry Pi Zero 2 W, carcasa metálica disipadora",
+  "condicion": "reposo sin motor",
+  "zona_horaria": "America/Mexico_City",
+  "enlace": "Ethernet USB, IPv6 de enlace local, wlan0 abajo",
+  "alimentacion": "Mac USB-C, adaptador USB-A, cable USB-A a micro-USB directo al puerto USB de la Pi",
+  "temperatura_ambiente_c": null,
+  "motivo_temperatura_ambiente": "Sin instrumento disponible",
+  "intercambio": "swap y zram desactivados, D-41",
+  "desfase_pi_menos_mac_ms": 653.346,
+  "cotas_desfase_ms": [
+    651.263,
+    655.429
+  ],
+  "desfase_final_pi_menos_mac_ms": 656.814,
+  "cotas_desfase_final_ms": [
+    654.725,
+    658.902
+  ]
+}
