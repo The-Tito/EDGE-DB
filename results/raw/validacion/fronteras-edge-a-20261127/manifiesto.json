@@ -1,0 +1,28 @@
+{
+  "dataset_id": "fronteras-q1-q2",
+  "documentos": 1006,
+  "bytes_ndjson": 101916,
+  "sha256": "02847be0bfa49f0321e7fcec2134436684db472623b66f58bcd5e0eb1fe089ce",
+  "q1": {
+    "grupos": [
+      {
+        "anio": 2025,
+        "farmaco": "A",
+        "medicamentos": 1
+      },
+      {
+        "anio": 2026,
+        "farmaco": "A",
+        "medicamentos": 3
+      },
+      {
+        "anio": 2026,
+        "farmaco": "B",
+        "medicamentos": 1
+      }
+    ]
+  },
+  "q2": {
+    "visitas_candidatas": 1003
+  }
+}

@@ -13,8 +13,9 @@ inicial y la memoria de trabajo (grafo de conocimiento, análisis por etapa) est
 | `desviaciones.md` | Diferencias con el playbook (DV-xx): motivo, impacto y ADR |
 | `sistema-operativo.md` | Selección del SO (T-13): criterios, descartes, candidatos, protocolo y comparación |
 
-Se agregarán: `equivalencias-orders.md` (etapa 4, D-22), `factibilidad.md` y
-`runbook-dia-pi.md` (ver el plan).
+[Equivalencias de Q1 y Q2](equivalencias-orders.md) · [Factibilidad](factibilidad.md)
+
+Se agregará `runbook-dia-pi.md` (ver el plan).
 
 ## Fuentes
 

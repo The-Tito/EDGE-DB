@@ -804,3 +804,19 @@ las candidatas de Q2. Se propone conservar el Top-1000 y el periodo de
 ordenadas. Con 10 000 o más, el límite recorta el resultado. El efecto
 en el plan, la memoria y el I/O sigue pendiente de comprobar en la Pi.
 [Propuesta de A-10](decisiones/ADR-009-top-1000.md)
+
+## 2026-11-27 — Aprobación de A-10 y consultas formales (T-06, T-07, paso 4.4)
+
+El alumno confirmó «aprobado». D-47 cierra A-10 con el Top-1000 y el periodo
+UTC de 2026. Se implementaron carga con verificación SHA-256, índices de
+estado y fecha, Q1 con suma, promedio y conteo, Q2 y el comparador de salidas.
+
+Se probó desde la Mac por túnel SSH sobre Ethernet USB, en Raspberry A y
+con un motor instalado a la vez. El caso sintético independiente incluyó
+1 006 visitas, 1 003 candidatas y un empate de IMC en el corte. Ambos
+motores coincidieron en los tres agregados de Q1 y en las 1 000 posiciones
+de Q2. También se confirmaron las salidas esperadas del caso y se rechazaron
+capturas incompletas y promedios incorrectos. Los planes y la configuración
+quedaron guardados. Se retiraron ambos montajes y los directorios temporales.
+El paso 4.5 verificará las consultas con los tamaños formales del dataset.
+[ADR-009](decisiones/ADR-009-top-1000.md) · [Equivalencias](equivalencias-orders.md) · [Evidencia de fronteras](../results/raw/validacion/fronteras-edge-a-20261127/)

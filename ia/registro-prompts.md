@@ -510,3 +510,12 @@ referencia se conservan en `dataset/manifiestos/`. Revisión humana de 4.2 pendi
 **Prompt:** «revisado, continuamos», después del generador.
 **Resultado:** Recuento del dataset, contraste de alternativas y ADR-009 propuesto.
 **Revisión humana:** El alumno confirmó el paso 4.2. A-10 queda para revisión.
+
+## 2026-11-27 — Aprobar A-10 e implementar Q1 y Q2 (T-06, T-07)
+
+**Modelo:** GPT-6.2 Sol en Codex, con revisión técnica del subagente `analisis`.
+**Prompt:** «aprobado», tras la propuesta de mantener Top-1000, y «a que esperamos».
+**Resultado:** D-47 registrada. Se implementaron carga, equivalencia, consultas
+y validación contra el manifiesto. El caso de fronteras se comprobó en ambos
+motores en Raspberry A por USB.
+**Revisión humana:** A-10 aprobada. Paso 4.4 pendiente de revisión.

@@ -1,0 +1,9 @@
+[
+  {"$match": {
+    "estado": "cerrada",
+    "fecha": {"$gte": {"$date": "2026-01-01T00:00:00Z"}, "$lt": {"$date": "2027-01-01T00:00:00Z"}}
+  }},
+  {"$sort": {"resumen.imc": -1, "_id": 1}},
+  {"$limit": 1000},
+  {"$project": {"_id": 1, "imc": "$resumen.imc"}}
+]
