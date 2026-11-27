@@ -1,0 +1,48 @@
+{
+  "equipo": "edge-a",
+  "fecha_utc": "2026-11-27T04:01:37Z",
+  "firmware": {
+    "arm_mib": 496,
+    "frecuencia_arm_hz": 700000000,
+    "gpu_mib": 16,
+    "temperatura_soc_c": 37.6,
+    "tension_nucleo_v": 1.2563,
+    "throttled": "0x0",
+    "version": "Sep 14 2026 14:50:56\u000aCopyright (c) 2012 Broadcom\u000aversion a86983925695a7e63166327d7c002d64040ed31d (clean) (release) (start_cd)"
+  },
+  "memoria": {
+    "disponible_kib": 413092,
+    "swap_activo": [],
+    "swap_libre_kib": 0,
+    "swap_total_kib": 0,
+    "total_kib": 473668,
+    "zram": []
+  },
+  "microsd": {
+    "bytes_detectados": 31268536320,
+    "fabricante_cid": "0x00001d",
+    "nombre_cid": "USD",
+    "oem_cid": "0x4144",
+    "serie_cid": "0x0000ae54"
+  },
+  "placa": {
+    "cpu": "Cortex-A53",
+    "cpus_logicas": 4,
+    "modelo": "Raspberry Pi Zero 2 W Rev 1.0",
+    "revision": "902120",
+    "serie": "00000000e7df6480"
+  },
+  "sistema": {
+    "arquitectura": "aarch64",
+    "dietpi": "10.9.3",
+    "distribucion": "Debian GNU/Linux 13 (trixie)",
+    "kernel": "6.18.60+rpt-rpi-v8"
+  },
+  "wifi": {
+    "interfaz": "wlan0",
+    "ipv4_cidr": [
+      "172.20.10.3/28"
+    ],
+    "rssi_dbm": -30
+  }
+}

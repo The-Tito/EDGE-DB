@@ -223,6 +223,14 @@ como visto bueno para pasar al acceso SSH.
 `sudo -n`. La recuperación si cambia la IP quedó en `hardware/README.md`.
 **Revisión humana:** El alumno indicó «revisado, continua» y aprobó pasar al inventario automático.
 
+## 2026-11-26 — Inventario automático de Raspberry A (T-03, paso 2.3)
+
+**Modelo:** GPT-6 (Codex, identificador exacto sin confirmar).
+**Prompt:** «revisado, continua», después de comprobar el acceso SSH del paso 2.2.
+**Resultado:** Se creó y ejecutó `hardware/inventario.sh` en Raspberry A y se validaron las capturas
+`hardware/edge-a.json` y `hardware/edge-a.txt`. Se actualizó la evidencia de S3.
+**Revisión humana:** Acceso SSH e inventario automático revisados por el alumno en sus respectivos pasos.
+
 ## 2026-11-21 — Paso 1.2: protocolo y script de medición (T-13)
 **Modelo:** Claude Opus 5.5
 **Prompt:** «ya fusioné el PR, sigue con el paso 1.2»; después, «sí, apruebo el protocolo y D-34, haz los

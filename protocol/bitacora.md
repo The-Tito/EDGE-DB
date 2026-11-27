@@ -521,3 +521,14 @@ El alumno aprobó el plan con «aprobamos». Se abrió `feature/T-03-inventario-
   no interactivo que la cuenta remota es `edge` y que `sudo -n id -u` devuelve `0`.
 - El procedimiento de recuperación quedó en `hardware/README.md` §Acceso a Raspberry A.
 - El alumno confirmó «revisado, continua» y se abrió la rama del inventario automático (2.3).
+
+## 2026-11-26 — Inventario automático de Raspberry A (T-03, paso 2.3)
+
+- Aprobado el acceso por `ssh edge-a`, se creó `hardware/inventario.sh` para consultar la Pi con
+  Bash, Perl base y las utilidades disponibles en DietPi. Los formatos se generaron en la Pi por SSH
+  y se guardaron en la Mac como `hardware/edge-a.json` y `hardware/edge-a.txt`.
+- Se comprobó la presencia de los identificadores de la placa y microSD, los campos de RAM e
+  intercambio, firmware, temperatura del SoC, frecuencia, tensión del núcleo, flags e IP/RSSI.
+  La captura JSON registró DietPi 10.9.3, cuatro Cortex-A53, 16 MiB de GPU y swap total de cero.
+- Pasaron `bash -n`, ShellCheck y la validación del JSON y los campos de ambas salidas. Se actualizó
+  S3 con la identificación de Raspberry A. El alumno confirmó la revisión del inventario con «revisado, continua».

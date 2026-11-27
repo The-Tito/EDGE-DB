@@ -11,6 +11,7 @@ petición está en `registro-prompts.md`; las revisiones del texto generado, en 
 | GPT-6 | Identificador exacto por confirmar en la sesión | Codex | 2026-11-26 | Retomar EDGE-DB y configurar los perfiles de uso de Codex (T-01) |
 | GPT-6 (Codex) | Versión exacta sin confirmar | Codex | 2026-11-26 | T-13, mediciones, elección de DietPi, verificación y cierre de sesión |
 | GPT-6 (Codex) | Versión exacta sin confirmar | Codex | 2026-11-26 | T-03, inventario físico y prueba de E/S de la microSD en Raspberry A |
+| GPT-6 (Codex) | Versión exacta sin confirmar | Codex | 2026-11-26 | T-03, script y verificación del inventario automático de Raspberry A |
 
 ## Configuración del asistente
 
