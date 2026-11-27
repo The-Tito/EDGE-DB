@@ -1,0 +1,30 @@
+{
+  "metodo": "collStats despu\u00e9s de fsync sin bloqueo",
+  "visitas": {
+    "1000": {
+      "datos_bytes": 122880,
+      "indices_bytes": 53248,
+      "total_bytes": 176128
+    },
+    "5000": {
+      "datos_bytes": 528384,
+      "indices_bytes": 143360,
+      "total_bytes": 671744
+    },
+    "10000": {
+      "datos_bytes": 1040384,
+      "indices_bytes": 253952,
+      "total_bytes": 1294336
+    },
+    "25000": {
+      "datos_bytes": 2588672,
+      "indices_bytes": 606208,
+      "total_bytes": 3194880
+    },
+    "50000": {
+      "datos_bytes": 5144576,
+      "indices_bytes": 1208320,
+      "total_bytes": 6352896
+    }
+  }
+}

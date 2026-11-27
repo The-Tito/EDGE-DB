@@ -1,0 +1,157 @@
+[
+  {
+    "visitas": 1000,
+    "dataset_sha256": "a5df9c1dd621e66fbd2ae619cbb3f846af4058af5224553d4c57f26ac954b97a",
+    "coincidencias": {
+      "q1": {
+        "filas": 48,
+        "sha256": "c6268aff3f9bbdc7dbc8776a4c47286c0b6e76a12b3fef6e8786691a69b1a6e1"
+      },
+      "q2": {
+        "filas": 189,
+        "sha256": "a142afbb598fa974ed740f6127dd249c54b64d42244c9b046af846a3b2fd2c68"
+      }
+    },
+    "q2_candidatas": 189,
+    "q2_plan": {
+      "mongo": {
+        "stage": "SORT",
+        "usedDisk": false,
+        "spills": 0
+      },
+      "postgres": {
+        "Sort Method": "quicksort",
+        "Sort Space Type": "Memory",
+        "Sort Space Used": 32
+      }
+    },
+    "espacio_bytes": {
+      "mongo": 176128,
+      "postgres": 1056768
+    }
+  },
+  {
+    "visitas": 5000,
+    "dataset_sha256": "c9d93ecc275de823e86088734668c1f0b7d914e0bf1d3bc1e44c997b13173202",
+    "coincidencias": {
+      "q1": {
+        "filas": 48,
+        "sha256": "f1c9fe84915d8ffb3a2d2b3ce4ab88a4f7d68b287a997f234593ba1163edf14e"
+      },
+      "q2": {
+        "filas": 958,
+        "sha256": "5e0d4006aaec528d9cbd83236943e7d43388d1dd0b20ffb348f5062d5bbe8e95"
+      }
+    },
+    "q2_candidatas": 958,
+    "q2_plan": {
+      "mongo": {
+        "stage": "SORT",
+        "usedDisk": false,
+        "spills": 0
+      },
+      "postgres": {
+        "Sort Method": "quicksort",
+        "Sort Space Type": "Memory",
+        "Sort Space Used": 62
+      }
+    },
+    "espacio_bytes": {
+      "mongo": 671744,
+      "postgres": 5038080
+    }
+  },
+  {
+    "visitas": 10000,
+    "dataset_sha256": "ecab751b0b334b4d9d4669067bdae8dbf3a4459c6c752051eafa47b5163f4f74",
+    "coincidencias": {
+      "q1": {
+        "filas": 48,
+        "sha256": "284a98991ab747eef98a88c4b9d8c52483a717fc6575b89bfac4b9d533afe107"
+      },
+      "q2": {
+        "filas": 1000,
+        "sha256": "5e6a5087274c0b71f2290993a9525f4e71eb6efefb60d121f9772e55ca9ff181"
+      }
+    },
+    "q2_candidatas": 1912,
+    "q2_plan": {
+      "mongo": {
+        "stage": "SORT",
+        "usedDisk": false,
+        "spills": 0
+      },
+      "postgres": {
+        "Sort Method": "quicksort",
+        "Sort Space Type": "Memory",
+        "Sort Space Used": 123
+      }
+    },
+    "espacio_bytes": {
+      "mongo": 1294336,
+      "postgres": 9084928
+    }
+  },
+  {
+    "visitas": 25000,
+    "dataset_sha256": "5f9d8446e60536ebfb1111d9c8e74a2f8197c26eeeede4fe7feea435ca781eff",
+    "coincidencias": {
+      "q1": {
+        "filas": 48,
+        "sha256": "945d92805f5babced87d550465dcf0cbbf9aa1bc6fa116dce5353464e5e16e47"
+      },
+      "q2": {
+        "filas": 1000,
+        "sha256": "2213abc9c7f43b3d5c9217f598216b9fed48289b53fff44a8a33cfc6176d749d"
+      }
+    },
+    "q2_candidatas": 4658,
+    "q2_plan": {
+      "mongo": {
+        "stage": "SORT",
+        "usedDisk": false,
+        "spills": 0
+      },
+      "postgres": {
+        "Sort Method": "top-N heapsort",
+        "Sort Space Type": "Memory",
+        "Sort Space Used": 116
+      }
+    },
+    "espacio_bytes": {
+      "mongo": 3194880,
+      "postgres": 22880256
+    }
+  },
+  {
+    "visitas": 50000,
+    "dataset_sha256": "5732e82b2e7b96116e1153fdcdb8680dd500871d0bf58b894ef489b35fa1bfb9",
+    "coincidencias": {
+      "q1": {
+        "filas": 48,
+        "sha256": "01354d5c5f46e1486df9bd231594af0afd73a0dcc11125e8f6d76f398c1ac6d2"
+      },
+      "q2": {
+        "filas": 1000,
+        "sha256": "5756749bcad22612fae9398f2e991352894704a7da2a4b2824c309d43b0bed41"
+      }
+    },
+    "q2_candidatas": 9280,
+    "q2_plan": {
+      "mongo": {
+        "stage": "SORT",
+        "usedDisk": false,
+        "spills": 0
+      },
+      "postgres": {
+        "Sort Method": "top-N heapsort",
+        "Sort Space Type": "Memory",
+        "Sort Space Used": 116
+      }
+    },
+    "espacio_bytes": {
+      "mongo": 6352896,
+      "postgres": 45350912
+    }
+  }
+]

@@ -70,3 +70,14 @@ Los planes y el uso de memoria y disco temporal se comprobarán en la Pi.
   o cobertura al aumentar el tamaño. Tamaño almacenado registrado por motor.
 - Carga y consultas verificadas desde la Mac en la Pi, incluido el promedio de Q1. Toda discrepancia entre motores se
   documenta y queda resuelta antes de medir rendimiento para ese tamaño.
+
+## Evidencia para la revisión de cierre
+
+En Raspberry A se verificaron los cinco tamaños candidatos por USB con
+un motor a la vez. El mismo NDJSON produjo hashes idénticos entre motores
+para Q1 y Q2 en todos los tamaños. Se conservaron las cargas, resultados
+canónicos, planes y tamaños almacenados. A-09 y A-10 están cerradas
+por D-46 y D-47. La etapa queda lista para la auditoría del alumno.
+La selección de tamaños y el comportamiento bajo carga se evaluarán
+en el piloto.
+[Resultados de 4.5](../../results/raw/validacion/dataset-edge-a-20261127/)

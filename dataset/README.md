@@ -33,8 +33,8 @@ termina con error y conserva el archivo existente.
 Los [manifiestos de referencia](manifiestos/) se versionan. Los archivos de
 visitas quedan fuera de Git. El conteo de Q1 usa `duracion_dias >= 60` y los
 grupos año UTC y medicamento. El conteo de Q2 usa visitas cerradas en 2026
-UTC antes del Top-1000. Los bytes almacenados por motor se obtendrán durante
-la carga de la etapa 4. Los bytes de estos manifiestos corresponden al NDJSON.
+UTC antes del Top-1000. Los bytes de estos manifiestos corresponden al NDJSON.
+[Medición del tamaño almacenado por motor](../results/raw/validacion/dataset-edge-a-20261127/#tamaño-almacenado)
 
 ## Verificación
 

@@ -1,0 +1,4955 @@
+{
+  "motor": "postgres",
+  "base": "edge_visitas_25000",
+  "dataset_id": "visitas-25000",
+  "dataset_sha256": "5f9d8446e60536ebfb1111d9c8e74a2f8197c26eeeede4fe7feea435ca781eff",
+  "documentos": 25000,
+  "esperado": {
+    "q1_grupos": [
+      [
+        2023,
+        "M01",
+        897
+      ],
+      [
+        2023,
+        "M02",
+        847
+      ],
+      [
+        2023,
+        "M03",
+        889
+      ],
+      [
+        2023,
+        "M04",
+        919
+      ],
+      [
+        2023,
+        "M05",
+        875
+      ],
+      [
+        2023,
+        "M06",
+        908
+      ],
+      [
+        2023,
+        "M07",
+        898
+      ],
+      [
+        2023,
+        "M08",
+        882
+      ],
+      [
+        2023,
+        "M09",
+        900
+      ],
+      [
+        2023,
+        "M10",
+        886
+      ],
+      [
+        2023,
+        "M11",
+        880
+      ],
+      [
+        2023,
+        "M12",
+        886
+      ],
+      [
+        2024,
+        "M01",
+        963
+      ],
+      [
+        2024,
+        "M02",
+        889
+      ],
+      [
+        2024,
+        "M03",
+        906
+      ],
+      [
+        2024,
+        "M04",
+        877
+      ],
+      [
+        2024,
+        "M05",
+        918
+      ],
+      [
+        2024,
+        "M06",
+        895
+      ],
+      [
+        2024,
+        "M07",
+        916
+      ],
+      [
+        2024,
+        "M08",
+        853
+      ],
+      [
+        2024,
+        "M09",
+        944
+      ],
+      [
+        2024,
+        "M10",
+        893
+      ],
+      [
+        2024,
+        "M11",
+        879
+      ],
+      [
+        2024,
+        "M12",
+        926
+      ],
+      [
+        2025,
+        "M01",
+        953
+      ],
+      [
+        2025,
+        "M02",
+        901
+      ],
+      [
+        2025,
+        "M03",
+        877
+      ],
+      [
+        2025,
+        "M04",
+        902
+      ],
+      [
+        2025,
+        "M05",
+        912
+      ],
+      [
+        2025,
+        "M06",
+        901
+      ],
+      [
+        2025,
+        "M07",
+        886
+      ],
+      [
+        2025,
+        "M08",
+        862
+      ],
+      [
+        2025,
+        "M09",
+        897
+      ],
+      [
+        2025,
+        "M10",
+        891
+      ],
+      [
+        2025,
+        "M11",
+        880
+      ],
+      [
+        2025,
+        "M12",
+        906
+      ],
+      [
+        2026,
+        "M01",
+        807
+      ],
+      [
+        2026,
+        "M02",
+        882
+      ],
+      [
+        2026,
+        "M03",
+        928
+      ],
+      [
+        2026,
+        "M04",
+        913
+      ],
+      [
+        2026,
+        "M05",
+        887
+      ],
+      [
+        2026,
+        "M06",
+        866
+      ],
+      [
+        2026,
+        "M07",
+        854
+      ],
+      [
+        2026,
+        "M08",
+        887
+      ],
+      [
+        2026,
+        "M09",
+        879
+      ],
+      [
+        2026,
+        "M10",
+        873
+      ],
+      [
+        2026,
+        "M11",
+        906
+      ],
+      [
+        2026,
+        "M12",
+        871
+      ]
+    ],
+    "q2_filas": 1000
+  },
+  "segundos_carga_y_verificacion": 6.821295875008218,
+  "datos_bytes": 20848640,
+  "indices_bytes": 2031616,
+  "total_bytes": 22880256,
+  "metodo_bytes": "pg_total_relation_size (tabla, índices y TOAST)",
+  "configuracion": {
+    "hash_mem_multiplier": {
+      "valor": "2",
+      "unidad": null
+    },
+    "jit": {
+      "valor": "off",
+      "unidad": null
+    },
+    "max_connections": {
+      "valor": "8",
+      "unidad": null
+    },
+    "max_parallel_workers_per_gather": {
+      "valor": "0",
+      "unidad": null
+    },
+    "server_version": {
+      "valor": "17.12 (Debian 17.12-0+deb13u1)",
+      "unidad": null
+    },
+    "shared_buffers": {
+      "valor": "8192",
+      "unidad": "8kB"
+    },
+    "temp_buffers": {
+      "valor": "1024",
+      "unidad": "8kB"
+    },
+    "temp_file_limit": {
+      "valor": "-1",
+      "unidad": "kB"
+    },
+    "work_mem": {
+      "valor": "2048",
+      "unidad": "kB"
+    }
+  },
+  "consultas": {
+    "q1": {
+      "filas": 48,
+      "sha256": "945d92805f5babced87d550465dcf0cbbf9aa1bc6fa116dce5353464e5e16e47",
+      "resultado": [
+        {
+          "anio": 2023,
+          "farmaco": "M01",
+          "suma": 62710,
+          "promedio": "69.910813824",
+          "conteo": 897
+        },
+        {
+          "anio": 2023,
+          "farmaco": "M02",
+          "suma": 57890,
+          "promedio": "68.347107438",
+          "conteo": 847
+        },
+        {
+          "anio": 2023,
+          "farmaco": "M03",
+          "suma": 61640,
+          "promedio": "69.336332958",
+          "conteo": 889
+        },
+        {
+          "anio": 2023,
+          "farmaco": "M04",
+          "suma": 64390,
+          "promedio": "70.065288357",
+          "conteo": 919
+        },
+        {
+          "anio": 2023,
+          "farmaco": "M05",
+          "suma": 62675,
+          "promedio": "71.628571429",
+          "conteo": 875
+        },
+        {
+          "anio": 2023,
+          "farmaco": "M06",
+          "suma": 63790,
+          "promedio": "70.253303965",
+          "conteo": 908
+        },
+        {
+          "anio": 2023,
+          "farmaco": "M07",
+          "suma": 67220,
+          "promedio": "74.855233853",
+          "conteo": 898
+        },
+        {
+          "anio": 2023,
+          "farmaco": "M08",
+          "suma": 61775,
+          "promedio": "70.039682540",
+          "conteo": 882
+        },
+        {
+          "anio": 2023,
+          "farmaco": "M09",
+          "suma": 61370,
+          "promedio": "68.188888889",
+          "conteo": 900
+        },
+        {
+          "anio": 2023,
+          "farmaco": "M10",
+          "suma": 64845,
+          "promedio": "73.188487585",
+          "conteo": 886
+        },
+        {
+          "anio": 2023,
+          "farmaco": "M11",
+          "suma": 62405,
+          "promedio": "70.914772727",
+          "conteo": 880
+        },
+        {
+          "anio": 2023,
+          "farmaco": "M12",
+          "suma": 58295,
+          "promedio": "65.795711061",
+          "conteo": 886
+        },
+        {
+          "anio": 2024,
+          "farmaco": "M01",
+          "suma": 67000,
+          "promedio": "69.574247144",
+          "conteo": 963
+        },
+        {
+          "anio": 2024,
+          "farmaco": "M02",
+          "suma": 62090,
+          "promedio": "69.842519685",
+          "conteo": 889
+        },
+        {
+          "anio": 2024,
+          "farmaco": "M03",
+          "suma": 62310,
+          "promedio": "68.774834437",
+          "conteo": 906
+        },
+        {
+          "anio": 2024,
+          "farmaco": "M04",
+          "suma": 67170,
+          "promedio": "76.590649943",
+          "conteo": 877
+        },
+        {
+          "anio": 2024,
+          "farmaco": "M05",
+          "suma": 58620,
+          "promedio": "63.856209150",
+          "conteo": 918
+        },
+        {
+          "anio": 2024,
+          "farmaco": "M06",
+          "suma": 66190,
+          "promedio": "73.955307263",
+          "conteo": 895
+        },
+        {
+          "anio": 2024,
+          "farmaco": "M07",
+          "suma": 64495,
+          "promedio": "70.409388646",
+          "conteo": 916
+        },
+        {
+          "anio": 2024,
+          "farmaco": "M08",
+          "suma": 60220,
+          "promedio": "70.597889801",
+          "conteo": 853
+        },
+        {
+          "anio": 2024,
+          "farmaco": "M09",
+          "suma": 61710,
+          "promedio": "65.370762712",
+          "conteo": 944
+        },
+        {
+          "anio": 2024,
+          "farmaco": "M10",
+          "suma": 62825,
+          "promedio": "70.352743561",
+          "conteo": 893
+        },
+        {
+          "anio": 2024,
+          "farmaco": "M11",
+          "suma": 64795,
+          "promedio": "73.714448237",
+          "conteo": 879
+        },
+        {
+          "anio": 2024,
+          "farmaco": "M12",
+          "suma": 64855,
+          "promedio": "70.037796976",
+          "conteo": 926
+        },
+        {
+          "anio": 2025,
+          "farmaco": "M01",
+          "suma": 66690,
+          "promedio": "69.979013641",
+          "conteo": 953
+        },
+        {
+          "anio": 2025,
+          "farmaco": "M02",
+          "suma": 62375,
+          "promedio": "69.228634850",
+          "conteo": 901
+        },
+        {
+          "anio": 2025,
+          "farmaco": "M03",
+          "suma": 64135,
+          "promedio": "73.129988597",
+          "conteo": 877
+        },
+        {
+          "anio": 2025,
+          "farmaco": "M04",
+          "suma": 65930,
+          "promedio": "73.093126386",
+          "conteo": 902
+        },
+        {
+          "anio": 2025,
+          "farmaco": "M05",
+          "suma": 63845,
+          "promedio": "70.005482456",
+          "conteo": 912
+        },
+        {
+          "anio": 2025,
+          "farmaco": "M06",
+          "suma": 63305,
+          "promedio": "70.260821310",
+          "conteo": 901
+        },
+        {
+          "anio": 2025,
+          "farmaco": "M07",
+          "suma": 61785,
+          "promedio": "69.734762980",
+          "conteo": 886
+        },
+        {
+          "anio": 2025,
+          "farmaco": "M08",
+          "suma": 60645,
+          "promedio": "70.353828306",
+          "conteo": 862
+        },
+        {
+          "anio": 2025,
+          "farmaco": "M09",
+          "suma": 59225,
+          "promedio": "66.025641026",
+          "conteo": 897
+        },
+        {
+          "anio": 2025,
+          "farmaco": "M10",
+          "suma": 62475,
+          "promedio": "70.117845118",
+          "conteo": 891
+        },
+        {
+          "anio": 2025,
+          "farmaco": "M11",
+          "suma": 62190,
+          "promedio": "70.670454545",
+          "conteo": 880
+        },
+        {
+          "anio": 2025,
+          "farmaco": "M12",
+          "suma": 63485,
+          "promedio": "70.071743929",
+          "conteo": 906
+        },
+        {
+          "anio": 2026,
+          "farmaco": "M01",
+          "suma": 56695,
+          "promedio": "70.254027261",
+          "conteo": 807
+        },
+        {
+          "anio": 2026,
+          "farmaco": "M02",
+          "suma": 62365,
+          "promedio": "70.708616780",
+          "conteo": 882
+        },
+        {
+          "anio": 2026,
+          "farmaco": "M03",
+          "suma": 63250,
+          "promedio": "68.157327586",
+          "conteo": 928
+        },
+        {
+          "anio": 2026,
+          "farmaco": "M04",
+          "suma": 63150,
+          "promedio": "69.167579409",
+          "conteo": 913
+        },
+        {
+          "anio": 2026,
+          "farmaco": "M05",
+          "suma": 58680,
+          "promedio": "66.155580609",
+          "conteo": 887
+        },
+        {
+          "anio": 2026,
+          "farmaco": "M06",
+          "suma": 61245,
+          "promedio": "70.721709007",
+          "conteo": 866
+        },
+        {
+          "anio": 2026,
+          "farmaco": "M07",
+          "suma": 64725,
+          "promedio": "75.790398126",
+          "conteo": 854
+        },
+        {
+          "anio": 2026,
+          "farmaco": "M08",
+          "suma": 57940,
+          "promedio": "65.321307779",
+          "conteo": 887
+        },
+        {
+          "anio": 2026,
+          "farmaco": "M09",
+          "suma": 63440,
+          "promedio": "72.172923777",
+          "conteo": 879
+        },
+        {
+          "anio": 2026,
+          "farmaco": "M10",
+          "suma": 61945,
+          "promedio": "70.956471936",
+          "conteo": 873
+        },
+        {
+          "anio": 2026,
+          "farmaco": "M11",
+          "suma": 65440,
+          "promedio": "72.229580574",
+          "conteo": 906
+        },
+        {
+          "anio": 2026,
+          "farmaco": "M12",
+          "suma": 61365,
+          "promedio": "70.453501722",
+          "conteo": 871
+        }
+      ],
+      "plan": [
+        {
+          "Plan": {
+            "Node Type": "Aggregate",
+            "Strategy": "Sorted",
+            "Partial Mode": "Simple",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 218042.9,
+            "Total Cost": 279917.9,
+            "Plan Rows": 825000,
+            "Plan Width": 60,
+            "Actual Startup Time": 813.486,
+            "Actual Total Time": 1153.179,
+            "Actual Rows": 48,
+            "Actual Loops": 1,
+            "Group Key": [
+              "((\"left\"(visitas.fecha_utc, 4))::integer)",
+              "(((medicamento.value ->> 'farmaco'::text))::text)"
+            ],
+            "Shared Hit Blocks": 1408,
+            "Shared Read Blocks": 1136,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 646,
+            "Temp Written Blocks": 649,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 218042.9,
+                "Total Cost": 220105.4,
+                "Plan Rows": 825000,
+                "Plan Width": 68,
+                "Actual Startup Time": 806.168,
+                "Actual Total Time": 882.745,
+                "Actual Rows": 42847,
+                "Actual Loops": 1,
+                "Sort Key": [
+                  "((\"left\"(visitas.fecha_utc, 4))::integer)",
+                  "(((medicamento.value ->> 'farmaco'::text))::text) COLLATE \"C\""
+                ],
+                "Sort Method": "external merge",
+                "Sort Space Used": 5168,
+                "Sort Space Type": "Disk",
+                "Shared Hit Blocks": 1408,
+                "Shared Read Blocks": 1136,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 646,
+                "Temp Written Blocks": 649,
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Join Type": "Inner",
+                    "Startup Cost": 0.01,
+                    "Total Cost": 69294.01,
+                    "Plan Rows": 825000,
+                    "Plan Width": 68,
+                    "Actual Startup Time": 0.283,
+                    "Actual Total Time": 609.316,
+                    "Actual Rows": 42847,
+                    "Actual Loops": 1,
+                    "Inner Unique": false,
+                    "Shared Hit Blocks": 1408,
+                    "Shared Read Blocks": 1136,
+                    "Shared Dirtied Blocks": 0,
+                    "Shared Written Blocks": 0,
+                    "Local Hit Blocks": 0,
+                    "Local Read Blocks": 0,
+                    "Local Dirtied Blocks": 0,
+                    "Local Written Blocks": 0,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Relation Name": "visitas",
+                        "Alias": "visitas",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 2794.0,
+                        "Plan Rows": 25000,
+                        "Plan Width": 725,
+                        "Actual Startup Time": 0.162,
+                        "Actual Total Time": 46.05,
+                        "Actual Rows": 25000,
+                        "Actual Loops": 1,
+                        "Shared Hit Blocks": 1408,
+                        "Shared Read Blocks": 1136,
+                        "Shared Dirtied Blocks": 0,
+                        "Shared Written Blocks": 0,
+                        "Local Hit Blocks": 0,
+                        "Local Read Blocks": 0,
+                        "Local Dirtied Blocks": 0,
+                        "Local Written Blocks": 0,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0
+                      },
+                      {
+                        "Node Type": "Function Scan",
+                        "Parent Relationship": "Inner",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Function Name": "jsonb_array_elements",
+                        "Alias": "medicamento",
+                        "Startup Cost": 0.01,
+                        "Total Cost": 2.0,
+                        "Plan Rows": 33,
+                        "Plan Width": 32,
+                        "Actual Startup Time": 0.011,
+                        "Actual Total Time": 0.015,
+                        "Actual Rows": 2,
+                        "Actual Loops": 25000,
+                        "Filter": "(((value ->> 'duracion_dias'::text))::integer >= 60)",
+                        "Rows Removed by Filter": 1,
+                        "Shared Hit Blocks": 0,
+                        "Shared Read Blocks": 0,
+                        "Shared Dirtied Blocks": 0,
+                        "Shared Written Blocks": 0,
+                        "Local Hit Blocks": 0,
+                        "Local Read Blocks": 0,
+                        "Local Dirtied Blocks": 0,
+                        "Local Written Blocks": 0,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "Settings": {
+            "work_mem": "2MB",
+            "max_parallel_workers_per_gather": "0",
+            "jit": "off"
+          },
+          "Planning": {
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          },
+          "Planning Time": 1.206,
+          "Triggers": [],
+          "Execution Time": 1157.575
+        }
+      ]
+    },
+    "q2": {
+      "filas": 1000,
+      "sha256": "2213abc9c7f43b3d5c9217f598216b9fed48289b53fff44a8a33cfc6176d749d",
+      "resultado": [
+        {
+          "_id": 21983,
+          "imc": "69.9"
+        },
+        {
+          "_id": 21984,
+          "imc": "69.6"
+        },
+        {
+          "_id": 23869,
+          "imc": "69.3"
+        },
+        {
+          "_id": 14032,
+          "imc": "68.8"
+        },
+        {
+          "_id": 19707,
+          "imc": "68.2"
+        },
+        {
+          "_id": 11470,
+          "imc": "68.0"
+        },
+        {
+          "_id": 3939,
+          "imc": "67.9"
+        },
+        {
+          "_id": 14090,
+          "imc": "67.7"
+        },
+        {
+          "_id": 3938,
+          "imc": "67.5"
+        },
+        {
+          "_id": 1528,
+          "imc": "67.4"
+        },
+        {
+          "_id": 9921,
+          "imc": "67.3"
+        },
+        {
+          "_id": 6809,
+          "imc": "67.1"
+        },
+        {
+          "_id": 930,
+          "imc": "66.9"
+        },
+        {
+          "_id": 14117,
+          "imc": "66.6"
+        },
+        {
+          "_id": 15534,
+          "imc": "66.5"
+        },
+        {
+          "_id": 11065,
+          "imc": "66.2"
+        },
+        {
+          "_id": 19332,
+          "imc": "66.1"
+        },
+        {
+          "_id": 16552,
+          "imc": "66.0"
+        },
+        {
+          "_id": 6206,
+          "imc": "65.9"
+        },
+        {
+          "_id": 6495,
+          "imc": "65.9"
+        },
+        {
+          "_id": 8119,
+          "imc": "65.7"
+        },
+        {
+          "_id": 13519,
+          "imc": "65.7"
+        },
+        {
+          "_id": 13007,
+          "imc": "65.6"
+        },
+        {
+          "_id": 20220,
+          "imc": "65.6"
+        },
+        {
+          "_id": 11584,
+          "imc": "65.5"
+        },
+        {
+          "_id": 14107,
+          "imc": "65.5"
+        },
+        {
+          "_id": 17174,
+          "imc": "65.5"
+        },
+        {
+          "_id": 23643,
+          "imc": "65.5"
+        },
+        {
+          "_id": 4601,
+          "imc": "65.4"
+        },
+        {
+          "_id": 5865,
+          "imc": "65.4"
+        },
+        {
+          "_id": 22136,
+          "imc": "65.4"
+        },
+        {
+          "_id": 7800,
+          "imc": "65.2"
+        },
+        {
+          "_id": 6064,
+          "imc": "65.0"
+        },
+        {
+          "_id": 10758,
+          "imc": "65.0"
+        },
+        {
+          "_id": 18842,
+          "imc": "64.9"
+        },
+        {
+          "_id": 18001,
+          "imc": "64.8"
+        },
+        {
+          "_id": 23301,
+          "imc": "64.8"
+        },
+        {
+          "_id": 7801,
+          "imc": "64.7"
+        },
+        {
+          "_id": 21451,
+          "imc": "64.7"
+        },
+        {
+          "_id": 6494,
+          "imc": "64.6"
+        },
+        {
+          "_id": 24350,
+          "imc": "64.6"
+        },
+        {
+          "_id": 24354,
+          "imc": "64.6"
+        },
+        {
+          "_id": 4895,
+          "imc": "64.5"
+        },
+        {
+          "_id": 20352,
+          "imc": "64.5"
+        },
+        {
+          "_id": 9944,
+          "imc": "64.4"
+        },
+        {
+          "_id": 17484,
+          "imc": "64.4"
+        },
+        {
+          "_id": 5290,
+          "imc": "64.3"
+        },
+        {
+          "_id": 6571,
+          "imc": "64.3"
+        },
+        {
+          "_id": 7818,
+          "imc": "64.2"
+        },
+        {
+          "_id": 5437,
+          "imc": "64.1"
+        },
+        {
+          "_id": 5438,
+          "imc": "64.1"
+        },
+        {
+          "_id": 24064,
+          "imc": "64.1"
+        },
+        {
+          "_id": 4248,
+          "imc": "63.8"
+        },
+        {
+          "_id": 6536,
+          "imc": "63.8"
+        },
+        {
+          "_id": 8093,
+          "imc": "63.8"
+        },
+        {
+          "_id": 4896,
+          "imc": "63.4"
+        },
+        {
+          "_id": 11123,
+          "imc": "63.4"
+        },
+        {
+          "_id": 6945,
+          "imc": "63.3"
+        },
+        {
+          "_id": 9441,
+          "imc": "63.3"
+        },
+        {
+          "_id": 4664,
+          "imc": "63.2"
+        },
+        {
+          "_id": 8209,
+          "imc": "63.2"
+        },
+        {
+          "_id": 8913,
+          "imc": "63.2"
+        },
+        {
+          "_id": 13463,
+          "imc": "63.2"
+        },
+        {
+          "_id": 16270,
+          "imc": "63.2"
+        },
+        {
+          "_id": 4209,
+          "imc": "63.1"
+        },
+        {
+          "_id": 11866,
+          "imc": "63.1"
+        },
+        {
+          "_id": 19049,
+          "imc": "63.1"
+        },
+        {
+          "_id": 20833,
+          "imc": "63.0"
+        },
+        {
+          "_id": 4518,
+          "imc": "62.9"
+        },
+        {
+          "_id": 5397,
+          "imc": "62.9"
+        },
+        {
+          "_id": 8609,
+          "imc": "62.9"
+        },
+        {
+          "_id": 2175,
+          "imc": "62.7"
+        },
+        {
+          "_id": 6946,
+          "imc": "62.7"
+        },
+        {
+          "_id": 11724,
+          "imc": "62.7"
+        },
+        {
+          "_id": 20225,
+          "imc": "62.7"
+        },
+        {
+          "_id": 7409,
+          "imc": "62.6"
+        },
+        {
+          "_id": 9092,
+          "imc": "62.6"
+        },
+        {
+          "_id": 13462,
+          "imc": "62.6"
+        },
+        {
+          "_id": 9799,
+          "imc": "62.4"
+        },
+        {
+          "_id": 4812,
+          "imc": "62.3"
+        },
+        {
+          "_id": 9798,
+          "imc": "62.3"
+        },
+        {
+          "_id": 2129,
+          "imc": "62.2"
+        },
+        {
+          "_id": 8210,
+          "imc": "62.2"
+        },
+        {
+          "_id": 1974,
+          "imc": "62.1"
+        },
+        {
+          "_id": 13350,
+          "imc": "62.1"
+        },
+        {
+          "_id": 14723,
+          "imc": "62.1"
+        },
+        {
+          "_id": 6,
+          "imc": "62.0"
+        },
+        {
+          "_id": 5197,
+          "imc": "62.0"
+        },
+        {
+          "_id": 1100,
+          "imc": "61.9"
+        },
+        {
+          "_id": 1694,
+          "imc": "61.9"
+        },
+        {
+          "_id": 21583,
+          "imc": "61.9"
+        },
+        {
+          "_id": 15278,
+          "imc": "61.8"
+        },
+        {
+          "_id": 19315,
+          "imc": "61.8"
+        },
+        {
+          "_id": 8259,
+          "imc": "61.7"
+        },
+        {
+          "_id": 11278,
+          "imc": "61.7"
+        },
+        {
+          "_id": 22435,
+          "imc": "61.6"
+        },
+        {
+          "_id": 22884,
+          "imc": "61.6"
+        },
+        {
+          "_id": 1436,
+          "imc": "61.5"
+        },
+        {
+          "_id": 2330,
+          "imc": "61.5"
+        },
+        {
+          "_id": 2922,
+          "imc": "61.5"
+        },
+        {
+          "_id": 8092,
+          "imc": "61.5"
+        },
+        {
+          "_id": 8260,
+          "imc": "61.5"
+        },
+        {
+          "_id": 11142,
+          "imc": "61.5"
+        },
+        {
+          "_id": 14925,
+          "imc": "61.5"
+        },
+        {
+          "_id": 1527,
+          "imc": "61.4"
+        },
+        {
+          "_id": 14001,
+          "imc": "61.4"
+        },
+        {
+          "_id": 15812,
+          "imc": "61.4"
+        },
+        {
+          "_id": 23384,
+          "imc": "61.4"
+        },
+        {
+          "_id": 4316,
+          "imc": "61.3"
+        },
+        {
+          "_id": 10890,
+          "imc": "61.3"
+        },
+        {
+          "_id": 11124,
+          "imc": "61.3"
+        },
+        {
+          "_id": 6124,
+          "imc": "61.2"
+        },
+        {
+          "_id": 19948,
+          "imc": "61.2"
+        },
+        {
+          "_id": 23584,
+          "imc": "61.2"
+        },
+        {
+          "_id": 11141,
+          "imc": "61.1"
+        },
+        {
+          "_id": 12475,
+          "imc": "61.1"
+        },
+        {
+          "_id": 20682,
+          "imc": "61.1"
+        },
+        {
+          "_id": 21207,
+          "imc": "61.1"
+        },
+        {
+          "_id": 731,
+          "imc": "61.0"
+        },
+        {
+          "_id": 1910,
+          "imc": "61.0"
+        },
+        {
+          "_id": 2225,
+          "imc": "61.0"
+        },
+        {
+          "_id": 2694,
+          "imc": "61.0"
+        },
+        {
+          "_id": 3609,
+          "imc": "61.0"
+        },
+        {
+          "_id": 4152,
+          "imc": "61.0"
+        },
+        {
+          "_id": 6587,
+          "imc": "61.0"
+        },
+        {
+          "_id": 23670,
+          "imc": "61.0"
+        },
+        {
+          "_id": 4634,
+          "imc": "60.9"
+        },
+        {
+          "_id": 7059,
+          "imc": "60.9"
+        },
+        {
+          "_id": 17205,
+          "imc": "60.9"
+        },
+        {
+          "_id": 17588,
+          "imc": "60.9"
+        },
+        {
+          "_id": 22588,
+          "imc": "60.9"
+        },
+        {
+          "_id": 1571,
+          "imc": "60.8"
+        },
+        {
+          "_id": 1572,
+          "imc": "60.8"
+        },
+        {
+          "_id": 2921,
+          "imc": "60.8"
+        },
+        {
+          "_id": 8443,
+          "imc": "60.8"
+        },
+        {
+          "_id": 15277,
+          "imc": "60.8"
+        },
+        {
+          "_id": 11622,
+          "imc": "60.7"
+        },
+        {
+          "_id": 12936,
+          "imc": "60.7"
+        },
+        {
+          "_id": 22463,
+          "imc": "60.7"
+        },
+        {
+          "_id": 4781,
+          "imc": "60.6"
+        },
+        {
+          "_id": 5848,
+          "imc": "60.6"
+        },
+        {
+          "_id": 13823,
+          "imc": "60.6"
+        },
+        {
+          "_id": 15764,
+          "imc": "60.6"
+        },
+        {
+          "_id": 17508,
+          "imc": "60.6"
+        },
+        {
+          "_id": 22379,
+          "imc": "60.6"
+        },
+        {
+          "_id": 24701,
+          "imc": "60.6"
+        },
+        {
+          "_id": 1909,
+          "imc": "60.5"
+        },
+        {
+          "_id": 4573,
+          "imc": "60.5"
+        },
+        {
+          "_id": 14437,
+          "imc": "60.5"
+        },
+        {
+          "_id": 17836,
+          "imc": "60.5"
+        },
+        {
+          "_id": 21449,
+          "imc": "60.5"
+        },
+        {
+          "_id": 4519,
+          "imc": "60.4"
+        },
+        {
+          "_id": 14438,
+          "imc": "60.4"
+        },
+        {
+          "_id": 14514,
+          "imc": "60.4"
+        },
+        {
+          "_id": 15634,
+          "imc": "60.4"
+        },
+        {
+          "_id": 14721,
+          "imc": "60.3"
+        },
+        {
+          "_id": 15784,
+          "imc": "60.3"
+        },
+        {
+          "_id": 3031,
+          "imc": "60.1"
+        },
+        {
+          "_id": 5884,
+          "imc": "60.1"
+        },
+        {
+          "_id": 20119,
+          "imc": "60.1"
+        },
+        {
+          "_id": 4574,
+          "imc": "60.0"
+        },
+        {
+          "_id": 7165,
+          "imc": "60.0"
+        },
+        {
+          "_id": 13741,
+          "imc": "60.0"
+        },
+        {
+          "_id": 15813,
+          "imc": "60.0"
+        },
+        {
+          "_id": 18547,
+          "imc": "60.0"
+        },
+        {
+          "_id": 24972,
+          "imc": "60.0"
+        },
+        {
+          "_id": 24973,
+          "imc": "60.0"
+        },
+        {
+          "_id": 7833,
+          "imc": "59.9"
+        },
+        {
+          "_id": 8029,
+          "imc": "59.9"
+        },
+        {
+          "_id": 1479,
+          "imc": "59.8"
+        },
+        {
+          "_id": 4208,
+          "imc": "59.8"
+        },
+        {
+          "_id": 5719,
+          "imc": "59.8"
+        },
+        {
+          "_id": 8927,
+          "imc": "59.8"
+        },
+        {
+          "_id": 13464,
+          "imc": "59.8"
+        },
+        {
+          "_id": 5883,
+          "imc": "59.7"
+        },
+        {
+          "_id": 10694,
+          "imc": "59.7"
+        },
+        {
+          "_id": 18361,
+          "imc": "59.7"
+        },
+        {
+          "_id": 19083,
+          "imc": "59.7"
+        },
+        {
+          "_id": 3276,
+          "imc": "59.6"
+        },
+        {
+          "_id": 4200,
+          "imc": "59.6"
+        },
+        {
+          "_id": 10865,
+          "imc": "59.6"
+        },
+        {
+          "_id": 17448,
+          "imc": "59.6"
+        },
+        {
+          "_id": 19747,
+          "imc": "59.6"
+        },
+        {
+          "_id": 1478,
+          "imc": "59.5"
+        },
+        {
+          "_id": 743,
+          "imc": "59.4"
+        },
+        {
+          "_id": 12919,
+          "imc": "59.4"
+        },
+        {
+          "_id": 17203,
+          "imc": "59.4"
+        },
+        {
+          "_id": 9334,
+          "imc": "59.3"
+        },
+        {
+          "_id": 12470,
+          "imc": "59.3"
+        },
+        {
+          "_id": 19510,
+          "imc": "59.3"
+        },
+        {
+          "_id": 938,
+          "imc": "59.2"
+        },
+        {
+          "_id": 2433,
+          "imc": "59.2"
+        },
+        {
+          "_id": 5395,
+          "imc": "59.2"
+        },
+        {
+          "_id": 18807,
+          "imc": "59.2"
+        },
+        {
+          "_id": 6530,
+          "imc": "59.1"
+        },
+        {
+          "_id": 10879,
+          "imc": "59.1"
+        },
+        {
+          "_id": 10968,
+          "imc": "59.0"
+        },
+        {
+          "_id": 11520,
+          "imc": "59.0"
+        },
+        {
+          "_id": 14477,
+          "imc": "59.0"
+        },
+        {
+          "_id": 865,
+          "imc": "58.9"
+        },
+        {
+          "_id": 1480,
+          "imc": "58.9"
+        },
+        {
+          "_id": 1582,
+          "imc": "58.9"
+        },
+        {
+          "_id": 2923,
+          "imc": "58.9"
+        },
+        {
+          "_id": 14926,
+          "imc": "58.9"
+        },
+        {
+          "_id": 381,
+          "imc": "58.8"
+        },
+        {
+          "_id": 1693,
+          "imc": "58.8"
+        },
+        {
+          "_id": 2856,
+          "imc": "58.8"
+        },
+        {
+          "_id": 7060,
+          "imc": "58.8"
+        },
+        {
+          "_id": 10665,
+          "imc": "58.8"
+        },
+        {
+          "_id": 11010,
+          "imc": "58.8"
+        },
+        {
+          "_id": 20841,
+          "imc": "58.8"
+        },
+        {
+          "_id": 22771,
+          "imc": "58.8"
+        },
+        {
+          "_id": 24768,
+          "imc": "58.8"
+        },
+        {
+          "_id": 3608,
+          "imc": "58.7"
+        },
+        {
+          "_id": 3988,
+          "imc": "58.7"
+        },
+        {
+          "_id": 5196,
+          "imc": "58.7"
+        },
+        {
+          "_id": 9789,
+          "imc": "58.7"
+        },
+        {
+          "_id": 10839,
+          "imc": "58.7"
+        },
+        {
+          "_id": 20120,
+          "imc": "58.7"
+        },
+        {
+          "_id": 24934,
+          "imc": "58.7"
+        },
+        {
+          "_id": 467,
+          "imc": "58.6"
+        },
+        {
+          "_id": 3480,
+          "imc": "58.6"
+        },
+        {
+          "_id": 3989,
+          "imc": "58.6"
+        },
+        {
+          "_id": 4934,
+          "imc": "58.6"
+        },
+        {
+          "_id": 15162,
+          "imc": "58.6"
+        },
+        {
+          "_id": 77,
+          "imc": "58.5"
+        },
+        {
+          "_id": 468,
+          "imc": "58.5"
+        },
+        {
+          "_id": 16541,
+          "imc": "58.5"
+        },
+        {
+          "_id": 22965,
+          "imc": "58.5"
+        },
+        {
+          "_id": 22966,
+          "imc": "58.5"
+        },
+        {
+          "_id": 2096,
+          "imc": "58.4"
+        },
+        {
+          "_id": 14543,
+          "imc": "58.4"
+        },
+        {
+          "_id": 17233,
+          "imc": "58.4"
+        },
+        {
+          "_id": 18631,
+          "imc": "58.4"
+        },
+        {
+          "_id": 19564,
+          "imc": "58.4"
+        },
+        {
+          "_id": 14605,
+          "imc": "58.3"
+        },
+        {
+          "_id": 17660,
+          "imc": "58.3"
+        },
+        {
+          "_id": 22900,
+          "imc": "58.3"
+        },
+        {
+          "_id": 3555,
+          "imc": "58.2"
+        },
+        {
+          "_id": 3841,
+          "imc": "58.2"
+        },
+        {
+          "_id": 6802,
+          "imc": "58.2"
+        },
+        {
+          "_id": 14961,
+          "imc": "58.2"
+        },
+        {
+          "_id": 2554,
+          "imc": "58.1"
+        },
+        {
+          "_id": 4813,
+          "imc": "58.1"
+        },
+        {
+          "_id": 6072,
+          "imc": "58.1"
+        },
+        {
+          "_id": 7890,
+          "imc": "58.1"
+        },
+        {
+          "_id": 10266,
+          "imc": "58.1"
+        },
+        {
+          "_id": 16074,
+          "imc": "58.1"
+        },
+        {
+          "_id": 18646,
+          "imc": "58.1"
+        },
+        {
+          "_id": 20550,
+          "imc": "58.1"
+        },
+        {
+          "_id": 7676,
+          "imc": "58.0"
+        },
+        {
+          "_id": 9424,
+          "imc": "58.0"
+        },
+        {
+          "_id": 9675,
+          "imc": "58.0"
+        },
+        {
+          "_id": 2432,
+          "imc": "57.9"
+        },
+        {
+          "_id": 14222,
+          "imc": "57.9"
+        },
+        {
+          "_id": 24737,
+          "imc": "57.9"
+        },
+        {
+          "_id": 494,
+          "imc": "57.8"
+        },
+        {
+          "_id": 9536,
+          "imc": "57.8"
+        },
+        {
+          "_id": 18924,
+          "imc": "57.8"
+        },
+        {
+          "_id": 19528,
+          "imc": "57.8"
+        },
+        {
+          "_id": 21685,
+          "imc": "57.8"
+        },
+        {
+          "_id": 24329,
+          "imc": "57.8"
+        },
+        {
+          "_id": 10880,
+          "imc": "57.7"
+        },
+        {
+          "_id": 12635,
+          "imc": "57.7"
+        },
+        {
+          "_id": 18649,
+          "imc": "57.7"
+        },
+        {
+          "_id": 8488,
+          "imc": "57.6"
+        },
+        {
+          "_id": 13456,
+          "imc": "57.6"
+        },
+        {
+          "_id": 16324,
+          "imc": "57.6"
+        },
+        {
+          "_id": 10252,
+          "imc": "57.5"
+        },
+        {
+          "_id": 19754,
+          "imc": "57.5"
+        },
+        {
+          "_id": 1583,
+          "imc": "57.4"
+        },
+        {
+          "_id": 4818,
+          "imc": "57.4"
+        },
+        {
+          "_id": 8637,
+          "imc": "57.4"
+        },
+        {
+          "_id": 20713,
+          "imc": "57.4"
+        },
+        {
+          "_id": 24177,
+          "imc": "57.4"
+        },
+        {
+          "_id": 6619,
+          "imc": "57.3"
+        },
+        {
+          "_id": 12438,
+          "imc": "57.3"
+        },
+        {
+          "_id": 15139,
+          "imc": "57.3"
+        },
+        {
+          "_id": 16570,
+          "imc": "57.3"
+        },
+        {
+          "_id": 20052,
+          "imc": "57.3"
+        },
+        {
+          "_id": 3607,
+          "imc": "57.2"
+        },
+        {
+          "_id": 5271,
+          "imc": "57.2"
+        },
+        {
+          "_id": 12750,
+          "imc": "57.2"
+        },
+        {
+          "_id": 22073,
+          "imc": "57.2"
+        },
+        {
+          "_id": 760,
+          "imc": "57.0"
+        },
+        {
+          "_id": 1930,
+          "imc": "57.0"
+        },
+        {
+          "_id": 5963,
+          "imc": "57.0"
+        },
+        {
+          "_id": 16274,
+          "imc": "57.0"
+        },
+        {
+          "_id": 16870,
+          "imc": "57.0"
+        },
+        {
+          "_id": 18231,
+          "imc": "57.0"
+        },
+        {
+          "_id": 4947,
+          "imc": "56.9"
+        },
+        {
+          "_id": 9414,
+          "imc": "56.9"
+        },
+        {
+          "_id": 12832,
+          "imc": "56.9"
+        },
+        {
+          "_id": 21657,
+          "imc": "56.9"
+        },
+        {
+          "_id": 22792,
+          "imc": "56.9"
+        },
+        {
+          "_id": 700,
+          "imc": "56.8"
+        },
+        {
+          "_id": 4628,
+          "imc": "56.8"
+        },
+        {
+          "_id": 8426,
+          "imc": "56.8"
+        },
+        {
+          "_id": 10253,
+          "imc": "56.8"
+        },
+        {
+          "_id": 10407,
+          "imc": "56.8"
+        },
+        {
+          "_id": 11761,
+          "imc": "56.8"
+        },
+        {
+          "_id": 21053,
+          "imc": "56.8"
+        },
+        {
+          "_id": 744,
+          "imc": "56.7"
+        },
+        {
+          "_id": 3595,
+          "imc": "56.7"
+        },
+        {
+          "_id": 9335,
+          "imc": "56.7"
+        },
+        {
+          "_id": 16275,
+          "imc": "56.7"
+        },
+        {
+          "_id": 18230,
+          "imc": "56.7"
+        },
+        {
+          "_id": 1254,
+          "imc": "56.6"
+        },
+        {
+          "_id": 3526,
+          "imc": "56.6"
+        },
+        {
+          "_id": 8608,
+          "imc": "56.6"
+        },
+        {
+          "_id": 8810,
+          "imc": "56.6"
+        },
+        {
+          "_id": 13088,
+          "imc": "56.6"
+        },
+        {
+          "_id": 16919,
+          "imc": "56.6"
+        },
+        {
+          "_id": 17481,
+          "imc": "56.6"
+        },
+        {
+          "_id": 19236,
+          "imc": "56.6"
+        },
+        {
+          "_id": 19237,
+          "imc": "56.6"
+        },
+        {
+          "_id": 3269,
+          "imc": "56.5"
+        },
+        {
+          "_id": 13799,
+          "imc": "56.5"
+        },
+        {
+          "_id": 19180,
+          "imc": "56.5"
+        },
+        {
+          "_id": 960,
+          "imc": "56.4"
+        },
+        {
+          "_id": 1875,
+          "imc": "56.4"
+        },
+        {
+          "_id": 4629,
+          "imc": "56.4"
+        },
+        {
+          "_id": 15081,
+          "imc": "56.4"
+        },
+        {
+          "_id": 22041,
+          "imc": "56.4"
+        },
+        {
+          "_id": 22967,
+          "imc": "56.4"
+        },
+        {
+          "_id": 4085,
+          "imc": "56.3"
+        },
+        {
+          "_id": 8381,
+          "imc": "56.3"
+        },
+        {
+          "_id": 10251,
+          "imc": "56.3"
+        },
+        {
+          "_id": 16660,
+          "imc": "56.3"
+        },
+        {
+          "_id": 19966,
+          "imc": "56.3"
+        },
+        {
+          "_id": 21233,
+          "imc": "56.3"
+        },
+        {
+          "_id": 1803,
+          "imc": "56.2"
+        },
+        {
+          "_id": 7019,
+          "imc": "56.2"
+        },
+        {
+          "_id": 7934,
+          "imc": "56.2"
+        },
+        {
+          "_id": 12376,
+          "imc": "56.2"
+        },
+        {
+          "_id": 13137,
+          "imc": "56.2"
+        },
+        {
+          "_id": 14968,
+          "imc": "56.2"
+        },
+        {
+          "_id": 15593,
+          "imc": "56.2"
+        },
+        {
+          "_id": 15760,
+          "imc": "56.2"
+        },
+        {
+          "_id": 76,
+          "imc": "56.1"
+        },
+        {
+          "_id": 5190,
+          "imc": "56.1"
+        },
+        {
+          "_id": 7162,
+          "imc": "56.1"
+        },
+        {
+          "_id": 7185,
+          "imc": "56.1"
+        },
+        {
+          "_id": 11385,
+          "imc": "56.1"
+        },
+        {
+          "_id": 19733,
+          "imc": "56.1"
+        },
+        {
+          "_id": 20830,
+          "imc": "56.1"
+        },
+        {
+          "_id": 24246,
+          "imc": "56.1"
+        },
+        {
+          "_id": 862,
+          "imc": "56.0"
+        },
+        {
+          "_id": 5627,
+          "imc": "56.0"
+        },
+        {
+          "_id": 6361,
+          "imc": "56.0"
+        },
+        {
+          "_id": 12077,
+          "imc": "56.0"
+        },
+        {
+          "_id": 15759,
+          "imc": "56.0"
+        },
+        {
+          "_id": 21052,
+          "imc": "56.0"
+        },
+        {
+          "_id": 21303,
+          "imc": "56.0"
+        },
+        {
+          "_id": 23441,
+          "imc": "56.0"
+        },
+        {
+          "_id": 23961,
+          "imc": "56.0"
+        },
+        {
+          "_id": 24178,
+          "imc": "56.0"
+        },
+        {
+          "_id": 2418,
+          "imc": "55.9"
+        },
+        {
+          "_id": 4899,
+          "imc": "55.9"
+        },
+        {
+          "_id": 5000,
+          "imc": "55.9"
+        },
+        {
+          "_id": 7633,
+          "imc": "55.9"
+        },
+        {
+          "_id": 12798,
+          "imc": "55.9"
+        },
+        {
+          "_id": 14041,
+          "imc": "55.9"
+        },
+        {
+          "_id": 16273,
+          "imc": "55.9"
+        },
+        {
+          "_id": 8561,
+          "imc": "55.8"
+        },
+        {
+          "_id": 15578,
+          "imc": "55.8"
+        },
+        {
+          "_id": 21113,
+          "imc": "55.8"
+        },
+        {
+          "_id": 24758,
+          "imc": "55.8"
+        },
+        {
+          "_id": 120,
+          "imc": "55.7"
+        },
+        {
+          "_id": 7832,
+          "imc": "55.7"
+        },
+        {
+          "_id": 8279,
+          "imc": "55.7"
+        },
+        {
+          "_id": 11569,
+          "imc": "55.7"
+        },
+        {
+          "_id": 13544,
+          "imc": "55.7"
+        },
+        {
+          "_id": 14891,
+          "imc": "55.7"
+        },
+        {
+          "_id": 17059,
+          "imc": "55.7"
+        },
+        {
+          "_id": 19045,
+          "imc": "55.7"
+        },
+        {
+          "_id": 1097,
+          "imc": "55.6"
+        },
+        {
+          "_id": 1850,
+          "imc": "55.6"
+        },
+        {
+          "_id": 1855,
+          "imc": "55.6"
+        },
+        {
+          "_id": 11057,
+          "imc": "55.6"
+        },
+        {
+          "_id": 13474,
+          "imc": "55.6"
+        },
+        {
+          "_id": 17803,
+          "imc": "55.6"
+        },
+        {
+          "_id": 24847,
+          "imc": "55.6"
+        },
+        {
+          "_id": 7946,
+          "imc": "55.5"
+        },
+        {
+          "_id": 11666,
+          "imc": "55.5"
+        },
+        {
+          "_id": 12709,
+          "imc": "55.5"
+        },
+        {
+          "_id": 13923,
+          "imc": "55.5"
+        },
+        {
+          "_id": 16325,
+          "imc": "55.5"
+        },
+        {
+          "_id": 23194,
+          "imc": "55.5"
+        },
+        {
+          "_id": 23637,
+          "imc": "55.5"
+        },
+        {
+          "_id": 24677,
+          "imc": "55.5"
+        },
+        {
+          "_id": 3268,
+          "imc": "55.4"
+        },
+        {
+          "_id": 10664,
+          "imc": "55.4"
+        },
+        {
+          "_id": 19027,
+          "imc": "55.4"
+        },
+        {
+          "_id": 20252,
+          "imc": "55.4"
+        },
+        {
+          "_id": 20967,
+          "imc": "55.4"
+        },
+        {
+          "_id": 21229,
+          "imc": "55.4"
+        },
+        {
+          "_id": 5669,
+          "imc": "55.3"
+        },
+        {
+          "_id": 8055,
+          "imc": "55.3"
+        },
+        {
+          "_id": 11088,
+          "imc": "55.3"
+        },
+        {
+          "_id": 11521,
+          "imc": "55.3"
+        },
+        {
+          "_id": 11560,
+          "imc": "55.3"
+        },
+        {
+          "_id": 12966,
+          "imc": "55.3"
+        },
+        {
+          "_id": 13696,
+          "imc": "55.3"
+        },
+        {
+          "_id": 16702,
+          "imc": "55.3"
+        },
+        {
+          "_id": 13449,
+          "imc": "55.2"
+        },
+        {
+          "_id": 17476,
+          "imc": "55.2"
+        },
+        {
+          "_id": 17743,
+          "imc": "55.2"
+        },
+        {
+          "_id": 19267,
+          "imc": "55.2"
+        },
+        {
+          "_id": 22159,
+          "imc": "55.2"
+        },
+        {
+          "_id": 9052,
+          "imc": "55.1"
+        },
+        {
+          "_id": 10965,
+          "imc": "55.1"
+        },
+        {
+          "_id": 19859,
+          "imc": "55.1"
+        },
+        {
+          "_id": 3594,
+          "imc": "55.0"
+        },
+        {
+          "_id": 4751,
+          "imc": "55.0"
+        },
+        {
+          "_id": 4792,
+          "imc": "55.0"
+        },
+        {
+          "_id": 15522,
+          "imc": "55.0"
+        },
+        {
+          "_id": 17512,
+          "imc": "55.0"
+        },
+        {
+          "_id": 18358,
+          "imc": "55.0"
+        },
+        {
+          "_id": 23440,
+          "imc": "55.0"
+        },
+        {
+          "_id": 23969,
+          "imc": "55.0"
+        },
+        {
+          "_id": 1501,
+          "imc": "54.9"
+        },
+        {
+          "_id": 5287,
+          "imc": "54.9"
+        },
+        {
+          "_id": 8613,
+          "imc": "54.9"
+        },
+        {
+          "_id": 9788,
+          "imc": "54.9"
+        },
+        {
+          "_id": 11275,
+          "imc": "54.9"
+        },
+        {
+          "_id": 15207,
+          "imc": "54.9"
+        },
+        {
+          "_id": 20615,
+          "imc": "54.9"
+        },
+        {
+          "_id": 21773,
+          "imc": "54.9"
+        },
+        {
+          "_id": 1222,
+          "imc": "54.8"
+        },
+        {
+          "_id": 2639,
+          "imc": "54.8"
+        },
+        {
+          "_id": 6359,
+          "imc": "54.8"
+        },
+        {
+          "_id": 8993,
+          "imc": "54.8"
+        },
+        {
+          "_id": 21247,
+          "imc": "54.8"
+        },
+        {
+          "_id": 22309,
+          "imc": "54.8"
+        },
+        {
+          "_id": 23960,
+          "imc": "54.8"
+        },
+        {
+          "_id": 1320,
+          "imc": "54.7"
+        },
+        {
+          "_id": 5286,
+          "imc": "54.7"
+        },
+        {
+          "_id": 6925,
+          "imc": "54.7"
+        },
+        {
+          "_id": 8559,
+          "imc": "54.7"
+        },
+        {
+          "_id": 20251,
+          "imc": "54.7"
+        },
+        {
+          "_id": 23401,
+          "imc": "54.7"
+        },
+        {
+          "_id": 24554,
+          "imc": "54.7"
+        },
+        {
+          "_id": 5647,
+          "imc": "54.6"
+        },
+        {
+          "_id": 5964,
+          "imc": "54.6"
+        },
+        {
+          "_id": 11036,
+          "imc": "54.6"
+        },
+        {
+          "_id": 12536,
+          "imc": "54.6"
+        },
+        {
+          "_id": 14766,
+          "imc": "54.6"
+        },
+        {
+          "_id": 23019,
+          "imc": "54.6"
+        },
+        {
+          "_id": 9207,
+          "imc": "54.5"
+        },
+        {
+          "_id": 11612,
+          "imc": "54.5"
+        },
+        {
+          "_id": 12708,
+          "imc": "54.5"
+        },
+        {
+          "_id": 13800,
+          "imc": "54.5"
+        },
+        {
+          "_id": 22893,
+          "imc": "54.5"
+        },
+        {
+          "_id": 459,
+          "imc": "54.4"
+        },
+        {
+          "_id": 839,
+          "imc": "54.4"
+        },
+        {
+          "_id": 1500,
+          "imc": "54.4"
+        },
+        {
+          "_id": 4379,
+          "imc": "54.4"
+        },
+        {
+          "_id": 6073,
+          "imc": "54.4"
+        },
+        {
+          "_id": 11087,
+          "imc": "54.4"
+        },
+        {
+          "_id": 15718,
+          "imc": "54.4"
+        },
+        {
+          "_id": 18538,
+          "imc": "54.4"
+        },
+        {
+          "_id": 21162,
+          "imc": "54.4"
+        },
+        {
+          "_id": 21227,
+          "imc": "54.4"
+        },
+        {
+          "_id": 4767,
+          "imc": "54.3"
+        },
+        {
+          "_id": 6628,
+          "imc": "54.3"
+        },
+        {
+          "_id": 15584,
+          "imc": "54.3"
+        },
+        {
+          "_id": 23454,
+          "imc": "54.3"
+        },
+        {
+          "_id": 24272,
+          "imc": "54.3"
+        },
+        {
+          "_id": 24857,
+          "imc": "54.3"
+        },
+        {
+          "_id": 5840,
+          "imc": "54.2"
+        },
+        {
+          "_id": 7184,
+          "imc": "54.2"
+        },
+        {
+          "_id": 8425,
+          "imc": "54.2"
+        },
+        {
+          "_id": 8811,
+          "imc": "54.2"
+        },
+        {
+          "_id": 8875,
+          "imc": "54.2"
+        },
+        {
+          "_id": 9401,
+          "imc": "54.2"
+        },
+        {
+          "_id": 10883,
+          "imc": "54.2"
+        },
+        {
+          "_id": 15416,
+          "imc": "54.2"
+        },
+        {
+          "_id": 19310,
+          "imc": "54.2"
+        },
+        {
+          "_id": 21246,
+          "imc": "54.2"
+        },
+        {
+          "_id": 21562,
+          "imc": "54.2"
+        },
+        {
+          "_id": 24035,
+          "imc": "54.2"
+        },
+        {
+          "_id": 1802,
+          "imc": "54.1"
+        },
+        {
+          "_id": 5330,
+          "imc": "54.1"
+        },
+        {
+          "_id": 6196,
+          "imc": "54.1"
+        },
+        {
+          "_id": 7626,
+          "imc": "54.1"
+        },
+        {
+          "_id": 10884,
+          "imc": "54.1"
+        },
+        {
+          "_id": 11568,
+          "imc": "54.1"
+        },
+        {
+          "_id": 19208,
+          "imc": "54.1"
+        },
+        {
+          "_id": 3664,
+          "imc": "54.0"
+        },
+        {
+          "_id": 6964,
+          "imc": "54.0"
+        },
+        {
+          "_id": 8308,
+          "imc": "54.0"
+        },
+        {
+          "_id": 9867,
+          "imc": "54.0"
+        },
+        {
+          "_id": 11576,
+          "imc": "54.0"
+        },
+        {
+          "_id": 12833,
+          "imc": "54.0"
+        },
+        {
+          "_id": 15987,
+          "imc": "54.0"
+        },
+        {
+          "_id": 16483,
+          "imc": "54.0"
+        },
+        {
+          "_id": 17409,
+          "imc": "54.0"
+        },
+        {
+          "_id": 19888,
+          "imc": "54.0"
+        },
+        {
+          "_id": 3066,
+          "imc": "53.9"
+        },
+        {
+          "_id": 3180,
+          "imc": "53.9"
+        },
+        {
+          "_id": 5192,
+          "imc": "53.9"
+        },
+        {
+          "_id": 5483,
+          "imc": "53.9"
+        },
+        {
+          "_id": 7428,
+          "imc": "53.9"
+        },
+        {
+          "_id": 9456,
+          "imc": "53.9"
+        },
+        {
+          "_id": 13473,
+          "imc": "53.9"
+        },
+        {
+          "_id": 22724,
+          "imc": "53.9"
+        },
+        {
+          "_id": 24553,
+          "imc": "53.9"
+        },
+        {
+          "_id": 2363,
+          "imc": "53.8"
+        },
+        {
+          "_id": 3545,
+          "imc": "53.8"
+        },
+        {
+          "_id": 6432,
+          "imc": "53.8"
+        },
+        {
+          "_id": 8528,
+          "imc": "53.8"
+        },
+        {
+          "_id": 11271,
+          "imc": "53.8"
+        },
+        {
+          "_id": 11587,
+          "imc": "53.8"
+        },
+        {
+          "_id": 13284,
+          "imc": "53.8"
+        },
+        {
+          "_id": 14273,
+          "imc": "53.8"
+        },
+        {
+          "_id": 17192,
+          "imc": "53.8"
+        },
+        {
+          "_id": 1036,
+          "imc": "53.7"
+        },
+        {
+          "_id": 2465,
+          "imc": "53.7"
+        },
+        {
+          "_id": 6192,
+          "imc": "53.7"
+        },
+        {
+          "_id": 13731,
+          "imc": "53.7"
+        },
+        {
+          "_id": 16677,
+          "imc": "53.7"
+        },
+        {
+          "_id": 20348,
+          "imc": "53.7"
+        },
+        {
+          "_id": 21098,
+          "imc": "53.7"
+        },
+        {
+          "_id": 1639,
+          "imc": "53.6"
+        },
+        {
+          "_id": 4765,
+          "imc": "53.6"
+        },
+        {
+          "_id": 8331,
+          "imc": "53.6"
+        },
+        {
+          "_id": 12410,
+          "imc": "53.6"
+        },
+        {
+          "_id": 13451,
+          "imc": "53.6"
+        },
+        {
+          "_id": 16484,
+          "imc": "53.6"
+        },
+        {
+          "_id": 18774,
+          "imc": "53.6"
+        },
+        {
+          "_id": 23977,
+          "imc": "53.6"
+        },
+        {
+          "_id": 185,
+          "imc": "53.5"
+        },
+        {
+          "_id": 11667,
+          "imc": "53.5"
+        },
+        {
+          "_id": 13258,
+          "imc": "53.5"
+        },
+        {
+          "_id": 18279,
+          "imc": "53.5"
+        },
+        {
+          "_id": 23144,
+          "imc": "53.5"
+        },
+        {
+          "_id": 662,
+          "imc": "53.4"
+        },
+        {
+          "_id": 5664,
+          "imc": "53.4"
+        },
+        {
+          "_id": 5985,
+          "imc": "53.4"
+        },
+        {
+          "_id": 7020,
+          "imc": "53.4"
+        },
+        {
+          "_id": 8928,
+          "imc": "53.4"
+        },
+        {
+          "_id": 8975,
+          "imc": "53.4"
+        },
+        {
+          "_id": 11791,
+          "imc": "53.4"
+        },
+        {
+          "_id": 13302,
+          "imc": "53.4"
+        },
+        {
+          "_id": 13962,
+          "imc": "53.4"
+        },
+        {
+          "_id": 15859,
+          "imc": "53.4"
+        },
+        {
+          "_id": 17475,
+          "imc": "53.4"
+        },
+        {
+          "_id": 19057,
+          "imc": "53.4"
+        },
+        {
+          "_id": 19867,
+          "imc": "53.4"
+        },
+        {
+          "_id": 23636,
+          "imc": "53.4"
+        },
+        {
+          "_id": 23769,
+          "imc": "53.4"
+        },
+        {
+          "_id": 1068,
+          "imc": "53.3"
+        },
+        {
+          "_id": 1454,
+          "imc": "53.3"
+        },
+        {
+          "_id": 3413,
+          "imc": "53.3"
+        },
+        {
+          "_id": 4257,
+          "imc": "53.3"
+        },
+        {
+          "_id": 5747,
+          "imc": "53.3"
+        },
+        {
+          "_id": 8127,
+          "imc": "53.3"
+        },
+        {
+          "_id": 8976,
+          "imc": "53.3"
+        },
+        {
+          "_id": 12633,
+          "imc": "53.3"
+        },
+        {
+          "_id": 17378,
+          "imc": "53.3"
+        },
+        {
+          "_id": 18793,
+          "imc": "53.3"
+        },
+        {
+          "_id": 19056,
+          "imc": "53.3"
+        },
+        {
+          "_id": 22302,
+          "imc": "53.3"
+        },
+        {
+          "_id": 2104,
+          "imc": "53.2"
+        },
+        {
+          "_id": 5221,
+          "imc": "53.2"
+        },
+        {
+          "_id": 2728,
+          "imc": "53.1"
+        },
+        {
+          "_id": 6360,
+          "imc": "53.1"
+        },
+        {
+          "_id": 6937,
+          "imc": "53.1"
+        },
+        {
+          "_id": 7462,
+          "imc": "53.1"
+        },
+        {
+          "_id": 8275,
+          "imc": "53.1"
+        },
+        {
+          "_id": 11243,
+          "imc": "53.1"
+        },
+        {
+          "_id": 17297,
+          "imc": "53.1"
+        },
+        {
+          "_id": 22892,
+          "imc": "53.1"
+        },
+        {
+          "_id": 24283,
+          "imc": "53.1"
+        },
+        {
+          "_id": 4086,
+          "imc": "53.0"
+        },
+        {
+          "_id": 5280,
+          "imc": "53.0"
+        },
+        {
+          "_id": 5596,
+          "imc": "53.0"
+        },
+        {
+          "_id": 10689,
+          "imc": "53.0"
+        },
+        {
+          "_id": 17513,
+          "imc": "53.0"
+        },
+        {
+          "_id": 19489,
+          "imc": "53.0"
+        },
+        {
+          "_id": 19961,
+          "imc": "53.0"
+        },
+        {
+          "_id": 21112,
+          "imc": "53.0"
+        },
+        {
+          "_id": 1067,
+          "imc": "52.9"
+        },
+        {
+          "_id": 2085,
+          "imc": "52.9"
+        },
+        {
+          "_id": 2729,
+          "imc": "52.9"
+        },
+        {
+          "_id": 2883,
+          "imc": "52.9"
+        },
+        {
+          "_id": 5498,
+          "imc": "52.9"
+        },
+        {
+          "_id": 6700,
+          "imc": "52.9"
+        },
+        {
+          "_id": 16787,
+          "imc": "52.9"
+        },
+        {
+          "_id": 17197,
+          "imc": "52.9"
+        },
+        {
+          "_id": 19866,
+          "imc": "52.9"
+        },
+        {
+          "_id": 22752,
+          "imc": "52.9"
+        },
+        {
+          "_id": 23475,
+          "imc": "52.9"
+        },
+        {
+          "_id": 3961,
+          "imc": "52.8"
+        },
+        {
+          "_id": 4870,
+          "imc": "52.8"
+        },
+        {
+          "_id": 6516,
+          "imc": "52.8"
+        },
+        {
+          "_id": 6625,
+          "imc": "52.8"
+        },
+        {
+          "_id": 15111,
+          "imc": "52.8"
+        },
+        {
+          "_id": 17248,
+          "imc": "52.8"
+        },
+        {
+          "_id": 23976,
+          "imc": "52.8"
+        },
+        {
+          "_id": 24007,
+          "imc": "52.8"
+        },
+        {
+          "_id": 1411,
+          "imc": "52.7"
+        },
+        {
+          "_id": 1640,
+          "imc": "52.7"
+        },
+        {
+          "_id": 11317,
+          "imc": "52.7"
+        },
+        {
+          "_id": 11611,
+          "imc": "52.7"
+        },
+        {
+          "_id": 13259,
+          "imc": "52.7"
+        },
+        {
+          "_id": 17467,
+          "imc": "52.7"
+        },
+        {
+          "_id": 20401,
+          "imc": "52.7"
+        },
+        {
+          "_id": 23424,
+          "imc": "52.7"
+        },
+        {
+          "_id": 3253,
+          "imc": "52.6"
+        },
+        {
+          "_id": 3870,
+          "imc": "52.6"
+        },
+        {
+          "_id": 3871,
+          "imc": "52.6"
+        },
+        {
+          "_id": 5281,
+          "imc": "52.6"
+        },
+        {
+          "_id": 7821,
+          "imc": "52.6"
+        },
+        {
+          "_id": 8128,
+          "imc": "52.6"
+        },
+        {
+          "_id": 12214,
+          "imc": "52.6"
+        },
+        {
+          "_id": 20008,
+          "imc": "52.6"
+        },
+        {
+          "_id": 21465,
+          "imc": "52.6"
+        },
+        {
+          "_id": 21785,
+          "imc": "52.6"
+        },
+        {
+          "_id": 21831,
+          "imc": "52.6"
+        },
+        {
+          "_id": 4763,
+          "imc": "52.5"
+        },
+        {
+          "_id": 10331,
+          "imc": "52.5"
+        },
+        {
+          "_id": 10505,
+          "imc": "52.5"
+        },
+        {
+          "_id": 16209,
+          "imc": "52.5"
+        },
+        {
+          "_id": 20400,
+          "imc": "52.5"
+        },
+        {
+          "_id": 20916,
+          "imc": "52.5"
+        },
+        {
+          "_id": 11037,
+          "imc": "52.4"
+        },
+        {
+          "_id": 11276,
+          "imc": "52.4"
+        },
+        {
+          "_id": 11318,
+          "imc": "52.4"
+        },
+        {
+          "_id": 16497,
+          "imc": "52.4"
+        },
+        {
+          "_id": 21467,
+          "imc": "52.4"
+        },
+        {
+          "_id": 24571,
+          "imc": "52.4"
+        },
+        {
+          "_id": 5746,
+          "imc": "52.3"
+        },
+        {
+          "_id": 9455,
+          "imc": "52.3"
+        },
+        {
+          "_id": 13065,
+          "imc": "52.3"
+        },
+        {
+          "_id": 15150,
+          "imc": "52.3"
+        },
+        {
+          "_id": 15157,
+          "imc": "52.3"
+        },
+        {
+          "_id": 18106,
+          "imc": "52.3"
+        },
+        {
+          "_id": 19488,
+          "imc": "52.3"
+        },
+        {
+          "_id": 21096,
+          "imc": "52.3"
+        },
+        {
+          "_id": 22068,
+          "imc": "52.3"
+        },
+        {
+          "_id": 24253,
+          "imc": "52.3"
+        },
+        {
+          "_id": 3850,
+          "imc": "52.2"
+        },
+        {
+          "_id": 4049,
+          "imc": "52.2"
+        },
+        {
+          "_id": 4136,
+          "imc": "52.2"
+        },
+        {
+          "_id": 4683,
+          "imc": "52.2"
+        },
+        {
+          "_id": 9856,
+          "imc": "52.2"
+        },
+        {
+          "_id": 10688,
+          "imc": "52.2"
+        },
+        {
+          "_id": 15735,
+          "imc": "52.2"
+        },
+        {
+          "_id": 15858,
+          "imc": "52.2"
+        },
+        {
+          "_id": 1349,
+          "imc": "52.1"
+        },
+        {
+          "_id": 3254,
+          "imc": "52.1"
+        },
+        {
+          "_id": 5073,
+          "imc": "52.1"
+        },
+        {
+          "_id": 6926,
+          "imc": "52.1"
+        },
+        {
+          "_id": 12717,
+          "imc": "52.1"
+        },
+        {
+          "_id": 13707,
+          "imc": "52.1"
+        },
+        {
+          "_id": 18080,
+          "imc": "52.1"
+        },
+        {
+          "_id": 23049,
+          "imc": "52.1"
+        },
+        {
+          "_id": 4325,
+          "imc": "52.0"
+        },
+        {
+          "_id": 5363,
+          "imc": "52.0"
+        },
+        {
+          "_id": 9734,
+          "imc": "52.0"
+        },
+        {
+          "_id": 10687,
+          "imc": "52.0"
+        },
+        {
+          "_id": 23143,
+          "imc": "52.0"
+        },
+        {
+          "_id": 1321,
+          "imc": "51.9"
+        },
+        {
+          "_id": 4435,
+          "imc": "51.9"
+        },
+        {
+          "_id": 4469,
+          "imc": "51.9"
+        },
+        {
+          "_id": 5074,
+          "imc": "51.9"
+        },
+        {
+          "_id": 8929,
+          "imc": "51.9"
+        },
+        {
+          "_id": 18476,
+          "imc": "51.9"
+        },
+        {
+          "_id": 20369,
+          "imc": "51.9"
+        },
+        {
+          "_id": 23816,
+          "imc": "51.9"
+        },
+        {
+          "_id": 1553,
+          "imc": "51.8"
+        },
+        {
+          "_id": 1579,
+          "imc": "51.8"
+        },
+        {
+          "_id": 2854,
+          "imc": "51.8"
+        },
+        {
+          "_id": 5702,
+          "imc": "51.8"
+        },
+        {
+          "_id": 7119,
+          "imc": "51.8"
+        },
+        {
+          "_id": 9413,
+          "imc": "51.8"
+        },
+        {
+          "_id": 12613,
+          "imc": "51.8"
+        },
+        {
+          "_id": 14789,
+          "imc": "51.8"
+        },
+        {
+          "_id": 17111,
+          "imc": "51.8"
+        },
+        {
+          "_id": 19256,
+          "imc": "51.8"
+        },
+        {
+          "_id": 19982,
+          "imc": "51.8"
+        },
+        {
+          "_id": 22005,
+          "imc": "51.8"
+        },
+        {
+          "_id": 24765,
+          "imc": "51.8"
+        },
+        {
+          "_id": 4684,
+          "imc": "51.7"
+        },
+        {
+          "_id": 7372,
+          "imc": "51.7"
+        },
+        {
+          "_id": 8458,
+          "imc": "51.7"
+        },
+        {
+          "_id": 11853,
+          "imc": "51.7"
+        },
+        {
+          "_id": 18025,
+          "imc": "51.7"
+        },
+        {
+          "_id": 20587,
+          "imc": "51.7"
+        },
+        {
+          "_id": 22753,
+          "imc": "51.7"
+        },
+        {
+          "_id": 22774,
+          "imc": "51.7"
+        },
+        {
+          "_id": 23122,
+          "imc": "51.7"
+        },
+        {
+          "_id": 23978,
+          "imc": "51.7"
+        },
+        {
+          "_id": 506,
+          "imc": "51.6"
+        },
+        {
+          "_id": 1508,
+          "imc": "51.6"
+        },
+        {
+          "_id": 2400,
+          "imc": "51.6"
+        },
+        {
+          "_id": 6383,
+          "imc": "51.6"
+        },
+        {
+          "_id": 17669,
+          "imc": "51.6"
+        },
+        {
+          "_id": 21183,
+          "imc": "51.6"
+        },
+        {
+          "_id": 24925,
+          "imc": "51.6"
+        },
+        {
+          "_id": 6629,
+          "imc": "51.5"
+        },
+        {
+          "_id": 6965,
+          "imc": "51.5"
+        },
+        {
+          "_id": 7456,
+          "imc": "51.5"
+        },
+        {
+          "_id": 14180,
+          "imc": "51.5"
+        },
+        {
+          "_id": 17371,
+          "imc": "51.5"
+        },
+        {
+          "_id": 17902,
+          "imc": "51.5"
+        },
+        {
+          "_id": 6282,
+          "imc": "51.4"
+        },
+        {
+          "_id": 17980,
+          "imc": "51.4"
+        },
+        {
+          "_id": 22052,
+          "imc": "51.4"
+        },
+        {
+          "_id": 22108,
+          "imc": "51.4"
+        },
+        {
+          "_id": 24158,
+          "imc": "51.4"
+        },
+        {
+          "_id": 1861,
+          "imc": "51.3"
+        },
+        {
+          "_id": 1912,
+          "imc": "51.3"
+        },
+        {
+          "_id": 5162,
+          "imc": "51.3"
+        },
+        {
+          "_id": 5467,
+          "imc": "51.3"
+        },
+        {
+          "_id": 19998,
+          "imc": "51.3"
+        },
+        {
+          "_id": 22757,
+          "imc": "51.3"
+        },
+        {
+          "_id": 3789,
+          "imc": "51.2"
+        },
+        {
+          "_id": 9007,
+          "imc": "51.2"
+        },
+        {
+          "_id": 12895,
+          "imc": "51.2"
+        },
+        {
+          "_id": 13304,
+          "imc": "51.2"
+        },
+        {
+          "_id": 19114,
+          "imc": "51.2"
+        },
+        {
+          "_id": 21466,
+          "imc": "51.2"
+        },
+        {
+          "_id": 3547,
+          "imc": "51.1"
+        },
+        {
+          "_id": 10635,
+          "imc": "51.1"
+        },
+        {
+          "_id": 11062,
+          "imc": "51.1"
+        },
+        {
+          "_id": 14406,
+          "imc": "51.1"
+        },
+        {
+          "_id": 15206,
+          "imc": "51.1"
+        },
+        {
+          "_id": 15780,
+          "imc": "51.1"
+        },
+        {
+          "_id": 22756,
+          "imc": "51.1"
+        },
+        {
+          "_id": 3997,
+          "imc": "51.0"
+        },
+        {
+          "_id": 7812,
+          "imc": "51.0"
+        },
+        {
+          "_id": 11710,
+          "imc": "51.0"
+        },
+        {
+          "_id": 12341,
+          "imc": "51.0"
+        },
+        {
+          "_id": 14678,
+          "imc": "51.0"
+        },
+        {
+          "_id": 16397,
+          "imc": "51.0"
+        },
+        {
+          "_id": 16788,
+          "imc": "51.0"
+        },
+        {
+          "_id": 17282,
+          "imc": "51.0"
+        },
+        {
+          "_id": 17825,
+          "imc": "51.0"
+        },
+        {
+          "_id": 21291,
+          "imc": "51.0"
+        },
+        {
+          "_id": 21772,
+          "imc": "51.0"
+        },
+        {
+          "_id": 21996,
+          "imc": "51.0"
+        },
+        {
+          "_id": 24762,
+          "imc": "51.0"
+        },
+        {
+          "_id": 3071,
+          "imc": "50.9"
+        },
+        {
+          "_id": 4649,
+          "imc": "50.9"
+        },
+        {
+          "_id": 6056,
+          "imc": "50.9"
+        },
+        {
+          "_id": 6936,
+          "imc": "50.9"
+        },
+        {
+          "_id": 7822,
+          "imc": "50.9"
+        },
+        {
+          "_id": 12381,
+          "imc": "50.9"
+        },
+        {
+          "_id": 16355,
+          "imc": "50.9"
+        },
+        {
+          "_id": 17078,
+          "imc": "50.9"
+        },
+        {
+          "_id": 17110,
+          "imc": "50.9"
+        },
+        {
+          "_id": 19411,
+          "imc": "50.9"
+        },
+        {
+          "_id": 21395,
+          "imc": "50.9"
+        },
+        {
+          "_id": 24926,
+          "imc": "50.9"
+        },
+        {
+          "_id": 3628,
+          "imc": "50.8"
+        },
+        {
+          "_id": 18081,
+          "imc": "50.8"
+        },
+        {
+          "_id": 21690,
+          "imc": "50.8"
+        },
+        {
+          "_id": 22765,
+          "imc": "50.8"
+        },
+        {
+          "_id": 23070,
+          "imc": "50.8"
+        },
+        {
+          "_id": 23477,
+          "imc": "50.8"
+        },
+        {
+          "_id": 1532,
+          "imc": "50.7"
+        },
+        {
+          "_id": 1682,
+          "imc": "50.7"
+        },
+        {
+          "_id": 5549,
+          "imc": "50.7"
+        },
+        {
+          "_id": 6476,
+          "imc": "50.7"
+        },
+        {
+          "_id": 7229,
+          "imc": "50.7"
+        },
+        {
+          "_id": 7823,
+          "imc": "50.7"
+        },
+        {
+          "_id": 12117,
+          "imc": "50.7"
+        },
+        {
+          "_id": 15669,
+          "imc": "50.7"
+        },
+        {
+          "_id": 17466,
+          "imc": "50.7"
+        },
+        {
+          "_id": 18475,
+          "imc": "50.7"
+        },
+        {
+          "_id": 20184,
+          "imc": "50.7"
+        },
+        {
+          "_id": 22850,
+          "imc": "50.7"
+        },
+        {
+          "_id": 24059,
+          "imc": "50.7"
+        },
+        {
+          "_id": 24651,
+          "imc": "50.7"
+        },
+        {
+          "_id": 11165,
+          "imc": "50.6"
+        },
+        {
+          "_id": 13640,
+          "imc": "50.6"
+        },
+        {
+          "_id": 14207,
+          "imc": "50.6"
+        },
+        {
+          "_id": 16386,
+          "imc": "50.6"
+        },
+        {
+          "_id": 20283,
+          "imc": "50.6"
+        },
+        {
+          "_id": 21993,
+          "imc": "50.6"
+        },
+        {
+          "_id": 23986,
+          "imc": "50.6"
+        },
+        {
+          "_id": 2768,
+          "imc": "50.5"
+        },
+        {
+          "_id": 4757,
+          "imc": "50.5"
+        },
+        {
+          "_id": 8409,
+          "imc": "50.5"
+        },
+        {
+          "_id": 8485,
+          "imc": "50.5"
+        },
+        {
+          "_id": 8745,
+          "imc": "50.5"
+        },
+        {
+          "_id": 11609,
+          "imc": "50.5"
+        },
+        {
+          "_id": 12436,
+          "imc": "50.5"
+        },
+        {
+          "_id": 17079,
+          "imc": "50.5"
+        },
+        {
+          "_id": 24690,
+          "imc": "50.5"
+        },
+        {
+          "_id": 24691,
+          "imc": "50.5"
+        },
+        {
+          "_id": 546,
+          "imc": "50.4"
+        },
+        {
+          "_id": 915,
+          "imc": "50.4"
+        },
+        {
+          "_id": 1681,
+          "imc": "50.4"
+        },
+        {
+          "_id": 4446,
+          "imc": "50.4"
+        },
+        {
+          "_id": 5222,
+          "imc": "50.4"
+        },
+        {
+          "_id": 7517,
+          "imc": "50.4"
+        },
+        {
+          "_id": 12846,
+          "imc": "50.4"
+        },
+        {
+          "_id": 19160,
+          "imc": "50.4"
+        },
+        {
+          "_id": 19635,
+          "imc": "50.4"
+        },
+        {
+          "_id": 4332,
+          "imc": "50.3"
+        },
+        {
+          "_id": 4966,
+          "imc": "50.3"
+        },
+        {
+          "_id": 9556,
+          "imc": "50.3"
+        },
+        {
+          "_id": 16354,
+          "imc": "50.3"
+        },
+        {
+          "_id": 16544,
+          "imc": "50.3"
+        },
+        {
+          "_id": 17764,
+          "imc": "50.3"
+        },
+        {
+          "_id": 18951,
+          "imc": "50.3"
+        },
+        {
+          "_id": 21214,
+          "imc": "50.3"
+        },
+        {
+          "_id": 3194,
+          "imc": "50.2"
+        },
+        {
+          "_id": 7962,
+          "imc": "50.2"
+        },
+        {
+          "_id": 8626,
+          "imc": "50.2"
+        },
+        {
+          "_id": 14800,
+          "imc": "50.2"
+        },
+        {
+          "_id": 15274,
+          "imc": "50.2"
+        },
+        {
+          "_id": 19633,
+          "imc": "50.2"
+        },
+        {
+          "_id": 19634,
+          "imc": "50.2"
+        },
+        {
+          "_id": 19943,
+          "imc": "50.2"
+        },
+        {
+          "_id": 22328,
+          "imc": "50.2"
+        },
+        {
+          "_id": 24919,
+          "imc": "50.2"
+        },
+        {
+          "_id": 6630,
+          "imc": "50.1"
+        },
+        {
+          "_id": 7473,
+          "imc": "50.1"
+        },
+        {
+          "_id": 7914,
+          "imc": "50.1"
+        },
+        {
+          "_id": 8970,
+          "imc": "50.1"
+        },
+        {
+          "_id": 13768,
+          "imc": "50.1"
+        },
+        {
+          "_id": 16034,
+          "imc": "50.1"
+        },
+        {
+          "_id": 20034,
+          "imc": "50.1"
+        },
+        {
+          "_id": 23476,
+          "imc": "50.1"
+        },
+        {
+          "_id": 3171,
+          "imc": "50.0"
+        },
+        {
+          "_id": 4682,
+          "imc": "50.0"
+        },
+        {
+          "_id": 6030,
+          "imc": "50.0"
+        },
+        {
+          "_id": 7120,
+          "imc": "50.0"
+        },
+        {
+          "_id": 17228,
+          "imc": "50.0"
+        },
+        {
+          "_id": 18036,
+          "imc": "50.0"
+        },
+        {
+          "_id": 22764,
+          "imc": "50.0"
+        },
+        {
+          "_id": 23941,
+          "imc": "50.0"
+        },
+        {
+          "_id": 1366,
+          "imc": "49.9"
+        },
+        {
+          "_id": 1877,
+          "imc": "49.9"
+        },
+        {
+          "_id": 3962,
+          "imc": "49.9"
+        },
+        {
+          "_id": 7861,
+          "imc": "49.9"
+        },
+        {
+          "_id": 12366,
+          "imc": "49.9"
+        },
+        {
+          "_id": 16761,
+          "imc": "49.9"
+        },
+        {
+          "_id": 3072,
+          "imc": "49.8"
+        },
+        {
+          "_id": 4698,
+          "imc": "49.8"
+        },
+        {
+          "_id": 4922,
+          "imc": "49.8"
+        },
+        {
+          "_id": 7994,
+          "imc": "49.8"
+        },
+        {
+          "_id": 11166,
+          "imc": "49.8"
+        },
+        {
+          "_id": 12563,
+          "imc": "49.8"
+        },
+        {
+          "_id": 16081,
+          "imc": "49.8"
+        },
+        {
+          "_id": 16441,
+          "imc": "49.8"
+        },
+        {
+          "_id": 17275,
+          "imc": "49.8"
+        },
+        {
+          "_id": 20873,
+          "imc": "49.8"
+        },
+        {
+          "_id": 23177,
+          "imc": "49.8"
+        },
+        {
+          "_id": 23879,
+          "imc": "49.8"
+        },
+        {
+          "_id": 24921,
+          "imc": "49.8"
+        },
+        {
+          "_id": 1578,
+          "imc": "49.7"
+        },
+        {
+          "_id": 4768,
+          "imc": "49.7"
+        },
+        {
+          "_id": 9555,
+          "imc": "49.7"
+        },
+        {
+          "_id": 11071,
+          "imc": "49.7"
+        },
+        {
+          "_id": 13565,
+          "imc": "49.7"
+        },
+        {
+          "_id": 17283,
+          "imc": "49.7"
+        },
+        {
+          "_id": 21945,
+          "imc": "49.7"
+        },
+        {
+          "_id": 23419,
+          "imc": "49.7"
+        },
+        {
+          "_id": 24503,
+          "imc": "49.7"
+        },
+        {
+          "_id": 300,
+          "imc": "49.6"
+        },
+        {
+          "_id": 8566,
+          "imc": "49.6"
+        },
+        {
+          "_id": 17227,
+          "imc": "49.6"
+        },
+        {
+          "_id": 19652,
+          "imc": "49.6"
+        },
+        {
+          "_id": 20871,
+          "imc": "49.6"
+        },
+        {
+          "_id": 20990,
+          "imc": "49.6"
+        },
+        {
+          "_id": 23830,
+          "imc": "49.6"
+        },
+        {
+          "_id": 24202,
+          "imc": "49.6"
+        },
+        {
+          "_id": 104,
+          "imc": "49.5"
+        },
+        {
+          "_id": 14784,
+          "imc": "49.5"
+        },
+        {
+          "_id": 18581,
+          "imc": "49.5"
+        },
+        {
+          "_id": 21074,
+          "imc": "49.5"
+        },
+        {
+          "_id": 21791,
+          "imc": "49.5"
+        },
+        {
+          "_id": 23078,
+          "imc": "49.5"
+        },
+        {
+          "_id": 24733,
+          "imc": "49.5"
+        },
+        {
+          "_id": 1330,
+          "imc": "49.4"
+        },
+        {
+          "_id": 7496,
+          "imc": "49.4"
+        },
+        {
+          "_id": 11919,
+          "imc": "49.4"
+        },
+        {
+          "_id": 13172,
+          "imc": "49.4"
+        },
+        {
+          "_id": 13203,
+          "imc": "49.4"
+        },
+        {
+          "_id": 14898,
+          "imc": "49.4"
+        },
+        {
+          "_id": 14981,
+          "imc": "49.4"
+        },
+        {
+          "_id": 16093,
+          "imc": "49.4"
+        },
+        {
+          "_id": 21704,
+          "imc": "49.4"
+        },
+        {
+          "_id": 23149,
+          "imc": "49.4"
+        },
+        {
+          "_id": 24675,
+          "imc": "49.4"
+        },
+        {
+          "_id": 5170,
+          "imc": "49.3"
+        },
+        {
+          "_id": 6193,
+          "imc": "49.3"
+        },
+        {
+          "_id": 16348,
+          "imc": "49.3"
+        },
+        {
+          "_id": 20991,
+          "imc": "49.3"
+        },
+        {
+          "_id": 22605,
+          "imc": "49.3"
+        },
+        {
+          "_id": 22849,
+          "imc": "49.3"
+        },
+        {
+          "_id": 23782,
+          "imc": "49.3"
+        },
+        {
+          "_id": 353,
+          "imc": "49.2"
+        },
+        {
+          "_id": 2775,
+          "imc": "49.2"
+        },
+        {
+          "_id": 7629,
+          "imc": "49.2"
+        },
+        {
+          "_id": 8393,
+          "imc": "49.2"
+        },
+        {
+          "_id": 8583,
+          "imc": "49.2"
+        },
+        {
+          "_id": 9251,
+          "imc": "49.2"
+        },
+        {
+          "_id": 9857,
+          "imc": "49.2"
+        },
+        {
+          "_id": 13582,
+          "imc": "49.2"
+        },
+        {
+          "_id": 15869,
+          "imc": "49.2"
+        },
+        {
+          "_id": 17373,
+          "imc": "49.2"
+        },
+        {
+          "_id": 18849,
+          "imc": "49.2"
+        },
+        {
+          "_id": 19666,
+          "imc": "49.2"
+        },
+        {
+          "_id": 21240,
+          "imc": "49.2"
+        },
+        {
+          "_id": 21337,
+          "imc": "49.2"
+        },
+        {
+          "_id": 21394,
+          "imc": "49.2"
+        },
+        {
+          "_id": 24732,
+          "imc": "49.2"
+        },
+        {
+          "_id": 1412,
+          "imc": "49.1"
+        },
+        {
+          "_id": 1531,
+          "imc": "49.1"
+        },
+        {
+          "_id": 2110,
+          "imc": "49.1"
+        },
+        {
+          "_id": 2897,
+          "imc": "49.1"
+        },
+        {
+          "_id": 3680,
+          "imc": "49.1"
+        },
+        {
+          "_id": 6136,
+          "imc": "49.1"
+        },
+        {
+          "_id": 7482,
+          "imc": "49.1"
+        },
+        {
+          "_id": 11991,
+          "imc": "49.1"
+        },
+        {
+          "_id": 13111,
+          "imc": "49.1"
+        },
+        {
+          "_id": 15574,
+          "imc": "49.1"
+        },
+        {
+          "_id": 4648,
+          "imc": "49.0"
+        },
+        {
+          "_id": 10412,
+          "imc": "49.0"
+        },
+        {
+          "_id": 12634,
+          "imc": "49.0"
+        },
+        {
+          "_id": 14379,
+          "imc": "49.0"
+        },
+        {
+          "_id": 17824,
+          "imc": "49.0"
+        },
+        {
+          "_id": 18351,
+          "imc": "49.0"
+        },
+        {
+          "_id": 22307,
+          "imc": "49.0"
+        },
+        {
+          "_id": 1808,
+          "imc": "48.9"
+        },
+        {
+          "_id": 1845,
+          "imc": "48.9"
+        },
+        {
+          "_id": 1919,
+          "imc": "48.9"
+        },
+        {
+          "_id": 2939,
+          "imc": "48.9"
+        },
+        {
+          "_id": 3070,
+          "imc": "48.9"
+        },
+        {
+          "_id": 4447,
+          "imc": "48.9"
+        },
+        {
+          "_id": 5931,
+          "imc": "48.9"
+        },
+        {
+          "_id": 6475,
+          "imc": "48.9"
+        },
+        {
+          "_id": 7562,
+          "imc": "48.9"
+        },
+        {
+          "_id": 9557,
+          "imc": "48.9"
+        },
+        {
+          "_id": 10106,
+          "imc": "48.9"
+        },
+        {
+          "_id": 14894,
+          "imc": "48.9"
+        },
+        {
+          "_id": 16899,
+          "imc": "48.9"
+        },
+        {
+          "_id": 21792,
+          "imc": "48.9"
+        },
+        {
+          "_id": 24049,
+          "imc": "48.9"
+        },
+        {
+          "_id": 411,
+          "imc": "48.8"
+        },
+        {
+          "_id": 1474,
+          "imc": "48.8"
+        },
+        {
+          "_id": 7548,
+          "imc": "48.8"
+        },
+        {
+          "_id": 11380,
+          "imc": "48.8"
+        },
+        {
+          "_id": 11412,
+          "imc": "48.8"
+        },
+        {
+          "_id": 14206,
+          "imc": "48.8"
+        },
+        {
+          "_id": 15188,
+          "imc": "48.8"
+        },
+        {
+          "_id": 16719,
+          "imc": "48.8"
+        },
+        {
+          "_id": 16906,
+          "imc": "48.8"
+        },
+        {
+          "_id": 17621,
+          "imc": "48.8"
+        },
+        {
+          "_id": 20033,
+          "imc": "48.8"
+        },
+        {
+          "_id": 21705,
+          "imc": "48.8"
+        },
+        {
+          "_id": 22428,
+          "imc": "48.8"
+        },
+        {
+          "_id": 3839,
+          "imc": "48.7"
+        },
+        {
+          "_id": 5445,
+          "imc": "48.7"
+        },
+        {
+          "_id": 7913,
+          "imc": "48.7"
+        },
+        {
+          "_id": 9320,
+          "imc": "48.7"
+        },
+        {
+          "_id": 9753,
+          "imc": "48.7"
+        },
+        {
+          "_id": 9813,
+          "imc": "48.7"
+        },
+        {
+          "_id": 10040,
+          "imc": "48.7"
+        },
+        {
+          "_id": 10447,
+          "imc": "48.7"
+        },
+        {
+          "_id": 13719,
+          "imc": "48.7"
+        },
+        {
+          "_id": 16543,
+          "imc": "48.7"
+        },
+        {
+          "_id": 20179,
+          "imc": "48.7"
+        },
+        {
+          "_id": 22190,
+          "imc": "48.7"
+        },
+        {
+          "_id": 2904,
+          "imc": "48.6"
+        },
+        {
+          "_id": 4440,
+          "imc": "48.6"
+        },
+        {
+          "_id": 5639,
+          "imc": "48.6"
+        },
+        {
+          "_id": 6477,
+          "imc": "48.6"
+        },
+        {
+          "_id": 6706,
+          "imc": "48.6"
+        },
+        {
+          "_id": 6775,
+          "imc": "48.6"
+        },
+        {
+          "_id": 9812,
+          "imc": "48.6"
+        },
+        {
+          "_id": 11477,
+          "imc": "48.6"
+        },
+        {
+          "_id": 11838,
+          "imc": "48.6"
+        },
+        {
+          "_id": 14740,
+          "imc": "48.6"
+        },
+        {
+          "_id": 15652,
+          "imc": "48.6"
+        },
+        {
+          "_id": 18439,
+          "imc": "48.6"
+        },
+        {
+          "_id": 18460,
+          "imc": "48.6"
+        },
+        {
+          "_id": 24789,
+          "imc": "48.6"
+        },
+        {
+          "_id": 3193,
+          "imc": "48.5"
+        },
+        {
+          "_id": 4724,
+          "imc": "48.5"
+        },
+        {
+          "_id": 9182,
+          "imc": "48.5"
+        },
+        {
+          "_id": 10219,
+          "imc": "48.5"
+        },
+        {
+          "_id": 14547,
+          "imc": "48.5"
+        },
+        {
+          "_id": 14661,
+          "imc": "48.5"
+        },
+        {
+          "_id": 15221,
+          "imc": "48.5"
+        },
+        {
+          "_id": 19520,
+          "imc": "48.5"
+        },
+        {
+          "_id": 10474,
+          "imc": "48.4"
+        },
+        {
+          "_id": 10477,
+          "imc": "48.4"
+        },
+        {
+          "_id": 11480,
+          "imc": "48.4"
+        },
+        {
+          "_id": 11880,
+          "imc": "48.4"
+        },
+        {
+          "_id": 13583,
+          "imc": "48.4"
+        },
+        {
+          "_id": 15220,
+          "imc": "48.4"
+        },
+        {
+          "_id": 17055,
+          "imc": "48.4"
+        }
+      ],
+      "plan": [
+        {
+          "Plan": {
+            "Node Type": "Limit",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 3139.81,
+            "Total Cost": 3142.31,
+            "Plan Rows": 1000,
+            "Plan Width": 16,
+            "Actual Startup Time": 47.822,
+            "Actual Total Time": 48.75,
+            "Actual Rows": 1000,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 2190,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 3139.81,
+                "Total Cost": 3151.09,
+                "Plan Rows": 4512,
+                "Plan Width": 16,
+                "Actual Startup Time": 47.817,
+                "Actual Total Time": 48.227,
+                "Actual Rows": 1000,
+                "Actual Loops": 1,
+                "Sort Key": [
+                  "(((documento #>> '{resumen,imc}'::text[]))::double precision) DESC NULLS LAST",
+                  "id"
+                ],
+                "Sort Method": "top-N heapsort",
+                "Sort Space Used": 116,
+                "Sort Space Type": "Memory",
+                "Shared Hit Blocks": 2190,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Heap Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "visitas",
+                    "Alias": "visitas",
+                    "Startup Cost": 169.94,
+                    "Total Cost": 2892.42,
+                    "Plan Rows": 4512,
+                    "Plan Width": 16,
+                    "Actual Startup Time": 4.909,
+                    "Actual Total Time": 37.84,
+                    "Actual Rows": 4658,
+                    "Actual Loops": 1,
+                    "Recheck Cond": "((estado = 'cerrada'::text) AND (fecha_utc >= '2026-01-01T00:00:00Z'::text) AND (fecha_utc < '2027-01-01T00:00:00Z'::text))",
+                    "Rows Removed by Index Recheck": 0,
+                    "Exact Heap Blocks": 2159,
+                    "Lossy Heap Blocks": 0,
+                    "Shared Hit Blocks": 2190,
+                    "Shared Read Blocks": 0,
+                    "Shared Dirtied Blocks": 0,
+                    "Shared Written Blocks": 0,
+                    "Local Hit Blocks": 0,
+                    "Local Read Blocks": 0,
+                    "Local Dirtied Blocks": 0,
+                    "Local Written Blocks": 0,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Bitmap Index Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Index Name": "visitas_estado_fecha_idx",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 168.81,
+                        "Plan Rows": 4512,
+                        "Plan Width": 0,
+                        "Actual Startup Time": 3.643,
+                        "Actual Total Time": 3.644,
+                        "Actual Rows": 4658,
+                        "Actual Loops": 1,
+                        "Index Cond": "((estado = 'cerrada'::text) AND (fecha_utc >= '2026-01-01T00:00:00Z'::text) AND (fecha_utc < '2027-01-01T00:00:00Z'::text))",
+                        "Shared Hit Blocks": 31,
+                        "Shared Read Blocks": 0,
+                        "Shared Dirtied Blocks": 0,
+                        "Shared Written Blocks": 0,
+                        "Local Hit Blocks": 0,
+                        "Local Read Blocks": 0,
+                        "Local Dirtied Blocks": 0,
+                        "Local Written Blocks": 0,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "Settings": {
+            "work_mem": "2MB",
+            "max_parallel_workers_per_gather": "0",
+            "jit": "off"
+          },
+          "Planning": {
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          },
+          "Planning Time": 0.464,
+          "Triggers": [],
+          "Execution Time": 49.127
+        }
+      ]
+    }
+  }
+}

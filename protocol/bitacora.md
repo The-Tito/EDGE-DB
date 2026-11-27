@@ -820,3 +820,20 @@ capturas incompletas y promedios incorrectos. Los planes y la configuración
 quedaron guardados. Se retiraron ambos montajes y los directorios temporales.
 El paso 4.5 verificará las consultas con los tamaños formales del dataset.
 [ADR-009](decisiones/ADR-009-top-1000.md) · [Equivalencias](equivalencias-orders.md) · [Evidencia de fronteras](../results/raw/validacion/fronteras-edge-a-20261127/)
+
+## 2026-11-27 — Equivalencia en Raspberry A con el dataset formal (T-06, T-07, paso 4.5)
+
+El alumno revisó 4.4. Se verificó que los PR #30 y #31 quedaron fusionados.
+Desde la Mac por USB se cargaron los cinco tamaños en Raspberry A, un motor
+a la vez. Se cotejaron los SHA-256 del NDJSON, los ID insertados y las
+salidas completas de Q1 y Q2. Ambos motores coincidieron con un cálculo
+independiente sobre el archivo y entre sí. Q1 devolvió 48 grupos en cada
+tamaño. Q2 devolvió 189, 958, 1 000, 1 000 y 1 000 filas en orden de volumen.
+
+En Q2, MongoDB registró cero derrames y PostgreSQL usó quicksort en
+1 000, 5 000 y 10 000 visitas y top-N heapsort en 25 000 y 50 000, todos en
+memoria. Se guardaron el tamaño de tabla o colección y sus índices después
+de sincronizar a disco. Los resultados verifican la equivalencia funcional.
+Los límites operativos bajo carga siguen pendientes del piloto.
+[Validación](../results/raw/validacion/dataset-edge-a-20261127/) ·
+[Resumen](../results/raw/validacion/dataset-edge-a-20261127/resumen.json)

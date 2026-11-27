@@ -22,3 +22,8 @@ usan un índice compuesto para estado y fecha. El IMC queda sin índice.
 El periodo aprobado en A-10 y la agrupación por año usan UTC.
 La prueba de equivalencia exige el mismo dataset y compara resultados canónicos.
 Las consultas se pueden inspeccionar en [workloads/](../workloads/).
+
+La prueba de 4.5 en Raspberry A cotejó ambos resultados para los cinco
+tamaños candidatos. Cada tamaño tiene sus planes y hashes. El tamaño de
+10 000 es el primero que excluye candidatas de la salida de Q2.
+[Validación con el dataset formal](../results/raw/validacion/dataset-edge-a-20261127/)
