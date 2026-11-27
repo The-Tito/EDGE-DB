@@ -383,9 +383,9 @@
    "id": "A-05",
    "tipo": "decision",
    "titulo": "Cómo se mide la telemetría",
-   "estado": "abierta",
+   "estado": "cerrada",
    "ruta": "context/decisiones.md",
-   "buscar": "| A-05 |"
+   "buscar": "| ~~A-05~~ |"
   },
   {
    "id": "A-06",
@@ -748,6 +748,14 @@
    "ruta": "context/decisiones.md",
    "buscar": "| D-36 |",
    "fecha": "2026-11-26"
+  },
+  {
+   "id": "D-42",
+   "tipo": "decision",
+   "titulo": "Muestreador a 1 Hz en tmpfs para Fase 0 y piloto",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-42 |"
   }
  ],
  "aristas": [
@@ -1210,6 +1218,16 @@
    "de": "D-36",
    "rel": "afecta",
    "a": "T-01"
+  },
+  {
+   "de": "D-42",
+   "rel": "cierra",
+   "a": "A-05"
+  },
+  {
+   "de": "D-42",
+   "rel": "afecta",
+   "a": "T-08"
   }
  ]
 }

@@ -265,3 +265,13 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
 - **Decisión:** D-36 cambio de agente por falta de límite semanal (decisión del alumno). La primera sesión
   con Codex registra su modelo exacto en `ia/modelos.md`.
 - **Evidencia:** `AGENTS.md`, `CLAUDE.md` §Trabajo paso a paso y §Entorno, `ia/modelos.md`.
+
+## 2026-11-26 — Costo de telemetría de Raspberry A (T-08, paso 2.4)
+
+- El alumno revisó el inventario del paso 2.3. Se ejecutó la comparación en la Pi con datos
+  temporales en RAM. Para transferir los archivos se usó SSH porque Dropbear carece del servidor SFTP.
+- En 31 muestras se verificaron CPU, memoria disponible, sectores de microSD, temperatura, frecuencia,
+  flags y contador OOM. La mediana del intervalo fue 1.00 s. El costo estimado en reposo fue de
+  0.67 puntos de CPU global y 5504 KiB de RSS del proceso principal. RSS del motor pendiente.
+- Se verificaron en la Mac los cuatro hashes SHA-256. Método, límites y evidencia en
+  `telemetry/overhead.md`. El alumno revisó el paso y pidió pasar al 2.5. Se registró D-42, que cierra A-05.

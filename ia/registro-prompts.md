@@ -223,3 +223,11 @@ sepas, como nuestra metodologia, estado del proyecto o algo asi?» y «hazlo».
 (`CLAUDE.md` no lo lee Codex, comandos y skills de `.claude/`, dos memorias privadas del asistente fuera
 del repo); `AGENTS.md`, las memorias pasadas a `CLAUDE.md` y D-36.
 **Revisión humana:** pendiente (revisión del PR).
+
+## 2026-11-26 — Telemetría de Raspberry A (T-08, paso 2.4)
+
+**Modelo:** GPT-6 (Codex, identificador exacto sin confirmar).
+**Prompt:** «revisado, continua».
+**Resultado:** Se registró la revisión del inventario y se comparó el muestreador a 1 Hz con el
+reposo y con vmstat. Método y archivos de la prueba en `telemetry/overhead.md`.
+**Revisión humana:** Inventario del paso 2.3 revisado. El alumno revisó también el muestreador y después solicitó el paso 2.5.
