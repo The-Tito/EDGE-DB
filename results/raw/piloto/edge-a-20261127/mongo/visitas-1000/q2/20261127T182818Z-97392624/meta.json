@@ -1,0 +1,155 @@
+{
+  "config": {
+    "uso": "piloto_5.3",
+    "dispositivo": {
+      "host_ssh": "edge-a-usb",
+      "id": "edge-a",
+      "condicion_termica": "con_disipador"
+    },
+    "corrida": {
+      "warmup_s": 4,
+      "medicion_s": 12,
+      "cooldown_s": 4,
+      "timeout_consulta_s": 5,
+      "concurrencias": [
+        1
+      ],
+      "repeticiones": 3,
+      "temperatura_parada_c": 70,
+      "silencio_telemetria_s": 4,
+      "inicio_termico": {
+        "max_c": 46,
+        "muestras": 3,
+        "max_espera_s": 90
+      },
+      "medir_costo_muestreador": true
+    }
+  },
+  "carga": {
+    "motor": "mongo",
+    "base": "edge_visitas_1000",
+    "dataset_id": "visitas-1000",
+    "dataset_sha256": "a5df9c1dd621e66fbd2ae619cbb3f846af4058af5224553d4c57f26ac954b97a",
+    "documentos": 1000
+  },
+  "consulta": "q2",
+  "referencia": {
+    "filas": 189,
+    "sha256": "a142afbb598fa974ed740f6127dd249c54b64d42244c9b046af846a3b2fd2c68"
+  },
+  "run_id": "20261127T182818Z-97392624",
+  "creado": "2026-11-27T18:28:18.759+00:00",
+  "concurrencia": 1,
+  "repeticion": 2,
+  "status": "completed",
+  "uso": "piloto_5.3",
+  "espera_termica": [
+    {
+      "s": 0.21062704198993742,
+      "temp_mC": 39704
+    },
+    {
+      "s": 1.432561749999877,
+      "temp_mC": 39704
+    },
+    {
+      "s": 2.665671083959751,
+      "temp_mC": 40242
+    }
+  ],
+  "estado_inicial": {
+    "hostname": "edge-a",
+    "os_version": "Debian GNU/Linux 13 (trixie)",
+    "kernel_version": "6.18.60+rpt-rpi-v8",
+    "arquitectura": "aarch64",
+    "modelo": "Raspberry Pi Zero 2 W Rev 1.0",
+    "boot_id": "2a91ff63-556b-426b-ae52-cbe4e16e471c",
+    "temp_mC": 40242,
+    "mem_available_kib": 295976,
+    "oom_kill": 0,
+    "throttled": "0x0"
+  },
+  "red_reloj": {
+    "rtt_ssh_min_ns": 4412000,
+    "desfase_pi_menos_mac_ns": -925210311718
+  },
+  "engine_version": "7.0.40",
+  "ancla_inicial": {
+    "rtt_s": 0.13456033397233114,
+    "monotonic_mac_s": 403744.588715333,
+    "uptime_pi_s": 772.02
+  },
+  "ultima_muestra": {
+    "epoch_s": "1795803199",
+    "uptime_s": "793.59",
+    "cpu_pct": "1.008",
+    "cpu0_pct": "4.040",
+    "cpu1_pct": "0.000",
+    "cpu2_pct": "2.000",
+    "cpu3_pct": "0.000",
+    "mem_available_kib": "293780",
+    "engine_rss_kib": "193520",
+    "mmc_read_sectors": "255937",
+    "mmc_written_sectors": "1136730",
+    "temp_mC": "39704",
+    "arm_Hz": "700000000",
+    "throttled": "0x0",
+    "oom_kill": "0",
+    "sampler_cpu_s": "0.68",
+    "sampler_rss_kib": "7048"
+  },
+  "inicio_warmup_monotonic_mac_ns": 403746346372291,
+  "timestamp_start": "2026-11-27T18:28:28.784+00:00",
+  "inicio_monotonic_mac_ns": 403750380052333,
+  "inicio_cooldown_monotonic_mac_ns": 403762410305125,
+  "fin_cooldown_monotonic_mac_ns": 403766421796333,
+  "estado_final": {
+    "hostname": "edge-a",
+    "os_version": "Debian GNU/Linux 13 (trixie)",
+    "kernel_version": "6.18.60+rpt-rpi-v8",
+    "arquitectura": "aarch64",
+    "modelo": "Raspberry Pi Zero 2 W Rev 1.0",
+    "boot_id": "2a91ff63-556b-426b-ae52-cbe4e16e471c",
+    "temp_mC": 39704,
+    "mem_available_kib": 293108,
+    "oom_kill": 0,
+    "throttled": "0x0"
+  },
+  "ancla_final": {
+    "rtt_s": 0.14227162505267188,
+    "monotonic_mac_s": 403766.8777005625,
+    "uptime_pi_s": 794.31
+  },
+  "fin_monotonic_mac_ns": 403762384450458,
+  "duracion_medida_s": 12.004398125,
+  "consultas_completas": 919,
+  "respuestas_por_cliente": [
+    919
+  ],
+  "intervalo_telemetria": {
+    "inicio_medido_uptime_pi_s": 777.8886171669583,
+    "fin_medido_uptime_pi_s": 789.7384549580165,
+    "primera_muestra_uptime_pi_s": 778.59,
+    "ultima_muestra_uptime_pi_s": 789.6,
+    "muestras": 12,
+    "desfase_uptime_menos_monotonic_s": [
+      -402972.6459955,
+      -402972.49143516604
+    ]
+  },
+  "metricas": {
+    "throughput_qps": 76.55527502758494,
+    "latency_p50_ms": 12.931041,
+    "latency_p95_ms": 13.872625,
+    "latency_p99_ms": 14.621625,
+    "cpu_percent_mean": 23.27509090909091,
+    "cpu_percent_max": 23.846,
+    "rss_max_mb": 198.377472,
+    "available_memory_min_mb": 299.80672,
+    "io_read_bytes": 0,
+    "io_write_bytes": 204800,
+    "temperature_max_c": 40.78,
+    "cpu_frequency_mean_mhz": 1000.0,
+    "throttling_flags": "0x0"
+  }
+}

@@ -24,6 +24,7 @@ petición está en `registro-prompts.md`; las revisiones del texto generado, en 
 | GPT-6.2 Sol | `gpt-6.2-sol` | Codex | 2026-11-27 | Ensayo preliminar de MongoDB en Raspberry A (T-14, 3.2) |
 | GPT-6.2 Sol | `gpt-6.2-sol` | Codex | 2026-11-27 | Investigación y comprobación de PostgreSQL (A-08, 3.5) |
 | GPT-6.2 Sol | `gpt-6.2-sol` | Codex, subagente de análisis con esfuerzo `high` | 2026-11-27 | Revisión de fuentes de PostgreSQL (A-08, 3.5) |
+| GPT-6.2 Sol y GPT-6.2 Astra | `gpt-6.2-sol`, `gpt-6.2-astra` | Codex y subagente `diagnostico` de esfuerzo alto | 2026-11-27 | Piloto de Raspberry A y análisis de ventanas de medición (T-08, T-09, A-11) |
 
 ## Configuración del asistente
 

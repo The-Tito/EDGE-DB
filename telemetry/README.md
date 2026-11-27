@@ -23,6 +23,6 @@ formato y la misma cadencia.
 
 En el piloto, el cuarto argumento opcional `costo` añade
 `sampler_cpu_s` y `sampler_rss_kib` a la serie auxiliar. El primero
-acumula el tiempo de CPU del proceso y sus hijos esperados. El segundo
+acumula el tiempo de CPU del proceso y sus procesos hijo ya terminados. El segundo
 mide el RSS de ese proceso. Los cambios en el contador entre muestras
 permiten estimar su costo directo durante la ventana de carga.

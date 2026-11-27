@@ -35,7 +35,7 @@ enfriamiento y los registros de la espera previa. Las latencias del
 calentamiento se guardan aparte y quedan fuera de los percentiles medidos.
 
 El costo directo del muestreador se estima con su tiempo de CPU y el de
-sus procesos hijo terminados, dividido por la duración entre la primera
+sus procesos hijo que ya terminaron, dividido por la duración entre la primera
 y última muestra de la ventana. El resultado se expresa como porcentaje
 de un núcleo. El RSS es el máximo observado del proceso muestreador.
 La lectura no cubre el costo de SSH ni determina cuánto cambia el throughput

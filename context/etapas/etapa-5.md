@@ -127,3 +127,13 @@ cotejaron la cabecera, las latencias y el throughput. Se verificó la
 limpieza de la Pi. Queda para A-11 fijar el protocolo con el piloto y
 comprobar ambos motores bajo las condiciones seleccionadas.
 [Evidencia de recuperación](../../results/raw/recuperacion/edge-a-20261127/)
+
+## Evidencia de 5.3
+
+Se completaron y validaron 48 corridas en Raspberry A por USB,
+tres por celda piloto. Se guardaron la temperatura inicial, las ventanas
+reales y el costo del muestreador bajo carga. En Q1 de 50 000 visitas
+la corrida con menos respuestas completó cinco. A-11 propone ampliar
+las ventanas por tamaño y consulta antes de comparar P99.
+[Resumen del piloto](../../results/raw/piloto/edge-a-20261127/resumen.json) ·
+[ADR-010](../../protocol/decisiones/ADR-010-matriz-del-piloto.md)
