@@ -34,6 +34,24 @@ síguelas tal cual.
 
 `HANDOFF.md` y `HISTORIAL.md` son locales (`.git/info/exclude`): nunca `git add -f`.
 
+## Modelo según el trabajo (D-37)
+
+| Uso | Modelo | Esfuerzo | Trabajo |
+|---|---|---|---|
+| Diario | `gpt-6.2-sol` | `medium` | Scripts como `medir_reposo.sh`, bitácora, registro de IA, commits, PR, explicaciones, `/retomar` y `/cerrar` |
+| Análisis y decisiones | `gpt-6.2-sol` | `high` | Plan de cada etapa, comparación de SO y A-02 (1.4), ADR y telemetría (A-05) |
+| Trabajo difícil | `gpt-6.2-astra` | `high` | Diagnóstico de MongoDB en la Pi (3.1–3.3), diseño del runner (5.1–5.2), piloto (A-11) y diagnóstico del reporte (6.3) |
+
+En un proyecto de confianza, Codex carga el modelo diario desde
+`.codex/config.toml`. Para un paso autorizado de análisis o trabajo difícil, delega la
+revisión técnica a un solo subagente, `analisis` o `diagnostico`, según la tabla. El
+agente principal integra el resultado y espera la auditoría del alumno antes de
+avanzar. En un paso mixto, aplica el perfil al análisis y conserva el diario para la
+implementación rutinaria. Si el cliente no puede cargar esos perfiles o el alumno
+quiere usar ese modelo en el hilo principal, indica el par de la tabla para que
+pueda elegirlo en el selector de modelos. Registra el modelo y el esfuerzo que se
+usaron realmente.
+
 ## Primera sesión con Codex
 
 1. Agrega una fila a `ia/modelos.md` con el modelo exacto de Codex, la herramienta y la fecha de inicio,
