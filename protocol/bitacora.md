@@ -720,3 +720,11 @@ de 3.6. [ADR-007](decisiones/ADR-007-postgresql.md) · [Factibilidad](factibilid
 2. **¿Por qué registrar PSS además de RSS?** PostgreSQL usa varios procesos. El
    PSS reparte las páginas compartidas y evita contarlas completas por proceso.
    El ensayo tomó una lectura de PSS por ventana. [Mediciones](factibilidad.md)
+
+## 2026-11-27 — Auditoría de los ensayos de MongoDB (T-04, paso 3.7)
+
+Se cotejaron cinco capturas contra los SHA-256 registrados en la Pi y se
+comprobó por USB que Raspberry A quedó libre de ambos motores. Los ensayos
+previos cubren persistencia, reposo y las consultas sintéticas. Falta dejar
+reproducibles la preparación y limpieza del montaje comunitario.
+[Auditoría de evidencia](factibilidad.md#auditoría-de-evidencia-de-mongodb--paso-37)
