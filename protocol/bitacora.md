@@ -900,3 +900,25 @@ medición nominal. El ADR-010 propone ventanas por tamaño y consulta
 y una matriz inicial de 80 corridas válidas. A-11 queda para revisión.
 [Resumen](../results/raw/piloto/edge-a-20261127/resumen.json) ·
 [ADR-010](decisiones/ADR-010-matriz-del-piloto.md)
+
+## 2026-11-27 — Cierre del piloto y plan de la matriz (T-08, T-09, D-48)
+
+El PR #36 quedó fusionado. Se repitió la auditoría de las 48 corridas
+y el alumno indicó continuar. D-48 cierra A-11 con 16 celdas y cinco
+repeticiones válidas por celda en Raspberry A. El plan de etapa 6
+especifica cuándo revisar las primeras repeticiones y cómo tratar
+los intentos parciales. El inicio de 6.1 queda sujeto a revisión del plan.
+[ADR-010](decisiones/ADR-010-matriz-del-piloto.md) ·
+[Plan de etapa 6](../context/etapas/etapa-6.md)
+
+### Para defender
+
+- **¿Por qué 80 corridas?** La matriz de D-48 cruza dos motores y dos
+  consultas con cuatro combinaciones de tamaño y concurrencia. Cinco
+  repeticiones válidas por celda satisfacen el mínimo del playbook §4.
+- **¿Por qué 300 s para Q1 en 50 000 visitas?** La menor tasa del piloto
+  fue 0,408 consultas/s. A esa tasa se esperan unas 122 respuestas en
+  300 s. La primera repetición verificará esa ventana con el protocolo
+  final y se registrará el tamaño efectivo de la muestra.
+  [Evidencia](../results/raw/piloto/edge-a-20261127/resumen.json) ·
+  [ADR-010](decisiones/ADR-010-matriz-del-piloto.md)
