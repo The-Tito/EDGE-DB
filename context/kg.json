@@ -757,6 +757,15 @@
    "ruta": "context/decisiones.md",
    "buscar": "| D-37 |",
    "fecha": "2026-11-26"
+  },
+  {
+   "id": "D-38",
+   "tipo": "decision",
+   "titulo": "Horario, orden de candidatos y autoactualización inicial de DietPi en el paso 1.3",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-38 |",
+   "fecha": "2026-11-26"
   }
  ],
  "aristas": [
@@ -1224,6 +1233,11 @@
    "de": "D-37",
    "rel": "afecta",
    "a": "T-01"
+  },
+  {
+   "de": "D-38",
+   "rel": "afecta",
+   "a": "T-13"
   }
  ]
 }

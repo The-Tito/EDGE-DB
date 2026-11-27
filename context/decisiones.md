@@ -51,6 +51,7 @@ decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y s
 | D-35 | 2026-11-21 | Temperatura ambiente no medida en la etapa 1 (no hay instrumento); mitigación: los tres candidatos en la misma franja horaria y hora anotada. Para M4 (etapa 2 en adelante) se vuelve a analizar | alumno | tomada | `protocol/sistema-operativo.md` §6.1 |
 | D-36 | 2026-11-26 | Cambio de agente: el experimento continúa con Codex por falta de límite semanal en Claude Code. Las reglas siguen en `CLAUDE.md`; `AGENTS.md` traduce a Codex los comandos, skills y agente de `.claude/`; el uso de cada agente se registra en `ia/` | alumno | tomada | `AGENTS.md`, `ia/modelos.md` |
 | D-37 | 2026-11-26 | Usar GPT-6.2 Sol con esfuerzo medio para el trabajo diario y alto para análisis y decisiones, y GPT-6.2 Astra con esfuerzo alto para el trabajo difícil | alumno | tomada | `AGENTS.md`, `.codex/` |
+| D-38 | 2026-11-26 | Para 1.3, medir en una sesión si es posible, o en la misma franja horaria si se reparte. Orden: Raspberry Pi OS Lite, DietPi y Ubuntu. Mantener la autoactualización inicial de DietPi, anotar la versión final y repetir el arranque si una actualización coincide con la medición | alumno | tomada | `protocol/sistema-operativo.md` §6.1–6.2 |
 
 ## Abiertas
 

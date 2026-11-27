@@ -223,3 +223,13 @@ sepas, como nuestra metodologia, estado del proyecto o algo asi?» y «hazlo».
 (`CLAUDE.md` no lo lee Codex, comandos y skills de `.claude/`, dos memorias privadas del asistente fuera
 del repo); `AGENTS.md`, las memorias pasadas a `CLAUDE.md` y D-36.
 **Revisión humana:** pendiente (revisión del PR).
+
+## 2026-11-26 — Retomar y configurar modelos de Codex (T-01, T-13)
+**Modelo:** GPT-6 en Codex, identificador exacto pendiente de verificación.
+**Prompt (resumen fiel):** «/retomar» y, después, el alumno aprueba las recomendaciones para 1.3 y pide
+selección automática entre GPT-6.2 Sol medio para trabajo diario, Sol alto para análisis y GPT-6.2 Astra
+alto para trabajo difícil.
+**Resultado:** estado de ramas verificado, perfiles del proyecto en `.codex/`, criterios de selección en
+`AGENTS.md` (D-37) y recomendaciones aprobadas registradas en el protocolo (D-38).
+**Revisión humana:** el alumno confirmó los perfiles y las recomendaciones para 1.3. Revisión de los
+archivos pendiente.
