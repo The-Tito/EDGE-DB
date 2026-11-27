@@ -580,3 +580,34 @@ El alumno aprobó el plan con «aprobamos». Se abrió `feature/T-03-inventario-
   ni incrementos de OOM. No se midió temperatura ambiente por falta de instrumento.
 - Evidencia en `telemetry/fase0.md` y `results/raw/fase0/edge-a-usb-20261126/`.
   El alumno confirmó la revisión del paso con «revisado».
+
+## 2026-11-27 — Integración de la etapa 2 y cierre de sesión
+
+- El alumno fusionó los PR #15 a #21. El inventario, el muestreador, la conexión USB
+  y la Fase 0 quedaron en `develop` (`3165558`). Se verificó que no había PR abiertos.
+- T-08 queda en curso. Se verificó la telemetría de reposo en Raspberry A y queda
+  pendiente comprobar el RSS del motor y el costo del muestreo bajo carga.
+- El cierre de sesión conserva para revisión los criterios de la etapa 2 y las
+  limitaciones de Raspberry B, temperatura ambiente y capacidad total de la microSD.
+
+## 2026-11-27 — Cierre formal de la etapa 2 (T-03, T-08)
+
+- **Confirmación del alumno:** «confirmo, seguimos», después de revisar los criterios de cierre
+  y el alcance de Fase 0 en Raspberry A.
+- **Resultado:** se cierran la etapa 2 y T-03 en el grafo. El inventario físico y automático,
+  la prueba de E/S de la microSD y el acceso desde la Mac quedan documentados en `hardware/`.
+  La verificación de escritura de toda la tarjeta queda pendiente de un respaldo.
+- **Evidencia:** coincidió el hash del CSV y el resumen regenerado fue idéntico a
+  `results/raw/fase0/edge-a-usb-20261126/resumen.json`. A-04 y A-05 ya se cerraron con D-43 y D-42.
+- **Alcance:** Fase 0 caracteriza el reposo de Raspberry A con carcasa disipadora y Ethernet USB.
+  Raspberry B y temperatura ambiente quedan pendientes para las comparaciones térmicas (S3, S4, S6, A-12).
+  T-08 sigue en curso hasta verificar RSS del motor y costo del muestreador bajo carga en el piloto (D-42).
+- **Para defender**
+  1. *¿Por qué se eligió Ethernet USB?* En el mismo arranque, el RTT medio fue 0,882 ms por USB y
+     15,239 ms por hotspot. Ambos enlaces conservaron el SHA-256 de la copia de 4 MiB y se verificó la
+     reconexión USB tras reiniciar y el acceso por USB con `wlan0` abajo (A-04, D-43, `telemetry/conexion.md`).
+  2. *¿Cuánto costó medir a 1 Hz?* En la prueba corta de reposo, el muestreador añadió unos 0,67 puntos
+     porcentuales de CPU y su proceso principal ocupó 5,38 MiB de RSS (A-05, D-42, `telemetry/overhead.md`).
+  3. *¿Qué se puede concluir sobre la temperatura?* El SoC de A estuvo entre 36,48 y 40,24 °C en reposo.
+     Para estimar el efecto del disipador faltan las pruebas cruzadas y la temperatura ambiente
+     (`telemetry/fase0.md`, S3, S4, A-12).

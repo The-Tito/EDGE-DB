@@ -336,3 +336,20 @@ no podemos no usarlo?».
 **Resultado:** Se comprobó Ethernet USB tras reiniciar y con Wi-Fi de la Pi desactivado.
 Se capturaron y verificaron 602 muestras de reposo por USB sin motor.
 **Revisión humana:** El alumno confirmó la revisión de la Fase 0.
+
+## 2026-11-27 — Integración y cierre de sesión (T-03, T-08, T-13)
+
+**Modelo:** gpt-6.2-sol (Codex).
+**Prompt (resumen):** El alumno pidió ordenar los cambios en commits, subir las ramas,
+abrir el PR final y ejecutar `/cerrar`.
+**Resultado:** Los PR #15 a #21 quedaron fusionados. Se verificaron los hashes y el
+resumen de Fase 0, y se actualizaron los archivos locales de continuidad.
+**Revisión humana:** El alumno revisó la Fase 0 y fusionó los PR.
+
+## 2026-11-27 — Retomar y auditar la etapa 2 (T-03, T-08)
+
+**Modelo:** GPT-6 (Codex), identificador exacto del hilo sin confirmar.
+**Prompt:** «/retomar». El alumno confirmó después iniciar la auditoría con «confirmo».
+**Resultado:** Se verificaron la rama y los PR, los criterios de la etapa 2, el SHA-256 del CSV
+y el resumen de Fase 0. Se presentaron el alcance y las preguntas «Para defender».
+**Revisión humana:** El alumno confirmó que se registrara el cierre de la etapa 2 para Raspberry A.
