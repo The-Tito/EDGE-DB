@@ -1,7 +1,7 @@
 # Etapa 4 · Dataset y consultas
 
 > Plan validado con el playbook e integrado en `develop` con el PR #27.
-> Tareas T-06 y T-07. A-09 cerrada por D-46. A-10 abierta.
+> Tareas T-06 y T-07. A-09 cerrada por D-46. A-10 cerrada por D-47.
 > [Plan de implementación](../plan-implementacion.md#etapa-4--dataset-y-consultas)
 
 ## Objetivo
@@ -48,7 +48,7 @@ conjuntos se verifican por cantidad exacta de visitas, pertenencia, cobertura
 y selectividad.
 [ADR-008](../../protocol/decisiones/ADR-008-subconjuntos-visitas.md)
 
-**A-10.** El paso 4.3 propone mantener Top-1000 y la ventana fija de 2026 UTC.
+**A-10.** El alumno aprobó mantener Top-1000 y la ventana fija de 2026 UTC.
 Los manifiestos muestran que el límite recorta resultados desde 10 000 visitas.
 Los planes y el uso de memoria y disco temporal se comprobarán en la Pi.
 [ADR-009](../../protocol/decisiones/ADR-009-top-1000.md)

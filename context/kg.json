@@ -428,9 +428,9 @@
    "id": "A-10",
    "tipo": "decision",
    "titulo": "¿Q2 (Top-1000) tiene sentido con pocos documentos?",
-   "estado": "abierta",
+   "estado": "cerrada",
    "ruta": "context/decisiones.md",
-   "buscar": "| A-10 |"
+   "buscar": "| ~~A-10~~ |"
   },
   {
    "id": "A-11",
@@ -882,9 +882,18 @@
    "id": "ADR-009",
    "tipo": "adr",
    "titulo": "Límite y periodo de Q2",
-   "estado": "propuesto",
+   "estado": "aceptado",
    "ruta": "protocol/decisiones/ADR-009-top-1000.md",
-   "buscar": "## Decisión propuesta",
+   "buscar": "## Decisión",
+   "fecha": "2026-11-27"
+  },
+  {
+   "id": "D-47",
+   "tipo": "decision",
+   "titulo": "Conservar Top-1000 para visitas cerradas de 2026 UTC",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-47 |",
    "fecha": "2026-11-27"
   }
  ],
@@ -1448,6 +1457,16 @@
    "de": "ADR-009",
    "rel": "documenta",
    "a": "A-10"
+  },
+  {
+   "de": "D-47",
+   "rel": "cierra",
+   "a": "A-10"
+  },
+  {
+   "de": "ADR-009",
+   "rel": "respalda",
+   "a": "D-47"
   }
  ]
 }
