@@ -1,0 +1,117 @@
+{
+  "config": {
+    "uso": "matriz_final_6.1",
+    "dispositivo": {
+      "host_ssh": "edge-a-usb",
+      "id": "edge-a",
+      "condicion_termica": "con_disipador"
+    },
+    "version_motor": "7.0.40",
+    "corrida": {
+      "warmup_s": 12,
+      "cooldown_s": 5,
+      "timeout_consulta_s": 5,
+      "repeticiones": 5,
+      "revisar_primera": true,
+      "temperatura_parada_c": 70,
+      "silencio_telemetria_s": 4,
+      "inicio_termico": {
+        "max_c": 46,
+        "muestras": 3,
+        "max_espera_s": 90
+      },
+      "medir_costo_muestreador": true,
+      "concurrencias": [
+        1
+      ],
+      "medicion_s": 20
+    }
+  },
+  "carga": {
+    "motor": "mongo",
+    "base": "edge_visitas_1000",
+    "dataset_id": "visitas-1000",
+    "dataset_sha256": "a5df9c1dd621e66fbd2ae619cbb3f846af4058af5224553d4c57f26ac954b97a",
+    "documentos": 1000
+  },
+  "consulta": "q2",
+  "referencia": {
+    "filas": 189,
+    "sha256": "a142afbb598fa974ed740f6127dd249c54b64d42244c9b046af846a3b2fd2c68"
+  },
+  "run_id": "20261127T211305Z-52a7f49e",
+  "creado": "2026-11-27T21:13:05.631+00:00",
+  "concurrencia": 1,
+  "repeticion": 4,
+  "status": "interrupted",
+  "uso": "matriz_final_6.1",
+  "espera_termica": [
+    {
+      "s": 0.2229182079900056,
+      "temp_mC": 37552
+    },
+    {
+      "s": 1.4466804999974556,
+      "temp_mC": 37014
+    },
+    {
+      "s": 2.676488665980287,
+      "temp_mC": 37014
+    }
+  ],
+  "estado_inicial": {
+    "hostname": "edge-a",
+    "os_version": "Debian GNU/Linux 13 (trixie)",
+    "kernel_version": "6.18.60+rpt-rpi-v8",
+    "arquitectura": "aarch64",
+    "modelo": "Raspberry Pi Zero 2 W Rev 1.0",
+    "boot_id": "15d11dd0-9f28-4d3e-9a33-73161d157445",
+    "temp_mC": 37014,
+    "mem_available_kib": 337304,
+    "oom_kill": 0,
+    "throttled": "0x0"
+  },
+  "red_reloj": {
+    "rtt_ssh_min_ns": 4841083,
+    "desfase_pi_menos_mac_ns": -7704990026899
+  },
+  "engine_version": "7.0.40",
+  "ancla_inicial": {
+    "rtt_s": 0.12861220899503678,
+    "monotonic_mac_s": 409621.3482852705,
+    "uptime_pi_s": 292.04
+  },
+  "ultima_muestra": {
+    "epoch_s": "1795806287",
+    "uptime_s": "294.58",
+    "cpu_pct": "20.907",
+    "cpu0_pct": "15.152",
+    "cpu1_pct": "2.020",
+    "cpu2_pct": "61.616",
+    "cpu3_pct": "4.040",
+    "mem_available_kib": "333164",
+    "engine_rss_kib": "152300",
+    "mmc_read_sectors": "410169",
+    "mmc_written_sectors": "10042",
+    "temp_mC": "37014",
+    "arm_Hz": "1000000000",
+    "throttled": "0x0",
+    "oom_kill": "0",
+    "sampler_cpu_s": "0.14",
+    "sampler_rss_kib": "6968"
+  },
+  "inicio_warmup_monotonic_mac_ns": 409623073712958,
+  "estado_final": {
+    "hostname": "edge-a",
+    "os_version": "Debian GNU/Linux 13 (trixie)",
+    "kernel_version": "6.18.60+rpt-rpi-v8",
+    "arquitectura": "aarch64",
+    "modelo": "Raspberry Pi Zero 2 W Rev 1.0",
+    "boot_id": "15d11dd0-9f28-4d3e-9a33-73161d157445",
+    "temp_mC": 37552,
+    "mem_available_kib": 333128,
+    "oom_kill": 0,
+    "throttled": "0x0"
+  },
+  "causa": "El coordinador recibió SIGTERM."
+}

@@ -1,4 +1,4 @@
-# Matriz final de Raspberry A
+# Campaña inicial de Raspberry A · excluida
 
 La campaña de 6.1 empezó por MongoDB 7.0.40, Q1 de 1 000 visitas y
 un cliente. Se cotejaron los artefactos de instalación, se verificó
@@ -12,7 +12,7 @@ duración medida, los percentiles y el throughput desde las latencias,
 las 20 muestras interiores y la ausencia de OOM, reinicios y flags.
 [CSV de la celda](mongo/visitas-1000/q1/matriz.csv) ·
 [Trazas y metadatos](mongo/visitas-1000/q1/20261127T193004Z-40807485/) ·
-[Protocolo de reanudación](../../../../runner/README.md#matriz-final-en-raspberry-a-61)
+[Protocolo de reanudación](../../../runner/README.md#matriz-final-en-raspberry-a-61)
 
 ## Reanudación después de desconectar la Raspberry
 
@@ -28,3 +28,13 @@ térmica del protocolo. El cambio de arranque queda visible en
 `meta.json` para interpretar diferencias de caché o E/S.
 [Preflight al retomar](mongo-preflight-reanudacion.txt) ·
 [RTT y reloj al retomar](mongo-red-reanudacion.csv)
+
+## Exclusión de la campaña
+
+El alumno solicitó comenzar la matriz desde cero tras desconectar la
+Raspberry y retomar la campaña. Se detuvo el coordinador durante Q2 y se
+conservaron ocho intentos completados y uno interrumpido como trazabilidad.
+Ninguno cuenta para las 80 repeticiones de la nueva campaña. La salida
+activa de 6.1 es `results/raw/matriz/edge-a-20261127-v2`. Se retiró el
+montaje anterior de MongoDB antes de preparar la nueva campaña.
+[Retirada de MongoDB](mongo-limpieza.txt)
