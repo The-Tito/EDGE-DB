@@ -28,4 +28,18 @@ El detalle de cada pieza (qué es, especificaciones, para qué sirve en el exper
    `sips` no sirve para esto: conserva el EXIF con la ubicación. Nombre: `<pieza>[-<vista>].jpg` (por ejemplo,
    `pi-zero-2w-a-frente.jpg`, `microsd-a-empaque-reverso.jpg`).
 
-Se agregarán: `inventario.sh` (levanta el inventario en la tarjeta, T-03) y sus salidas por dispositivo.
+## Inventario automático
+
+[`inventario.sh`](inventario.sh) se ejecuta en la Raspberry con Bash y Perl base. Reúne el SO, kernel,
+CPU, RAM, swap/zram, identificación de la placa y de la microSD, firmware y estado de Wi-Fi. Desde la
+Mac, los dos formatos se pueden consultar por SSH.
+
+```sh
+ssh edge-a 'sudo -n bash -s -- --json' < hardware/inventario.sh
+ssh edge-a 'sudo -n bash -s -- --texto' < hardware/inventario.sh
+```
+
+Las capturas de Raspberry A están en [`edge-a.json`](edge-a.json) y [`edge-a.txt`](edge-a.txt). Cada
+invocación lee el estado actual de la Pi. Los campos opcionales ausentes aparecen como `null` en JSON
+y como `no disponible` en texto. La tensión registrada es la del núcleo. La estabilidad de la
+alimentación se comprobará en A-04.

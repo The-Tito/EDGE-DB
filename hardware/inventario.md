@@ -20,7 +20,7 @@ alumno.
 | Puertos | microSD · mini-HDMI · micro-USB «USB» (datos, OTG) · micro-USB «PWR IN» (solo alimentación) · cámara CSI | F |
 | Alimentación | 5 V por PWR IN; el fabricante recomienda una fuente de 5.1 V y 2.5 A | Fab |
 | Puntos de prueba | Pads «5V» y «GND» en el reverso, junto a los conectores USB | F |
-| Número de serie | Pendiente: `/proc/cpuinfo` (sirve para distinguir la tarjeta A de la B, S3) | T-03 |
+| Número de serie | Campo `placa.serie` de [`edge-a.json`](edge-a.json), para distinguir la tarjeta A de la B (S3) | `/proc/cpuinfo`, paso 2.3 |
 
 **En el experimento:** es el dispositivo medido. El RP3A0 es la pieza que se calienta y que baja su
 frecuencia si pasa de su límite térmico o si el voltaje cae (*throttling*); ambos se leen con

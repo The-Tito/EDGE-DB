@@ -265,3 +265,14 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
 - **Decisión:** D-36 cambio de agente por falta de límite semanal (decisión del alumno). La primera sesión
   con Codex registra su modelo exacto en `ia/modelos.md`.
 - **Evidencia:** `AGENTS.md`, `CLAUDE.md` §Trabajo paso a paso y §Entorno, `ia/modelos.md`.
+
+## 2026-11-26 — Inventario automático de Raspberry A (T-03, paso 2.3)
+
+- Aprobado el acceso por `ssh edge-a`, se creó `hardware/inventario.sh` para consultar la Pi con
+  Bash, Perl base y las utilidades disponibles en DietPi. Los formatos se generaron en la Pi por SSH
+  y se guardaron en la Mac como `hardware/edge-a.json` y `hardware/edge-a.txt`.
+- Se comprobó la presencia de los identificadores de la placa y microSD, los campos de RAM e
+  intercambio, firmware, temperatura del SoC, frecuencia, tensión del núcleo, flags e IP/RSSI.
+  La captura JSON registró DietPi 10.9.3, cuatro Cortex-A53, 16 MiB de GPU y swap total de cero.
+- Pasaron `bash -n`, ShellCheck y la validación del JSON y los campos de ambas salidas. Se actualizó
+  S3 con la identificación de Raspberry A. El alumno confirmó la revisión del inventario con «revisado, continua».
