@@ -466,3 +466,21 @@ por USB. Quedó identificado el trabajo de aprovisionamiento en `provision/mongo
 **Resultado:** PR #22 a #25 fusionados y ciclo de MongoDB probado por USB.
 Se versionaron el montaje, la configuración, la prueba de humo y la limpieza.
 **Revisión humana:** Pendiente para el paso 3.7.
+
+## 2026-11-27 — Revisar factibilidad y preparar la etapa 4
+
+**Modelo:** GPT-6.2 Sol en Codex, con revisión técnica del subagente `analisis`.
+**Prompt:** «revisado, continuamos», después del paso 3.7 de MongoDB.
+**Resultado:** Verificación del PR #26 y los hashes. Registro de la revisión de
+3.7 y propuesta de plan para dataset y consultas.
+**Revisión humana:** El alumno confirmó la revisión de 3.7. Revisión del plan
+de la etapa 4 pendiente.
+
+## 2026-11-27 — Cotejar la etapa 4 con el playbook (T-06, T-07)
+
+**Modelo:** GPT-6.2 Sol en Codex.
+**Prompt:** «para esta etapa valida con el playbook segun lo solicitado».
+**Resultado:** Tabla de requisitos y evidencias previstas en el plan. Se
+incorporó el promedio a Q1 y se precisaron Q2, los manifiestos y la validación
+entre motores.
+**Revisión humana:** Pendiente.

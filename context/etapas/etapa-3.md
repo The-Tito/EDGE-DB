@@ -61,3 +61,22 @@ versión, el origen, la configuración, las condiciones de la prueba y el motivo
   ese alcance a la auditoría del alumno. Los parámetros definitivos de intercambio, el costo de
   la telemetría bajo carga y los límites de la matriz se decidirán con evidencia del piloto.
 - El alumno revisa cada paso antes de avanzar y confirma los criterios de cierre en la bitácora.
+
+## Evidencia para la revisión de cierre
+
+- **A-06 y A-08.** Se confirmaron MongoDB 7.0.40 comunitario (D-44) y PostgreSQL
+  17.12 de Debian (D-45) con configuraciones iniciales para el piloto.
+  [ADR-006](../../protocol/decisiones/ADR-006-mongodb.md) · [ADR-007](../../protocol/decisiones/ADR-007-postgresql.md)
+- **A-07.** El paso 3.4 queda fuera del alcance de esta etapa. MongoDB completó
+  el ciclo en Raspberry A y el experimento mantiene el alcance de dos motores.
+  Se puede reconsiderar una extensión si aparece una pregunta experimental que
+  la justifique.
+- **Ciclos en Raspberry A.** Ambos motores completaron la prueba de persistencia,
+  Q1 y Q2 y la limpieza. Se conservaron capturas en reposo y bajo consulta y
+  se cotejaron los manifiestos SHA-256 de las corridas de factibilidad. El alumno
+  confirmó la revisión de 3.7 y GitHub muestra integrado el PR #26.
+  [Factibilidad](../../protocol/factibilidad.md)
+- **Alcance de las mediciones.** Las consultas de factibilidad usan seis visitas
+  sintéticas. La equivalencia con el dataset formal se comprobará en la etapa 4
+  y el comportamiento bajo carga en el piloto. T-04 sigue abierta para sus
+  entregables generales de aprovisionamiento.
