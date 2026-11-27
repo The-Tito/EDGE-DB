@@ -265,3 +265,14 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
 - **Decisión:** D-36 cambio de agente por falta de límite semanal (decisión del alumno). La primera sesión
   con Codex registra su modelo exacto en `ia/modelos.md`.
 - **Evidencia:** `AGENTS.md`, `CLAUDE.md` §Trabajo paso a paso y §Entorno, `ia/modelos.md`.
+
+## 2026-11-26 — Fase 0 de Raspberry A por Ethernet USB (T-08, paso 2.6)
+
+- A petición del alumno, se realizó la captura con Ethernet USB directo y sin usar
+  el hotspot. Se verificó `wlan0` abajo al inicio y al final. Se registraron el montaje,
+  la versión del sistema, el almacenamiento, el intercambio y el desfase de reloj.
+- Los SHA-256 del script y de las muestras coincidieron entre Pi y Mac. La línea base
+  tiene 602 muestras y 601.01 s entre extremos. No se observaron flags de throttling
+  ni incrementos de OOM. No se midió temperatura ambiente por falta de instrumento.
+- Evidencia en `telemetry/fase0.md` y `results/raw/fase0/edge-a-usb-20261126/`.
+  El alumno confirmó la revisión del paso con «revisado».

@@ -223,3 +223,12 @@ sepas, como nuestra metodologia, estado del proyecto o algo asi?» y «hazlo».
 (`CLAUDE.md` no lo lee Codex, comandos y skills de `.claude/`, dos memorias privadas del asistente fuera
 del repo); `AGENTS.md`, las memorias pasadas a `CLAUDE.md` y D-36.
 **Revisión humana:** pendiente (revisión del PR).
+
+## 2026-11-26 — Fase 0 por USB sin depender del hotspot (T-08, paso 2.6)
+
+**Modelo:** gpt-6.2-sol (Codex).
+**Prompt:** «continuamos, una aclaracion se me complica mantener la conexion por el hostpot,
+no podemos no usarlo?».
+**Resultado:** Se comprobó Ethernet USB tras reiniciar y con Wi-Fi de la Pi desactivado.
+Se capturaron y verificaron 602 muestras de reposo por USB sin motor.
+**Revisión humana:** El alumno confirmó la revisión de la Fase 0.
