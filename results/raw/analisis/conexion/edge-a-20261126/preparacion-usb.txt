@@ -1,0 +1,6 @@
+0f92af9a52ca9be74c018fc71c7c824fdc476dca282454e50b7f37f3369ccbe2  /root/edge-a04-config.txt.antes
+
+[all]
+# EDGE-DB A-04: habilitar el controlador para probar Ethernet USB
+dtoverlay=dwc2
+dtoverlay=dwc2,dr_mode=peripheral
