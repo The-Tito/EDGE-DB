@@ -266,6 +266,13 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
   con Codex registra su modelo exacto en `ia/modelos.md`.
 - **Evidencia:** `AGENTS.md`, `CLAUDE.md` §Trabajo paso a paso y §Entorno, `ia/modelos.md`.
 
+## 2026-11-26 — Modelos de Codex y preparación de 1.3 (T-01, T-13)
+- **Resultado:** PR #14 fusionado y `develop` local actualizado. Configuración de Sol medio como valor
+  diario y perfiles de consulta Sol alto y Astra alto (D-37).
+- **Decisión:** el alumno aprobó el horario y el orden de medición, así como el manejo de la
+  autoactualización inicial de DietPi (D-38).
+- **Evidencia:** `AGENTS.md`, `.codex/`, `protocol/sistema-operativo.md` §6.1–6.2, `ia/registro-prompts.md`.
+
 ## 2026-11-26 — Paso 1.3, primera corrida de Raspberry Pi OS Lite (T-13)
 
 - **Procedimiento.** Segundo arranque físico tras la configuración inicial. Sesión SSH cerrada durante

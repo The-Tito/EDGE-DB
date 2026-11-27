@@ -53,7 +53,7 @@ de esta sección es una medición nuestra.
 | `vcgencmd` | Incluido (Of) | Probable, porque usa los paquetes de Raspberry Pi (Pi: `vcgencmd version`) | Paquete `libraspberrypi-bin`, presente en imágenes recientes ([manifiesto 2024](https://cdimage.ubuntu.com/ubuntu-server/daily-preinstalled/20241203/plucky-preinstalled-server-arm64+raspi.manifest)) (Of; Pi: confirmar en 26.04) |
 | Configuración sin pantalla | Raspberry Pi Imager 2.0 o posterior (usa `cloud-init` en trixie) (Sec) | Editar `dietpi.txt` y `dietpi-wifi.txt` en la partición de arranque (Of) | `cloud-init`: archivos `user-data` y `network-config` en la partición de arranque ([Ubuntu](https://documentation.ubuntu.com/hardware-support/boards/how-to/special_hardware/headless-usage/)) (Of) |
 | Ethernet por USB (A-04) | Paquete `rpi-usb-gadget` incluido desde las imágenes del 2025-10-20; casilla en Imager 2.0; la Zero 2 W está soportada ([blog oficial](https://www.raspberrypi.com/news/usb-gadget-mode-in-raspberry-pi-os-ssh-over-usb/), [README](https://github.com/raspberrypi/rpi-usb-gadget/blob/pios/trixie/README.md)) (Of) | Sin documentación encontrada; probablemente instalable desde el repositorio de Raspberry Pi (Pi) | Manual: `dtoverlay=dwc2` y el módulo `g_ether`; `rpi-usb-gadget` no confirmado en Ubuntu (Sec) |
-| Fijar la versión | Imagen con fecha y hash | **Riesgo:** DietPi se actualiza a sí misma en el primer arranque; ver si `dietpi.txt` permite evitarlo y registrar la versión final (Pi: `cat /boot/dietpi/.version`) | Imagen 26.04.1 con hash; sin actualizar paquetes antes de medir |
+| Fijar la versión | Imagen con fecha y hash | Imagen con hash y autoactualización inicial por defecto (D-38). Registrar la versión final en la Pi con `cat /boot/dietpi/.version` | Imagen 26.04.1 con hash; sin actualizar paquetes antes de medir |
 | Memoria en reposo reportada por terceros | 176 MiB (Sec, placa no indicada) | 109 MiB (Sec, placa no indicada) ([peppe8o](https://peppe8o.com/install-dietpi-raspberry-pi/)) | ~345 MB (Sec, Zero 2 W) ([DEV](https://dev.to/dev_neil_a/how-to-install-ubuntu-2604-server-on-a-raspberry-pi-1dng)) |
 
 El micro-USB que se usa para el Ethernet por USB es el **más cercano al HDMI** (etiqueta «USB»), no
@@ -101,31 +101,37 @@ no un resultado del benchmark (`context/plan-implementacion.md` §3, principio 3
 | Alimentación | Mac → adaptador HW-06 (USB-A) → cable HW-04 → micro-USB **«PWR IN»**: solo alimentación, para que el puerto de datos no intervenga en esta etapa (D-34). Sin el cable con interruptor (HW-05) |
 | Red | Wi-Fi del hotspot del celular en 2.4 GHz (D-31); la Mac en la misma red |
 | Configuración inicial | Hostname `edge-a`, usuario `edge`, acceso por llave SSH dedicada (`~/.ssh/edge_db` en la Mac; nunca en el repositorio), zona horaria `America/Mexico_City`, sin contraseña de Wi-Fi en el repositorio |
-| Estado medido | Sin actualizar paquetes ni instalar nada; **arranques 2, 3 y 4** (el primero hace la configuración inicial y no se mide) |
+| Estado medido | Configuración inicial terminada, incluida la autoactualización de DietPi. Medir los **arranques 2, 3 y 4** sin instalar paquetes ni actualizar manualmente |
 | Medición | `provision/medir_reposo.sh`: espera a que systemd termine el arranque, 60 s de estabilización, 10 min con una muestra cada 5 s (D-32: 3 arranques por candidato) |
-| Ambiente | Temperatura ambiente **no medida**: no hay instrumento (D-35). Mitigación: medir los tres candidatos en la misma franja horaria y anotar la hora de cada arranque; la temperatura del SoC sí se registra |
+| Ambiente | Temperatura ambiente **no medida** por falta de instrumento (D-35). Medir en una sesión si es posible; si se reparte, usar la misma franja horaria cada día (D-38). Anotar la hora de cada arranque y registrar la temperatura del SoC |
 
 ### 6.2 Procedimiento por candidato
+
+Orden (D-38): Raspberry Pi OS Lite, DietPi y Ubuntu.
 
 1. **Imagen:** descargar, calcular `shasum -a 256 <imagen>` en la Mac, compararlo con el publicado y anotar
    nombre, URL, fecha y hash en `results/raw/analisis/so/<candidato>/imagen.txt`.
 2. **Grabar** con Raspberry Pi Imager (anotar su versión) aplicando la configuración de 6.1. En DietPi, la
-   configuración va en `dietpi.txt` y `dietpi-wifi.txt` de la partición de arranque (incluido, si existe,
-   desactivar la autoactualización: §3).
-3. **Primer arranque:** dejar que termine la configuración inicial; anotar la versión final del SO; no
-   correr `apt upgrade`; `sudo reboot`.
+   configuración va en `dietpi.txt` y `dietpi-wifi.txt` de la partición de arranque. Mantener la
+   autoactualización inicial por defecto (D-38).
+3. **Primer arranque:** esperar a que termine la configuración inicial, incluida la autoactualización de
+   DietPi. Anotar la versión final del SO; en DietPi, usar `cat /boot/dietpi/.version`.
 4. **Encontrar la Pi:** `ping edge-a.local` (funciona si el SO trae mDNS); si no, buscar su IP en la red
    del hotspot con `arp -a` desde la Mac. Anotar la IP.
 5. **Solo la primera vez (prueba del script):** correrlo 20 s con `ESTABILIZACION=5` y revisar que
-   `muestras.csv` tenga filas y `estatico.txt` sus secciones. Esa salida se descarta.
+   `muestras.csv` tenga filas y `estatico.txt` sus secciones. Hacerlo al terminar la configuración
+   inicial, antes de reiniciar para la primera medición. Esa salida es de prueba.
 6. **Arranques medidos (N = 1, 2, 3):**
-   1. `sudo reboot` y esperar a que responda SSH.
+   1. `sudo reboot` y esperar a que responda SSH. La primera medición comienza con el primer
+      reinicio manual tras la configuración inicial.
    2. `scp provision/medir_reposo.sh edge@<ip>:/dev/shm/`
    3. `ssh edge@<ip> 'sudo setsid bash /dev/shm/medir_reposo.sh <candidato> N </dev/null >/dev/null 2>&1 &'`
       y **salir de inmediato** (la sesión SSH ocupa memoria).
    4. Esperar al menos 12 min sin conectarse; anotar la hora de inicio.
    5. `scp -r edge@<ip>:/dev/shm/medir_reposo/<candidato>-arranqueN results/raw/analisis/so/<candidato>/`
       y verificar que existe el archivo `listo`. **Copiar antes de reiniciar:** `/dev/shm` se borra.
+      Si una actualización de DietPi coincidió con la medición, documentar la causa, conservar esa
+      corrida aparte y repetirla una vez que termine la actualización (D-38).
 7. **Después del arranque 3:** `sudo apt-get update && apt-cache policy postgresql` y guardar la salida en
    `results/raw/analisis/so/<candidato>/postgresql.txt` (antes de esto las listas de paquetes pueden estar
    vacías; se hace al final para no alterar las mediciones).

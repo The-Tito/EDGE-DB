@@ -224,32 +224,42 @@ sepas, como nuestra metodologia, estado del proyecto o algo asi?» y «hazlo».
 del repo); `AGENTS.md`, las memorias pasadas a `CLAUDE.md` y D-36.
 **Revisión humana:** pendiente (revisión del PR).
 
+## 2026-11-26 — Retomar y configurar modelos de Codex (T-01, T-13)
+**Modelo:** GPT-6 en Codex, identificador exacto pendiente de verificación.
+**Prompt (resumen fiel):** «/retomar» y, después, el alumno aprueba las recomendaciones para 1.3 y pide
+selección automática entre GPT-6.2 Sol medio para trabajo diario, Sol alto para análisis y GPT-6.2 Astra
+alto para trabajo difícil.
+**Resultado:** estado de ramas verificado, perfiles del proyecto en `.codex/`, criterios de selección en
+`AGENTS.md` (D-37) y recomendaciones aprobadas registradas en el protocolo (D-38).
+**Revisión humana:** el alumno confirmó los perfiles y las recomendaciones para 1.3. Revisión de los
+archivos pendiente.
+
 ## 2026-11-26 — Medición de Ubuntu (T-13)
 
 **Modelo:** Codex (identificador de la intervención original sin confirmar).
 **Prompt:** «Pausar APT en las tres corridas y documentar el ajuste (recomendado)»
-**Resultado:** D-39 y protocol/bitacora.md documentan las condiciones de medición. Cambios pendientes de commit.
+**Resultado:** D-39 y protocol/bitacora.md documentan las condiciones de medición.
 **Revisión humana:** El alumno eligió el ajuste.
 
 ## 2026-11-26 — Elección del sistema (T-13)
 
 **Modelo:** Codex (identificador de la intervención original sin confirmar).
 **Prompt:** «nos arriesgamos con DietPi, es bastante digerencia de memoria disponible»
-**Resultado:** ADR-005 recoge la elección tras comparar los nueve arranques. Cambios pendientes de commit.
+**Resultado:** ADR-005 recoge la elección tras comparar los nueve arranques.
 **Revisión humana:** El alumno eligió DietPi.
 
 ## 2026-11-26 — Verificación del arranque (T-13)
 
 **Modelo:** Codex (identificador de la intervención original sin confirmar).
 **Prompt:** «ya esta en la rasp la memoria, de momento solo quiero que verifiques la instalacion, no hagas pruebas ya que haremos /cerrar una vez verifiques»
-**Resultado:** Arranque verificado y estado del asistente inicial registrado en protocol/bitacora.md. Cambios pendientes de commit.
+**Resultado:** Arranque verificado y estado del asistente inicial registrado en protocol/bitacora.md.
 **Revisión humana:** Pendiente.
 
 ## 2026-11-26 — Reanudación de la configuración inicial de DietPi (T-13)
 
 **Modelo:** GPT-6 (Codex, identificador exacto sin confirmar).
 **Prompt:** «continuamos», en respuesta a la propuesta de empezar por el asistente inicial.
-**Resultado:** Tras recuperar la conexión al hotspot, se completó la expansión de ext4 y la instalación mínima de DietPi 10.9.3. Se verificaron la etapa 2 y los ajustes frente a la referencia. El intercambio está desactivado y su comparación queda pendiente. Evidencia en `protocol/bitacora.md`. Cambios pendientes de commit.
+**Resultado:** Tras recuperar la conexión al hotspot, se completó la expansión de ext4 y la instalación mínima de DietPi 10.9.3. Se verificaron la etapa 2 y los ajustes frente a la referencia. El intercambio está desactivado y su comparación queda pendiente. Evidencia en `protocol/bitacora.md`.
 **Revisión humana:** El alumno confirmó la reconexión e introdujo las contraseñas en la terminal. Auditoría de la configuración pendiente.
 
 ## 2026-11-26 — Línea base de DietPi sin intercambio (T-13, A-03)
