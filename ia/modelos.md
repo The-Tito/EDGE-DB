@@ -8,6 +8,10 @@ petición está en `registro-prompts.md`; las revisiones del texto generado, en 
 | Claude Opus 5.5 | `claude-opus-5-5` | Claude Code (app de escritorio) | 2026-11-15 a 2026-11-19 | Análisis del playbook y del antecedente, supuestos y riesgos, plan de implementación y plan por etapas, metodología (`CLAUDE.md`, `.claude/`, sesiones con `/retomar` y `/cerrar`), estructura del repositorio |
 | Claude Opus 5.5 | `claude-opus-5-5` | Claude Code (extensión de VS Code), con búsqueda web | 2026-11-21 | Sesiones locales y carpeta `context/` con grafo de conocimiento; etapa 0 (pre-commit, `validar_kg.py`, ADR-001 a ADR-004, supuestos y desviaciones); inventario del material con identificación de piezas en fotos y `limpiar_foto.swift`; búsqueda de medidores USB y precios en México; etapa 1: análisis, investigación documental de SO con fuentes, protocolo y `medir_reposo.sh` |
 | Claude Opus 5.5 | `claude-opus-5-5` | Claude Code (extensión de VS Code) | 2026-11-26 | Resumen del estado del experimento; transición a Codex (D-36): `AGENTS.md` y paso de las memorias del asistente a `CLAUDE.md` |
+| GPT-6 | Identificador exacto por confirmar en la sesión | Codex | 2026-11-26 | Retomar EDGE-DB y configurar los perfiles de uso de Codex (T-01) |
+| GPT-6 (Codex) | Versión exacta sin confirmar | Codex | 2026-11-26 | T-13, mediciones, elección de DietPi, verificación y cierre de sesión |
+| GPT-6 (Codex) | Versión exacta sin confirmar | Codex | 2026-11-26 | T-03, inventario físico y prueba de E/S de la microSD en Raspberry A |
+| GPT-6 (Codex) | Versión exacta sin confirmar | Codex | 2026-11-26 | T-03, script y verificación del inventario automático de Raspberry A |
 | GPT-6 (Codex) | Versión exacta sin confirmar | Codex | 2026-11-26 | T-08, muestreador y comparación de costo en Raspberry A |
 
 ## Configuración del asistente
@@ -18,6 +22,7 @@ El comportamiento del asistente está definido en archivos versionados, que form
 |---|---|---|
 | `CLAUDE.md` | Reglas | Reglas del experimento, fuentes de verdad, flujo de git |
 | `AGENTS.md` | Reglas | Desde 2026-11-26 (D-36): remite a `CLAUDE.md` y traduce a Codex los comandos, skills y agente de `.claude/` |
+| `.codex/config.toml`, `.codex/agents/` | Configuración | Modelo y esfuerzo diarios y perfiles para análisis y diagnóstico (D-37). Se registra cada modelo al usarlo |
 | `.claude/commands/retomar.md`, `cerrar.md` | Comandos | Continuidad entre sesiones con `HANDOFF.md` local (no versionado) |
 | `.claude/agents/auditor-reporte.md` | Agente | Audita el reporte contra los datos medidos |
 | `.claude/skills/factibilidad-motor/` | Skill | Procedimiento de factibilidad de cada motor (playbook §7) |

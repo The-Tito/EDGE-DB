@@ -1,0 +1,7 @@
+postgresql:
+  Installed: (none)
+  Candidate: 17+278+deb13u1
+  Version table:
+     17+278+deb13u1 500
+        500 http://deb.debian.org/debian trixie/main arm64 Packages
+        500 http://deb.debian.org/debian trixie/main armhf Packages

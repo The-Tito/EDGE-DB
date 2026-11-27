@@ -1,0 +1,125 @@
+## fecha_utc
+2026-11-27T03:22:22Z
+## estado_systemd
+running
+## modelo
+Raspberry Pi Zero 2 W Rev 1.0
+## serie
+Serial		: 00000000e7df6480
+## os_release
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.8
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+## dietpi_version
+G_DIETPI_VERSION_CORE=10
+G_DIETPI_VERSION_SUB=9
+G_DIETPI_VERSION_RC=3
+G_GITBRANCH='master'
+G_GITOWNER='MichaIng'
+## kernel
+Linux edge-a 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux
+## arquitectura
+arm64
+## glibc
+ldd (Debian GLIBC 2.41-12+rpt1+deb13u4) 2.41
+## openssl
+OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)
+## postgresql_disponible
+postgresql:
+  Installed: (none)
+  Candidate: 17+278+deb13u1
+  Version table:
+     17+278+deb13u1 500
+        500 https://deb.debian.org/debian trixie/main arm64 Packages
+## arranque
+Startup finished in 4.517s (kernel) + 10.095s (userspace) = 14.612s
+graphical.target reached after 10.093s in userspace.
+## arranque_por_unidad
+4.599s ifup@wlan0.service
+2.199s dev-mmcblk0p2.device
+1.103s ifupdown-pre.service
+ 585ms systemd-udev-trigger.service
+ 576ms keyboard-setup.service
+ 562ms systemd-fsck@dev-disk-by\x2duuid-EA0B\x2d6A3A.service
+ 359ms sys-kernel-debug.mount
+ 357ms run-lock.mount
+ 357ms dev-mqueue.mount
+ 354ms sys-kernel-tracing.mount
+ 352ms fake-hwclock-load.service
+ 348ms systemd-udevd.service
+ 346ms modprobe@fuse.service
+ 335ms systemd-journald.service
+ 334ms modprobe@efi_pstore.service
+ 332ms modprobe@configfs.service
+ 329ms kmod-static-nodes.service
+ 322ms networking.service
+ 305ms dietpi-preboot.service
+ 286ms systemd-modules-load.service
+## servicios_activos
+cron.service               loaded active running Regular background program processing daemon
+dropbear.service           loaded active running Lightweight SSH server
+getty@tty1.service         loaded active running Getty on tty1
+serial-getty@ttyS0.service loaded active running Serial Getty on ttyS0
+systemd-journald.service   loaded active running Journal Service
+systemd-udevd.service      loaded active running Rule-based Manager for Device Events and Files
+## timers
+Thu 2026-11-26 21:35:59 CST    13min -                           - systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Thu 2026-11-26 21:39:13 CST    16min Thu 2026-10-22 09:43:09 CST - fstrim.timer                 fstrim.service
+Thu 2026-11-26 22:00:00 CST    37min -                           - fake-hwclock-save.timer      fake-hwclock-save.service
+Fri 2026-11-27 00:00:00 CST 2h 37min Thu 2026-11-26 09:59:30 CST - dpkg-db-backup.timer         dpkg-db-backup.service
+## swap
+Filename				Type		Size		Used		Priority
+## zram
+sin zram
+## disco
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G  805M   27G   3% /
+## cmdline
+coherent_pool=1M 8250.nr_uarts=1 snd_bcm2835.enable_headphones=0 cgroup_disable=memory snd_bcm2835.enable_hdmi=0 bcm2708_fb.fbwidth=720 bcm2708_fb.fbheight=480 bcm2708_fb.fbdepth=16 bcm2708_fb.fbswap=1 smsc95xx.macaddr=B8:27:EB:DF:64:80 vc_mem.mem_base=0x1fa00000 vc_mem.mem_size=0x20000000  root=PARTUUID=18523fd8-02 rootfstype=ext4 rootwait fsck.repair=yes net.ifnames=0 logo.nologo console=ttyS0,115200 console=tty1
+## reloj
+## red
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+wlan0            UP             172.20.10.3/28 fe80::8aa2:9eff:fe89:cef1/64
+## vcgencmd_version
+Sep 14 2026 14:50:56
+Copyright (c) 2012 Broadcom
+version a86983925695a7e63166327d7c002d64040ed31d (clean) (release) (start_cd)
+## memoria_arm_gpu
+arm=496M
+gpu=16M
+## throttled_inicio
+throttled=0x0
+## dmesg_errores_avisos
+[    2.029274] Core Release: 2.80a
+[    2.030031] Setting default values for core params
+[    2.030772] Finished setting default values for core params
+[    2.231752] Using Buffer DMA mode
+[    2.232490] Periodic Transfer Interrupt Enhancement - disabled
+[    2.233232] Multiprocessor Interrupt Enhancement - disabled
+[    2.233978] OTG VER PARAM: 0, OTG VER FLAG: 0
+[    2.234704] Dedicated Tx FIFOs mode
+[    2.236035] INFO:: FIQ DMA bounce buffers: virt = ffffffc0809f5000 dma = 0x00000000db010000 len=9024
+[    2.237525] FIQ FSM acceleration enabled for :
+               Non-periodic Split Transactions
+               Periodic Split Transactions
+               High-Speed Isochronous Endpoints
+               Interrupt/Control Split Transaction hack enabled
+[    2.241171] INFO:: MPHI regs_base at ffffffc08006d000
+[    2.244191] Init: Port Power? op_state=1
+[    2.244886] Init: Power Port (0)
+[    3.722113] check access for rdinit=/init failed: -2, ignoring
+[    3.874688] mmc0: host does not support reading read-only switch, assuming write-enable
+[    8.860033] hci_uart_bcm serial0-0: supply vbat not found, using dummy regulator
+[    8.860218] hci_uart_bcm serial0-0: supply vddio not found, using dummy regulator
+[    9.221752] Bluetooth: hci0: BCM: firmware Patch file not found, tried:
+[    9.229051] Bluetooth: hci0: BCM: 'brcm/BCM43430A1.raspberrypi,model-zero-2-w.hcd'
+[    9.237218] Bluetooth: hci0: BCM: 'brcm/BCM43430A1.hcd'
+[    9.243038] Bluetooth: hci0: BCM: 'brcm/BCM.raspberrypi,model-zero-2-w.hcd'
+[    9.250473] Bluetooth: hci0: BCM: 'brcm/BCM.hcd'
