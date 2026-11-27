@@ -13,13 +13,26 @@ PRECISION_PROMEDIO = Decimal("0.000000001")
 PERMITIR_DISCO_MONGO = True
 
 
-def capturar_mongo(base, huella, documentos):
-    from bson import json_util
-
+def verificar_origen_mongo(base, huella, documentos):
     coleccion = base.visitas
     esquema = coleccion.options()["validator"]["$jsonSchema"]
     if esquema["description"] != huella or coleccion.count_documents({}) != documentos:
         raise ValueError("La colección activa difiere del registro de carga.")
+    return coleccion
+
+
+def verificar_origen_postgres(cur, huella, documentos):
+    cur.execute(
+        "SELECT obj_description('visitas'::regclass) AS sha, count(*) AS documentos FROM visitas"
+    )
+    if cur.fetchone() != {"sha": huella, "documentos": documentos}:
+        raise ValueError("La tabla activa difiere del registro de carga.")
+
+
+def capturar_mongo(base, huella, documentos):
+    from bson import json_util
+
+    coleccion = verificar_origen_mongo(base, huella, documentos)
     consultas = {}
     for nombre in CONSULTAS:
         pipeline = json_util.loads(
@@ -51,11 +64,7 @@ def capturar_mongo(base, huella, documentos):
 def capturar_postgres(cx, huella, documentos):
     consultas = {}
     with cx.cursor() as cur:
-        cur.execute(
-            "SELECT obj_description('visitas'::regclass) AS sha, count(*) AS documentos FROM visitas"
-        )
-        if cur.fetchone() != {"sha": huella, "documentos": documentos}:
-            raise ValueError("La tabla activa difiere del registro de carga.")
+        verificar_origen_postgres(cur, huella, documentos)
         for nombre in CONSULTAS:
             sql = leer_sql(f"{nombre}.sql")
             cur.execute(sql)

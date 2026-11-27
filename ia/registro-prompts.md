@@ -538,3 +538,13 @@ antes de la matriz final.
 **Resultado:** Cierre de la etapa 4, contraste con fuentes primarias y propuesta
 de la etapa 5. Quedan 5.1, 5.2 y 5.3 antes de la matriz.
 **Revisión humana:** Etapa 4 revisada. Plan de etapa 5 pendiente.
+
+## 2026-11-27 — Implementar y probar el runner mínimo (T-09, paso 5.1)
+
+**Modelo:** GPT-6.2 Sol en Codex. Revisión técnica de solo lectura por
+`diagnostico`, GPT-6.2 Astra con esfuerzo alto.
+**Prompt:** «revisado, continuamos», después del plan del piloto.
+**Resultado:** Primera corrida instrumental desde la Mac en Raspberry A
+por USB con Q1 y telemetría alineada. Cabecera y métricas cotejadas contra
+el playbook y las series crudas.
+**Revisión humana:** Plan aprobado. Implementación de 5.1 para revisión.
