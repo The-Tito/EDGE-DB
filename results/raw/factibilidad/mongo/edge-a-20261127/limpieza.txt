@@ -1,0 +1,5 @@
+La comprobación rechazó una ruta fuera del montaje.
+Sin procesos, paquetes, servicios ni puertos de ensayo de MongoDB o PostgreSQL.
+Montaje temporal retirado.
+Sin procesos, paquetes, servicios ni puertos de ensayo de MongoDB o PostgreSQL.
+Directorio temporal de transferencia retirado.

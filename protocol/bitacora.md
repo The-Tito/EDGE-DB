@@ -728,3 +728,12 @@ comprobó por USB que Raspberry A quedó libre de ambos motores. Los ensayos
 previos cubren persistencia, reposo y las consultas sintéticas. Falta dejar
 reproducibles la preparación y limpieza del montaje comunitario.
 [Auditoría de evidencia](factibilidad.md#auditoría-de-evidencia-de-mongodb--paso-37)
+
+## 2026-11-27 — Ciclo reproducible de MongoDB (T-04, paso 3.7)
+
+Se fusionaron los PR #22 a #25. El montaje comunitario de ADR-006 se
+preparó con scripts versionados, se verificó por USB y se retiró tras
+exportar los logs. Las seis visitas persistieron y cada consulta pasó
+72 repeticiones. Las capturas previas conservan las mediciones de memoria.
+El resultado de 3.7 queda para revisión del alumno.
+[Factibilidad](factibilidad.md) · [Procedimiento](../provision/mongo/README.md)
