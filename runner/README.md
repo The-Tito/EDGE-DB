@@ -3,7 +3,7 @@
 El paso 5.1 ejecuta desde la Mac una consulta con un cliente. Se usa una base
 de ensayo ya cargada y la comparación de la etapa 4 como referencia.
 El archivo `config.yaml` contiene tiempos para la prueba instrumental.
-A-11 fijará los valores de las corridas del piloto y de la matriz.
+Los parámetros de la matriz de Raspberry A están en `final.yaml`.
 
 ## Ejecutar
 
@@ -89,3 +89,34 @@ El piloto añade una condición térmica de inicio, conserva las latencias de
 calentamiento y puede registrar el costo directo del muestreador durante la
 carga. El tamaño, la consulta y la concurrencia de cada campaña se
 documentan en [el procedimiento del piloto](piloto/README.md).
+
+## Matriz final en Raspberry A (6.1)
+
+Verifica el montaje activo y genera el recibo nuevo según
+[el plan de etapa 6](../context/etapas/etapa-6.md). Ejecuta una campaña
+por motor, tamaño y consulta desde la raíz del repositorio.
+
+```sh
+.venv/bin/python -m runner.final mongo --visitas 50000 --consulta q1 \
+  --carga /ruta/al/recibo-mongo-50000.json \
+  --salida results/raw/matriz/edge-a
+```
+
+El runner usa la referencia de etapa 4 y la configuración de
+[`final.yaml`](final.yaml). Los archivos se guardan bajo
+`<salida>/<motor>/visitas-<cantidad>/<consulta>/`. El recibo y la carga
+activa deben coincidir con la huella esperada. Si la versión conectada
+difiere de la fijada, el intento falla antes del calentamiento.
+
+Al completar la primera válida de una celda, el runner imprime la ruta
+del intento y sale con código **3**. Revisa en esa ruta el `meta.json`,
+la serie de telemetría y el número de respuestas antes de relanzar el mismo
+comando con `--revisada RUN_ID`, usando el nombre del directorio como
+identificador. El runner registra la revisión en `revision.json` y
+continúa desde la repetición 2. Al avanzar a la siguiente concurrencia
+aplica la misma pausa. Relanzar sin registrar una revisión pendiente
+conserva la pausa y la primera corrida.
+
+Una interrupción o fallo sale con código **1** y conserva el intento.
+Tras resolver la causa se reanuda con la misma carpeta. El código **0**
+indica que la campaña completó todas sus repeticiones.
