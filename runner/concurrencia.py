@@ -46,15 +46,38 @@ def cliente(
             eventos.send(("listo", version))
             if not esperar_inicio(calentar, padre):
                 return
-            filas_referencia = ejecutar()
-            canon = canonizar(consulta, filas_referencia, None)
-            if any(canon[campo] != referencia[campo] for campo in ("filas", "sha256")):
-                raise ValueError("El warm-up difiere de la referencia de 4.5.")
-            while padre.is_alive() and time.monotonic_ns() < reloj[0]:
-                if ejecutar() != filas_referencia:
-                    raise ValueError(
-                        "Una respuesta del warm-up difiere de la referencia."
-                    )
+            with (carpeta / f"warmup-{numero}.csv").open(
+                "w", newline="", encoding="utf-8"
+            ) as archivo:
+                escritor = csv.writer(archivo, lineterminator="\n")
+                escritor.writerow(
+                    ("cliente", "consulta_n", "latencia_ns", "fin_monotonic_mac_ns")
+                )
+                filas_referencia = None
+                consultas = 0
+                while padre.is_alive() and (
+                    not consultas or time.monotonic_ns() < reloj[0]
+                ):
+                    comienzo = time.monotonic_ns()
+                    filas = ejecutar()
+                    fin = time.monotonic_ns()
+                    if filas_referencia is None:
+                        canon = canonizar(consulta, filas, None)
+                        if any(
+                            canon[campo] != referencia[campo]
+                            for campo in ("filas", "sha256")
+                        ):
+                            raise ValueError(
+                                "El warm-up difiere de la referencia de 4.5."
+                            )
+                        filas_referencia = filas
+                    elif filas != filas_referencia:
+                        raise ValueError(
+                            "Una respuesta del warm-up difiere de la referencia."
+                        )
+                    consultas += 1
+                    escritor.writerow((numero, consultas, fin - comienzo, fin))
+                    archivo.flush()
             with (carpeta / f"latencias-{numero}.csv").open(
                 "w", newline="", encoding="utf-8"
             ) as archivo:
@@ -163,24 +186,49 @@ def detener(proceso):
     proceso.close()
 
 
+def esperar_banda(host, dispositivo, fases, meta):
+    observaciones = []
+    consecutivas = 0
+    comienzo = time.monotonic()
+    while True:
+        inicial = telemetria.estado(host)
+        if (
+            inicial["hostname"] != dispositivo["id"]
+            or inicial["arquitectura"] != "aarch64"
+        ):
+            raise ValueError("El dispositivo no coincide con la configuración.")
+        if (
+            int(inicial["throttled"], 16) & 0xF
+            or inicial["temp_mC"] >= 1000 * fases["temperatura_parada_c"]
+        ):
+            raise Interrupcion(
+                "La Pi está fuera de la condición inicial de voltaje o temperatura."
+            )
+        banda = fases.get("inicio_termico")
+        if banda is None:
+            return inicial
+        transcurrido = time.monotonic() - comienzo
+        observaciones.append({"s": transcurrido, "temp_mC": inicial["temp_mC"]})
+        meta["espera_termica"] = observaciones
+        if inicial["temp_mC"] <= banda["max_c"] * 1000:
+            consecutivas += 1
+            if consecutivas >= banda["muestras"]:
+                return inicial
+        else:
+            consecutivas = 0
+        if transcurrido >= banda["max_espera_s"]:
+            raise Interrupcion(
+                "La Pi no volvió a la banda térmica inicial dentro del plazo."
+            )
+        time.sleep(1)
+
+
 def correr(carga, consulta, config, cantidad, referencia, carpeta, meta):
     host = config["dispositivo"]["host_ssh"]
     fases = config["corrida"]
     timeout = fases["timeout_consulta_s"]
-    inicial = telemetria.estado(host)
+    inicial = esperar_banda(host, config["dispositivo"], fases, meta)
     meta["estado_inicial"] = inicial
-    if (
-        inicial["hostname"] != config["dispositivo"]["id"]
-        or inicial["arquitectura"] != "aarch64"
-    ):
-        raise ValueError("El dispositivo no coincide con la configuración.")
-    if (
-        int(inicial["throttled"], 16) & 0xF
-        or inicial["temp_mC"] >= 1000 * fases["temperatura_parada_c"]
-    ):
-        raise Interrupcion(
-            "La Pi está fuera de la condición inicial de voltaje o temperatura."
-        )
     meta["red_reloj"] = telemetria.reloj(host, carpeta / "reloj.csv")
     contexto = multiprocessing.get_context("spawn")
     reloj = contexto.Array("q", 2)
@@ -223,7 +271,11 @@ def correr(carga, consulta, config, cantidad, referencia, carpeta, meta):
             )
             muestreador = recursos.enter_context(
                 telemetria.transmitir(
-                    host, duracion + 2 * timeout + 10, carga["motor"], carpeta
+                    host,
+                    duracion + 2 * timeout + 10,
+                    carga["motor"],
+                    carpeta,
+                    costo=fases.get("medir_costo_muestreador", False),
                 )
             )
             archivo = recursos.enter_context(
@@ -236,7 +288,10 @@ def correr(carga, consulta, config, cantidad, referencia, carpeta, meta):
                 if time.monotonic() > margen:
                     raise Interrupcion("No llegó la primera muestra.")
                 time.sleep(0.05)
-            reloj[0] = time.monotonic_ns() + int(fases["warmup_s"] * 1e9)
+            meta["inicio_warmup_monotonic_mac_ns"] = time.monotonic_ns()
+            reloj[0] = meta["inicio_warmup_monotonic_mac_ns"] + int(
+                fases["warmup_s"] * 1e9
+            )
             calentar.set()
             esperar(canales, "caliente", reloj[0] / 1e9 + timeout + 2, vigilancia)
             meta["timestamp_start"] = datetime.now(UTC).isoformat(
@@ -247,11 +302,13 @@ def correr(carga, consulta, config, cantidad, referencia, carpeta, meta):
             meta["inicio_monotonic_mac_ns"] = inicio
             medir.set()
             esperar(canales, "completo", reloj[1] / 1e9 + timeout + 2, vigilancia)
+            meta["inicio_cooldown_monotonic_mac_ns"] = time.monotonic_ns()
             hasta = time.monotonic() + fases["cooldown_s"]
             while time.monotonic() < hasta:
                 vigilancia.comprobar()
                 time.sleep(0.05)
             vigilancia.comprobar()
+            meta["fin_cooldown_monotonic_mac_ns"] = time.monotonic_ns()
     finally:
         try:
             meta["estado_final"] = telemetria.estado(host)

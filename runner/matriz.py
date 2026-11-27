@@ -135,7 +135,7 @@ def intentar(salida, campana, cantidad, repeticion):
         concurrencia=cantidad,
         repeticion=repeticion,
         status="running",
-        uso="prueba_instrumental_5.2",
+        uso=campana["config"].get("uso", "prueba_instrumental_5.2"),
     )
     guardar(ruta, meta)
     try:
@@ -226,6 +226,14 @@ def cargar_campana(args, parser):
         parser.error("El número de repeticiones debe ser entero y positivo.")
     if not 0 < fases["temperatura_parada_c"] < math.inf:
         parser.error("Se necesita un umbral de temperatura válido.")
+    banda = fases.get("inicio_termico")
+    if banda is not None and (
+        not 0 < banda["max_c"] < fases["temperatura_parada_c"]
+        or type(banda["muestras"]) is not int
+        or banda["muestras"] < 1
+        or not banda["muestras"] <= banda["max_espera_s"] < math.inf
+    ):
+        parser.error("La banda de inicio térmico es inválida.")
     return {
         "config": config,
         "carga": carga,

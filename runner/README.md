@@ -82,3 +82,10 @@ completada se omite al reanudar. El CSV de 35 columnas se reconstruye de
 los estados persistidos en `meta.json`, que se publican de forma atómica.
 La carpeta queda vinculada a una configuración, un motor, una consulta y
 un dataset. Usa otra carpeta si cambia alguno de esos elementos.
+
+## Piloto de la etapa 5
+
+El piloto añade una condición térmica de inicio, conserva las latencias de
+calentamiento y puede registrar el costo directo del muestreador durante la
+carga. El tamaño, la consulta y la concurrencia de cada campaña se
+documentan en [el procedimiento del piloto](piloto/README.md).

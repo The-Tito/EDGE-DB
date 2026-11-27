@@ -898,6 +898,15 @@
    "ruta": "context/decisiones.md",
    "buscar": "| D-47 |",
    "fecha": "2026-11-27"
+  },
+  {
+   "id": "ADR-010",
+   "tipo": "adr",
+   "titulo": "Alcance y ventanas propuestos a partir del piloto",
+   "estado": "propuesto",
+   "ruta": "protocol/decisiones/ADR-010-matriz-del-piloto.md",
+   "buscar": "## Propuesta",
+   "fecha": "2026-11-27"
   }
  ],
  "aristas": [
@@ -1470,6 +1479,11 @@
    "de": "ADR-009",
    "rel": "respalda",
    "a": "D-47"
+  },
+  {
+   "de": "ADR-010",
+   "rel": "documenta",
+   "a": "A-11"
   }
  ]
 }

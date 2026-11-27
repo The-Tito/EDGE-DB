@@ -558,3 +558,12 @@ volver a comprobar USB y ofreció el hotspot como respaldo.
 **Resultado:** USB recuperado. Campaña de 1, 2 y 5 clientes con interrupción
 real del túnel de datos, recuperación y prueba de relanzamiento sin duplicados.
 **Revisión humana:** Paso 5.2 pendiente de revisión.
+
+## 2026-11-27 — Ejecutar el piloto y proponer la matriz (T-08, T-09, A-11)
+
+**Modelo:** GPT-6.2 Sol en Codex, con revisión técnica de solo lectura
+de `diagnostico` en GPT-6.2 Astra con esfuerzo alto.
+**Prompt:** «revisado, continua», después de la prueba de recuperación.
+**Resultado:** Piloto de ambos motores por USB, con 48 corridas válidas
+y medición directa del costo del muestreador. Propuesta registrada en ADR-010.
+**Revisión humana:** Paso 5.2 revisado. Piloto y A-11 pendientes de revisión.

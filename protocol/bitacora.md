@@ -887,3 +887,16 @@ respuestas antes de cortar el túnel de datos. La reanudación completó
 y los cuatro intentos. Se recalcularon los percentiles y el throughput.
 Se retiró el montaje. Los umbrales instrumentales se revisarán en A-11.
 [Evidencia](../results/raw/recuperacion/edge-a-20261127/) · [Runner](../runner/README.md)
+
+## 2026-11-27 — Piloto de dos motores en Raspberry A (T-08, T-09, paso 5.3)
+
+El alumno confirmó la revisión de 5.2 y el PR #35 está fusionado. Se ejecutó
+el piloto con 1 000 y 50 000 visitas, Q1 y Q2 y tres repeticiones por celda.
+Los dos motores se montaron y retiraron por separado. Las 48 corridas
+completaron la validación sin OOM, reinicio ni avisos del firmware.
+Se recalcularon P50, P95, P99 y throughput desde las latencias crudas.
+La menor muestra de Q1 en 50 000 fue de cinco respuestas en 12 s de
+medición nominal. El ADR-010 propone ventanas por tamaño y consulta
+y una matriz inicial de 80 corridas válidas. A-11 queda para revisión.
+[Resumen](../results/raw/piloto/edge-a-20261127/resumen.json) ·
+[ADR-010](decisiones/ADR-010-matriz-del-piloto.md)
