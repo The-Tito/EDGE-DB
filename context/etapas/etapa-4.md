@@ -77,7 +77,7 @@ En Raspberry A se verificaron los cinco tamaños candidatos por USB con
 un motor a la vez. El mismo NDJSON produjo hashes idénticos entre motores
 para Q1 y Q2 en todos los tamaños. Se conservaron las cargas, resultados
 canónicos, planes y tamaños almacenados. A-09 y A-10 están cerradas
-por D-46 y D-47. La etapa queda lista para la auditoría del alumno.
+por D-46 y D-47. El alumno confirmó la fusión del PR #32 y el avance a la etapa 5.
 La selección de tamaños y el comportamiento bajo carga se evaluarán
 en el piloto.
 [Resultados de 4.5](../../results/raw/validacion/dataset-edge-a-20261127/)

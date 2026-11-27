@@ -42,17 +42,18 @@
    "id": "E4",
    "tipo": "etapa",
    "titulo": "Dataset y consultas",
-   "estado": "en_curso",
+   "estado": "cerrada",
    "ruta": "context/etapas/etapa-4.md",
-   "buscar": "## Plan por paso"
+   "buscar": "## Evidencia para la revisión de cierre",
+   "fecha": "2026-11-27"
   },
   {
    "id": "E5",
    "tipo": "etapa",
    "titulo": "Runner y piloto",
    "estado": "pendiente",
-   "ruta": "context/plan-implementacion.md",
-   "buscar": "### Etapa 5"
+   "ruta": "context/etapas/etapa-5.md",
+   "buscar": "## Plan por paso"
   },
   {
    "id": "E6",
@@ -110,17 +111,19 @@
    "id": "T-06",
    "tipo": "tarea",
    "titulo": "Dataset",
-   "estado": "en_curso",
+   "estado": "cerrada",
    "ruta": "context/plan-implementacion.md",
-   "buscar": "### T-06"
+   "buscar": "### T-06",
+   "fecha": "2026-11-27"
   },
   {
    "id": "T-07",
    "tipo": "tarea",
    "titulo": "Cargas de trabajo",
-   "estado": "en_curso",
+   "estado": "cerrada",
    "ruta": "context/plan-implementacion.md",
-   "buscar": "### T-07"
+   "buscar": "### T-07",
+   "fecha": "2026-11-27"
   },
   {
    "id": "T-08",
@@ -435,7 +438,7 @@
   {
    "id": "A-11",
    "tipo": "decision",
-   "titulo": "Tamaños, tiempos, concurrencias y umbrales de parada",
+   "titulo": "Tamaños, tiempos, concurrencias, condición inicial y umbrales de parada",
    "estado": "abierta",
    "ruta": "context/decisiones.md",
    "buscar": "| A-11 |"

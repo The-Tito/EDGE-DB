@@ -837,3 +837,28 @@ de sincronizar a disco. Los resultados verifican la equivalencia funcional.
 Los límites operativos bajo carga siguen pendientes del piloto.
 [Validación](../results/raw/validacion/dataset-edge-a-20261127/) ·
 [Resumen](../results/raw/validacion/dataset-edge-a-20261127/resumen.json)
+
+## 2026-11-27 — Cierre de etapa 4 e investigación previa al piloto (T-06, T-07, A-11)
+
+El alumno confirmó la fusión del PR #32. Se registró el cierre de la etapa 4
+y de T-06 y T-07. Los cinco tamaños tienen consultas funcionalmente
+equivalentes, hashes, planes y tamaño almacenado.
+[Validación](../results/raw/validacion/dataset-edge-a-20261127/)
+
+El alumno pidió comprobar una recomendación de apagar la Pi diez segundos
+escuchada en clase. Se revisaron el playbook y las fuentes primarias sobre
+caché y control térmico. Se propone mantener la Pi encendida entre
+repeticiones, con warm-up y cooldown controlados. El alumno revisará la
+propuesta y A-11 queda abierta hasta el piloto.
+[Plan de etapa 5](../context/etapas/etapa-5.md)
+
+### Para defender
+
+1. **¿Cómo se verificó la equivalencia?** Ambos motores cargaron el mismo
+   NDJSON por tamaño. Coincidieron las filas, el orden de Q2 y los hashes
+   de salida. [Validación](../results/raw/validacion/dataset-edge-a-20261127/)
+2. **¿Qué distingue el recorte de Q2 del método de ordenamiento?** Q2
+   recortó desde 10 000 visitas. En ese tamaño PostgreSQL todavía usó
+   quicksort. Usó top-N heapsort desde 25 000. El plan y el tamaño
+   determinan la ejecución. [ADR-009](decisiones/ADR-009-top-1000.md) ·
+   [Resumen de planes](../results/raw/validacion/dataset-edge-a-20261127/resumen.json)
