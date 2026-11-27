@@ -794,3 +794,13 @@ fueron 189, 958, 1 912, 4 658 y 9 280, en orden de tamaño. Son recuentos de
 datos sintéticos. Servirán para A-10. Los bytes almacenados y la equivalencia
 entre motores se verificarán en los pasos de carga y consultas.
 [Generador](../dataset/README.md) · [Manifiestos](../dataset/manifiestos/)
+
+## 2026-11-27 — Revisión del generador y análisis de Q2 (T-06, T-07, A-10)
+
+El alumno confirmó la revisión de 4.2. Los PR #28 y #29 están fusionados
+en `develop`. Se cotejaron los SHA-256 de los cinco tamaños y se recontaron
+las candidatas de Q2. Se propone conservar el Top-1000 y el periodo de
+2026 UTC. Con 1 000 y 5 000 visitas se devuelven todas las candidatas
+ordenadas. Con 10 000 o más, el límite recorta el resultado. El efecto
+en el plan, la memoria y el I/O sigue pendiente de comprobar en la Pi.
+[Propuesta de A-10](decisiones/ADR-009-top-1000.md)

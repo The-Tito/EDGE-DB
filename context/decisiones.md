@@ -77,6 +77,6 @@ decisión del alumno y su ADR; entonces pasan a «Tomadas» con un nuevo D-xx qu
 | A-07 | Motor documental alternativo como extensión. Fuera del alcance de la etapa 3 tras la factibilidad de MongoDB en A | 3.4 | A-06 |
 | ~~A-08~~ | PostgreSQL 17.12 de Debian y configuración inicial del piloto. Cerrada por D-45 (ADR-007) | 3.5–3.6 | A-02 |
 | ~~A-09~~ | Subconjuntos anidados por paciente (1k–50k). Cerrada por D-46 (ADR-008) | 4.1 | — |
-| A-10 | ¿Q2 (Top-1000) sigue teniendo sentido con pocos documentos? | 4.3 | A-09 |
+| A-10 | ¿Q2 (Top-1000) sigue teniendo sentido con pocos documentos? Propuesta en ADR-009 | 4.3 | A-09 |
 | A-11 | Tamaños, tiempos, concurrencias y umbrales de parada | 5.3 (piloto) | A-06, A-08 |
 | A-12 | Diseño cruzado de disipadores / Raspberry B | 6.4 | — |

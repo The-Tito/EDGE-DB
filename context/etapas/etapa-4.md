@@ -48,11 +48,10 @@ conjuntos se verifican por cantidad exacta de visitas, pertenencia, cobertura
 y selectividad.
 [ADR-008](../../protocol/decisiones/ADR-008-subconjuntos-visitas.md)
 
-**A-10.** Mantener inicialmente Top-1000 y un periodo fijo permite comparar resultados
-bajo la misma consulta. Se registrará cuántas visitas pasan los filtros antes del
-límite y cuántas devuelve Q2. Si un tamaño tiene pocos candidatos, se evaluará en
-4.3 si reportarlo tal cual satisface el objetivo de la carga de ordenamiento. Cualquier
-cambio del límite o periodo se decidirá y documentará antes de medir.
+**A-10.** El paso 4.3 propone mantener Top-1000 y la ventana fija de 2026 UTC.
+Los manifiestos muestran que el límite recorta resultados desde 10 000 visitas.
+Los planes y el uso de memoria y disco temporal se comprobarán en la Pi.
+[ADR-009](../../protocol/decisiones/ADR-009-top-1000.md)
 
 ## Plan por paso
 
