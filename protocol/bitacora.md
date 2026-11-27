@@ -753,3 +753,25 @@ promedio por grupo que faltaba en las sondas. Se precisaron los campos del
 manifiesto, el Top-1000, la documentación del uso de disco temporal y la
 validación desde la Mac. ADR-001 y DV-01 cubren la adaptación a `visitas`.
 [Validación de la etapa 4](../context/etapas/etapa-4.md#validación-contra-el-playbook-v13)
+
+## 2026-11-27 — Cierre de factibilidad e inicio del paso 4.1 (T-06, A-09)
+
+El alumno confirmó la fusión del PR #27 y pidió avanzar. Se cierra la etapa 3
+y T-14 con las decisiones de factibilidad revisadas. A-07 quedó fuera del
+alcance de la etapa 3 y T-04 sigue en curso para el aprovisionamiento general.
+
+Para A-09 se propone conservar los pacientes completos en tamaños anidados
+de 1 000 a 50 000 visitas. Se comprobó la lógica de los cinco cortes exactos
+y la pertenencia de pacientes con 32 semillas. La comprobación se hizo en la
+Mac y corresponde al diseño del generador. El dato formal se generará en 4.2.
+[Propuesta ADR-008](decisiones/ADR-008-subconjuntos-visitas.md)
+
+### Para defender
+
+1. **¿Por qué se consideraron factibles ambos motores?** En Raspberry A
+   conservaron las seis visitas tras reiniciar, pasaron las sondas de Q1 y Q2
+   y se verificó la limpieza de cada montaje. [ADR-006](decisiones/ADR-006-mongodb.md) ·
+   [ADR-007](decisiones/ADR-007-postgresql.md) · [Evidencia](factibilidad.md)
+2. **¿Qué queda por verificar con el dataset?** La equivalencia de las consultas
+   formales por tamaño y las diferencias de rendimiento bajo carga. Las sondas
+   cubrieron los casos sintéticos pequeños. [T-06 y T-07](../context/etapas/etapa-4.md)
