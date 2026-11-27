@@ -519,3 +519,12 @@ referencia se conservan en `dataset/manifiestos/`. Revisión humana de 4.2 pendi
 y validación contra el manifiesto. El caso de fronteras se comprobó en ambos
 motores en Raspberry A por USB.
 **Revisión humana:** A-10 aprobada. Paso 4.4 pendiente de revisión.
+
+## 2026-11-27 — Verificar Q1 y Q2 con los tamaños formales (T-06, T-07, paso 4.5)
+
+**Modelo:** GPT-6.2 Sol en Codex.
+**Prompt:** «revisado, puedes seguir, dime cuento estimas de tiempo para el siguiente paso».
+**Resultado:** Estimación inicial de 8–12 minutos. Carga y cotejo de hashes
+y resultados en los cinco tamaños en Raspberry A. Se guardaron planes,
+configuración, almacenamiento y verificación de limpieza.
+**Revisión humana:** El alumno confirmó 4.4. Queda para revisión 4.5 y el cierre de la etapa.

@@ -1,0 +1,30 @@
+{
+  "metodo": "pg_total_relation_size despu\u00e9s de CHECKPOINT",
+  "visitas": {
+    "1000": {
+      "datos_bytes": 925696,
+      "indices_bytes": 131072,
+      "total_bytes": 1056768
+    },
+    "5000": {
+      "datos_bytes": 4595712,
+      "indices_bytes": 442368,
+      "total_bytes": 5038080
+    },
+    "10000": {
+      "datos_bytes": 8265728,
+      "indices_bytes": 819200,
+      "total_bytes": 9084928
+    },
+    "25000": {
+      "datos_bytes": 20848640,
+      "indices_bytes": 2031616,
+      "total_bytes": 22880256
+    },
+    "50000": {
+      "datos_bytes": 41295872,
+      "indices_bytes": 4055040,
+      "total_bytes": 45350912
+    }
+  }
+}

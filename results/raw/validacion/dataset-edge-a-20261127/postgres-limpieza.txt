@@ -1,0 +1,4 @@
+Sin proceso postgres ni puerto 5432. El inventario de paquetes coincide.
+Sin procesos, paquetes, servicios ni puertos de ensayo de MongoDB o PostgreSQL.
+Transferencia y montaje de PostgreSQL retirados.
+throttled=0x0
