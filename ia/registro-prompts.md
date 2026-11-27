@@ -450,3 +450,11 @@ persistencia, Q1, Q2 y telemetría. La evidencia queda en
 **Resultado:** Cierre formal de A-08, registro de D-45 y preparación de ramas y PR
 para la etapa 2 y la evidencia acumulada de la etapa 3.
 **Revisión humana:** El alumno confirmó la revisión de PostgreSQL 17.12 para el piloto.
+
+## 2026-11-27 — Auditoría de MongoDB para T-04
+
+**Modelo:** GPT-6.2 Sol en Codex.
+**Prompt:** Continuar tras revisar PostgreSQL y publicar commits y PR.
+**Resultado:** Se comprobó la integridad de las capturas de MongoDB y la limpieza
+por USB. Quedó identificado el trabajo de aprovisionamiento en `provision/mongo/`.
+**Revisión humana:** Pendiente.

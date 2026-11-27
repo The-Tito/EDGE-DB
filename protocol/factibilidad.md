@@ -82,3 +82,20 @@ El clúster se detuvo y se retiraron los 25 paquetes del ensayo. El inventario d
 paquetes volvió a coincidir con el inicial y se verificó la ausencia de procesos
 y del puerto 5432. Se retiraron los directorios temporales y quedó la cuenta de
 sistema `postgres` que creó Debian. [Comprobación de limpieza](../results/raw/factibilidad/postgres/edge-a-20261127/limpieza.txt)
+
+## Auditoría de evidencia de MongoDB · paso 3.7
+
+El ensayo comunitario de 3.2 verifica arranque, inserción, consulta, persistencia y
+reposo. El ensayo posterior por USB verifica Q1 y Q2 con seis visitas y un cliente.
+En ambos se fijó la caché de WiredTiger en 0,25 GB. Coinciden con el manifiesto de
+la Pi los SHA-256 del CSV de reposo, los dos CSV de consulta y los dos logs de
+`mongod`. La versión aprobada y sus dependencias quedaron fijadas en ADR-006.
+[Ensayo de arranque y reposo](../results/raw/analisis/mongodb/edge-a-20261127/) · [Ensayo de consultas](../results/raw/analisis/mongodb/q1-q2-edge-a-20261127/) · [ADR-006](decisiones/ADR-006-mongodb.md)
+
+La comprobación por USB del 2026-11-27 confirmó que no hay procesos ni paquetes
+instalados de los dos motores y que los puertos 5432, 27017 y 27018 están libres.
+La evidencia de MongoDB se conserva en los directorios de los ensayos originales.
+Falta versionar en `provision/mongo/` la preparación y limpieza del montaje
+comunitario para poder reproducir el ciclo completo de T-04. El ejecutor de Q1 y Q2
+ya versionado parte de un directorio preparado.
+[Ejecutor de las sondas](../results/raw/analisis/mongodb/q1-q2-edge-a-20261127/ejecutar.sh)
