@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
-# Uso: sudo bash muestreador.sh muestras salida.csv [postgres|mongod]
+# Uso: sudo bash muestreador.sh muestras salida.csv|- [postgres|mongod]
 set -eu
 [[ $# -ge 2 && $# -le 3 && $1 =~ ^[1-9][0-9]*$ ]] || exit 2
 case ${3:-} in ''|postgres|mongod) ;; *) exit 2 ;; esac
-[[ $(stat -f -c %T -- "$(dirname -- "$2")") == tmpfs ]] || { echo 'La salida requiere tmpfs' >&2; exit 2; }
-set -C
-exec perl - "$1" "${3:-}" > "$2" <<'PERL'
+if [[ $2 != - ]]; then
+    [[ $(stat -f -c %T -- "$(dirname -- "$2")") == tmpfs ]] || { echo 'La salida requiere tmpfs' >&2; exit 2; }
+    set -C
+    exec > "$2"
+fi
+exec perl - "$1" "${3:-}" <<'PERL'
 use strict;
 use warnings;
 my ($count, $engine) = @ARGV;

@@ -876,3 +876,14 @@ Se comprobó el mismo arranque, sin incremento del contador OOM y con
 flags `0x0` en la ventana. Se retiró el montaje y sus archivos temporales.
 La repetibilidad y la concurrencia se comprueban en los siguientes pasos.
 [Corrida](../results/raw/20261127T173714Z-d9eeaf26/) · [Runner](../runner/README.md)
+
+## 2026-11-27 — Concurrencia y recuperación del runner (T-08, T-09, paso 5.2)
+
+Se confirmó la fusión del PR #34. Se añadió una campaña con clientes
+independientes, control de telemetría en vivo y estados persistentes.
+En Raspberry A por USB, Q1 de MongoDB con 1 000 visitas registró seis
+respuestas antes de cortar el túnel de datos. La reanudación completó
+1, 2 y 5 clientes. El tercer lanzamiento conservó el CSV byte por byte
+y los cuatro intentos. Se recalcularon los percentiles y el throughput.
+Se retiró el montaje. Los umbrales instrumentales se revisarán en A-11.
+[Evidencia](../results/raw/recuperacion/edge-a-20261127/) · [Runner](../runner/README.md)
