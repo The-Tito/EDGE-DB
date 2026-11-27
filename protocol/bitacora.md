@@ -862,3 +862,17 @@ propuesta y A-11 queda abierta hasta el piloto.
    quicksort. Usó top-N heapsort desde 25 000. El plan y el tamaño
    determinan la ejecución. [ADR-009](decisiones/ADR-009-top-1000.md) ·
    [Resumen de planes](../results/raw/validacion/dataset-edge-a-20261127/resumen.json)
+
+## 2026-11-27 — Runner mínimo en Raspberry A (T-08, T-09, paso 5.1)
+
+El alumno confirmó la revisión del plan y el PR #33 está fusionado.
+Se ejecutó una corrida instrumental de MongoDB con Q1, 1 000 visitas,
+un cliente desde la Mac y túnel USB. Se cotejó el hash canónico de 4.5
+en el warm-up y las 223 respuestas medidas coincidieron con la salida
+validada. Se verificaron las 35 columnas contra el playbook y se
+recalcularon P50, P95, P99 y throughput a partir de las latencias y
+los tiempos crudos. Doce muestras de 1 Hz quedaron dentro de la ventana.
+Se comprobó el mismo arranque, sin incremento del contador OOM y con
+flags `0x0` en la ventana. Se retiró el montaje y sus archivos temporales.
+La repetibilidad y la concurrencia se comprueban en los siguientes pasos.
+[Corrida](../results/raw/20261127T173714Z-d9eeaf26/) · [Runner](../runner/README.md)

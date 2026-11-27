@@ -1,6 +1,7 @@
 # Etapa 5 · Runner y piloto
 
-> Propuesta del 2026-11-27 para revisión. Tareas T-08 y T-09. Decisión A-11.
+> Plan aprobado por el alumno el 2026-11-27 e integrado en `develop` con el PR #33.
+> Tareas T-08 y T-09. A-11 sigue abierta para los resultados del piloto.
 > [Plan de implementación](../plan-implementacion.md#etapa-5--runner-y-piloto)
 
 ## Objetivo
@@ -104,3 +105,14 @@ evita ese cambio de estado.
 - Tras estos tres pasos empieza **6.1 · Matriz final**. El playbook exige al
   menos cinco repeticiones válidas por celda. La disponibilidad de Raspberry B
   y el alcance de la comparación térmica se registrarán con A-12.
+
+## Evidencia de 5.1
+
+La corrida instrumental ejecutó Q1 con 1 000 visitas y un cliente desde la Mac
+por USB. El resultado coincidió con el hash de 4.5. La fila conserva las
+35 columnas exactas del playbook. Se recalcularon los percentiles y el
+throughput con las latencias crudas y el tiempo monotónico. La telemetría
+se vinculó con el uptime de la Pi. Los tiempos de esta prueba sirven para
+verificar el runner y A-11 queda pendiente del piloto.
+[Corrida instrumental](../../results/raw/20261127T173714Z-d9eeaf26/) ·
+[Uso del runner](../../runner/README.md)

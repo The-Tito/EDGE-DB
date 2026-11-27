@@ -51,7 +51,7 @@
    "id": "E5",
    "tipo": "etapa",
    "titulo": "Runner y piloto",
-   "estado": "pendiente",
+   "estado": "en_curso",
    "ruta": "context/etapas/etapa-5.md",
    "buscar": "## Plan por paso"
   },
@@ -137,7 +137,7 @@
    "id": "T-09",
    "tipo": "tarea",
    "titulo": "Runner",
-   "estado": "pendiente",
+   "estado": "en_curso",
    "ruta": "context/plan-implementacion.md",
    "buscar": "### T-09"
   },

@@ -1,0 +1,338 @@
+{
+  "run_id": "20261127T173714Z-d9eeaf26",
+  "uso": "prueba_instrumental_5.1",
+  "config": {
+    "dispositivo": {
+      "host_ssh": "edge-a-usb",
+      "id": "edge-a",
+      "condicion_termica": "con_disipador"
+    },
+    "corrida": {
+      "warmup_s": 4,
+      "medicion_s": 12,
+      "cooldown_s": 4,
+      "timeout_consulta_s": 5
+    }
+  },
+  "carga": {
+    "motor": "mongo",
+    "base": "edge_visitas_1000",
+    "dataset_id": "visitas-1000",
+    "dataset_sha256": "a5df9c1dd621e66fbd2ae619cbb3f846af4058af5224553d4c57f26ac954b97a",
+    "documentos": 1000,
+    "esperado": {
+      "q1_grupos": [
+        [
+          2023,
+          "M01",
+          39
+        ],
+        [
+          2023,
+          "M02",
+          42
+        ],
+        [
+          2023,
+          "M03",
+          31
+        ],
+        [
+          2023,
+          "M04",
+          40
+        ],
+        [
+          2023,
+          "M05",
+          37
+        ],
+        [
+          2023,
+          "M06",
+          43
+        ],
+        [
+          2023,
+          "M07",
+          45
+        ],
+        [
+          2023,
+          "M08",
+          39
+        ],
+        [
+          2023,
+          "M09",
+          44
+        ],
+        [
+          2023,
+          "M10",
+          37
+        ],
+        [
+          2023,
+          "M11",
+          30
+        ],
+        [
+          2023,
+          "M12",
+          28
+        ],
+        [
+          2024,
+          "M01",
+          37
+        ],
+        [
+          2024,
+          "M02",
+          37
+        ],
+        [
+          2024,
+          "M03",
+          26
+        ],
+        [
+          2024,
+          "M04",
+          26
+        ],
+        [
+          2024,
+          "M05",
+          39
+        ],
+        [
+          2024,
+          "M06",
+          29
+        ],
+        [
+          2024,
+          "M07",
+          41
+        ],
+        [
+          2024,
+          "M08",
+          39
+        ],
+        [
+          2024,
+          "M09",
+          38
+        ],
+        [
+          2024,
+          "M10",
+          38
+        ],
+        [
+          2024,
+          "M11",
+          27
+        ],
+        [
+          2024,
+          "M12",
+          40
+        ],
+        [
+          2025,
+          "M01",
+          44
+        ],
+        [
+          2025,
+          "M02",
+          38
+        ],
+        [
+          2025,
+          "M03",
+          25
+        ],
+        [
+          2025,
+          "M04",
+          34
+        ],
+        [
+          2025,
+          "M05",
+          33
+        ],
+        [
+          2025,
+          "M06",
+          28
+        ],
+        [
+          2025,
+          "M07",
+          37
+        ],
+        [
+          2025,
+          "M08",
+          41
+        ],
+        [
+          2025,
+          "M09",
+          36
+        ],
+        [
+          2025,
+          "M10",
+          36
+        ],
+        [
+          2025,
+          "M11",
+          19
+        ],
+        [
+          2025,
+          "M12",
+          40
+        ],
+        [
+          2026,
+          "M01",
+          23
+        ],
+        [
+          2026,
+          "M02",
+          32
+        ],
+        [
+          2026,
+          "M03",
+          37
+        ],
+        [
+          2026,
+          "M04",
+          32
+        ],
+        [
+          2026,
+          "M05",
+          32
+        ],
+        [
+          2026,
+          "M06",
+          35
+        ],
+        [
+          2026,
+          "M07",
+          33
+        ],
+        [
+          2026,
+          "M08",
+          32
+        ],
+        [
+          2026,
+          "M09",
+          41
+        ],
+        [
+          2026,
+          "M10",
+          38
+        ],
+        [
+          2026,
+          "M11",
+          34
+        ],
+        [
+          2026,
+          "M12",
+          25
+        ]
+      ],
+      "q2_filas": 189
+    },
+    "segundos_carga_y_verificacion": 3.910665625007823,
+    "datos_bytes": 4096,
+    "indices_bytes": 32768,
+    "total_bytes": 36864,
+    "metodo_bytes": "collStats.storageSize + totalIndexSize"
+  },
+  "consulta": "q1",
+  "referencia": {
+    "filas": 48,
+    "sha256": "c6268aff3f9bbdc7dbc8776a4c47286c0b6e76a12b3fef6e8786691a69b1a6e1"
+  },
+  "estado_inicial": {
+    "hostname": "edge-a",
+    "os_version": "Debian GNU/Linux 13 (trixie)",
+    "kernel_version": "6.18.60+rpt-rpi-v8",
+    "arquitectura": "aarch64",
+    "modelo": "Raspberry Pi Zero 2 W Rev 1.0",
+    "boot_id": "04bc2a02-4b68-422d-8003-96cde9642d84",
+    "temp_mC": 37552,
+    "mem_available_kib": 330304,
+    "oom_kill": 0,
+    "throttled": "0x0"
+  },
+  "red_reloj": {
+    "rtt_ssh_min_ns": 4497709,
+    "desfase_pi_menos_mac_ns": 13882462
+  },
+  "ancla_inicial": {
+    "rtt_s": 0.129290624987334,
+    "monotonic_mac_s": 401197.4910116035,
+    "uptime_pi_s": 5829.37
+  },
+  "timestamp_start": "2026-11-27T17:37:22.303+00:00",
+  "inicio_monotonic_mac_ns": 401203878014083,
+  "fin_monotonic_mac_ns": 401215889026666,
+  "consultas_completas": 223,
+  "duracion_medida_s": 12.011012583,
+  "resultado": {
+    "filas": 48,
+    "sha256": "c6268aff3f9bbdc7dbc8776a4c47286c0b6e76a12b3fef6e8786691a69b1a6e1"
+  },
+  "ancla_final": {
+    "rtt_s": 0.14484520902624354,
+    "monotonic_mac_s": 401234.29462139553,
+    "uptime_pi_s": 5866.18
+  },
+  "estado_final": {
+    "hostname": "edge-a",
+    "os_version": "Debian GNU/Linux 13 (trixie)",
+    "kernel_version": "6.18.60+rpt-rpi-v8",
+    "arquitectura": "aarch64",
+    "modelo": "Raspberry Pi Zero 2 W Rev 1.0",
+    "boot_id": "04bc2a02-4b68-422d-8003-96cde9642d84",
+    "temp_mC": 39166,
+    "mem_available_kib": 329500,
+    "oom_kill": 0,
+    "throttled": "0x0"
+  },
+  "intervalo_telemetria": {
+    "inicio_medido_uptime_pi_s": 5835.831647792016,
+    "fin_medido_uptime_pi_s": 5847.693369749992,
+    "primera_muestra_uptime_pi_s": 5835.92,
+    "ultima_muestra_uptime_pi_s": 5846.92,
+    "muestras": 12,
+    "desfase_uptime_menos_monotonic_s": [
+      -395368.195656916,
+      -395368.046366291
+    ]
+  },
+  "status": "completed"
+}
