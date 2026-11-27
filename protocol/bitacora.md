@@ -272,3 +272,230 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
 - **Decisión:** el alumno aprobó el horario y el orden de medición, así como el manejo de la
   autoactualización inicial de DietPi (D-38).
 - **Evidencia:** `AGENTS.md`, `.codex/`, `protocol/sistema-operativo.md` §6.1–6.2, `ia/registro-prompts.md`.
+
+## 2026-11-26 — Paso 1.3, primera corrida de Raspberry Pi OS Lite (T-13)
+
+- **Procedimiento.** Segundo arranque físico tras la configuración inicial. Sesión SSH cerrada durante
+  el muestreo. Se copiaron los archivos de RAM a la Mac antes de otro reinicio.
+- **Resultado.** Primera muestra a las 01:31:15 y cierre a las 01:41:18, hora de Ciudad de México.
+  Se verificaron 120 muestras, el archivo `listo`, el registro de errores vacío y `throttled=0x0`
+  al inicio, durante el muestreo y al terminar.
+- **Evidencia.** `results/raw/analisis/so/rpios/rpios-arranque1/` y `results/raw/analisis/so/rpios/imagen.txt`.
+
+## 2026-11-26 — Interrupción antes de iniciar la segunda corrida de Raspberry Pi OS Lite (T-13)
+
+- **Procedimiento.** Se comprobó que la corrida 1 estaba copiada en la Mac y se solicitó el reinicio.
+  Un nuevo identificador de arranque confirmó el tercer arranque físico.
+- **Incidencia.** SSH respondió brevemente. SCP se cerró antes de transferir el script y después se
+  perdió la resolución de `edge-a.local`. La IP anterior tampoco respondió por SSH. La Mac conservó
+  su conexión al hotspot.
+- **Resultado.** Ningún intento inició el muestreador de la corrida 2. Queda pendiente restablecer el
+  acceso a la Pi y verificar el arranque antes de lanzar la corrida.
+
+## 2026-11-26 — Paso 1.3, segunda corrida de Raspberry Pi OS Lite (T-13)
+
+- **Recuperación.** El alumno confirmó dos dispositivos en el hotspot. Se verificó el acceso a la Pi,
+  un nuevo arranque a las 01:59:03, el reloj sincronizado y `throttled=0x0`. Ese arranque sustituyó
+  al que perdió la conexión antes de medir.
+- **Resultado.** Primera muestra a las 02:02:53 y cierre a las 02:12:56, hora de Ciudad de México.
+  Se verificaron 120 muestras, el archivo `listo`, el registro de errores vacío y `throttled=0x0`
+  al inicio, durante el muestreo y al terminar. La copia a la Mac terminó antes de otro reinicio.
+- **Evidencia.** `results/raw/analisis/so/rpios/rpios-arranque2/`.
+
+## 2026-11-26 — Paso 1.3, tercera corrida y PostgreSQL en Raspberry Pi OS Lite (T-13)
+
+- **Procedimiento.** Se verificó un nuevo arranque y se inició la corrida por la IP de la Pi. SSH
+  quedó cerrado durante el muestreo. Al recoger los datos, la Mac estaba en otra red. El alumno
+  la reconectó al hotspot y se copiaron los archivos de RAM antes de otro reinicio.
+- **Resultado.** Primera muestra a las 02:19:49 y cierre a las 02:29:52, hora de Ciudad de México.
+  Se verificaron 120 muestras, `listo`, el registro de errores vacío y `throttled=0x0` al inicio,
+  durante el muestreo y al terminar. Los tres arranques de Raspberry Pi OS Lite quedaron copiados.
+- **PostgreSQL.** Después de copiar la tercera corrida se ejecutó `apt-get update` y
+  `apt-cache policy postgresql`. El metapaquete candidato es `17+278+deb13u1` y no estaba instalado.
+- **Evidencia.** `results/raw/analisis/so/rpios/rpios-arranque3/` y
+  `results/raw/analisis/so/rpios/postgresql.txt`.
+
+## 2026-11-26 — Preparación de DietPi para el paso 1.3 (T-13)
+
+- **Procedimiento.** Se grabó y verificó la imagen local de DietPi. Se usaron el hotspot y la llave
+  SSH del experimento. El hotspot asignó una dirección distinta a la de Raspberry Pi OS Lite.
+- **Resultado.** DietPi actualizó de 10.8.2 a 10.9.3 y reinició con el núcleo `6.18.60+rpt-rpi-v8`.
+  El alumno completó la instalación mínima y conservó la consola UART. La encuesta opcional quedó
+  desactivada. Se verificaron la etapa de instalación 2, la sesión por llave como `edge`, `sudo` y
+  `throttled=0x0`.
+- **Observación.** `timedatectl` no pudo conectarse al bus del sistema en la instalación base.
+  Se comprobó la zona horaria mediante `/etc/localtime`. DietPi usa Dropbear y se comprobó que
+  `tar` está disponible para transferir los archivos por SSH.
+- **Evidencia.** `results/raw/analisis/so/dietpi/imagen.txt`.
+
+## 2026-11-26 — Paso 1.3, tres corridas y PostgreSQL en DietPi (T-13)
+
+- **Procedimiento.** Las tres corridas de DietPi 10.9.3 se ejecutaron consecutivamente. Se cerró
+  SSH durante cada muestreo y se verificó la copia en la Mac antes del siguiente reinicio. El
+  aviso sonoro se activó al cerrarse SSH durante los reinicios programados y la conexión volvió
+  automáticamente en los tres casos.
+- **Resultado.** Cada corrida produjo 120 muestras, el archivo `listo` y `throttled=0x0` al inicio,
+  durante el muestreo y al terminar. Los intervalos en hora de Ciudad de México fueron
+  03:23:28–03:33:31, 03:36:46–03:46:48 y 03:50:04–04:00:07. Cada registro contiene el aviso
+  esperado de `timedatectl` al intentar acceder al bus del sistema.
+- **PostgreSQL.** Tras completar las tres corridas, `apt-get update` y
+  `apt-cache policy postgresql` confirmaron el metapaquete candidato `17+278+deb13u1` sin instalarlo.
+- **Evidencia.** `results/raw/analisis/so/dietpi/`.
+
+## 2026-11-26 — Primer arranque de Ubuntu Server para el paso 1.3 (T-13)
+
+- **Procedimiento.** El alumno confirmó que la Pi estaba conectada al hotspot. Se verificó el
+  acceso por SSH con la llave del experimento como `edge` y el uso de `sudo` sin contraseña.
+- **Resultado.** Ubuntu Server 26.04.1 LTS (`aarch64`), hostname `edge-a`, zona horaria
+  `America/Mexico_City` y reloj sincronizado por NTP. `cloud-init` reportó `done` sin errores,
+  systemd reportó `running` sin unidades fallidas y `vcgencmd get_throttled` devolvió `throttled=0x0`.
+  Quedan pendientes los tres arranques medidos y la consulta de PostgreSQL.
+- **Evidencia.** Verificación por SSH y `results/raw/analisis/so/ubuntu/imagen.txt`.
+
+## 2026-11-26 — Interrupción antes de la primera corrida de Ubuntu (T-13)
+
+- **Procedimiento.** Antes de reiniciar para medir, se detectó `apt-daily-upgrade.service` en curso
+  y se esperó a que terminara. La unidad empezó a las 06:15:48, hora de Ciudad de México, tras
+  completarse `apt-daily.service`. La última consulta por SSH aún la mostró en ejecución.
+- **Incidencia.** Desde las 06:22 la Pi siguió respondiendo a `ping` y aceptando conexiones TCP en
+  el puerto 22, pero el servidor SSH dejó de enviar el saludo inicial. La causa queda por confirmar.
+- **Resultado.** No se solicitó un reinicio ni se inició el muestreador.
+- **Seguimiento.** SSH seguía sin responder a las 06:32. La Mac entró en reposo y al despertar
+  se conectó a otra red. Se intentó volver al hotspot, que no estaba disponible desde la Mac.
+  Quedó pendiente restablecer la conexión de la Mac para comprobar el estado de la Pi.
+- **Verificación a las 08:05.** El alumno reconectó la Mac al hotspot. La dirección anterior de la
+  Pi quedó sin resolver por ARP y ninguna otra dirección de cliente respondió por SSH. Quedó
+  pendiente revisar la consola mini-HDMI para comprobar el estado de Ubuntu.
+- **Consola a las 08:07.** El alumno conectó un monitor por mini-HDMI y no observó respuesta. La
+  Pi seguía fuera del hotspot. Se propuso solicitar un reinicio desde un teclado por OTG.
+- **Recuperación parcial a las 08:11.** Tras la reconexión de la alimentación, la Pi apareció en
+  su dirección anterior y respondió a `ping`. El puerto 22 aceptó TCP, pero la conexión SSH volvió
+  a agotar el tiempo de espera antes del saludo. No se pudo verificar el identificador del arranque.
+- **Verificación a las 08:14.** El monitor seguía sin detectar señal. La Pi respondió a `ping`,
+  pero SSH agotó nuevamente el tiempo de espera antes del saludo. Quedó pendiente inspeccionar
+  la microSD desde la Mac.
+
+## 2026-11-26 — Lectura de la microSD de Ubuntu tras la pérdida de SSH (T-13)
+
+- **Procedimiento.** El alumno puso la microSD en la Mac. Se leyó la partición Linux con `debugfs`
+  en modo de solo lectura y se recuperaron 2,618 entradas del journal de dos arranques.
+- **Primer arranque.** `apt-daily.service` tardó 20 min 8 s y registró un pico de 183.8 MiB.
+  `apt-daily-upgrade.service` empezó a las 06:15:48. La última sesión SSH cerró a las 06:22:25
+  y la última entrada recuperada del journal quedó a las 06:22:35.
+- **Segundo arranque.** El journal confirma un identificador nuevo y el inicio de SSH. Después
+  de sincronizarse el reloj, `apt-daily.service` empezó a las 08:11:20 y `fwupd.service` a las
+  08:11:24. La última entrada quedó a las 08:11:30. El puerto 22 siguió aceptando TCP sin
+  completar el saludo SSH.
+- **Interpretación.** La actividad automática de APT coincide con ambos episodios. El journal
+  recuperado no contiene mensajes de procesos eliminados por falta de memoria y no confirma
+  qué causó la pérdida de SSH. Ubuntu sigue con cero corridas.
+- **Evidencia.** `results/raw/analisis/so/ubuntu/diagnostico-arranque.txt`.
+
+## 2026-11-26 — Preparación del arranque de diagnóstico de Ubuntu (T-13)
+
+- **Decisión.** El alumno autorizó un arranque de diagnóstico con los temporizadores de APT
+  pausados para comprobar la estabilidad de SSH. Es una prueba fuera de la serie de mediciones.
+- **Procedimiento.** Se respaldó el `cmdline.txt` original en
+  `../imagenes-so/ubuntu-26.04.1-cmdline-original.txt`, fuera del repositorio. A la línea activa
+  de arranque se añadieron `systemd.mask=apt-daily.timer` y
+  `systemd.mask=apt-daily-upgrade.timer`. Se verificó la copia y se expulsó la microSD.
+- **Resultado.** En el nuevo arranque, ambos temporizadores aparecieron como `masked-runtime` y sus
+  servicios quedaron inactivos. SSH respondió a los controles de los 96, 161 y 227 s del mismo
+  arranque. El alumno pidió abreviar el diagnóstico e iniciar las mediciones.
+- **Restauración.** A las 08:30:44 se verificó que el SHA-256 de la línea de arranque restaurada
+  coincidía con el del respaldo original. Se solicitó un reinicio limpio para volver a la
+  configuración normal antes de medir.
+
+## 2026-11-26 — Ajuste de APT para medir Ubuntu (T-13, D-39)
+
+- **Arranque con configuración original.** SSH volvió y los temporizadores de APT se activaron.
+  `apt-daily.service` terminó a las 08:32:16, tras 8.5 s y un pico de 94.9 MiB. A continuación
+  se inició `apt-daily-upgrade.service`, que seguía en ejecución al preparar la medición.
+- **Decisión.** El alumno aprobó pausar los dos temporizadores en las tres corridas de Ubuntu y
+  declarar el ajuste en A-02. Se verificó y sincronizó la línea de arranque modificada a las 08:34:42.
+- **Incidencia.** Se solicitó un reinicio limpio. La Pi siguió respondiendo a `ping`, con conexiones
+  SSH reiniciadas por el servidor antes del intercambio. El muestreador aún no se lanzó.
+- **Recuperación.** Tras el ciclo de alimentación hecho por el alumno, se verificó el nuevo
+  identificador de arranque, el reloj sincronizado y los dos temporizadores como `masked-runtime`.
+  El muestreador de la primera corrida se lanzó a las 08:42:40, hora de Ciudad de México.
+
+## 2026-11-26 — Primera corrida de Ubuntu con APT pausado (T-13, D-39)
+
+- **Resultado.** Muestreo de 08:43:52 a 08:53:56, hora de Ciudad de México. Se verificaron
+  120 muestras, el archivo `listo`, el registro de errores vacío y `throttled=0x0` en todas las
+  comprobaciones. Coincidieron los SHA-256 de los diez archivos en la Pi y en la Mac.
+- **Evidencia.** `results/raw/analisis/so/ubuntu/ubuntu-arranque1/`.
+
+## 2026-11-26 — Segunda corrida de Ubuntu con APT pausado (T-13, D-39)
+
+- **Resultado.** Muestreo de 08:57:14 a 09:07:18, hora de Ciudad de México. Se verificaron
+  120 muestras, el archivo `listo`, el registro de errores vacío y `throttled=0x0` en todas las
+  comprobaciones. Coincidieron los SHA-256 de los diez archivos en la Pi y en la Mac.
+- **Evidencia.** `results/raw/analisis/so/ubuntu/ubuntu-arranque2/`.
+
+## 2026-11-26 — Tercera corrida de Ubuntu con APT pausado (T-13, D-39)
+
+- **Resultado.** Muestreo de 09:10:48 a 09:20:48, hora de Ciudad de México. La corrida terminó con
+  119 muestras completas; los intervalos observados fueron de 5.033 a 5.037 s. El bucle corta
+  según el tiempo transcurrido y la duración de la iteración incluye la lectura de las métricas.
+  Se verificaron `listo`, el registro de errores vacío y `throttled=0x0` en todas las comprobaciones.
+  Coincidieron los SHA-256 de los diez archivos en la Pi y en la Mac.
+- **Horario.** Ubuntu se midió más tarde que Raspberry Pi OS Lite y DietPi el mismo día, después de
+  las incidencias de arranque. Considerar la diferencia de horario al comparar temperatura.
+- **Evidencia.** `results/raw/analisis/so/ubuntu/ubuntu-arranque3/`.
+
+## 2026-11-26 — Consulta de PostgreSQL y restauración del arranque de Ubuntu (T-13, D-39)
+
+- **PostgreSQL.** Después de verificar la tercera copia, `apt-get update` y `apt-cache policy
+  postgresql` confirmaron el metapaquete candidato `18+290ubuntu1` para arm64, sin instalarlo.
+- **Restauración.** A las 09:23:51 se verificó que el SHA-256 de la línea de arranque coincidía
+  con el del respaldo original. La configuración original se aplicará en el siguiente arranque.
+- **Evidencia.** `results/raw/analisis/so/ubuntu/postgresql.txt`. Los nueve arranques medidos de
+  los tres candidatos quedaron en la Mac para revisión del alumno.
+
+## 2026-11-26 — Comparación de sistemas en reposo (T-13, paso 1.4)
+
+- **Resultado.** Las medianas de memoria disponible por arranque fueron de 403.7–404.0 MiB en
+  DietPi, 274.0–276.9 MiB en Raspberry Pi OS Lite y 225.1–226.5 MiB en Ubuntu con D-39.
+- **Recomendación.** DietPi 10.9.3 arm64 por el margen de RAM. La elección A-02 corresponde al alumno.
+- **Evidencia.** Tabla por arranque y método en `protocol/sistema-operativo.md` §7.
+
+## 2026-11-26 — Elección del sistema operativo (T-13, paso 1.4)
+
+El alumno eligió DietPi 10.9.3 arm64 por el margen de memoria medido y aceptó comprobar el enlace USB en A-04. D-40 cierra A-02. Evidencia en ADR-005 y en la comparación de las nueve corridas de §7 del protocolo de sistema operativo.
+
+## 2026-11-26 — Análisis de ajustes para DietPi (T-13, paso 1.5)
+
+Se documentaron seis ajustes y sus efectos posibles en los dos motores. La primera variante propuesta es zram. La imagen local de DietPi conserva el SHA-256 registrado en la medición. A-03 sigue abierta para la prueba antes/después.
+
+## 2026-11-26 — Reinstalación de DietPi (T-13)
+
+Tras reinstalar la microSD y volver a encender la Pi, se verificó por SSH que edge-a arrancó con DietPi 10.8.2 arm64. El archivo /boot/dietpi/.install_stage indicaba 0. Queda pendiente completar la configuración inicial y comprobar la versión frente a 10.9.3, usada en las mediciones. La verificación fue de lectura. La comparación de swap y zram sigue pendiente.
+
+## 2026-11-26 — Acceso a DietPi pendiente (T-13, paso 1.6)
+
+Al retomar la configuración inicial, SSH agotó el tiempo de espera en el último destino conocido. La ruta desde la Mac usaba una subred distinta de la del hotspot del último arranque. Queda pendiente recuperar el acceso, comprobar el estado del asistente y contrastar la versión instalada con la de referencia. La Pi no recibió comandos y no se iniciaron mediciones.
+
+Con la Mac ya en la subred del hotspot y la Pi encendida según el alumno, la última IP volvió a agotar el tiempo de espera por SSH. La primera comprobación de vecinos tampoco detectó la Pi en la subred.
+
+## 2026-11-26 — Recuperación del primer arranque de DietPi (T-13, paso 1.6)
+
+- **Diagnóstico.** Tras recuperar el enlace Wi-Fi, SSH confirmó DietPi 10.8.2 arm64 y etapa 0. La partición raíz ocupaba 29 GiB, pero su ext4 seguía en 933 MiB y carecía de journal. El asistente de DietPi exige ese journal para continuar.
+- **Recuperación.** Se reactivó `dietpi-fs_partition_resize.service` con el marcador `dietpi_skip_partition_resize`, de modo que el servicio completara ext4 dentro de la partición existente. Después del siguiente reinicio se verificaron la raíz de 29 GiB, el montaje de ext4 con journal y el acceso por SSH. Evidencia: `/var/lib/dietpi/logs/fs_partition_resize.log`, `df -h /` y el registro del kernel.
+- **Actualización inicial.** El actualizador de DietPi confirmó que ofrecía 10.9.3 y se ejecutó como servicio transitorio para continuar si se interrumpía SSH. Después del reinicio se comprobó DietPi 10.9.3, núcleo `6.18.60+rpt-rpi-v8`, etapa 1 y `throttled=0x0`. La versión y el núcleo coinciden con la referencia del paso 1.3.
+- **Asistente inicial.** El alumno introdujo las contraseñas en la terminal. Se completó la instalación mínima, se conservó la consola UART y se dejó desactivada la encuesta. Después de otro reinicio se verificaron etapa 2, acceso como `edge` con la llave del experimento, `sudo -n` y zona `America/Mexico_City`.
+- **Comparación de ajustes.** Frente a `results/raw/analisis/so/dietpi/dietpi-arranque1/estatico.txt`, coinciden DietPi, núcleo, glibc, OpenSSL, los seis servicios en ejecución, los cuatro temporizadores activos y la GPU con 16 MiB. En el sistema reinstalado se verificaron el ahorro de energía del Wi-Fi desactivado, `journald` en `/run/log/journal`, `/var/log` en `tmpfs` y los temporizadores de APT enmascarados. El script `apt-compat` de cron termina de inmediato bajo systemd.
+- **Diferencia pendiente.** `AUTO_SETUP_SWAPFILE_SIZE=0` y `/proc/swaps` contiene solo el encabezado. La referencia tenía `/var/swap` con 1 624 060 KiB. La comparación de A-03 queda pendiente de la auditoría del alumno y de recuperar y verificar la condición de referencia. Aún no se ejecutó el muestreador.
+
+## 2026-11-26 — Línea base de DietPi sin intercambio (T-13, A-03, D-41)
+
+- El alumno aceptó mantener desactivado el intercambio para esta línea base. Se reinició la Pi, se verificaron la etapa 2, la ausencia de swap y zram, y se lanzó `provision/medir_reposo.sh` con 60 s de estabilización, 600 s de muestreo e intervalo nominal de 5 s. SSH quedó cerrado durante la captura.
+- Se recogieron 120 muestras entre las 21:22:41 y las 21:32:44, hora de Ciudad de México, con intervalos de 5.022 a 5.023 s. La mediana de memoria disponible fue 405.0 MiB (396.5–405.5 MiB), la CPU ocupada fue 0.12 % y la temperatura media del SoC fue 37.3 °C. Swap total y libre se mantuvieron en cero y `throttled` fue `0x0` antes, durante y después. La temperatura ambiente quedó sin medir (D-35).
+- Se verificaron `listo` y la coincidencia del SHA-256 de `muestras.csv` entre la Pi y la Mac. El único aviso fue el fallo conocido de `timedatectl` al acceder al bus del sistema. El marcador de sincronización de `systemd-timesyncd` precede a la primera muestra. Evidencia en `results/raw/analisis/so/ajustes/dietpi-sin-swap/dietpi-arranque1/`.
+- El alumno indicó «continuamos» tras recibir el resultado y se tomó como visto bueno para avanzar. Se añadió a S2 la evidencia parcial del arranque. La política de intercambio para la matriz se decidirá con evidencia bajo carga.
+
+## 2026-11-26 — Preparación de la etapa 2 (T-03, T-08)
+
+Se preparó `context/etapas/etapa-2.md` para revisión. Reutiliza el inventario físico y el acceso Wi-Fi, fija cómo comprobar el inventario automático y propone la comparación de telemetría, enlace y alimentación. El paso 2.1 empezará después de la aprobación del plan (D-18).
+
+El alumno aprobó el plan con «aprobamos». Se abrió `feature/T-03-inventario-fisico` para el paso 2.1, con sus resultados e inventario en la copia `EDGE-DB-inventario-fisico`.
