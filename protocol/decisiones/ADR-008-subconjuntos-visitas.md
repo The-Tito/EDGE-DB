@@ -1,7 +1,6 @@
 # ADR-008 · Subconjuntos progresivos de visitas por paciente
 
-Propuesto el 2026-11-27 para A-09, paso 4.1 de T-06. Pendiente de aprobación
-del alumno. [Playbook, §§4–5](../EDGE_DB_Playbook_Raspberry_Pi_Zero_2W.pdf) ·
+Aceptado por el alumno el 2026-11-27. D-46 cierra A-09 en el paso 4.1 de T-06. [Playbook, §§4–5](../EDGE_DB_Playbook_Raspberry_Pi_Zero_2W.pdf) ·
 [Esquema de visitas](ADR-001-dataset-visitas.md)
 
 ## Contexto
@@ -24,7 +23,7 @@ Un prefijo ordenado por fecha podría cambiar sistemáticamente la cobertura
 temporal al aumentar el tamaño. La selección propuesta parte del paciente y
 usa el mismo periodo de generación en todos los tramos.
 
-## Decisión propuesta
+## Decisión
 
 1. Generar en la Mac un conjunto maestro de 50 000 visitas sintéticas y
    formar tamaños progresivos mediante cinco tramos. Cada tramo incorpora
@@ -39,7 +38,7 @@ usa el mismo periodo de generación en todos los tramos.
    ajuste acotado y permite observar la variación de cada tamaño. Los pacientes
    y visitas ya generados conservan sus identificadores en tamaños posteriores.
 3. Usar una semilla fija y versionada, con un periodo sintético común
-   propuesto desde `2023-01-01T00:00:00Z` inclusive hasta
+   desde `2023-01-01T00:00:00Z` inclusive hasta
    `2027-01-01T00:00:00Z` exclusivo. El año UTC 2026 será la ventana inicial
    de referencia de Q2, coherente con las sondas. A-10 evaluará sus candidatos
    con el dataset generado. Las fechas no dependen del reloj de ejecución.

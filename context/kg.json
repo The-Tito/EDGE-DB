@@ -420,9 +420,9 @@
    "id": "A-09",
    "tipo": "decision",
    "titulo": "Formación de los subconjuntos del dataset (1k–50k)",
-   "estado": "abierta",
+   "estado": "cerrada",
    "ruta": "context/decisiones.md",
-   "buscar": "| A-09 |"
+   "buscar": "| ~~A-09~~ |"
   },
   {
    "id": "A-10",
@@ -864,9 +864,18 @@
    "id": "ADR-008",
    "tipo": "adr",
    "titulo": "Subconjuntos progresivos de visitas por paciente",
-   "estado": "propuesto",
+   "estado": "aceptado",
    "ruta": "protocol/decisiones/ADR-008-subconjuntos-visitas.md",
-   "buscar": "## Decisión propuesta",
+   "buscar": "## Decisión",
+   "fecha": "2026-11-27"
+  },
+  {
+   "id": "D-46",
+   "tipo": "decision",
+   "titulo": "Subconjuntos progresivos por paciente",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-46 |",
    "fecha": "2026-11-27"
   }
  ],
@@ -1415,6 +1424,16 @@
    "de": "ADR-008",
    "rel": "documenta",
    "a": "A-09"
+  },
+  {
+   "de": "D-46",
+   "rel": "cierra",
+   "a": "A-09"
+  },
+  {
+   "de": "ADR-008",
+   "rel": "respalda",
+   "a": "D-46"
   }
  ]
 }

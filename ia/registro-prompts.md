@@ -492,3 +492,14 @@ entre motores.
 **Resultado:** Cierre de factibilidad y ADR-008 propuesto con método de selección,
 periodo, orden de carga y controles de reproducibilidad.
 **Revisión humana:** Fusión del plan confirmada por el alumno. A-09 queda para revisión.
+
+## 2026-11-27 — Aprobar A-09 e iniciar el generador (T-06)
+
+**Modelo:** GPT-6.2 Sol en Codex.
+**Prompt:** «revisado y aprobado», en respuesta a la propuesta de A-09.
+**Resultado:** Aprobación registrada como D-46 en ADR-008 y el grafo.
+**Revisión humana:** El alumno aprobó el diseño de 4.1.
+
+**Implementación 4.2:** Se escribió el generador de visitas y se verificaron
+dos ejecuciones completas y una exportación selectiva. Los manifiestos de
+referencia se conservan en `dataset/manifiestos/`. Revisión humana de 4.2 pendiente.
