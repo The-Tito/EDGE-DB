@@ -50,6 +50,9 @@ decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y s
 | D-34 | 2026-11-21 | En la etapa 1 la Pi se alimenta desde la Mac por el micro-USB «PWR IN» (solo energía), para que el puerto de datos y el modo gadget no intervengan en la comparación de SO | alumno (aprobó la propuesta del asistente) | tomada | `protocol/sistema-operativo.md` §6.1 |
 | D-35 | 2026-11-21 | Temperatura ambiente no medida en la etapa 1 (no hay instrumento); mitigación: los tres candidatos en la misma franja horaria y hora anotada. Para M4 (etapa 2 en adelante) se vuelve a analizar | alumno | tomada | `protocol/sistema-operativo.md` §6.1 |
 | D-36 | 2026-11-26 | Cambio de agente: el experimento continúa con Codex por falta de límite semanal en Claude Code. Las reglas siguen en `CLAUDE.md`; `AGENTS.md` traduce a Codex los comandos, skills y agente de `.claude/`; el uso de cada agente se registra en `ia/` | alumno | tomada | `AGENTS.md`, `ia/modelos.md` |
+| D-39 | 2026-11-26 | Pausar `apt-daily.timer` y `apt-daily-upgrade.timer` en los tres arranques medidos de Ubuntu. Identificar el ajuste en la comparación A-02 y restaurar la configuración de arranque tras medir | alumno | tomada | `protocol/sistema-operativo.md` §6.2.1 |
+| D-40 | 2026-11-26 | Elegir DietPi 10.9.3 arm64 por el margen de memoria disponible en reposo (cierra A-02) | alumno | tomada | ADR-005 |
+| D-41 | 2026-11-26 | Mantener DietPi sin intercambio para la línea base en reposo de A-03. La política definitiva queda pendiente de la evidencia bajo carga | alumno (aprobó continuar con la propuesta del asistente) | tomada | `protocol/sistema-operativo.md` §8 |
 
 ## Abiertas
 
@@ -59,7 +62,7 @@ decisión del alumno y su ADR; entonces pasan a «Tomadas» con un nuevo D-xx qu
 | ID | Decisión | Se analiza en | Depende de |
 |---|---|---|---|
 | ~~A-01~~ | ¿Se retira la Pi simulada y QEMU (T-05)? **Cerrada el 2026-11-21 por D-28 (ADR-004): sí** | 0.2 | — |
-| A-02 | Sistema operativo y versión | 1.1–1.4 | — |
+| ~~A-02~~ | DietPi 10.9.3 arm64. Cerrada por D-40 (ADR-005) | 1.1–1.4 | — |
 | A-03 | Ajustes del SO (servicios, GPU, swap/zram) | 1.5–1.6 | A-02 |
 | A-04 | Conexión y **alimentación** Mac–Pi (Wi-Fi o Ethernet por USB; fuente dedicada o la Mac, D-29) y sincronización del reloj | 2.5 | — |
 | A-05 | Cómo se mide la telemetría (frecuencia, herramientas, dónde se guarda) | 2.4 | — |

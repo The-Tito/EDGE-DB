@@ -8,7 +8,7 @@ no tiene el motor, así que la elección se **mide** (`context/etapas/etapa-1.md
 |---|---|---|
 | Criterios, descartes y candidatos | 1.1 | Este documento, 2026-11-21 |
 | Protocolo de medición en reposo | 1.2 | §6, 2026-11-21 |
-| Comparación y decisión (A-02) | 1.3–1.4 | Pendiente |
+| Comparación y decisión (A-02) | 1.3–1.4 | DietPi 10.9.3 arm64 (ADR-005) |
 | Ajustes (A-03) | 1.5–1.6 | Pendiente |
 
 **Origen de cada dato:** (Of) documentación oficial del proyecto · (Sec) fuente secundaria (blog, guía,
@@ -131,6 +131,18 @@ no un resultado del benchmark (`context/plan-implementacion.md` §3, principio 3
    vacías; se hace al final para no alterar las mediciones).
 8. Con todo copiado y revisado, regrabar la microSD con el siguiente candidato.
 
+### 6.2.1 Ajuste de Ubuntu para las tres corridas (D-39)
+
+En los arranques con la configuración de fábrica, las tareas programadas de APT coincidieron con
+pérdidas de acceso por SSH o mantuvieron el sistema ocupado. El alumno autorizó medir Ubuntu con
+sus dos temporizadores de APT pausados. Los primeros arranques quedan como evidencia diagnóstica.
+
+Para los tres arranques medidos de Ubuntu, añadir `systemd.mask=apt-daily.timer` y
+`systemd.mask=apt-daily-upgrade.timer` a la línea activa de arranque. Comprobar en cada arranque
+que ambos temporizadores figuren como `masked-runtime` y los dos servicios de APT estén inactivos.
+Aplicar el mismo muestreo de §6.2. Al terminar, consultar PostgreSQL como en el paso 7 y restaurar
+la línea de arranque original. En A-02 identificar esta condición de Ubuntu y el motivo del ajuste.
+
 ### 6.3 Qué produce cada arranque
 
 | Archivo | Contenido |
@@ -153,3 +165,65 @@ un mismo sistema (D-32).
 El script lee `/proc` y `/sys` con funciones internas de bash y crea dos procesos por muestra
 (`vcgencmd` y `sleep`); sus archivos van a RAM (`/dev/shm`, del orden de decenas de KB por arranque). No usa
 la red ni la microSD mientras mide. Se declara en el reporte.
+
+## 7. Comparación de los nueve arranques (1.4, A-02)
+
+Cada fila corresponde a un arranque de Raspberry A. La memoria disponible es la mediana de
+`MemAvailable` y entre paréntesis figura su mínimo y máximo. La CPU ocupada se calcula con
+las diferencias entre los contadores iniciales y finales de `/proc/stat`, excluyendo el tiempo
+ocioso y la espera de E/S del numerador. La temperatura es la media de las muestras del SoC.
+
+| Sistema | Arranque | Memoria disponible, MiB | CPU ocupada, % | Tiempo de arranque, s | Servicios activos | Temperatura, °C |
+|---|---:|---:|---:|---:|---:|---:|
+| DietPi 10.9.3 | 1 | 403.7 (396.0–404.0) | 0.12 | 19.0 | 6 | 37.6 |
+| DietPi 10.9.3 | 2 | 403.7 (393.5–404.2) | 0.12 | 18.6 | 6 | 37.7 |
+| DietPi 10.9.3 | 3 | 404.0 (393.2–404.5) | 0.12 | 19.3 | 6 | 37.5 |
+| Raspberry Pi OS Lite 64 | 1 | 276.5 (274.5–279.1) | 0.16 | 35.9 | 13 | 36.6 |
+| Raspberry Pi OS Lite 64 | 2 | 274.0 (271.1–276.3) | 0.16 | 72.4 | 13 | 36.4 |
+| Raspberry Pi OS Lite 64 | 3 | 276.9 (273.6–278.7) | 0.16 | 37.9 | 13 | 36.5 |
+| Ubuntu Server 26.04.1 | 1 | 226.1 (217.2–227.7) | 0.25 | 51.9 | 22 | 37.5 |
+| Ubuntu Server 26.04.1 | 2 | 226.5 (218.4–227.7) | 0.25 | 46.6 | 22 | 36.9 |
+| Ubuntu Server 26.04.1 | 3 | 225.1 (217.3–226.8) | 0.27 | 46.7 | 22 | 37.0 |
+
+DietPi ofrece el mayor margen de memoria para el motor en los tres arranques. También inicia
+más rápido. Ocupó 2.4 GiB en disco y usó un archivo de intercambio en la microSD. Raspberry
+Pi OS Lite ocupó 2.3 GiB y configuró zram. Ubuntu ocupó 3.1 GiB y arrancó sin swap.
+Los repositorios ofrecieron PostgreSQL 17 en DietPi y Raspberry Pi OS, y 18 en Ubuntu.
+
+En Ubuntu se pausaron los dos temporizadores de APT (D-39). Su tercera corrida produjo 119
+muestras, con intervalos de 5.033 a 5.037 s. Las otras ocho produjeron 120 cada una. Todas
+registraron `throttled=0x0`. Ubuntu se midió más tarde y la temperatura ambiente quedó sin medir.
+
+**Elección del alumno (D-40).** DietPi 10.9.3 arm64 encabeza la comparación en reposo. Los riesgos y criterios para reconsiderarla figuran en §7.1.
+Raspberry Pi OS Lite tiene la vía de configuración de Ethernet por USB mejor documentada (§3).
+En DietPi corresponde probar esa conexión en la etapa 2 y revisar el efecto del swap en microSD
+en A-03. La disponibilidad de MongoDB en la placa sigue pendiente de la prueba de la etapa 3 (§4).
+
+Fuente de cada fila: `results/raw/analisis/so/<candidato>/<candidato>-arranqueN/`
+(`muestras.csv` y `estatico.txt`). Las versiones disponibles figuran en `postgresql.txt`
+de cada candidato. La elección queda registrada en ADR-005.
+
+### 7.1 Cuándo cambiaría la recomendación
+
+- **Presión de memoria y escrituras.** Los CSV muestran cero swap ocupado en los nueve arranques. DietPi dispone de 1.55 GiB de swap en la microSD donde residirá la base. Si bajo carga pagina, las consultas y el intercambio competirán por la tarjeta. Raspberry Pi OS usa zram, con coste de RAM y CPU para comprimir. Ubuntu carece de swap y tiene menos margen para absorber picos. En el piloto conviene contrastar paginación, E/S, consultas fallidas y latencia p95 con idéntica carga y concurrencia.
+- **Origen del margen de RAM.** El kernel reportó 462.6 MiB totales en DietPi, 415.2 en Raspberry Pi OS y 404.2 en Ubuntu. Unos 47.4 MiB de la diferencia DietPi–Raspberry Pi OS ya aparecen en la memoria total visible. Atribuir los 127 MiB exclusivamente a servicios mezclaría dos efectos.
+- **Recuperación y trazabilidad.** DietPi completó los tres arranques con Dropbear. La transferencia requirió tar por SSH y el reloj requirió una comprobación alternativa. Además, la imagen de DietPi 10.8.2 terminó el primer arranque en 10.9.3. Para repetir la configuración en otra placa interesa conservar también el estado instalado y comprobar una restauración. Raspberry Pi OS ofrece una imagen fechada, OpenSSH y un procedimiento del fabricante para Ethernet por USB. Ubuntu también tiene imagen versionada y OpenSSH, pero en esta placa el puerto aceptó TCP mientras el servidor dejó de completar el saludo. La causa exacta sigue abierta. [USB en Raspberry Pi OS](https://www.raspberrypi.com/news/usb-gadget-mode-in-raspberry-pi-os-ssh-over-usb/) · [Restauración en DietPi](https://dietpi.com/docs/dietpi_tools/system_maintenance/)
+- **Motores y validez de la comparación.** DietPi y Raspberry Pi OS ofrecieron PostgreSQL 17. Ubuntu ofreció 18. Si se compara rendimiento entre distribuciones, fijar versión y configuración del motor evita atribuir al SO diferencias del motor. Para MongoDB, el Cortex-A53 limita a los tres candidatos y la ruta histórica de 4.4 requiere validar dependencias y ejecutar las consultas en la placa. [Requisitos de MongoDB](https://www.mongodb.com/docs/manual/administration/production-notes/)
+- **Alcance de las nueve corridas.** Son tres arranques por sistema, sobre una misma placa y en orden fijo. Las muestras consecutivas pertenecen al mismo arranque. Falta temperatura ambiente y Ubuntu se midió más tarde con APT pausado. Los datos sostienen la ventaja de memoria en reposo. La estabilidad bajo carga, el desgaste de la microSD y el desempeño térmico bajo carga requieren evidencia propia.
+
+**Criterio de elección.** Comprobar en el piloto que DietPi completa Q1/Q2 y permite recuperar la evidencia tras cada corrida. Si las escrituras por paginación afectan las consultas, o el enlace USB o la restauración resultan inestables, contrastar el mismo caso en Raspberry Pi OS Lite. Ubuntu cobra interés si PostgreSQL 18 pasa a ser un requisito y se demuestra estabilidad con la carga prevista.
+
+## 8. Ajustes propuestos para DietPi (paso 1.5, A-03)
+
+| Ajuste | Evidencia y recomendación | Riesgo para la comparación entre motores |
+|---|---|---|
+| Servicios | Las capturas muestran seis servicios activos, entre ellos Dropbear y las dos consolas. Conservar el acceso de recuperación. Avahi y el servicio de Bluetooth no figuran entre los seis. | Quitar una consola podría ahorrar memoria y dificultar la recuperación de una corrida fallida. |
+| Memoria de GPU | El firmware reportó 16 MiB para la GPU. Conservar ese reparto. | Cambiar la reserva altera la RAM disponible para cada motor. |
+| Ahorro de energía Wi-Fi | Verificar su estado al reinstalar DietPi. Mantenerlo durante las medidas en reposo. Probar un cambio si se reproducen cortes atribuibles al enlace. | Una reconexión durante la transferencia puede afectar el tiempo observado desde la Mac. |
+| Swap | Primera variante propuesta: sustituir temporalmente el intercambio en microSD por zram, registrando tamaño lógico, prioridad y compresor. Conservar el archivo original para revertir. Quitar todo el intercambio elevaría el riesgo de terminar el motor ante un pico. | La microSD comparte E/S con la base. Zram consume RAM y CPU al comprimir. Los motores pueden generar distinta presión de memoria. |
+| Journal en RAM | Verificar primero dónde se guardan los registros. Mantener el modo actual mientras las incidencias de arranque requieran diagnóstico. | Un journal volátil pierde evidencia al reiniciar. Uno persistente puede sumar escrituras si un motor genera más mensajes. |
+| Actualizaciones automáticas | Los temporizadores de APT no aparecen entre los activos en la captura de referencia de DietPi. Revisar también cron y la versión instalada antes de medir. | Una actualización durante la carga puede cambiar versiones o competir por CPU y disco en una sola corrida. |
+
+**Línea base de A-03 (D-41).** Tras reinstalar DietPi 10.9.3, el alumno aceptó mantener el intercambio desactivado y caracterizar ese estado en reposo con el muestreo de §6. Las tres capturas de DietPi con `/var/swap` se conservan como referencia de la selección del SO. Para evaluar paginación, fallos y latencia se necesita la carga del piloto. La política que se elija con esa evidencia se aplicará igual a ambos motores y a ambas tarjetas.
+
+El 26 de noviembre se capturaron 120 muestras de un arranque de Raspberry A. Se verificaron cero intercambio y `throttled=0x0` en todas las muestras. La mediana de memoria disponible fue 405.0 MiB y la CPU ocupada fue 0.12 %. La evidencia está en `results/raw/analisis/so/ajustes/dietpi-sin-swap/dietpi-arranque1/`. La captura caracteriza el reposo en esa condición.
