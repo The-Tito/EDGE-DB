@@ -95,7 +95,18 @@ la Pi los SHA-256 del CSV de reposo, los dos CSV de consulta y los dos logs de
 La comprobación por USB del 2026-11-27 confirmó que no hay procesos ni paquetes
 instalados de los dos motores y que los puertos 5432, 27017 y 27018 están libres.
 La evidencia de MongoDB se conserva en los directorios de los ensayos originales.
-Falta versionar en `provision/mongo/` la preparación y limpieza del montaje
-comunitario para poder reproducir el ciclo completo de T-04. El ejecutor de Q1 y Q2
-ya versionado parte de un directorio preparado.
+Al inicio de la auditoría faltaba versionar la preparación y limpieza del montaje.
+El ejecutor de Q1 y Q2 de ese ensayo parte de un directorio preparado.
 [Ejecutor de las sondas](../results/raw/analisis/mongodb/q1-q2-edge-a-20261127/ejecutar.sh)
+
+### Ciclo reproducible de MongoDB por USB
+
+Se verificaron los dos artefactos fijados en ADR-006 en la Mac y en Raspberry A.
+El montaje temporal arrancó MongoDB 7.0.40 en `127.0.0.1:27018` con caché de
+WiredTiger de 0,25 GB. Se recuperaron seis visitas tras reiniciar y se validaron
+72 repeticiones de cada consulta. El log registra dos cierres con código 0.
+Se verificaron los SHA-256 de la instalación, la salida del ensayo y el log
+exportado. Los scripts retiraron el montaje y comprobaron la ausencia de
+procesos, paquetes, servicios y puertos de ambos motores. Las cifras de memoria
+corresponden a las capturas originales de reposo, Q1 y Q2.
+[Procedimiento](../provision/mongo/README.md) · [Evidencia del ciclo](../results/raw/factibilidad/mongo/edge-a-20261127/)

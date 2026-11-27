@@ -458,3 +458,11 @@ para la etapa 2 y la evidencia acumulada de la etapa 3.
 **Resultado:** Se comprobó la integridad de las capturas de MongoDB y la limpieza
 por USB. Quedó identificado el trabajo de aprovisionamiento en `provision/mongo/`.
 **Revisión humana:** Pendiente.
+
+## 2026-11-27 — Fusionar PR y reproducir el ciclo de MongoDB
+
+**Modelo:** GPT-6.2 Sol en Codex.
+**Prompt:** «fusiona los prs y continuamos».
+**Resultado:** PR #22 a #25 fusionados y ciclo de MongoDB probado por USB.
+Se versionaron el montaje, la configuración, la prueba de humo y la limpieza.
+**Revisión humana:** Pendiente para el paso 3.7.
