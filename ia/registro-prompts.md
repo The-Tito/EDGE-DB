@@ -567,3 +567,23 @@ de `diagnostico` en GPT-6.2 Astra con esfuerzo alto.
 **Resultado:** Piloto de ambos motores por USB, con 48 corridas válidas
 y medición directa del costo del muestreador. Propuesta registrada en ADR-010.
 **Revisión humana:** Paso 5.2 revisado. Piloto y A-11 pendientes de revisión.
+
+## 2026-11-27 — Validación de la propuesta de matriz (A-11)
+
+**Modelo:** GPT-6.2 Sol en Codex, con revisión de `diagnostico` en
+GPT-6.2 Astra con esfuerzo alto.
+**Prompt:** «valida si ya estamos listos para la matriz final, si las afirmaciones son correctas».
+**Resultado:** Se reprodujo el resumen del piloto, se auditaron las 48 corridas
+y se cotejó la matriz propuesta con el playbook y la configuración del runner.
+**Revisión humana:** El alumno indicó continuar en el mensaje siguiente.
+
+## 2026-11-27 — Cierre de A-11 y plan de la etapa 6
+
+**Modelo:** GPT-6.2 Sol en Codex, con revisión técnica de `analisis`
+en GPT-6.2 Sol con esfuerzo alto.
+**Prompt:** «continuamos», tras validar el piloto y los requisitos de la matriz.
+**Resultado:** Se registró D-48 y se preparó `context/etapas/etapa-6.md` en
+`538b0b7`. El plan incluye una pausa reanudable tras la primera corrida de
+cada celda y el alcance pendiente de A-12.
+**Revisión humana:** Se interpretó «continuamos» como aprobación de la recomendación
+para Raspberry A. El plan 6.1–6.4 queda para revisión.

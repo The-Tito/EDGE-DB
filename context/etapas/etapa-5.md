@@ -1,7 +1,7 @@
 # Etapa 5 · Runner y piloto
 
 > Plan aprobado por el alumno el 2026-11-27 e integrado en `develop` con el PR #33.
-> Tareas T-08 y T-09. A-11 sigue abierta para los resultados del piloto.
+> Tareas T-08 y T-09. A-11 se cerró con D-48 tras la revisión del piloto.
 > [Plan de implementación](../plan-implementacion.md#etapa-5--runner-y-piloto)
 
 ## Objetivo
@@ -133,7 +133,7 @@ comprobar ambos motores bajo las condiciones seleccionadas.
 Se completaron y validaron 48 corridas en Raspberry A por USB,
 tres por celda piloto. Se guardaron la temperatura inicial, las ventanas
 reales y el costo del muestreador bajo carga. En Q1 de 50 000 visitas
-la corrida con menos respuestas completó cinco. A-11 propone ampliar
-las ventanas por tamaño y consulta antes de comparar P99.
+la corrida con menos respuestas completó cinco. D-48 fija ventanas
+más largas por tamaño y consulta antes de comparar P99.
 [Resumen del piloto](../../results/raw/piloto/edge-a-20261127/resumen.json) ·
 [ADR-010](../../protocol/decisiones/ADR-010-matriz-del-piloto.md)

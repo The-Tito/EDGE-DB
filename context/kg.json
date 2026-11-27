@@ -51,17 +51,18 @@
    "id": "E5",
    "tipo": "etapa",
    "titulo": "Runner y piloto",
-   "estado": "en_curso",
+   "estado": "cerrada",
    "ruta": "context/etapas/etapa-5.md",
-   "buscar": "## Plan por paso"
+   "buscar": "## Evidencia de 5.3",
+   "fecha": "2026-11-27"
   },
   {
    "id": "E6",
    "tipo": "etapa",
    "titulo": "Matriz, análisis y reporte",
    "estado": "pendiente",
-   "ruta": "context/plan-implementacion.md",
-   "buscar": "### Etapa 6"
+   "ruta": "context/etapas/etapa-6.md",
+   "buscar": "## 6.1"
   },
   {
    "id": "T-01",
@@ -129,17 +130,19 @@
    "id": "T-08",
    "tipo": "tarea",
    "titulo": "Telemetría",
-   "estado": "en_curso",
+   "estado": "cerrada",
    "ruta": "context/plan-implementacion.md",
-   "buscar": "### T-08"
+   "buscar": "### T-08",
+   "fecha": "2026-11-27"
   },
   {
    "id": "T-09",
    "tipo": "tarea",
    "titulo": "Runner",
-   "estado": "en_curso",
+   "estado": "cerrada",
    "ruta": "context/plan-implementacion.md",
-   "buscar": "### T-09"
+   "buscar": "### T-09",
+   "fecha": "2026-11-27"
   },
   {
    "id": "T-10",
@@ -439,9 +442,9 @@
    "id": "A-11",
    "tipo": "decision",
    "titulo": "Tamaños, tiempos, concurrencias, condición inicial y umbrales de parada",
-   "estado": "abierta",
+   "estado": "cerrada",
    "ruta": "context/decisiones.md",
-   "buscar": "| A-11 |"
+   "buscar": "| ~~A-11~~ |"
   },
   {
    "id": "A-12",
@@ -900,12 +903,21 @@
    "fecha": "2026-11-27"
   },
   {
+   "id": "D-48",
+   "tipo": "decision",
+   "titulo": "Fijar el alcance y los parámetros de la matriz en Raspberry A",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-48 |",
+   "fecha": "2026-11-27"
+  },
+  {
    "id": "ADR-010",
    "tipo": "adr",
-   "titulo": "Alcance y ventanas propuestos a partir del piloto",
-   "estado": "propuesto",
+   "titulo": "Alcance y ventanas de la matriz en Raspberry A",
+   "estado": "aceptado",
    "ruta": "protocol/decisiones/ADR-010-matriz-del-piloto.md",
-   "buscar": "## Propuesta",
+   "buscar": "## Decisión",
    "fecha": "2026-11-27"
   }
  ],
@@ -1484,6 +1496,16 @@
    "de": "ADR-010",
    "rel": "documenta",
    "a": "A-11"
+  },
+  {
+   "de": "D-48",
+   "rel": "cierra",
+   "a": "A-11"
+  },
+  {
+   "de": "ADR-010",
+   "rel": "respalda",
+   "a": "D-48"
   }
  ]
 }
