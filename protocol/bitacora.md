@@ -935,3 +935,14 @@ Raspberry A respondió por USB. El preflight observó 39,2 °C, flags
 y verificar las ventanas completas bajo carga real.
 [Uso del runner](../runner/README.md#matriz-final-en-raspberry-a-61) ·
 [Plan de etapa 6](../context/etapas/etapa-6.md)
+
+## 2026-11-27 — Primera repetición de la matriz final (6.1)
+
+Se fusionó el PR #38. El alumno indicó continuar tras revisar la pausa
+y la posibilidad de retomar desde los archivos de la Mac. Se montó
+MongoDB 7.0.40 por USB y se verificó el dataset de 1 000 visitas.
+La primera repetición de Q1 con un cliente terminó con validación
+correcta y el runner quedó en pausa. Se cotejaron la huella, el tiempo,
+las latencias, el throughput y la telemetría. MongoDB quedó activo
+para reanudar el mismo bloque.
+[Evidencia](../results/raw/matriz/edge-a-20261127/)
