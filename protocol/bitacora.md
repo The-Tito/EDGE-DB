@@ -737,3 +737,11 @@ exportar los logs. Las seis visitas persistieron y cada consulta pasó
 72 repeticiones. Las capturas previas conservan las mediciones de memoria.
 El resultado de 3.7 queda para revisión del alumno.
 [Factibilidad](factibilidad.md) · [Procedimiento](../provision/mongo/README.md)
+
+## 2026-11-27 — Revisión de 3.7 y propuesta de la etapa 4 (T-04, T-06, T-07)
+
+El alumno confirmó «revisado, continuamos» tras el ensayo de MongoDB por USB.
+Se comprobó que el PR #26 está integrado en `develop` y que coinciden los
+SHA-256 de las capturas exportadas de ambos motores. Se documentaron los
+criterios de factibilidad para la auditoría de cierre y la propuesta de dataset,
+con A-09 y A-10 pendientes de decisión. [Criterios de cierre](../context/etapas/etapa-3.md#evidencia-para-la-revisión-de-cierre) · [Plan de la etapa 4](../context/etapas/etapa-4.md)

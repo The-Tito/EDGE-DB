@@ -42,8 +42,8 @@
    "tipo": "etapa",
    "titulo": "Dataset y consultas",
    "estado": "pendiente",
-   "ruta": "context/plan-implementacion.md",
-   "buscar": "### Etapa 4"
+   "ruta": "context/etapas/etapa-4.md",
+   "buscar": "## Plan por paso"
   },
   {
    "id": "E5",
@@ -401,7 +401,7 @@
   {
    "id": "A-07",
    "tipo": "decision",
-   "titulo": "Motor documental alternativo como extensión",
+   "titulo": "Motor documental alternativo como posible extensión fuera de la etapa 3",
    "estado": "abierta",
    "ruta": "context/decisiones.md",
    "buscar": "| A-07 |"
