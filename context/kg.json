@@ -33,9 +33,9 @@
    "id": "E3",
    "tipo": "etapa",
    "titulo": "Factibilidad de los motores",
-   "estado": "pendiente",
-   "ruta": "context/plan-implementacion.md",
-   "buscar": "### Etapa 3"
+   "estado": "en_curso",
+   "ruta": "context/etapas/etapa-3.md",
+   "buscar": "## Plan por paso"
   },
   {
    "id": "E4",
@@ -173,7 +173,7 @@
    "id": "T-14",
    "tipo": "tarea",
    "titulo": "Análisis de MongoDB y alternativas documentales",
-   "estado": "pendiente",
+   "estado": "en_curso",
    "ruta": "context/plan-implementacion.md",
    "buscar": "### T-14"
   },
@@ -394,9 +394,9 @@
    "id": "A-06",
    "tipo": "decision",
    "titulo": "MongoDB: versión o build, o declarar no viable",
-   "estado": "abierta",
+   "estado": "cerrada",
    "ruta": "context/decisiones.md",
-   "buscar": "| A-06 |"
+   "buscar": "| ~~A-06~~ |"
   },
   {
    "id": "A-07",
@@ -821,6 +821,24 @@
    "estado": "tomada",
    "ruta": "context/decisiones.md",
    "buscar": "| D-43 |"
+  },
+  {
+   "id": "D-44",
+   "tipo": "decision",
+   "titulo": "MongoDB comunitario 7.0.40 para el piloto",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-44 |",
+   "fecha": "2026-11-27"
+  },
+  {
+   "id": "ADR-006",
+   "tipo": "adr",
+   "titulo": "MongoDB comunitario para el piloto en Raspberry A",
+   "estado": "aceptado",
+   "ruta": "protocol/decisiones/ADR-006-mongodb.md",
+   "buscar": "## Decisión",
+   "fecha": "2026-11-27"
   }
  ],
  "aristas": [
@@ -1343,6 +1361,16 @@
    "de": "D-43",
    "rel": "afecta",
    "a": "T-08"
+  },
+  {
+   "de": "D-44",
+   "rel": "cierra",
+   "a": "A-06"
+  },
+  {
+   "de": "ADR-006",
+   "rel": "respalda",
+   "a": "D-44"
   }
  ]
 }

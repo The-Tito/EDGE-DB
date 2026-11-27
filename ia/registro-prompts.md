@@ -353,3 +353,59 @@ resumen de Fase 0, y se actualizaron los archivos locales de continuidad.
 **Resultado:** Se verificaron la rama y los PR, los criterios de la etapa 2, el SHA-256 del CSV
 y el resumen de Fase 0. Se presentaron el alcance y las preguntas «Para defender».
 **Revisión humana:** El alumno confirmó que se registrara el cierre de la etapa 2 para Raspberry A.
+
+## 2026-11-27 — Cerrar la etapa 2 y preparar la etapa 3 (T-03, T-08, T-04, T-14)
+
+**Modelo:** GPT-6 (Codex), identificador exacto del hilo sin confirmar. Revisión técnica por
+el subagente `analisis` en GPT-6.2 Sol (`gpt-6.2-sol`, esfuerzo `high`).
+**Prompt:** «confirmo, seguimos».
+**Resultado:** Cierre de la etapa 2 y T-03 en `context/kg.json` y `protocol/bitacora.md`.
+Propuesta de factibilidad en `context/etapas/etapa-3.md`. T-08 quedó en curso para el piloto (D-42).
+**Revisión humana:** El alumno confirmó el cierre de etapa 2. Aprobación de la etapa 3 pendiente.
+
+## 2026-11-27 — Aprobación de la etapa 3 e investigación de MongoDB (T-14, paso 3.1)
+
+**Modelo:** GPT-6 (Codex), identificador exacto del hilo sin confirmar. Revisión de fuentes por un
+subagente de análisis GPT-6.2 Sol (`gpt-6.2-sol`, esfuerzo `high`).
+**Prompt:** «apruebo», en respuesta al plan de la etapa 3 y al inicio de 3.1.
+**Resultado:** `protocol/mongodb-opciones.md` con fuentes, dependencias y recomendación para el
+ensayo en Raspberry A. Aprobación del plan registrada en `context/etapas/etapa-3.md` y la bitácora.
+**Revisión humana:** El alumno aprobó el plan. La revisión de 3.1 y la autorización del ensayo
+de los candidatos quedan pendientes.
+
+## 2026-11-27 — Validación de alternativas de la etapa 3 (T-14)
+
+**Modelo:** GPT-6.2 Astra en Codex, con revisión técnica de GPT-6.2 Sol.
+**Prompt:** «valida la investigacion que se realizo para la etapa 3 y si son las mejores opciones».
+**Resultado:** Auditoría documental e inspección estática registradas en `protocol/mongodb-opciones.md`.
+**Revisión humana:** Pendiente para este dictamen.
+
+## 2026-11-27 — Probar candidatos de MongoDB en Raspberry A (T-14, paso 3.2)
+
+**Modelo:** GPT-6.2 Sol en Codex.
+**Prompt:** «continuamos», tras revisar el orden propuesto de los candidatos.
+**Resultado:** Ensayo en Raspberry A de 9.0.8 oficial y 7.0.40 comunitario. Evidencia en
+`results/raw/analisis/mongodb/edge-a-20261127/` y registro en `protocol/factibilidad.md`.
+**Revisión humana:** El alumno reconectó la Pi y habilitó el hotspot. Revisión del resultado pendiente.
+
+## 2026-11-27 — Resolver la versión de MongoDB (T-14, paso 3.3)
+
+**Modelo:** GPT-6.2 Sol en Codex.
+**Prompt:** «ya comprendi, entonces continuemos, lo siguiente ya lo puedes hacer por usb».
+**Resultado:** Se registró D-44 con ADR-006 y se verificó el estado del enlace USB.
+**Revisión humana:** El alumno pidió continuar tras revisar los resultados y la recomendación.
+
+## 2026-11-27 — Recuperar Ethernet USB en Raspberry A (T-14)
+
+**Modelo:** GPT-6.2 Sol en Codex.
+**Prompt:** «resolvamos la conexion por usb antes de comenzar».
+**Resultado:** Se recuperó SSH por Ethernet USB desde el hotspot y se verificaron
+transferencias en ambos sentidos. El procedimiento quedó en `telemetry/conexion.md`.
+**Revisión humana:** Pendiente.
+
+## 2026-11-27 — Iniciar las sondas de Q1 y Q2 por USB (T-14)
+
+**Modelo:** GPT-6.2 Sol en Codex.
+**Prompt:** «iniciamos», tras recuperar Ethernet USB para probar Q1 y Q2 antes de PostgreSQL.
+**Resultado:** Sondas reproducibles y evidencia en `results/raw/analisis/mongodb/q1-q2-edge-a-20261127/`.
+**Revisión humana:** Pendiente.

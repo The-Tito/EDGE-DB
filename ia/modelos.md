@@ -15,6 +15,13 @@ petición está en `registro-prompts.md`; las revisiones del texto generado, en 
 | GPT-6 (Codex) | Versión exacta sin confirmar | Codex | 2026-11-26 | T-08, muestreador y comparación de costo en Raspberry A |
 | GPT-6.2 Sol | `gpt-6.2-sol` | Codex | 2026-11-26 | T-08, conexión, alimentación y reloj |
 | GPT-6.2 Sol | `gpt-6.2-sol` | Codex | 2026-11-26 | T-08, Fase 0 por Ethernet USB |
+| GPT-6.2 Sol | `gpt-6.2-sol` | Codex | 2026-11-27 | T-03, T-08 y T-13, integración de evidencia y cierre de sesión |
+| GPT-6 (Codex) | Identificador exacto del hilo sin confirmar | Codex | 2026-11-27 | Retomar EDGE-DB, auditar y registrar el cierre de la etapa 2 (T-03, T-08), y redactar la propuesta de etapa 3 (T-04, T-14) |
+| GPT-6.2 Sol | `gpt-6.2-sol` | Codex, subagente `analisis` con esfuerzo `high` | 2026-11-27 | Revisión técnica del plan de la etapa 3 (T-04, T-14) |
+| GPT-6 (Codex) | Identificador exacto del hilo sin confirmar | Codex con búsqueda web | 2026-11-27 | Investigación documental de MongoDB e inspección de artefactos (T-14, 3.1) |
+| GPT-6.2 Sol | `gpt-6.2-sol` | Codex, subagente de análisis con esfuerzo `high` | 2026-11-27 | Revisión técnica de fuentes de MongoDB en ARMv8.0 (T-14, 3.1) |
+| GPT-6.2 Astra | `gpt-6.2-astra` | Codex | 2026-11-27 | Auditoría documental de alternativas MongoDB (T-14, 3.1) |
+| GPT-6.2 Sol | `gpt-6.2-sol` | Codex | 2026-11-27 | Ensayo preliminar de MongoDB en Raspberry A (T-14, 3.2) |
 
 ## Configuración del asistente
 
@@ -40,4 +47,3 @@ El comportamiento del asistente está definido en archivos versionados, que form
 - Todo texto del reporte asistido por IA pasa por el agente `auditor-reporte` y por revisión del alumno.
 - A partir del 2026-11-26 el trabajo continúa con Codex (D-36) por falta de límite semanal en Claude
   Code. Cada agente se registra con su modelo y herramienta reales; las reglas de `CLAUDE.md` no cambian.
- Configuración | Modelo y esfuerzo diarios y perfiles para análisis y diagnóstico (D-37). Se registra cada modelo al usarlo |

@@ -1,0 +1,38 @@
+{
+  "q1": {
+    "ejecuciones_validadas": 72,
+    "muestras": 15,
+    "rss_mongod_mib": {
+      "min": 145.81,
+      "mediana": 146.05,
+      "max": 146.36
+    },
+    "mem_available_mib": {
+      "min": 310.85,
+      "mediana": 311.29,
+      "max": 312.55
+    },
+    "throttled": [
+      "0x0"
+    ],
+    "oom_kill_delta": 0
+  },
+  "q2": {
+    "ejecuciones_validadas": 72,
+    "muestras": 15,
+    "rss_mongod_mib": {
+      "min": 146.63,
+      "mediana": 146.64,
+      "max": 146.65
+    },
+    "mem_available_mib": {
+      "min": 310.4,
+      "mediana": 312.78,
+      "max": 314.4
+    },
+    "throttled": [
+      "0x0"
+    ],
+    "oom_kill_delta": 0
+  }
+}

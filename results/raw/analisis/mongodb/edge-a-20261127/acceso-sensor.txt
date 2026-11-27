@@ -1,0 +1,12 @@
+edge-a
+Linux edge-a 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+Fri Nov 27 05:05:30 UTC 2026
+               total        used        free      shared  buff/cache   available
+Mem:             462          81         240           1         153         380
+Swap:              0           0           0
+Can't open device file: /dev/vcio_gencmd

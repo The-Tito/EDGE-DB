@@ -94,3 +94,22 @@ Mac. Si macOS asigna otro nombre a la interfaz, se comprueba con
 Se abrió una sesión nueva con `wlan0` abajo y se verificó la ruta `usb0`.
 Para la Fase 0, el desfase se mide desde la Mac por USB con
 `python3 telemetry/red.py edge-a-usb`.
+
+## Recuperar Ethernet USB desde el hotspot
+
+El 2026-11-27, `edge-a-usb` devolvía `No route to host` y macOS mostraba `en10`
+inactiva. Por el hotspot se comprobó que `usb0` estaba arriba, el controlador USB
+de la Pi figuraba como `configured` y Dropbear seguía activo. Se restableció el enlace
+volviendo a cargar el módulo con el servicio existente.
+
+Con el cable de datos conectado y acceso a `edge-a` por el hotspot, ejecutar desde la Mac:
+
+```sh
+ssh edge-a 'sudo -n modprobe -r g_ether && sudo -n systemctl restart edge-a-usb.service'
+ifconfig en10
+ssh -o BatchMode=yes -o ConnectTimeout=5 edge-a-usb 'hostname; printf "%s\n" "$SSH_CONNECTION"'
+```
+
+Tras la renegociación, macOS mostró el enlace activo, el alias devolvió `edge-a` y la
+conexión usó las direcciones IPv6 de enlace local en `usb0`. Una transferencia de 64 MiB
+sin compresión en cada sentido reprodujo el SHA-256 esperado.
