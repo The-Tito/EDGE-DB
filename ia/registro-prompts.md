@@ -503,3 +503,10 @@ periodo, orden de carga y controles de reproducibilidad.
 **Implementación 4.2:** Se escribió el generador de visitas y se verificaron
 dos ejecuciones completas y una exportación selectiva. Los manifiestos de
 referencia se conservan en `dataset/manifiestos/`. Revisión humana de 4.2 pendiente.
+
+## 2026-11-27 — Analizar el Top-1000 de Q2 (T-07, paso 4.3)
+
+**Modelo:** GPT-6.2 Sol en Codex, con revisión técnica del subagente `analisis`.
+**Prompt:** «revisado, continuamos», después del generador.
+**Resultado:** Recuento del dataset, contraste de alternativas y ADR-009 propuesto.
+**Revisión humana:** El alumno confirmó el paso 4.2. A-10 queda para revisión.
