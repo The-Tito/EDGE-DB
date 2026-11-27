@@ -409,3 +409,44 @@ transferencias en ambos sentidos. El procedimiento quedó en `telemetry/conexion
 **Prompt:** «iniciamos», tras recuperar Ethernet USB para probar Q1 y Q2 antes de PostgreSQL.
 **Resultado:** Sondas reproducibles y evidencia en `results/raw/analisis/mongodb/q1-q2-edge-a-20261127/`.
 **Revisión humana:** Pendiente.
+
+## 2026-11-27 — Preparar PostgreSQL para Raspberry A (A-08, paso 3.5)
+
+**Modelo:** GPT-6.2 Sol en Codex, con revisión de fuentes por GPT-6.2 Sol de esfuerzo alto.
+**Prompt:** «continuamos», después de las pruebas preliminares de Q1 y Q2 en MongoDB.
+**Resultado:** Comparación Debian y PGDG, comprobación de APT por USB y presupuesto
+de memoria propuesto en `protocol/postgresql-opciones.md`.
+**Revisión humana:** Pendiente.
+
+## 2026-11-27 — Segunda verificación de PostgreSQL (T-04)
+
+**Modelo:** GPT-6.2 Sol en Codex.
+**Prompt:** «de nuevo verifica si si es la mejor opcion de postgres».
+**Resultado:** Candidato reconfirmado por USB y criterios de comparación con 18 y 19 en
+`protocol/postgresql-opciones.md`.
+**Revisión humana:** Pendiente.
+
+## 2026-11-27 — Factibilidad de PostgreSQL por USB (T-04, paso 3.6)
+
+**Modelo:** GPT-6.2 Sol en Codex.
+**Prompt:** «correcto, continuamos», tras la segunda validación de PostgreSQL 17.12.
+**Resultado:** Lote ARM64 verificado y transferido por USB. Instalación interrumpida
+durante el desempaquetado. Sondas y configuración preparadas en `provision/postgres/`.
+**Revisión humana:** Pendiente.
+
+## 2026-11-27 — Recuperar y comprobar PostgreSQL (T-04, paso 3.6)
+
+**Modelo:** GPT-6.2 Sol en Codex.
+**Prompt:** «peudes comprobar de nuevo».
+**Resultado:** Se recuperó SSH por USB, se completó la instalación y se verificaron
+persistencia, Q1, Q2 y telemetría. La evidencia queda en
+`results/raw/factibilidad/postgres/edge-a-20261127/` y la propuesta en ADR-007.
+**Revisión humana:** Pendiente.
+
+## 2026-11-27 — Aprobación de A-08 y publicación de cambios
+
+**Modelo:** GPT-6.2 Sol en Codex.
+**Prompt:** «revisado, recuerda que debemos ir haciendo los commits y los pushs y prs, continuamos».
+**Resultado:** Cierre formal de A-08, registro de D-45 y preparación de ramas y PR
+para la etapa 2 y la evidencia acumulada de la etapa 3.
+**Revisión humana:** El alumno confirmó la revisión de PostgreSQL 17.12 para el piloto.

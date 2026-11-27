@@ -45,3 +45,40 @@ El reloj de pared de la Pi seguía atrasado y las ventanas se asociaron a las mu
 mediante `/proc/uptime`. Se cotejó el SHA-256 de ambos CSV y del log, se comprobó el
 cierre del servidor y se retiraron los archivos temporales.
 [Salida](../results/raw/analisis/mongodb/q1-q2-edge-a-20261127/ensayo.txt) · [Resumen](../results/raw/analisis/mongodb/q1-q2-edge-a-20261127/resumen.json) · [Limpieza](../results/raw/analisis/mongodb/q1-q2-edge-a-20261127/limpieza.txt)
+
+## PostgreSQL en Raspberry A · intento interrumpido del 2026-11-27
+
+| Motor | Artefacto y método | Instalación | Arranque, Q1, Q2 y memoria | Evidencia |
+|---|---|---|---|---|
+| PostgreSQL 17.12 | Servidor y cliente Debian ARM64 `17.12-0+deb13u1` y dependencias del índice de APT. Los 25 paquetes se transfirieron por USB y pasaron SHA-256 en la Pi. | Interrumpida. La última salida de `dpkg` corresponde al desempaquetado de `libllvm19`. La Pi dejó de responder y el estado final de los paquetes quedó pendiente de inspección. | Pendientes | [Salida de dpkg](../results/raw/factibilidad/postgres/edge-a-20261127/dpkg-usb.txt) · [Hashes](../results/raw/factibilidad/postgres/edge-a-20261127/sha256-debian.txt) · [Sondas](../provision/postgres/README.md) |
+
+### Recuperación y ensayo completado por USB
+
+La Pi volvió a responder con un tiempo de actividad de unos 21 s. El arranque
+anterior no quedó disponible en el journal. `dpkg --audit` encontró dependencias
+desempaquetadas y pendientes de configurar. Se comprobó el lote y se reanudó en una
+unidad transitoria de systemd. `dpkg --audit` quedó limpio y arrancó PostgreSQL
+17.12 de Debian sobre AArch64. Para el ensayo se aplicó la configuración versionada
+y se usó un socket Unix. Las seis visitas persistieron tras reiniciar PostgreSQL.
+Q1 y Q2 devolvieron las mismas salidas que las sondas de MongoDB en 72 repeticiones
+por consulta. [Recuperación](../results/raw/factibilidad/postgres/edge-a-20261127/dpkg-final.txt) · [Salida del ensayo](../results/raw/factibilidad/postgres/edge-a-20261127/ensayo.txt)
+
+| Ventana | Muestras a 1 Hz | Memoria disponible mediana | RSS sumado mediano | PSS puntual |
+|---|---:|---:|---:|---:|
+| Reposo | 121 | 384,04 MiB | 61,02 MiB | 22,24 MiB |
+| Q1 | 15 | 382,07 MiB | 76,96 MiB | 27,44 MiB |
+| Q2 | 15 | 378,80 MiB | 76,87 MiB | 27,36 MiB |
+
+El RSS sumado cuenta páginas compartidas en más de un proceso. El PSS las reparte
+entre los procesos que las usan y se tomó una vez por ventana. La captura de Q1 y Q2
+se hizo con una sola sesión psql en la Pi, intercalando las consultas con pausas de
+250 ms. Cada plan usó quicksort en memoria y no mostró bloques temporales con estos
+datos. En las tres ventanas el contador OOM no aumentó y el firmware devolvió
+`0x0`. El ensayo verifica factibilidad y persistencia con datos sintéticos.
+El piloto medirá rendimiento y estabilidad con el volumen y la concurrencia del
+experimento. [Resumen verificable](../results/raw/factibilidad/postgres/edge-a-20261127/resumen.json) · [Plan Q1](../results/raw/factibilidad/postgres/edge-a-20261127/q1-plan.txt) · [Plan Q2](../results/raw/factibilidad/postgres/edge-a-20261127/q2-plan.txt)
+
+El clúster se detuvo y se retiraron los 25 paquetes del ensayo. El inventario de
+paquetes volvió a coincidir con el inicial y se verificó la ausencia de procesos
+y del puerto 5432. Se retiraron los directorios temporales y quedó la cuenta de
+sistema `postgres` que creó Debian. [Comprobación de limpieza](../results/raw/factibilidad/postgres/edge-a-20261127/limpieza.txt)

@@ -672,3 +672,51 @@ esperado. Q1 y Q2 pasaron 72 comprobaciones cada una. Se registraron 15 muestras
 consulta con RSS mediano de 146,05 MiB para Q1 y 146,64 MiB para Q2, sin incremento
 del contador OOM. Se verificó la limpieza del montaje. Quedan pendientes las consultas
 sobre el dataset definitivo y su comparación entre motores. [Registro](factibilidad.md)
+
+## 2026-11-27 — Opciones de PostgreSQL (A-08, paso 3.5)
+
+Desde USB, APT en Raspberry A identificó `postgresql-17` en
+`17.12-0+deb13u1`. La simulación propuso 25 paquetes nuevos y cero retiradas o
+actualizaciones. Para el ensayo se recomienda la rama de Debian y un ajuste inicial
+de memoria con 64 MB de búfer compartido, 2 MB por operación, ocho conexiones,
+consultas sin trabajadores paralelos y JIT desactivado. A-08 sigue abierta para
+la prueba de factibilidad y la auditoría del alumno. [Comparación](postgresql-opciones.md)
+
+La segunda verificación por USB confirmó el mismo candidato y 405 MiB disponibles.
+Se documentó cuándo tendría sentido comparar con 18 y qué medir con el dataset del piloto.
+
+## 2026-11-27 — Instalación de PostgreSQL interrumpida (T-04, paso 3.6)
+
+Tras recuperar SSH por Ethernet USB se comprobó que no había otro motor instalado.
+Como la Pi carecía de ruta a Internet, la Mac descargó los 25 archivos seleccionados
+por APT. Sus SHA-256 coincidieron con el índice de Debian y se verificaron de nuevo en
+la Pi. El intento de instalación local con APT y `--no-download` no pudo obtener
+archivos. Se usó `dpkg -i` con el lote verificado. La última salida recibida
+corresponde al desempaquetado de `libllvm19`. Después expiró SSH y la Pi dejó de
+responder por USB y por la dirección conocida del hotspot. El estado de los
+paquetes y la causa de la interrupción quedan por verificar en la Pi.
+[Evidencia de instalación](../results/raw/factibilidad/postgres/edge-a-20261127/)
+
+## 2026-11-27 — PostgreSQL operativo tras recuperar USB (T-04, paso 3.6)
+
+Se recuperó SSH por USB y se reanudó la instalación verificada en una unidad
+transitoria de systemd. PostgreSQL 17.12 arrancó, conservó las seis visitas tras
+reiniciarse y devolvió las salidas esperadas en 72 repeticiones de cada consulta.
+Las capturas no registraron nuevos OOM ni bits de limitación del firmware.
+A-08 sigue abierta para la auditoría del alumno.
+[Mediciones y planes](factibilidad.md) · [ADR-007](decisiones/ADR-007-postgresql.md)
+
+## 2026-11-27 — Aprobación de PostgreSQL para el piloto (D-45, A-08)
+
+El alumno confirmó la revisión con «revisado». Se adopta PostgreSQL 17.12 de
+Debian y la configuración probada como punto de partida del piloto.
+La captura a 1 Hz y los resultados después del reinicio quedan en la evidencia
+de 3.6. [ADR-007](decisiones/ADR-007-postgresql.md) · [Factibilidad](factibilidad.md)
+
+### Para defender
+
+1. **¿Qué comprobó el reinicio?** Las seis visitas siguieron disponibles y las
+   dos consultas devolvieron las salidas esperadas después de reiniciar el servidor. [Ensayo](../results/raw/factibilidad/postgres/edge-a-20261127/ensayo.txt)
+2. **¿Por qué registrar PSS además de RSS?** PostgreSQL usa varios procesos. El
+   PSS reparte las páginas compartidas y evita contarlas completas por proceso.
+   El ensayo tomó una lectura de PSS por ventana. [Mediciones](factibilidad.md)
