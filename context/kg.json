@@ -24,9 +24,10 @@
    "id": "E2",
    "tipo": "etapa",
    "titulo": "Hardware y Fase 0",
-   "estado": "en_curso",
+   "estado": "cerrada",
    "ruta": "context/etapas/etapa-2.md",
-   "buscar": "## Objetivo"
+   "buscar": "## Criterios de cierre",
+   "fecha": "2026-11-27"
   },
   {
    "id": "E3",
@@ -82,9 +83,10 @@
    "id": "T-03",
    "tipo": "tarea",
    "titulo": "Inventario de hardware",
-   "estado": "en_curso",
+   "estado": "cerrada",
    "ruta": "context/plan-implementacion.md",
-   "buscar": "### T-03"
+   "buscar": "### T-03",
+   "fecha": "2026-11-27"
   },
   {
    "id": "T-04",
@@ -123,7 +125,7 @@
    "id": "T-08",
    "tipo": "tarea",
    "titulo": "Telemetría",
-   "estado": "pendiente",
+   "estado": "en_curso",
    "ruta": "context/plan-implementacion.md",
    "buscar": "### T-08"
   },

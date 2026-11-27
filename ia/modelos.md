@@ -40,3 +40,4 @@ El comportamiento del asistente está definido en archivos versionados, que form
 - Todo texto del reporte asistido por IA pasa por el agente `auditor-reporte` y por revisión del alumno.
 - A partir del 2026-11-26 el trabajo continúa con Codex (D-36) por falta de límite semanal en Claude
   Code. Cada agente se registra con su modelo y herramienta reales; las reglas de `CLAUDE.md` no cambian.
+ Configuración | Modelo y esfuerzo diarios y perfiles para análisis y diagnóstico (D-37). Se registra cada modelo al usarlo |
