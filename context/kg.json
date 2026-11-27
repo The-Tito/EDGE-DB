@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-11-26",
+ "actualizado": "2026-11-27",
  "descripcion": "Índice del conocimiento de EDGE-DB. Los documentos son la fuente de verdad; aquí solo id, estado, título de una línea y dónde buscar (grep -n \"<buscar>\" <ruta>). Esquema y consultas: context/README.md.",
  "nodos": [
   {
@@ -24,9 +24,9 @@
    "id": "E2",
    "tipo": "etapa",
    "titulo": "Hardware y Fase 0",
-   "estado": "pendiente",
-   "ruta": "context/plan-implementacion.md",
-   "buscar": "### Etapa 2"
+   "estado": "en_curso",
+   "ruta": "context/etapas/etapa-2.md",
+   "buscar": "## Objetivo"
   },
   {
    "id": "E3",
@@ -82,7 +82,7 @@
    "id": "T-03",
    "tipo": "tarea",
    "titulo": "Inventario de hardware",
-   "estado": "pendiente",
+   "estado": "en_curso",
    "ruta": "context/plan-implementacion.md",
    "buscar": "### T-03"
   },
@@ -359,9 +359,10 @@
    "id": "A-02",
    "tipo": "decision",
    "titulo": "Sistema operativo y versión",
-   "estado": "abierta",
+   "estado": "cerrada",
    "ruta": "context/decisiones.md",
-   "buscar": "| A-02 |"
+   "buscar": "| ~~A-02~~ |",
+   "fecha": "2026-11-26"
   },
   {
    "id": "A-03",
@@ -747,6 +748,60 @@
    "estado": "tomada",
    "ruta": "context/decisiones.md",
    "buscar": "| D-36 |",
+   "fecha": "2026-11-26"
+  },
+  {
+   "id": "D-37",
+   "tipo": "decision",
+   "titulo": "Modelos y esfuerzo de Codex según el trabajo diario, de análisis o difícil",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-37 |",
+   "fecha": "2026-11-26"
+  },
+  {
+   "id": "D-38",
+   "tipo": "decision",
+   "titulo": "Horario, orden de candidatos y autoactualización inicial de DietPi en el paso 1.3",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-38 |",
+   "fecha": "2026-11-26"
+  },
+  {
+   "id": "D-39",
+   "tipo": "decision",
+   "titulo": "Pausar los temporizadores de APT en las tres corridas de Ubuntu y declarar el ajuste en A-02",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-39 |",
+   "fecha": "2026-11-26"
+  },
+  {
+   "id": "D-40",
+   "tipo": "decision",
+   "titulo": "Elección de DietPi 10.9.3 arm64 para la Raspberry Pi Zero 2 W",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-40 |",
+   "fecha": "2026-11-26"
+  },
+  {
+   "id": "D-41",
+   "tipo": "decision",
+   "titulo": "Línea base de DietPi sin intercambio para A-03; política definitiva pendiente del piloto",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-41 |",
+   "fecha": "2026-11-26"
+  },
+  {
+   "id": "ADR-005",
+   "tipo": "adr",
+   "titulo": "Elección de DietPi 10.9.3 arm64 para la Raspberry Pi Zero 2 W",
+   "estado": "aceptado",
+   "ruta": "protocol/decisiones/ADR-005-sistema-operativo.md",
+   "buscar": "## Decisión",
    "fecha": "2026-11-26"
   }
  ],
@@ -1210,6 +1265,46 @@
    "de": "D-36",
    "rel": "afecta",
    "a": "T-01"
+  },
+  {
+   "de": "D-37",
+   "rel": "afecta",
+   "a": "T-01"
+  },
+  {
+   "de": "D-38",
+   "rel": "afecta",
+   "a": "T-13"
+  },
+  {
+   "de": "D-39",
+   "rel": "afecta",
+   "a": "T-13"
+  },
+  {
+   "de": "D-39",
+   "rel": "afecta",
+   "a": "A-02"
+  },
+  {
+   "de": "ADR-005",
+   "rel": "documenta",
+   "a": "D-40"
+  },
+  {
+   "de": "D-40",
+   "rel": "cierra",
+   "a": "A-02"
+  },
+  {
+   "de": "D-40",
+   "rel": "afecta",
+   "a": "T-13"
+  },
+  {
+   "de": "D-41",
+   "rel": "afecta",
+   "a": "A-03"
   }
  ]
 }
