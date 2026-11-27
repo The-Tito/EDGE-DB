@@ -294,3 +294,11 @@ archivos pendiente.
 **Prompt:** El alumno preguntó cómo afectaría el intercambio a las pruebas según el playbook y el análisis del proyecto (resumen). Respondió «continua entonces» a la propuesta de mantenerlo desactivado por ahora.
 **Resultado:** Se registró la condición sin intercambio (D-41) y se validaron 120 muestras de la línea base en `results/raw/analisis/so/ajustes/dietpi-sin-swap/dietpi-arranque1/`. Se documentó el resultado en `protocol/bitacora.md`.
 **Revisión humana:** El alumno aceptó continuar con esa condición. Al recibir los resultados, indicó «continuamos» y se tomó como visto bueno para preparar la etapa 2. El alumno aprobó `context/etapas/etapa-2.md` (D-18) con «aprobamos».
+
+## 2026-11-26 — Telemetría de Raspberry A (T-08, paso 2.4)
+
+**Modelo:** GPT-6 (Codex, identificador exacto sin confirmar).
+**Prompt:** «revisado, continua».
+**Resultado:** Se registró la revisión del inventario y se comparó el muestreador a 1 Hz con el
+reposo y con vmstat. Método y archivos de la prueba en `telemetry/overhead.md`.
+**Revisión humana:** Inventario del paso 2.3 revisado. El alumno revisó también el muestreador y después solicitó el paso 2.5.

@@ -55,6 +55,7 @@ decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y s
 | D-39 | 2026-11-26 | Pausar `apt-daily.timer` y `apt-daily-upgrade.timer` en los tres arranques medidos de Ubuntu. Identificar el ajuste en la comparación A-02 y restaurar la configuración de arranque tras medir | alumno | tomada | `protocol/sistema-operativo.md` §6.2.1 |
 | D-40 | 2026-11-26 | Elegir DietPi 10.9.3 arm64 por el margen de memoria disponible en reposo (cierra A-02) | alumno | tomada | ADR-005 |
 | D-41 | 2026-11-26 | Mantener DietPi sin intercambio para la línea base en reposo de A-03. La política definitiva queda pendiente de la evidencia bajo carga | alumno (aprobó continuar con la propuesta del asistente) | tomada | `protocol/sistema-operativo.md` §8 |
+| D-42 | 2026-11-26 | Adoptar el muestreador a 1 Hz en tmpfs para Fase 0 y piloto. Verificar el RSS del motor y el costo bajo carga en el piloto | alumno (revisó y pasó al paso 2.5) | tomada | `telemetry/overhead.md` |
 
 ## Abiertas
 
@@ -67,7 +68,7 @@ decisión del alumno y su ADR; entonces pasan a «Tomadas» con un nuevo D-xx qu
 | ~~A-02~~ | DietPi 10.9.3 arm64. Cerrada por D-40 (ADR-005) | 1.1–1.4 | — |
 | A-03 | Ajustes del SO (servicios, GPU, swap/zram) | 1.5–1.6 | A-02 |
 | A-04 | Conexión y **alimentación** Mac–Pi (Wi-Fi o Ethernet por USB; fuente dedicada o la Mac, D-29) y sincronización del reloj | 2.5 | — |
-| A-05 | Cómo se mide la telemetría (frecuencia, herramientas, dónde se guarda) | 2.4 | — |
+| ~~A-05~~ | Muestreador a 1 Hz en tmpfs para Fase 0 y piloto. Cerrada por D-42 | 2.4 | — |
 | A-06 | MongoDB: versión o build a usar, o declarar no viable | 3.1–3.3 | A-02 |
 | A-07 | Motor documental alternativo como extensión (si A-06 lo requiere) | 3.4 | A-06 |
 | A-08 | PostgreSQL: versión (distro o PGDG) y configuración de memoria | 3.5–3.6 | A-02 |

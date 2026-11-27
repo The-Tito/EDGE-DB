@@ -532,3 +532,13 @@ El alumno aprobó el plan con «aprobamos». Se abrió `feature/T-03-inventario-
   La captura JSON registró DietPi 10.9.3, cuatro Cortex-A53, 16 MiB de GPU y swap total de cero.
 - Pasaron `bash -n`, ShellCheck y la validación del JSON y los campos de ambas salidas. Se actualizó
   S3 con la identificación de Raspberry A. El alumno confirmó la revisión del inventario con «revisado, continua».
+
+## 2026-11-26 — Costo de telemetría de Raspberry A (T-08, paso 2.4)
+
+- El alumno revisó el inventario del paso 2.3. Se ejecutó la comparación en la Pi con datos
+  temporales en RAM. Para transferir los archivos se usó SSH porque Dropbear carece del servidor SFTP.
+- En 31 muestras se verificaron CPU, memoria disponible, sectores de microSD, temperatura, frecuencia,
+  flags y contador OOM. La mediana del intervalo fue 1.00 s. El costo estimado en reposo fue de
+  0.67 puntos de CPU global y 5504 KiB de RSS del proceso principal. RSS del motor pendiente.
+- Se verificaron en la Mac los cuatro hashes SHA-256. Método, límites y evidencia en
+  `telemetry/overhead.md`. El alumno revisó el paso y pidió pasar al 2.5. Se registró D-42, que cierra A-05.
