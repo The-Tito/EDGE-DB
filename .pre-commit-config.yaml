@@ -13,8 +13,11 @@ repos:
       - id: check-json                # sintaxis de context/kg.json
       - id: check-yaml                # sintaxis de runner/config.yaml y otros YAML
       - id: check-merge-conflict      # marcas <<<<<<< olvidadas
+      # Conservar los bytes de las capturas de Raspberry A para cotejar sus SHA-256.
       - id: end-of-file-fixer
+        exclude: &capturas_pi '^results/raw/(analisis/mongodb|factibilidad/postgres)/([^/]+-)?edge-a-20261127/[^/]+\.(txt|log)$'
       - id: trailing-whitespace
+        exclude: *capturas_pi
         args: [--markdown-linebreak-ext=md]
 
   # Secretos por patrón: tokens, contraseñas, llaves

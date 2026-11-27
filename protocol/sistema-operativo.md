@@ -62,16 +62,11 @@ Coincide con `hardware/inventario.md` HW-09.
 
 ## 4. MongoDB y el sistema operativo (para la etapa 3)
 
-Los paquetes de MongoDB 4.4, la única serie oficial que puede correr en el Cortex-A53
-(`context/analisis-inicial.md` §5.1), dependen de `libssl1.1`. Debian 12 en adelante y Ubuntu 22.04 en
-adelante traen OpenSSL 3 y no la incluyen ([MongoDB SERVER-86032](https://jira.mongodb.org/browse/SERVER-86032),
-[foro de MongoDB](https://mongodb.com/community/forums/t/error-while-installing-mongodb-on-a-raspberry-pi-4-using-ubuntu-22-04/206490)).
-
-- **Afecta igual a los tres candidatos** (los tres traen OpenSSL 3.5), así que no los distingue y no
-  entra en la decisión de A-02.
-- Para la etapa 3 (S1, A-06) quedan, según los foros, tres salidas con costo: instalar `libssl1.1` de una
-  versión anterior a mano, compilar MongoDB o declararlo no viable (playbook §7). Usar un contenedor no es
-  opción en la Pi (ADR-002).
+El paquete oficial de MongoDB 4.4.18 para Ubuntu Focal arm64 y la compilación comunitaria 7.0.40
+examinada requieren las bibliotecas de OpenSSL 1.1. Los tres sistemas evaluados en esta etapa ofrecen
+OpenSSL 3.5, por lo que esa dependencia no distinguió las opciones de A-02. MongoDB elevó el requisito
+de CPU a ARMv8.2-A desde 4.4.19. La comparación de binarios y la verificación de montaje en DietPi
+corresponden a S1 y A-06. [Paso 3.1](mongodb-opciones.md)
 
 ## 5. A verificar en la Pi (paso 1.3)
 

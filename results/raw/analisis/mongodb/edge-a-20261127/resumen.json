@@ -1,0 +1,25 @@
+{
+  "muestras": 121,
+  "duracion_entre_muestras_s": 119.99,
+  "intervalo_mediano_s": 1.0,
+  "rss_mongod_mib": {
+    "min": 144.46,
+    "mediana": 145.25,
+    "max": 145.29
+  },
+  "mem_available_mib": {
+    "min": 313.75,
+    "mediana": 331.18,
+    "max": 332.25
+  },
+  "temp_soc_c": {
+    "min": 39.17,
+    "mediana": 39.7,
+    "max": 41.32
+  },
+  "throttled": [
+    "0x0"
+  ],
+  "oom_kill_delta": 0,
+  "desfase_pi_menos_mac_s": -15392.9
+}

@@ -1,0 +1,54 @@
+mongodb.ce.pi4.r7.0.40.tar.gz: OK
+edge-a
+ebbf873eeee24f2fedf7f418e08d0acd7fd68016ba46a0c6fda18b93fb44e7fa  mongodb.ce.pi4.r7.0.40.tar.gz
+c3237a46abb9028e40717358ecda0507b9bfd25f83c3e65e240fbd4efe707f94  openssl11/libcrypto.so.1.1
+be2c6792a8bede29335cd334183c744c02bc22a25550bebb3bc1e5da8ecb381b  openssl11/libssl.so.1.1
+throttled=0x0
+[ { "v" : 2, "key" : { "_id" : 1 }, "name" : "_id_" } ]
+2627.95 10329.37
+q1: 72 ejecuciones con salida esperada
+[
+	{
+		"_id" : {
+			"anio" : 2025,
+			"farmaco" : "A"
+		},
+		"total" : 50,
+		"cantidad" : 1
+	},
+	{
+		"_id" : {
+			"anio" : 2026,
+			"farmaco" : "A"
+		},
+		"total" : 35,
+		"cantidad" : 2
+	},
+	{
+		"_id" : {
+			"anio" : 2026,
+			"farmaco" : "B"
+		},
+		"total" : 50,
+		"cantidad" : 1
+	}
+]
+2646.90 10402.44
+2646.91 10402.47
+q2: 72 ejecuciones con salida esperada
+[
+	{
+		"_id" : 2,
+		"imc" : 36
+	},
+	{
+		"_id" : 3,
+		"imc" : 36
+	},
+	{
+		"_id" : 1,
+		"imc" : 31
+	}
+]
+2665.85 10476.01
+throttled=0x0

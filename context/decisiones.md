@@ -57,6 +57,7 @@ decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y s
 | D-41 | 2026-11-26 | Mantener DietPi sin intercambio para la línea base en reposo de A-03. La política definitiva queda pendiente de la evidencia bajo carga | alumno (aprobó continuar con la propuesta del asistente) | tomada | `protocol/sistema-operativo.md` §8 |
 | D-42 | 2026-11-26 | Adoptar el muestreador a 1 Hz en tmpfs para Fase 0 y piloto. Verificar el RSS del motor y el costo bajo carga en el piloto | alumno (revisó y pasó al paso 2.5) | tomada | `telemetry/overhead.md` |
 | D-43 | 2026-11-26 | Usar Ethernet USB directo para Fase 0 sin depender del hotspot. La Mac alimenta la Raspberry A por el mismo cable. Medir el desfase antes de la corrida | alumno (solicitó prescindir del hotspot) | tomada | `telemetry/conexion.md` |
+| D-44 | 2026-11-27 | Adoptar MongoDB 7.0.40 comunitario para el piloto en Raspberry A con OpenSSL 1.1 limitado al proceso (cierra A-06) | alumno | tomada | ADR-006 |
 
 ## Abiertas
 
@@ -70,7 +71,7 @@ decisión del alumno y su ADR; entonces pasan a «Tomadas» con un nuevo D-xx qu
 | A-03 | Ajustes del SO (servicios, GPU, swap/zram) | 1.5–1.6 | A-02 |
 | ~~A-04~~ | Ethernet USB directo y alimentación desde la Mac para la Fase 0. Medir el desfase por USB. Cerrada por D-43 | 2.5 | — |
 | ~~A-05~~ | Muestreador a 1 Hz en tmpfs para Fase 0 y piloto. Cerrada por D-42 | 2.4 | — |
-| A-06 | MongoDB: versión o build a usar, o declarar no viable | 3.1–3.3 | A-02 |
+| ~~A-06~~ | MongoDB 7.0.40 comunitario para el piloto. Cerrada por D-44 (ADR-006) | 3.1–3.3 | A-02 |
 | A-07 | Motor documental alternativo como extensión (si A-06 lo requiere) | 3.4 | A-06 |
 | A-08 | PostgreSQL: versión (distro o PGDG) y configuración de memoria | 3.5–3.6 | A-02 |
 | A-09 | Formación de los subconjuntos del dataset (1k–50k) | 4.1 | — |

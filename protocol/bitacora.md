@@ -611,3 +611,64 @@ El alumno aprobó el plan con «aprobamos». Se abrió `feature/T-03-inventario-
   3. *¿Qué se puede concluir sobre la temperatura?* El SoC de A estuvo entre 36,48 y 40,24 °C en reposo.
      Para estimar el efecto del disipador faltan las pruebas cruzadas y la temperatura ambiente
      (`telemetry/fase0.md`, S3, S4, A-12).
+
+## 2026-11-27 — Propuesta para la etapa 3 (T-04, T-14)
+
+- `context/etapas/etapa-3.md` propone investigar candidatos de MongoDB, probar los motores
+  uno a la vez en Raspberry A y registrar los resultados de factibilidad con sus limitaciones.
+- El plan distingue la prueba de humo de la medición con Q1 y Q2 sobre el dataset de la etapa 4.
+  La aprobación del plan y las decisiones A-06 a A-08 siguen pendientes (D-18).
+
+## 2026-11-27 — Aprobación de la etapa 3 e investigación de MongoDB (T-14, paso 3.1)
+
+- El alumno aprobó el plan con «apruebo». La etapa 3 y T-14 pasan a estar en curso en el grafo.
+- `protocol/mongodb-opciones.md` contrasta la ISA, las dependencias, el soporte y las operaciones
+  de Q1/Q2. Se documentó el requisito de ARMv8.2-A desde 4.4.19 y se inspeccionaron las
+  dependencias ELF del oficial 4.4.18 y del comunitario 7.0.40. Ambos requieren OpenSSL 1.1 y sus
+  hashes coincidieron con los publicados. La descarga del tarball 9.0.8 excedió el tiempo de espera.
+- Se propone usar 9.0.8 oficial como control y después ensayar 7.0.40 comunitario con bibliotecas
+  de compatibilidad limitadas al proceso de prueba. La auditoría del alumno y la prueba en
+  Raspberry A quedan pendientes. A-06 sigue abierta.
+
+## 2026-11-27 — Auditoría documental del paso 3.1 (T-14)
+
+Se repitieron SHA-256 e inspección ELF de 4.4.18 y 7.0.40. Se mantuvo la recomendación de 7.0.40
+por la evidencia en Cortex-A53 y se precisó cuándo un fallo de dependencias justifica cambiar
+de candidato. La valoración y las fuentes están en `protocol/mongodb-opciones.md`. A-06 sigue abierta.
+
+## 2026-11-27 — Ensayo de versiones de MongoDB en Raspberry A (T-14, paso 3.2)
+
+El alumno pidió continuar. Tras reconectar la Pi se restableció SSH por Ethernet USB.
+Dropbear carecía del servidor SFTP en la ruta esperada por SCP. Se transfirieron los
+archivos por SSH y se corrigió el acceso a `vcgencmd` usando `sudo -n`.
+
+El binario oficial 9.0.8 resolvió sus dependencias y terminó por SIGILL con código 132.
+El comunitario 7.0.40 arrancó con OpenSSL 1.1 limitado al ensayo. Se verificó persistencia
+tras reiniciar y se capturaron 121 muestras de reposo con RSS mediano de 145,25 MiB.
+Tras la pérdida del enlace USB se recuperaron los archivos por el hotspot y se verificó
+su SHA-256 y la limpieza. El desfase del reloj quedó registrado y la duración se calculó
+por uptime. A-06 sigue abierta para revisión. [Registro de factibilidad](factibilidad.md)
+
+## 2026-11-27 — Elección de MongoDB para el piloto (T-14, paso 3.3)
+
+Tras la revisión del ensayo, el alumno pidió continuar. Se adoptó MongoDB 7.0.40
+comunitario para el piloto (D-44, ADR-006). Queda pendiente medir Q1, Q2 y concurrencia.
+El alumno indicó usar USB para el siguiente acceso. La interfaz Ethernet USB figuró
+inactiva durante la comprobación desde la Mac.
+
+## 2026-11-27 — Recuperación de SSH por Ethernet USB antes de Q1 y Q2
+
+El alumno pidió recuperar el USB. La Mac mostraba `en10` inactiva aunque la Pi reportaba
+`usb0` arriba y Dropbear activo. Desde el hotspot se descargó `g_ether` y se reinició
+`edge-a-usb.service` para volver a cargarlo. Se validó el inicio de sesión por IPv6 local
+y la transferencia de 64 MiB en ambos sentidos con coincidencia de SHA-256.
+[Procedimiento de recuperación](../telemetry/conexion.md#recuperar-ethernet-usb-desde-el-hotspot)
+
+## 2026-11-27 — Q1 y Q2 preliminares en MongoDB antes de PostgreSQL (T-14)
+
+El alumno indicó iniciar por USB. Se probaron las operaciones de ADR-001 en 7.0.40
+comunitario con seis documentos sintéticos y se verificó cada salida contra un resultado
+esperado. Q1 y Q2 pasaron 72 comprobaciones cada una. Se registraron 15 muestras por
+consulta con RSS mediano de 146,05 MiB para Q1 y 146,64 MiB para Q2, sin incremento
+del contador OOM. Se verificó la limpieza del montaje. Quedan pendientes las consultas
+sobre el dataset definitivo y su comparación entre motores. [Registro](factibilidad.md)

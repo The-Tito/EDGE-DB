@@ -76,16 +76,16 @@ separados, percentiles por rango más cercano, verificación de equivalencia de 
 ### 5.1 MongoDB en la Pi Zero 2 W (el más importante)
 
 - Los binarios oficiales de **MongoDB 5.0 en adelante requieren ARMv8.2-A**. El Cortex-A53 de la Zero 2 W
-  es ARMv8.0: el proceso termina con *Illegal instruction*. La última serie oficial que corre es la
-  **4.4.x** (fin de soporte en 2024), y solo en un **SO de 64 bits**.
-- Alternativas: (a) MongoDB 4.4.x oficial; (b) compilaciones comunitarias recientes para Raspberry Pi;
-  (c) reportar MongoDB como no viable. Cada una tiene un costo: (a) es una versión sin soporte y distinta
-  de la 8.0 del antecedente (en 4.4 `allowDiskUse` es `false` por defecto y `$sort` falla al pasar 100 MB);
-  (b) son binarios de terceros (procedencia a documentar); (c) deja medio experimento sin comparación.
+  es ARMv8.0, por lo que se espera un fallo de instrucciones si el ejecutable llega a una incompatible.
+  El mínimo de ARMv8.2-A se aplicó también a 4.4 a partir de **4.4.19**.
+- Las opciones son 4.4.18 oficial, una compilación comunitaria o una compilación propia. En 4.4,
+  el ordenamiento bloqueante de agregación tiene un límite predeterminado de 100 MiB y el uso de disco
+  requiere `allowDiskUse: true`. Las versiones y sus dependencias se contrastan en el [paso 3.1](../protocol/mongodb-opciones.md).
 - **Esto es exactamente lo que el playbook pide verificar** («verificar compatibilidad ARM64»;
   «no se sustituirá silenciosamente»). La decisión y su evidencia van al registro de factibilidad.
-- Caché de WiredTiger: su mínimo por defecto es 256 MB, la mitad de la RAM total. Hay que fijar
-  `wiredTigerCacheSizeGB` explícitamente (p. ej., 0.1–0.15) y documentarlo como desviación.
+- La configuración explícita de la caché de WiredTiger depende de la versión elegida. El código
+  upstream de 7.0.40 acepta valores desde `0.25` en `wiredTigerCacheSizeGB`. El máximo de caché
+  interna y la memoria total del proceso se registran como datos distintos. [Paso 3.1](../protocol/mongodb-opciones.md#qué-condiciona-la-factibilidad)
 
 ### 5.2 PostgreSQL
 
