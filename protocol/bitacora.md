@@ -781,3 +781,16 @@ Mac y corresponde al diseño del generador. El dato formal se generará en 4.2.
 El alumno confirmó «revisado y aprobado». Se cierra A-09 con los cinco cortes
 exactos por paciente, periodo sintético fijo y orden reproducible por tramo.
 [ADR-008](decisiones/ADR-008-subconjuntos-visitas.md)
+
+## 2026-11-27 — Generador y manifiestos de visitas (T-06, paso 4.2)
+
+Se implementó el ADR-008 con semilla de referencia `20261127`. Dos ejecuciones
+independientes en la Mac produjeron los mismos archivos y manifiestos para
+los cinco cortes. La exportación aislada de 10 000 visitas coincidió con la
+exportación completa. Se verificaron los SHA-256, tamaños, prefijos, IDs
+únicos, historiales completos, cobertura de los 48 meses y recuentos de los
+filtros. Los cinco tamaños contienen 48 grupos de Q1. Los candidatos de Q2
+fueron 189, 958, 1 912, 4 658 y 9 280, en orden de tamaño. Son recuentos de
+datos sintéticos. Servirán para A-10. Los bytes almacenados y la equivalencia
+entre motores se verificarán en los pasos de carga y consultas.
+[Generador](../dataset/README.md) · [Manifiestos](../dataset/manifiestos/)

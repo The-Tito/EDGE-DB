@@ -499,3 +499,7 @@ periodo, orden de carga y controles de reproducibilidad.
 **Prompt:** «revisado y aprobado», en respuesta a la propuesta de A-09.
 **Resultado:** Aprobación registrada como D-46 en ADR-008 y el grafo.
 **Revisión humana:** El alumno aprobó el diseño de 4.1.
+
+**Implementación 4.2:** Se escribió el generador de visitas y se verificaron
+dos ejecuciones completas y una exportación selectiva. Los manifiestos de
+referencia se conservan en `dataset/manifiestos/`. Revisión humana de 4.2 pendiente.

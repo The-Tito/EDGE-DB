@@ -38,7 +38,7 @@ usa el mismo periodo de generación en todos los tramos.
    ajuste acotado y permite observar la variación de cada tamaño. Los pacientes
    y visitas ya generados conservan sus identificadores en tamaños posteriores.
 3. Usar una semilla fija y versionada, con un periodo sintético común
-   propuesto desde `2023-01-01T00:00:00Z` inclusive hasta
+   desde `2023-01-01T00:00:00Z` inclusive hasta
    `2027-01-01T00:00:00Z` exclusivo. El año UTC 2026 será la ventana inicial
    de referencia de Q2, coherente con las sondas. A-10 evaluará sus candidatos
    con el dataset generado. Las fechas no dependen del reloj de ejecución.
