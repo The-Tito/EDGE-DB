@@ -1,7 +1,7 @@
 # Etapa 4 · Dataset y consultas
 
 > Plan validado con el playbook e integrado en `develop` con el PR #27.
-> Tareas T-06 y T-07. Decisiones abiertas A-09 y A-10.
+> Tareas T-06 y T-07. A-09 cerrada por D-46. A-10 abierta.
 > [Plan de implementación](../plan-implementacion.md#etapa-4--dataset-y-consultas)
 
 ## Objetivo
@@ -42,11 +42,10 @@ páginas 2–4, y [aclaración del profesor](../../protocol/README.md#pregunta-s
 
 ## Opciones y recomendación
 
-**A-09.** El paso 4.1 propone tamaños anidados por paciente, generados a
-partir de una base maestra sintética. El periodo de generación y el orden de
-carga quedan fijados en la propuesta. Los conjuntos se verificarán por cantidad
-exacta de visitas, pertenencia, cobertura y selectividad. La decisión sigue
-abierta a la revisión del alumno.
+**A-09.** El alumno aprobó tamaños anidados por paciente a partir de una
+base maestra sintética. El ADR fija el periodo y el orden de carga. Los
+conjuntos se verifican por cantidad exacta de visitas, pertenencia, cobertura
+y selectividad.
 [ADR-008](../../protocol/decisiones/ADR-008-subconjuntos-visitas.md)
 
 **A-10.** Mantener inicialmente Top-1000 y un periodo fijo permite comparar resultados

@@ -59,6 +59,7 @@ decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y s
 | D-43 | 2026-11-26 | Usar Ethernet USB directo para Fase 0 sin depender del hotspot. La Mac alimenta la Raspberry A por el mismo cable. Medir el desfase antes de la corrida | alumno (solicitó prescindir del hotspot) | tomada | `telemetry/conexion.md` |
 | D-44 | 2026-11-27 | Adoptar MongoDB 7.0.40 comunitario para el piloto en Raspberry A con OpenSSL 1.1 limitado al proceso (cierra A-06) | alumno | tomada | ADR-006 |
 | D-45 | 2026-11-27 | Adoptar PostgreSQL 17.12 de Debian y la configuración ensayada como punto de partida del piloto (cierra A-08) | alumno | tomada | ADR-007 |
+| D-46 | 2026-11-27 | Generar subconjuntos progresivos anidados por paciente con cortes exactos y semilla fija (cierra A-09) | alumno | tomada | ADR-008 |
 
 ## Abiertas
 
@@ -75,7 +76,7 @@ decisión del alumno y su ADR; entonces pasan a «Tomadas» con un nuevo D-xx qu
 | ~~A-06~~ | MongoDB 7.0.40 comunitario para el piloto. Cerrada por D-44 (ADR-006) | 3.1–3.3 | A-02 |
 | A-07 | Motor documental alternativo como extensión. Fuera del alcance de la etapa 3 tras la factibilidad de MongoDB en A | 3.4 | A-06 |
 | ~~A-08~~ | PostgreSQL 17.12 de Debian y configuración inicial del piloto. Cerrada por D-45 (ADR-007) | 3.5–3.6 | A-02 |
-| A-09 | Formación de los subconjuntos del dataset (1k–50k). Propuesta para revisión en ADR-008 | 4.1 | — |
+| ~~A-09~~ | Subconjuntos anidados por paciente (1k–50k). Cerrada por D-46 (ADR-008) | 4.1 | — |
 | A-10 | ¿Q2 (Top-1000) sigue teniendo sentido con pocos documentos? | 4.3 | A-09 |
 | A-11 | Tamaños, tiempos, concurrencias y umbrales de parada | 5.3 (piloto) | A-06, A-08 |
 | A-12 | Diseño cruzado de disipadores / Raspberry B | 6.4 | — |

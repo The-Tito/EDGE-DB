@@ -775,3 +775,9 @@ Mac y corresponde al diseño del generador. El dato formal se generará en 4.2.
 2. **¿Qué queda por verificar con el dataset?** La equivalencia de las consultas
    formales por tamaño y las diferencias de rendimiento bajo carga. Las sondas
    cubrieron los casos sintéticos pequeños. [T-06 y T-07](../context/etapas/etapa-4.md)
+
+## 2026-11-27 — Aprobación de los subconjuntos (A-09, D-46)
+
+El alumno confirmó «revisado y aprobado». Se cierra A-09 con los cinco cortes
+exactos por paciente, periodo sintético fijo y orden reproducible por tramo.
+[ADR-008](decisiones/ADR-008-subconjuntos-visitas.md)
