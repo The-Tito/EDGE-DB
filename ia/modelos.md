@@ -10,6 +10,7 @@ petición está en `registro-prompts.md`; las revisiones del texto generado, en 
 | Claude Opus 5.5 | `claude-opus-5-5` | Claude Code (extensión de VS Code) | 2026-11-26 | Resumen del estado del experimento; transición a Codex (D-36): `AGENTS.md` y paso de las memorias del asistente a `CLAUDE.md` |
 | GPT-6 | Identificador exacto por confirmar en la sesión | Codex | 2026-11-26 | Retomar EDGE-DB y configurar los perfiles de uso de Codex (T-01) |
 | GPT-6 (Codex) | Versión exacta sin confirmar | Codex | 2026-11-26 | T-13, mediciones, elección de DietPi, verificación y cierre de sesión |
+| GPT-6 (Codex) | Versión exacta sin confirmar | Codex | 2026-11-26 | T-03, inventario físico y prueba de E/S de la microSD en Raspberry A |
 
 ## Configuración del asistente
 

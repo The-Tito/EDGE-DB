@@ -50,6 +50,8 @@ A-12); falta saber si la almohadilla y la placa de cobre se pueden despegar y re
 | Dato | Valor | Origen |
 |---|---|---|
 | Tipo y capacidad | microSDHC, 32 GB, con adaptador SD | E, F |
+| Capacidad que detectó Linux | 31 268 536 320 bytes (31.27 GB o 29.12 GiB) en `/dev/mmcblk0` | `lsblk -b` en la Raspberry A, 2026-11-26 |
+| Identificación leída de la tarjeta | `name=USD`, `manfid=0x00001d`, `oemid=0x4144` | `/sys/block/mmcblk0/device/`, Raspberry A |
 | Clases | UHS-I, U1, Class 10, V10 | E, F |
 | Rendimiento declarado | Hasta 100 MB/s de lectura; **A1**: 1,500 IOPS de lectura y 500 de escritura aleatoria | E |
 | Otros | Resistente al agua, golpes, estática y rayos X; temperatura de operación de −25 °C a 85 °C | E |
@@ -61,6 +63,38 @@ A-12); falta saber si la almohadilla y la placa de cobre se pueden despegar y re
 cada medición de I/O. La clase **A1** es la que importa para una base de datos, porque mide operaciones
 pequeñas y dispersas (IOPS), no solo velocidad secuencial. Lo declarado por el fabricante es un máximo:
 lo real se mide en la Pi. Para la tarjeta B se necesita la misma: mismo código de producto (S6).
+
+### Prueba de E/S en Raspberry A (paso 2.1)
+
+El 2026-11-26 se ejecutó [`microsd.fio`](microsd.fio) con fio 3.39 sobre un archivo temporal de
+64 MiB en `/var/tmp`, montado en la partición ext4 de la microSD. Se usó E/S directa, un trabajo a la
+vez y profundidad de cola 1. Cada trabajo secuencial transfirió 64 MiB con bloques de 1 MiB. Cada
+trabajo aleatorio transfirió 4 MiB con bloques de 4 KiB repartidos en el archivo de 64 MiB. Se usó
+la semilla `20261126` y se sincronizó el archivo al final de cada trabajo de escritura.
+[Documentación de fio](https://fio.readthedocs.io/en/latest/fio_doc.html).
+
+| Operación | MiB/s | IOPS |
+|---|---:|---:|
+| Lectura secuencial | 22.18 | 22.2 |
+| Escritura secuencial | 20.81 | 20.8 |
+| Lectura aleatoria | 6.27 | 1 605.0 |
+| Escritura aleatoria | 1.57 | 403.1 |
+
+Los cuatro trabajos completaron los volúmenes previstos sin errores de E/S. `get_throttled` devolvió
+`0x0` antes y después. La capacidad de 31.27 GB es la que reportó el sistema. La prueba de escritura y
+lectura cubrió el archivo temporal. La validación de la capacidad completa queda pendiente de
+un respaldo verificable de la instalación. Los [datos de fio](../results/raw/analisis/microsd/edge-a-20261126/fio.json)
+y el [contexto de ejecución](../results/raw/analisis/microsd/edge-a-20261126/contexto.txt) están en la Mac.
+
+Para repetirla en la Pi, copiar `microsd.fio` y comprobar con `findmnt -T /var/tmp` que el destino esté
+en la microSD. Con `fio` 3.39 disponible, ejecutar desde el directorio del archivo de parámetros.
+
+```sh
+prueba=$(mktemp -d /var/tmp/edge-db-microsd.XXXXXX) || exit 1
+EDGE_DB_MICROSD_FILE="$prueba/card.dat" fio --eta=never --output-format=json microsd.fio
+if [ -f "$prueba/card.dat" ]; then unlink "$prueba/card.dat"; fi
+rmdir "$prueba"
+```
 
 ## HW-04 · Cable USB-A a micro-USB (negro, largo)
 
@@ -109,13 +143,13 @@ Mac, que solo tiene USB-C (HW-09).
 **En el experimento:** no se usan en las mediciones (todo es por SSH, sin monitor ni teclado). Sirven
 de respaldo si la Pi no aparece en la red y hay que ver qué pasa en pantalla.
 
-## HW-09 · MacBook Pro M4 (computadora externa, del alumno)
+## HW-09 · MacBook Pro M4 Pro (computadora externa, del alumno)
 
 | Dato | Valor | Origen |
 |---|---|---|
-| Modelo | MacBook Pro con chip M4 y 24 GB de RAM | A |
+| Modelo y memoria | MacBook Pro `Mac16,8`, chip Apple M4 Pro, 24 GB | `system_profiler`, 2026-11-26 |
 | Puertos | Thunderbolt / USB-C, HDMI y ranura para tarjetas SD | Fab |
-| Modelo exacto, macOS y número de serie | Pendiente: «Acerca de esta Mac» o `system_profiler SPHardwareDataType` (sin publicar el número de serie) | T-03 |
+| macOS | 27.2.1 (compilación `26B131`) | `sw_vers`, 2026-11-26 |
 
 **En el experimento:** es la computadora externa del playbook §10: corre el generador de carga, el
 runner, la telemetría externa y guarda los resultados (ADR-002). Si el alumno usa el plan de la etapa 2,
