@@ -1,6 +1,7 @@
 # Etapa 6 · Matriz, análisis y reporte
 
-Plan para revisión del alumno. D-48 fija los parámetros de Raspberry A
+Plan revisado por el alumno e integrado en `develop` con el PR #37.
+D-48 fija los parámetros de Raspberry A
 a partir del piloto de la etapa 5. El paso 6.1 comprende la preparación
 del runner y la ejecución de la matriz.
 [Plan general](../plan-implementacion.md#etapa-6--matriz-análisis-y-reporte) ·

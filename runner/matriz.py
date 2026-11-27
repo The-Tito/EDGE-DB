@@ -1,4 +1,4 @@
-"""Ejecuta y reanuda una matriz instrumental de una consulta y un dataset."""
+"""Ejecuta y reanuda una campaña de una consulta y un dataset."""
 
 import argparse
 import csv
@@ -20,6 +20,8 @@ from runner.concurrencia import Interrupcion, correr
 from runner.minimo import CONFIG_PREDETERMINADA, CSV_COLUMNAS
 from workloads.conexion import MOTORES
 from workloads.verificar import CONSULTAS
+
+PAUSA_REVISION = 3
 
 
 @contextmanager
@@ -158,7 +160,7 @@ def intentar(salida, campana, cantidad, repeticion):
     return meta
 
 
-def ejecutar(salida, campana):
+def ejecutar(salida, campana, *, revisada=None):
     salida.mkdir(parents=True, exist_ok=True)
     with (salida / ".coordinador.lock").open("a") as bloqueo:
         fcntl.flock(bloqueo, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -173,20 +175,45 @@ def ejecutar(salida, campana):
         intentos = recuperar(salida)
         reconstruir_csv(salida, intentos)
         completados = {
-            (meta["concurrencia"], meta["repeticion"])
+            (meta["concurrencia"], meta["repeticion"]): meta["run_id"]
             for meta in intentos
             if meta["status"] == "completed"
         }
         fases = campana["config"]["corrida"]
+        revisar_primera = fases.get("revisar_primera", False)
+        if revisada is not None:
+            primeras = {
+                completados.get((cantidad, 1)) for cantidad in fases["concurrencias"]
+            }
+            if not revisar_primera or revisada not in primeras:
+                raise ValueError(
+                    "La revisión debe identificar una primera repetición completada "
+                    "de esta campaña."
+                )
+            marca = salida / revisada / "revision.json"
+            if not marca.exists():
+                guardar(marca, {"run_id": revisada, "registrada": ahora()})
         for cantidad in fases["concurrencias"]:
             for repeticion in range(1, fases["repeticiones"] + 1):
-                if (cantidad, repeticion) in completados:
-                    continue
-                meta = intentar(salida, campana, cantidad, repeticion)
-                intentos.append(meta)
-                reconstruir_csv(salida, intentos)
-                if meta["status"] != "completed":
-                    return 1
+                run_id = completados.get((cantidad, repeticion))
+                if run_id is None:
+                    meta = intentar(salida, campana, cantidad, repeticion)
+                    intentos.append(meta)
+                    reconstruir_csv(salida, intentos)
+                    if meta["status"] != "completed":
+                        return 1
+                    run_id = meta["run_id"]
+                if revisar_primera and repeticion == 1:
+                    marca = salida / run_id / "revision.json"
+                    if not marca.exists():
+                        print(
+                            f"Primera repetición pendiente de revisión: {salida / run_id}"
+                        )
+                        return PAUSA_REVISION
+                    if leer(marca)["run_id"] != run_id:
+                        raise ValueError(
+                            f"La revisión no corresponde al intento {run_id}."
+                        )
         return 0
 
 
@@ -194,6 +221,10 @@ def cargar_campana(args, parser):
     config = yaml.safe_load(args.config.read_bytes())
     recibo = leer(args.carga)
     comparacion = leer(args.referencia)
+    return preparar_campana(config, recibo, comparacion, args.consulta, parser)
+
+
+def preparar_campana(config, recibo, comparacion, consulta, parser):
     carga = {
         campo: recibo[campo]
         for campo in ("motor", "base", "dataset_id", "dataset_sha256", "documentos")
@@ -237,8 +268,8 @@ def cargar_campana(args, parser):
     return {
         "config": config,
         "carga": carga,
-        "consulta": args.consulta,
-        "referencia": comparacion["coincidencias"][args.consulta],
+        "consulta": consulta,
+        "referencia": comparacion["coincidencias"][consulta],
     }
 
 

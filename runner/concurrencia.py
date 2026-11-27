@@ -264,6 +264,11 @@ def correr(carga, consulta, config, cantidad, referencia, carpeta, meta):
                     "Los clientes encontraron versiones distintas del motor."
                 )
             meta["engine_version"] = versiones[0]
+            version_esperada = config.get("version_motor")
+            if version_esperada is not None and versiones[0] != version_esperada:
+                raise ValueError(
+                    f"Versión del motor: {versiones[0]}. Se esperaba {version_esperada}."
+                )
             ancla = telemetria.ancla_uptime(host)
             meta["ancla_inicial"] = ancla
             duracion = sum(

@@ -922,3 +922,16 @@ los intentos parciales. El inicio de 6.1 queda sujeto a revisión del plan.
   final y se registrará el tamaño efectivo de la muestra.
   [Evidencia](../results/raw/piloto/edge-a-20261127/resumen.json) ·
   [ADR-010](decisiones/ADR-010-matriz-del-piloto.md)
+
+## 2026-11-27 — Configuración y pausa de la matriz (D-48, 6.1)
+
+El alumno revisó el plan de la etapa 6 y el PR #37 se fusionó. Se
+versionaron las ventanas y las versiones de motor en `runner/final.yaml`.
+Se verificó el punto de entrada con los pares de tamaño y consulta,
+recibos incorrectos, un corte simulado, relanzamiento en pausa,
+aprobación por identificador, bloqueo y avance 1 → 2 → 5 sin duplicados.
+Raspberry A respondió por USB. El preflight observó 39,2 °C, flags
+`0x0` e intercambio desactivado. Quedan por montar el primer motor
+y verificar las ventanas completas bajo carga real.
+[Uso del runner](../runner/README.md#matriz-final-en-raspberry-a-61) ·
+[Plan de etapa 6](../context/etapas/etapa-6.md)

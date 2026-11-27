@@ -587,3 +587,14 @@ en GPT-6.2 Sol con esfuerzo alto.
 cada celda y el alcance pendiente de A-12.
 **Revisión humana:** Se interpretó «continuamos» como aprobación de la recomendación
 para Raspberry A. El plan 6.1–6.4 queda para revisión.
+
+## 2026-11-27 — Configuración final y pausa reanudable (D-48, 6.1)
+
+**Modelo:** GPT-6.2 Sol en Codex, con revisión técnica de `diagnostico`
+en GPT-6.2 Astra con esfuerzo alto.
+**Prompt:** «revisado, continua», tras el plan de etapa 6.
+**Resultado:** Configuración final y coordinación en `400f383`. Se probó
+el punto de entrada de la matriz con carga simulada y se verificaron
+16 celdas, 80 repeticiones, la pausa y la recuperación sin duplicados.
+**Revisión humana:** Plan revisado y fusionado. Configuración y pausa
+pendientes de revisión antes de ejecutar la matriz.
