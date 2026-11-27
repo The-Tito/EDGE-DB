@@ -277,3 +277,13 @@ Formato: **fecha — paso** · Resultado · Decisión · Evidencia.
   La capacidad completa queda sin verificar. La prueba de alimentación corresponde a A-04.
 - Parámetros en `hardware/microsd.fio` y datos crudos en `results/raw/analisis/microsd/edge-a-20261126/`.
   El alumno indicó «continuamos» tras recibir el resultado y se tomó como visto bueno para pasar a 2.2.
+
+## 2026-11-26 — Acceso SSH por alias (T-03, paso 2.2)
+
+- Se añadió `Host edge-a` al `~/.ssh/config` de la Mac. Se usaron la cuenta `edge`, la llave dedicada
+  y la clave de host ya verificada en la reinstalación. `HostName` apunta a la IP del hotspot y
+  `HostKeyAlias` permite conservar esa identidad si cambia la dirección.
+- Desde la Mac, `ssh edge-a hostname` devolvió `edge-a` sin pedir contraseña. Se comprobó en modo
+  no interactivo que la cuenta remota es `edge` y que `sudo -n id -u` devuelve `0`.
+- El procedimiento de recuperación quedó en `hardware/README.md` §Acceso a Raspberry A.
+- El alumno confirmó «revisado, continua» y se abrió la rama del inventario automático (2.3).

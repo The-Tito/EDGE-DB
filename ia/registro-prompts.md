@@ -215,6 +215,14 @@ Se guardaron los parámetros en `hardware/microsd.fio` y el resultado crudo de l
 **Revisión humana:** Plan aprobado. Al recibir la prueba el alumno indicó «continuamos» y se tomó
 como visto bueno para pasar al acceso SSH.
 
+## 2026-11-26 — Alias SSH de Raspberry A (T-03, paso 2.2)
+
+**Modelo:** GPT-6 (Codex, identificador exacto sin confirmar).
+**Prompt:** «continuamos», en respuesta a los resultados del paso 2.1 y a la propuesta de configurar `ssh edge-a`.
+**Resultado:** Se configuró el alias en la Mac y se comprobó la identidad de la Pi y el acceso con
+`sudo -n`. La recuperación si cambia la IP quedó en `hardware/README.md`.
+**Revisión humana:** El alumno indicó «revisado, continua» y aprobó pasar al inventario automático.
+
 ## 2026-11-21 — Paso 1.2: protocolo y script de medición (T-13)
 **Modelo:** Claude Opus 5.5
 **Prompt:** «ya fusioné el PR, sigue con el paso 1.2»; después, «sí, apruebo el protocolo y D-34, haz los

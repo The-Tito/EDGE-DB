@@ -16,6 +16,19 @@ Inventario del material del experimento: tarjetas, microSD, alimentación, conex
 El detalle de cada pieza (qué es, especificaciones, para qué sirve en el experimento y su foto) está en
 [`inventario.md`](inventario.md).
 
+## Acceso a Raspberry A
+
+Desde la Mac conectada al hotspot del experimento, `ssh edge-a` entra como `edge` con la llave
+dedicada y verifica la identidad de la Raspberry con el registro local de claves de host. Para
+comprobar el acceso, `ssh edge-a hostname` debe devolver `edge-a` y `ssh edge-a 'sudo -n id -u'`
+debe devolver `0`.
+
+Si el hotspot asigna otra IP, consultar `ip -4 -br addr show wlan0` desde la consola de la Pi
+(mini-HDMI y teclado por OTG en el micro-USB **USB**) o localizarla desde la Mac en la red del hotspot.
+Actualizar `HostName` en el bloque `Host edge-a` de `~/.ssh/config` y conservar `HostKeyAlias`, que
+identifica la clave de host ya verificada. Si cambia la clave de la Pi, comprobar su huella desde
+la consola antes de actualizar el registro local.
+
 ## Fotos
 
 1. **Entrada (local, no se sube):** el alumno deja las fotos originales en `hardware/fotos/entrada/`,
