@@ -748,6 +748,15 @@
    "ruta": "context/decisiones.md",
    "buscar": "| D-36 |",
    "fecha": "2026-11-26"
+  },
+  {
+   "id": "D-37",
+   "tipo": "decision",
+   "titulo": "Modelos y esfuerzo de Codex según el trabajo diario, de análisis o difícil",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-37 |",
+   "fecha": "2026-11-26"
   }
  ],
  "aristas": [
@@ -1208,6 +1217,11 @@
   },
   {
    "de": "D-36",
+   "rel": "afecta",
+   "a": "T-01"
+  },
+  {
+   "de": "D-37",
    "rel": "afecta",
    "a": "T-01"
   }
