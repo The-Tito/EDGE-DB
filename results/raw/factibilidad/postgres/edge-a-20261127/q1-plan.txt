@@ -1,0 +1,23 @@
+                                                                    QUERY PLAN                                                                     
+---------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=24.58..35.47 rows=198 width=76) (actual time=0.587..0.628 rows=3 loops=1)
+   Group Key: ((EXTRACT(year FROM (visitas.fecha AT TIME ZONE 'UTC'::text)))::integer), ((medicamento.value ->> 'farmaco'::text))
+   Buffers: shared hit=7
+   ->  Sort  (cost=24.58..25.07 rows=198 width=68) (actual time=0.537..0.543 rows=4 loops=1)
+         Sort Key: ((EXTRACT(year FROM (visitas.fecha AT TIME ZONE 'UTC'::text)))::integer), ((medicamento.value ->> 'farmaco'::text))
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=7
+         ->  Nested Loop  (cost=0.01..17.03 rows=198 width=68) (actual time=0.188..0.282 rows=4 loops=1)
+               Buffers: shared hit=1
+               ->  Seq Scan on visitas  (cost=0.00..1.06 rows=6 width=188) (actual time=0.032..0.038 rows=6 loops=1)
+                     Buffers: shared hit=1
+               ->  Function Scan on jsonb_array_elements medicamento  (cost=0.01..2.00 rows=33 width=32) (actual time=0.025..0.027 rows=1 loops=6)
+                     Filter: (((value ->> 'duracion_dias'::text))::integer >= 60)
+                     Rows Removed by Filter: 0
+ Settings: work_mem = '2MB', max_parallel_workers_per_gather = '0', jit = 'off'
+ Planning:
+   Buffers: shared hit=207
+ Planning Time: 3.729 ms
+ Execution Time: 1.084 ms
+(19 rows)
+

@@ -22,6 +22,8 @@ petición está en `registro-prompts.md`; las revisiones del texto generado, en 
 | GPT-6.2 Sol | `gpt-6.2-sol` | Codex, subagente de análisis con esfuerzo `high` | 2026-11-27 | Revisión técnica de fuentes de MongoDB en ARMv8.0 (T-14, 3.1) |
 | GPT-6.2 Astra | `gpt-6.2-astra` | Codex | 2026-11-27 | Auditoría documental de alternativas MongoDB (T-14, 3.1) |
 | GPT-6.2 Sol | `gpt-6.2-sol` | Codex | 2026-11-27 | Ensayo preliminar de MongoDB en Raspberry A (T-14, 3.2) |
+| GPT-6.2 Sol | `gpt-6.2-sol` | Codex | 2026-11-27 | Investigación y comprobación de PostgreSQL (A-08, 3.5) |
+| GPT-6.2 Sol | `gpt-6.2-sol` | Codex, subagente de análisis con esfuerzo `high` | 2026-11-27 | Revisión de fuentes de PostgreSQL (A-08, 3.5) |
 
 ## Configuración del asistente
 

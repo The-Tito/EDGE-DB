@@ -1,0 +1,35 @@
+2026-11-27 10:01:46.682 CST [2951] LOG:  starting PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-11-27 10:01:46.683 CST [2951] LOG:  listening on IPv6 address "::1", port 5432
+2026-11-27 10:01:46.683 CST [2951] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2026-11-27 10:01:46.687 CST [2951] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-27 10:01:46.702 CST [2954] LOG:  database system was shut down at 2026-11-27 10:01:40 CST
+2026-11-27 10:01:46.727 CST [2951] LOG:  database system is ready to accept connections
+2026-11-27 10:01:50.522 CST [2951] LOG:  received fast shutdown request
+2026-11-27 10:01:50.528 CST [2951] LOG:  aborting any active transactions
+2026-11-27 10:01:50.541 CST [2951] LOG:  background worker "logical replication launcher" (PID 2957) exited with exit code 1
+2026-11-27 10:01:50.541 CST [2952] LOG:  shutting down
+2026-11-27 10:01:50.546 CST [2952] LOG:  checkpoint starting: shutdown immediate
+2026-11-27 10:01:50.573 CST [2952] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.009 s, sync=0.004 s, total=0.032 s; sync files=2, longest=0.002 s, average=0.002 s; distance=0 kB, estimate=0 kB; lsn=0/1500950, redo lsn=0/1500950
+2026-11-27 10:01:50.602 CST [2951] LOG:  database system is shut down
+2026-11-27 10:01:51.154 CST [2993] LOG:  starting PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-11-27 10:01:51.155 CST [2993] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-27 10:01:51.183 CST [2997] LOG:  database system was shut down at 2026-11-27 10:01:50 CST
+2026-11-27 10:01:51.216 CST [2993] LOG:  database system is ready to accept connections
+2026-11-27 10:01:56.182 CST [2993] LOG:  received fast shutdown request
+2026-11-27 10:01:56.195 CST [2993] LOG:  aborting any active transactions
+2026-11-27 10:01:56.210 CST [2993] LOG:  background worker "logical replication launcher" (PID 3001) exited with exit code 1
+2026-11-27 10:01:56.214 CST [2995] LOG:  shutting down
+2026-11-27 10:01:56.219 CST [2995] LOG:  checkpoint starting: shutdown immediate
+2026-11-27 10:01:56.808 CST [2995] LOG:  checkpoint complete: wrote 940 buffers (11.5%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.549 s, sync=0.025 s, total=0.594 s; sync files=305, longest=0.012 s, average=0.001 s; distance=4360 kB, estimate=4360 kB; lsn=0/1942CD0, redo lsn=0/1942CD0
+2026-11-27 10:01:56.848 CST [2993] LOG:  database system is shut down
+2026-11-27 10:01:57.427 CST [3048] LOG:  starting PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-11-27 10:01:57.427 CST [3048] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-27 10:01:57.447 CST [3051] LOG:  database system was shut down at 2026-11-27 10:01:56 CST
+2026-11-27 10:01:57.476 CST [3048] LOG:  database system is ready to accept connections
+2026-11-27 10:04:39.380 CST [3048] LOG:  received fast shutdown request
+2026-11-27 10:04:39.385 CST [3048] LOG:  aborting any active transactions
+2026-11-27 10:04:39.406 CST [3048] LOG:  background worker "logical replication launcher" (PID 3054) exited with exit code 1
+2026-11-27 10:04:39.410 CST [3049] LOG:  shutting down
+2026-11-27 10:04:39.415 CST [3049] LOG:  checkpoint starting: shutdown immediate
+2026-11-27 10:04:39.475 CST [3049] LOG:  checkpoint complete: wrote 40 buffers (0.5%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.040 s, sync=0.007 s, total=0.065 s; sync files=13, longest=0.005 s, average=0.001 s; distance=207 kB, estimate=207 kB; lsn=0/1976B50, redo lsn=0/1976B50
+2026-11-27 10:04:39.502 CST [3048] LOG:  database system is shut down

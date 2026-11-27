@@ -1,0 +1,61 @@
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+perl-modules-5.40_5.40.1-6+deb13u1_all.deb: OK
+libgdbm6t64_1.24-2_arm64.deb: OK
+libgdbm-compat4t64_1.24-2_arm64.deb: OK
+libperl5.40_5.40.1-6+deb13u1_arm64.deb: OK
+perl_5.40.1-6+deb13u1_arm64.deb: OK
+libjson-perl_4.10000-1_all.deb: OK
+netbase_6.5_all.deb: OK
+postgresql-client-common_278+deb13u1_all.deb: OK
+libio-pty-perl_1%3a1.20-1+b3_arm64.deb: OK
+libipc-run-perl_20231003.0-2_all.deb: OK
+postgresql-common-dev_278+deb13u1_all.deb: OK
+ssl-cert_1.1.3_all.deb: OK
+libtext-charwidth-perl_0.04-11+b4_arm64.deb: OK
+libtext-wrapi18n-perl_0.06-10_all.deb: OK
+ucf_3.0052_all.deb: OK
+postgresql-common_278+deb13u1_all.deb: OK
+libedit2_3.1-20250104-1_arm64.deb: OK
+libicu76_76.1-4_arm64.deb: OK
+libxml2_2.12.7+dfsg+really2.9.14-2.1+deb13u3_arm64.deb: OK
+libz3-4_4.13.3-1_arm64.deb: OK
+libllvm19_1%3a19.1.7-3+b1_arm64.deb: OK
+libpq5_17.12-0+deb13u1_arm64.deb: OK
+libxslt1.1_1.1.35-1.2+deb13u3_arm64.deb: OK
+postgresql-client-17_17.12-0+deb13u1_arm64.deb: OK
+postgresql-17_17.12-0+deb13u1_arm64.deb: OK
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Suggested packages:
+  gdbm-l10n perl-doc libterm-readline-gnu-perl | libterm-readline-perl-perl
+  make libtap-harness-archive-perl postgresql-doc-17
+Recommended packages:
+  libjson-xs-perl sysstat logrotate
+E: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?
