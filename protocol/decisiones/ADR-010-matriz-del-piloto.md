@@ -1,6 +1,7 @@
-# ADR-010 · Alcance y ventanas propuestos a partir del piloto
+# ADR-010 · Alcance y ventanas de la matriz en Raspberry A
 
-Propuesto el 2026-11-27 para A-11, paso 5.3. Pendiente de revisión del alumno.
+Aceptado el 2026-11-27 tras la validación del piloto y la indicación del
+alumno de continuar. D-48 cierra A-11 para Raspberry A.
 [Plan de la etapa 5](../../context/etapas/etapa-5.md)
 
 ## Piloto realizado
@@ -39,7 +40,7 @@ latencia con y sin muestreador.
 | Ampliar todas las celdas a la duración de la más lenta | Da tiempo para más observaciones en todos los casos, con mayor costo de ejecución y mayor exposición a acumulación térmica. |
 | Fijar una duración por tamaño y consulta, compartida por ambos motores y todas las concurrencias de esa condición | Da más tiempo a Q1 de mayor tamaño y conserva la duración al comparar motores o concurrencias para un mismo tamaño y consulta. |
 
-## Propuesta
+## Decisión
 
 1. Empezar la matriz por las combinaciones probadas. Usar 1 000 visitas con
    un cliente y 50 000 con 1, 2 y 5 clientes, aumentando la concurrencia
@@ -65,8 +66,9 @@ latencia con y sin muestreador.
    pérdida de conexión o falta de integridad de las respuestas. Conservar
    los datos parciales y la causa. Para las corridas ampliadas, comprobar
    que la primera repetición de cada condición se mantenga operativa
-   durante toda la ventana antes de seguir. La prueba se hizo sin
-   intercambio en Raspberry A. La política general de A-03 y el alcance
+   durante toda la ventana antes de seguir. Mantener desactivado el
+   intercambio en Raspberry A para reproducir el montaje del piloto.
+   La política general de A-03 y el alcance
    de la comparación con Raspberry B siguen pendientes.
 
 | Dataset | Consulta | Medición propuesta |

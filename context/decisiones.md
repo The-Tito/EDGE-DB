@@ -61,6 +61,7 @@ decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y s
 | D-45 | 2026-11-27 | Adoptar PostgreSQL 17.12 de Debian y la configuración ensayada como punto de partida del piloto (cierra A-08) | alumno | tomada | ADR-007 |
 | D-46 | 2026-11-27 | Generar subconjuntos progresivos anidados por paciente con cortes exactos y semilla fija (cierra A-09) | alumno | tomada | ADR-008 |
 | D-47 | 2026-11-27 | Mantener Top-1000 de visitas cerradas de 2026 UTC en ambos motores (cierra A-10) | alumno | tomada | ADR-009 |
+| D-48 | 2026-11-27 | Fijar la matriz de Raspberry A en 16 celdas con cinco repeticiones válidas por celda. Usar calentamiento común, ventanas por tamaño y consulta, y control térmico con la Pi encendida y sin intercambio (cierra A-11) | alumno (indicó continuar tras la validación) | tomada | ADR-010 |
 
 ## Abiertas
 
@@ -79,5 +80,5 @@ decisión del alumno y su ADR; entonces pasan a «Tomadas» con un nuevo D-xx qu
 | ~~A-08~~ | PostgreSQL 17.12 de Debian y configuración inicial del piloto. Cerrada por D-45 (ADR-007) | 3.5–3.6 | A-02 |
 | ~~A-09~~ | Subconjuntos anidados por paciente (1k–50k). Cerrada por D-46 (ADR-008) | 4.1 | — |
 | ~~A-10~~ | Se mantiene Top-1000 para 2026 UTC. Cerrada por D-47 (ADR-009) | 4.3 | A-09 |
-| A-11 | Tamaños, tiempos, concurrencias, condición inicial de caché y temperatura, y umbrales de parada. Propuesta en ADR-010 | 5.3 (piloto) | A-06, A-08 |
+| ~~A-11~~ | Alcance y parámetros de la matriz de Raspberry A fijados por D-48 (ADR-010) | 5.3 (piloto) | A-06, A-08 |
 | A-12 | Diseño cruzado de disipadores / Raspberry B | 6.4 | — |
