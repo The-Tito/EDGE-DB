@@ -205,6 +205,32 @@ Wi-Fi, hotspot y 3 arranques, y confirmó los candidatos.
 datos no confirmados quedan como «a verificar en la Pi» con su comando.
 **Revisión humana:** pendiente (revisión del PR).
 
+## 2026-11-26 — Inicio de la etapa 2 e inventario (T-03)
+
+**Modelo:** GPT-6 (Codex, identificador exacto sin confirmar).
+**Prompt:** «aprobamos», en respuesta al plan de la etapa 2 y la propuesta de empezar por el paso 2.1.
+**Resultado:** Se completaron los datos observables de la Mac y la microSD en `hardware/inventario.md`.
+Se guardaron los parámetros en `hardware/microsd.fio` y el resultado crudo de la prueba de E/S en
+`results/raw/analisis/microsd/edge-a-20261126/`.
+**Revisión humana:** Plan aprobado. Al recibir la prueba el alumno indicó «continuamos» y se tomó
+como visto bueno para pasar al acceso SSH.
+
+## 2026-11-26 — Alias SSH de Raspberry A (T-03, paso 2.2)
+
+**Modelo:** GPT-6 (Codex, identificador exacto sin confirmar).
+**Prompt:** «continuamos», en respuesta a los resultados del paso 2.1 y a la propuesta de configurar `ssh edge-a`.
+**Resultado:** Se configuró el alias en la Mac y se comprobó la identidad de la Pi y el acceso con
+`sudo -n`. La recuperación si cambia la IP quedó en `hardware/README.md`.
+**Revisión humana:** El alumno indicó «revisado, continua» y aprobó pasar al inventario automático.
+
+## 2026-11-26 — Inventario automático de Raspberry A (T-03, paso 2.3)
+
+**Modelo:** GPT-6 (Codex, identificador exacto sin confirmar).
+**Prompt:** «revisado, continua», después de comprobar el acceso SSH del paso 2.2.
+**Resultado:** Se creó y ejecutó `hardware/inventario.sh` en Raspberry A y se validaron las capturas
+`hardware/edge-a.json` y `hardware/edge-a.txt`. Se actualizó la evidencia de S3.
+**Revisión humana:** Acceso SSH e inventario automático revisados por el alumno en sus respectivos pasos.
+
 ## 2026-11-21 — Paso 1.2: protocolo y script de medición (T-13)
 **Modelo:** Claude Opus 5.5
 **Prompt:** «ya fusioné el PR, sigue con el paso 1.2»; después, «sí, apruebo el protocolo y D-34, haz los
@@ -223,6 +249,84 @@ sepas, como nuestra metodologia, estado del proyecto o algo asi?» y «hazlo».
 (`CLAUDE.md` no lo lee Codex, comandos y skills de `.claude/`, dos memorias privadas del asistente fuera
 del repo); `AGENTS.md`, las memorias pasadas a `CLAUDE.md` y D-36.
 **Revisión humana:** pendiente (revisión del PR).
+
+## 2026-11-26 — Retomar y configurar modelos de Codex (T-01, T-13)
+**Modelo:** GPT-6 en Codex, identificador exacto pendiente de verificación.
+**Prompt (resumen fiel):** «/retomar» y, después, el alumno aprueba las recomendaciones para 1.3 y pide
+selección automática entre GPT-6.2 Sol medio para trabajo diario, Sol alto para análisis y GPT-6.2 Astra
+alto para trabajo difícil.
+**Resultado:** estado de ramas verificado, perfiles del proyecto en `.codex/`, criterios de selección en
+`AGENTS.md` (D-37) y recomendaciones aprobadas registradas en el protocolo (D-38).
+**Revisión humana:** el alumno confirmó los perfiles y las recomendaciones para 1.3. Revisión de los
+archivos pendiente.
+
+## 2026-11-26 — Medición de Ubuntu (T-13)
+
+**Modelo:** Codex (identificador de la intervención original sin confirmar).
+**Prompt:** «Pausar APT en las tres corridas y documentar el ajuste (recomendado)»
+**Resultado:** D-39 y protocol/bitacora.md documentan las condiciones de medición.
+**Revisión humana:** El alumno eligió el ajuste.
+
+## 2026-11-26 — Elección del sistema (T-13)
+
+**Modelo:** Codex (identificador de la intervención original sin confirmar).
+**Prompt:** «nos arriesgamos con DietPi, es bastante digerencia de memoria disponible»
+**Resultado:** ADR-005 recoge la elección tras comparar los nueve arranques.
+**Revisión humana:** El alumno eligió DietPi.
+
+## 2026-11-26 — Verificación del arranque (T-13)
+
+**Modelo:** Codex (identificador de la intervención original sin confirmar).
+**Prompt:** «ya esta en la rasp la memoria, de momento solo quiero que verifiques la instalacion, no hagas pruebas ya que haremos /cerrar una vez verifiques»
+**Resultado:** Arranque verificado y estado del asistente inicial registrado en protocol/bitacora.md.
+**Revisión humana:** Pendiente.
+
+## 2026-11-26 — Reanudación de la configuración inicial de DietPi (T-13)
+
+**Modelo:** GPT-6 (Codex, identificador exacto sin confirmar).
+**Prompt:** «continuamos», en respuesta a la propuesta de empezar por el asistente inicial.
+**Resultado:** Tras recuperar la conexión al hotspot, se completó la expansión de ext4 y la instalación mínima de DietPi 10.9.3. Se verificaron la etapa 2 y los ajustes frente a la referencia. El intercambio está desactivado y su comparación queda pendiente. Evidencia en `protocol/bitacora.md`.
+**Revisión humana:** El alumno confirmó la reconexión e introdujo las contraseñas en la terminal. Auditoría de la configuración pendiente.
+
+## 2026-11-26 — Línea base de DietPi sin intercambio (T-13, A-03)
+
+**Modelo:** GPT-6 (Codex, identificador exacto sin confirmar).
+**Prompt:** El alumno preguntó cómo afectaría el intercambio a las pruebas según el playbook y el análisis del proyecto (resumen). Respondió «continua entonces» a la propuesta de mantenerlo desactivado por ahora.
+**Resultado:** Se registró la condición sin intercambio (D-41) y se validaron 120 muestras de la línea base en `results/raw/analisis/so/ajustes/dietpi-sin-swap/dietpi-arranque1/`. Se documentó el resultado en `protocol/bitacora.md`.
+**Revisión humana:** El alumno aceptó continuar con esa condición. Al recibir los resultados, indicó «continuamos» y se tomó como visto bueno para preparar la etapa 2. El alumno aprobó `context/etapas/etapa-2.md` (D-18) con «aprobamos».
+
+## 2026-11-26 — Telemetría de Raspberry A (T-08, paso 2.4)
+
+**Modelo:** GPT-6 (Codex, identificador exacto sin confirmar).
+**Prompt:** «revisado, continua».
+**Resultado:** Se registró la revisión del inventario y se comparó el muestreador a 1 Hz con el
+reposo y con vmstat. Método y archivos de la prueba en `telemetry/overhead.md`.
+**Revisión humana:** Inventario del paso 2.3 revisado. El alumno revisó también el muestreador y después solicitó el paso 2.5.
+
+## 2026-11-26 — Inicio de la comparación de enlaces (T-08, paso 2.5)
+
+**Modelo:** gpt-6.2-sol (Codex).
+**Prompt:** «continuamos con el pas 2.5».
+**Resultado:** Medición de red, copia, reloj y alimentación por hotspot. Diagnóstico de
+Ethernet por USB descrito en `telemetry/conexion.md`.
+**Revisión humana:** El alumno confirmó el montaje físico y que no vio un aviso de conexión
+USB en la Mac. Revisión de resultados pendiente.
+
+## 2026-11-26 — Corrección del montaje USB (T-08, paso 2.5)
+
+**Modelo:** gpt-6.2-sol (Codex).
+**Prompt (resumen):** El alumno tiene otro cable y confirmó que el cortacorriente HW-05 estaba
+entre el cable de la Mac y la Pi. Preguntó si podía afectar la conexión.
+**Resultado:** Se corrigió el montaje registrado y se documentó la prueba directa como diagnóstico.
+**Revisión humana:** El alumno confirmó la presencia de HW-05. Prueba directa pendiente.
+
+## 2026-11-26 — Comparación con cable directo (T-08, paso 2.5)
+
+**Modelo:** gpt-6.2-sol (Codex).
+**Prompt:** «ya esta conectado directamente».
+**Resultado:** La Mac enumeró la Pi sin HW-05. Se verificó SSH por USB y se midieron ambos
+enlaces con el mismo cable y alimentación. Los datos quedaron en `telemetry/conexion.md`.
+**Revisión humana:** El alumno realizó el cambio físico. Comparación pendiente de revisión.
 
 ## 2026-11-26 — Fase 0 por USB sin depender del hotspot (T-08, paso 2.6)
 

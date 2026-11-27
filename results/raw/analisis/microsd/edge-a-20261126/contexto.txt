@@ -1,0 +1,11 @@
+Inicio UTC: 2026-11-27T03:46:11Z
+Equipo: edge-a
+Núcleo: 6.18.60+rpt-rpi-v8
+Fio: fio-3.39
+Volumen: /dev/mmcblk0p2 ext4
+Temperatura antes: temp=39.2'C
+Flags antes: throttled=0x0
+Bytes del archivo: 67108864
+Temperatura después: temp=38.6'C
+Flags después: throttled=0x0
+Fin UTC: 2026-11-27T03:46:22Z

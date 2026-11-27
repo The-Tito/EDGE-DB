@@ -1,0 +1,2 @@
+fe80::4fe:e86f:5be0:aadb%usb0 49478 fe80::c89c:edff:fee1:68aa%usb0 22
+105.22 361.20

@@ -1,0 +1,9 @@
+6.18.60+rpt-rpi-v8
+usb0             DOWN
+function=g_ether
+state=not attached
+current_speed=UNKNOWN
+Nov 26 22:16:52 edge-a systemd-timesyncd[472]: Initial clock synchronization to Thu 2026-11-26 22:16:52.524211 CST.
+throttled=0x0
+Mac: coincidencias en el árbol USB para el dispositivo Ethernet de la Pi
+ninguna
