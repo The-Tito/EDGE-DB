@@ -475,3 +475,12 @@ Se versionaron el montaje, la configuración, la prueba de humo y la limpieza.
 3.7 y propuesta de plan para dataset y consultas.
 **Revisión humana:** El alumno confirmó la revisión de 3.7. Revisión del plan
 de la etapa 4 pendiente.
+
+## 2026-11-27 — Cotejar la etapa 4 con el playbook (T-06, T-07)
+
+**Modelo:** GPT-6.2 Sol en Codex.
+**Prompt:** «para esta etapa valida con el playbook segun lo solicitado».
+**Resultado:** Tabla de requisitos y evidencias previstas en el plan. Se
+incorporó el promedio a Q1 y se precisaron Q2, los manifiestos y la validación
+entre motores.
+**Revisión humana:** Pendiente.

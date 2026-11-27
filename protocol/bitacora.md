@@ -745,3 +745,11 @@ Se comprobó que el PR #26 está integrado en `develop` y que coinciden los
 SHA-256 de las capturas exportadas de ambos motores. Se documentaron los
 criterios de factibilidad para la auditoría de cierre y la propuesta de dataset,
 con A-09 y A-10 pendientes de decisión. [Criterios de cierre](../context/etapas/etapa-3.md#evidencia-para-la-revisión-de-cierre) · [Plan de la etapa 4](../context/etapas/etapa-4.md)
+
+## 2026-11-27 — Validación de la etapa 4 contra el playbook (T-06, T-07)
+
+Se cotejaron los §§4–6, 10 y 12–13 con la propuesta. Se incorporó a Q1 el
+promedio por grupo que faltaba en las sondas. Se precisaron los campos del
+manifiesto, el Top-1000, la documentación del uso de disco temporal y la
+validación desde la Mac. ADR-001 y DV-01 cubren la adaptación a `visitas`.
+[Validación de la etapa 4](../context/etapas/etapa-4.md#validación-contra-el-playbook-v13)
