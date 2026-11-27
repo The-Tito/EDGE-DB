@@ -1,17 +1,20 @@
 #!/usr/bin/env bash
-# Uso: sudo bash muestreador.sh muestras salida.csv|- [postgres|mongod]
+# Uso: sudo bash muestreador.sh muestras salida.csv|- [postgres|mongod [costo]]
 set -eu
-[[ $# -ge 2 && $# -le 3 && $1 =~ ^[1-9][0-9]*$ ]] || exit 2
+[[ $# -ge 2 && $# -le 4 && $1 =~ ^[1-9][0-9]*$ ]] || exit 2
 case ${3:-} in ''|postgres|mongod) ;; *) exit 2 ;; esac
+[[ -z ${4:-} || $4 == costo ]] || exit 2
 if [[ $2 != - ]]; then
     [[ $(stat -f -c %T -- "$(dirname -- "$2")") == tmpfs ]] || { echo 'La salida requiere tmpfs' >&2; exit 2; }
     set -C
     exec > "$2"
 fi
-exec perl - "$1" "${3:-}" <<'PERL'
+exec perl - "$1" "${3:-}" "${4:-}" <<'PERL'
 use strict;
 use warnings;
-my ($count, $engine) = @ARGV;
+use POSIX qw(sysconf _SC_CLK_TCK);
+my ($count, $engine, $cost) = @ARGV;
+my $ticks_hz = sysconf(_SC_CLK_TCK);
 $| = 1;
 sub lines {
     open my $fh, '<', $_[0] or die "$_[0]: $!";
@@ -52,7 +55,7 @@ sub firmware {
 my %before = cpu();
 my @ids = sort keys %before;
 print join(',', 'epoch_s', 'uptime_s', (map { "$_\_pct" } @ids),
-    qw(mem_available_kib engine_rss_kib mmc_read_sectors mmc_written_sectors temp_mC arm_Hz throttled oom_kill)), "\n";
+    qw(mem_available_kib engine_rss_kib mmc_read_sectors mmc_written_sectors temp_mC arm_Hz throttled oom_kill), ($cost ? qw(sampler_cpu_s sampler_rss_kib) : ())), "\n";
 my $deadline = uptime();
 for (1..$count) {
     $deadline += 1;
@@ -77,6 +80,13 @@ for (1..$count) {
     push @row, $mem, engine_rss(), @disk[5,9], $temp,
         firmware('measure_clock', qr/=(\d+)/, 'arm'),
         firmware('get_throttled', qr/=(0x[0-9a-f]+)/i), $oom;
+    if ($cost) {
+        my $stat = scalar lines('/proc/self/stat');
+        $stat =~ s/^.*\) //;
+        my @ticks = split / /, $stat;
+        my ($rss) = map { /^VmRSS:\s+(\d+)/ } lines('/proc/self/status');
+        push @row, ($ticks[11] + $ticks[12] + $ticks[13] + $ticks[14]) / $ticks_hz, $rss;
+    }
     print join(',', @row), "\n" or die $!;
 }
 PERL

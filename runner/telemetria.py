@@ -141,12 +141,13 @@ exit "$codigo"
 
 
 @contextmanager
-def transmitir(host, segundos, motor, carpeta):
+def transmitir(host, segundos, motor, carpeta, costo=False):
     """Recibe filas en la Mac mientras la Pi toma las muestras."""
     motor = "mongod" if motor == "mongo" else "postgres"
-    comando = shlex.join(
-        ["sudo", "-n", "bash", "-s", "--", str(math.ceil(segundos)), "-", motor]
-    )
+    orden = ["sudo", "-n", "bash", "-s", "--", str(math.ceil(segundos)), "-", motor]
+    if costo:
+        orden.append("costo")
+    comando = shlex.join(orden)
     with (
         MUESTREADOR.open("rb") as programa,
         (carpeta / "telemetria.csv").open("wb") as salida,
