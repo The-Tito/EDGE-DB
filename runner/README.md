@@ -46,3 +46,39 @@ OOM, la huella de la carga y el resultado canónico.
 En este paso, un error deja los archivos disponibles y el estado en
 `meta.json`. El paso 5.2 añadirá concurrencia, parada durante la medición y
 recuperación con checkpoints.
+
+## Concurrencia y recuperación (5.2)
+
+```sh
+.venv/bin/python -m runner.matriz \
+  --carga /ruta/a/mongo-carga.json \
+  --referencia results/raw/validacion/dataset-edge-a-20261127/visitas-1000/comparacion.json \
+  --consulta q1 --salida results/raw/mi-campana
+```
+
+La configuración marca la progresión de 1, 2 y 5 procesos cliente. Cada
+proceso abre su conexión desde la Mac, valida el calentamiento y mide dentro
+de una ventana monotónica común. Los percentiles combinan las latencias
+individuales de todos los clientes. El throughput divide las respuestas
+completas entre la duración compartida, incluida la última respuesta si
+termina después del plazo de lanzamiento de consultas.
+
+La telemetría llega a la Mac durante el calentamiento, la medición y el
+enfriamiento. El coordinador cancela los clientes si llega al umbral de
+temperatura o detecta un aviso activo de voltaje, frecuencia o temperatura,
+un aviso histórico nuevo, un OOM, la desaparición del motor o la pérdida
+del canal de telemetría o de un cliente. Verifica el identificador de
+arranque y los contadores antes y después. Un campo sin verificar queda
+vacío en el CSV. El intervalo de muestreo es de un segundo. Los límites
+configurados para 5.2 son instrumentales y se revisarán con A-11.
+
+Para reanudar, ejecuta el mismo comando con la misma carpeta de salida
+después de recuperar la conexión o corregir la causa. Cada intento
+conserva su `run_id` y sus propios archivos. Un intento interrumpido
+se conserva y la repetición pendiente recibe un identificador nuevo.
+Si el coordinador desaparece antes de guardar el estado final, al
+volver se registra el intento abierto como `interrupted`. Una repetición
+completada se omite al reanudar. El CSV de 35 columnas se reconstruye de
+los estados persistidos en `meta.json`, que se publican de forma atómica.
+La carpeta queda vinculada a una configuración, un motor, una consulta y
+un dataset. Usa otra carpeta si cambia alguno de esos elementos.

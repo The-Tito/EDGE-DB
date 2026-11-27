@@ -140,6 +140,33 @@ exit "$codigo"
                 raise subprocess.CalledProcessError(codigo, proceso.args)
 
 
+@contextmanager
+def transmitir(host, segundos, motor, carpeta):
+    """Recibe filas en la Mac mientras la Pi toma las muestras."""
+    motor = "mongod" if motor == "mongo" else "postgres"
+    comando = shlex.join(
+        ["sudo", "-n", "bash", "-s", "--", str(math.ceil(segundos)), "-", motor]
+    )
+    with (
+        MUESTREADOR.open("rb") as programa,
+        (carpeta / "telemetria.csv").open("wb") as salida,
+        (carpeta / "telemetria.stderr.txt").open("wb") as error,
+        subprocess.Popen(
+            ssh(host, comando), stdin=programa, stdout=salida, stderr=error
+        ) as proceso,
+    ):
+        try:
+            yield proceso
+        finally:
+            if proceso.poll() is None:
+                proceso.terminate()
+                try:
+                    proceso.wait(timeout=3)
+                except subprocess.TimeoutExpired:
+                    proceso.kill()
+                    proceso.wait()
+
+
 def resumir(ruta, anclas, inicio, fin):
     limites = []
     for ancla in anclas:

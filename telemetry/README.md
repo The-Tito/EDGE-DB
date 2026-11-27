@@ -16,3 +16,7 @@ Los contadores de E/S de mmcblk0 son acumulados en sectores de 512 bytes (usar d
 kernel. La suma RSS incluye las páginas compartidas en cada proceso que las mapea. El campo queda
 vacío si se omite el motor o si no se encuentra ningún proceso con el nombre seleccionado.
 Véanse el [método y el costo medido](overhead.md).
+
+En el paso 5.2, el argumento `-` envía la serie por stdout al coordinador
+en la Mac mientras se toman las muestras. El muestreador conserva el mismo
+formato y la misma cadencia.

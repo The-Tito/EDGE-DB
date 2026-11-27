@@ -548,3 +548,13 @@ de la etapa 5. Quedan 5.1, 5.2 y 5.3 antes de la matriz.
 por USB con Q1 y telemetría alineada. Cabecera y métricas cotejadas contra
 el playbook y las series crudas.
 **Revisión humana:** Plan aprobado. Implementación de 5.1 para revisión.
+
+## 2026-11-27 — Concurrencia y recuperación del runner (T-09, paso 5.2)
+
+**Modelo:** GPT-6.2 Sol en Codex, con revisión técnica de solo lectura de
+`diagnostico` en GPT-6.2 Astra con esfuerzo alto.
+**Prompt:** «continuamos», tras el runner mínimo. El alumno también pidió
+volver a comprobar USB y ofreció el hotspot como respaldo.
+**Resultado:** USB recuperado. Campaña de 1, 2 y 5 clientes con interrupción
+real del túnel de datos, recuperación y prueba de relanzamiento sin duplicados.
+**Revisión humana:** Paso 5.2 pendiente de revisión.

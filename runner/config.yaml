@@ -8,3 +8,8 @@ corrida:
   medicion_s: 12
   cooldown_s: 4
   timeout_consulta_s: 5
+  concurrencias: [1, 2, 5]
+  repeticiones: 1
+  # Umbral conservador para la prueba instrumental de 5.2. A-11 lo revisará.
+  temperatura_parada_c: 70
+  silencio_telemetria_s: 4

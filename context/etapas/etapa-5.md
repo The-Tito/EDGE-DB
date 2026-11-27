@@ -116,3 +116,14 @@ se vinculó con el uptime de la Pi. Los tiempos de esta prueba sirven para
 verificar el runner y A-11 queda pendiente del piloto.
 [Corrida instrumental](../../results/raw/20261127T173714Z-d9eeaf26/) ·
 [Uso del runner](../../runner/README.md)
+
+## Evidencia de 5.2
+
+En Raspberry A se interrumpió el túnel SSH de datos durante la medición de
+Q1 con un cliente. La campaña conservó el intento parcial, reanudó esa
+repetición con otro identificador y completó las de 2 y 5 clientes. Un
+nuevo relanzamiento conservó el mismo CSV y los mismos intentos. Se
+cotejaron la cabecera, las latencias y el throughput. Se verificó la
+limpieza de la Pi. Queda para A-11 fijar el protocolo con el piloto y
+comprobar ambos motores bajo las condiciones seleccionadas.
+[Evidencia de recuperación](../../results/raw/recuperacion/edge-a-20261127/)
