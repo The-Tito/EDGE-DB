@@ -1,0 +1,6 @@
+postgresql:
+  Installed: (none)
+  Candidate: 18+290ubuntu1
+  Version table:
+     18+290ubuntu1 500
+        500 http://archive.ubuntu.com/ubuntu resolute/main arm64 Packages

@@ -1,0 +1,23 @@
+Extracto del journal de Ubuntu Server 26.04.1 LTS en Raspberry A.
+Lectura de la microSD sin escritura en la partición Linux.
+Hora del journal en America/Mexico_City. La fecha inicial antecede a la sincronización.
+El tiempo desde arranque proviene del contador monotónico del journal.
+
+Arranque 1 | boot_id 8d14d6789ff94321bf512622c4d50ef6 | 1554 entradas recuperadas
+2026-07-27T14:44:47-06:00 | 48.96 s | Listening on ssh.socket - OpenBSD Secure Shell server socket.
+2026-07-27T14:44:51-06:00 | 53.06 s | Started ssh.service - OpenBSD Secure Shell server.
+2026-11-26T05:55:40-06:00 | 476.01 s | Starting apt-daily.service - Daily apt download activities...
+2026-11-26T05:55:44-06:00 | 480.01 s | Starting fwupd.service - Firmware update daemon...
+2026-11-26T05:55:49-06:00 | 485.47 s | Finished fstrim.service - Discard unused blocks on filesystems from /etc/fstab.
+2026-11-26T06:15:48-06:00 | 1683.97 s | Finished apt-daily.service - Daily apt download activities.
+2026-11-26T06:15:48-06:00 | 1683.97 s | apt-daily.service: Consumed 10min 48.620s CPU time over 20min 8.169s wall clock time, 183.8M memory peak.
+2026-11-26T06:15:48-06:00 | 1683.98 s | Starting apt-daily-upgrade.service - Daily apt upgrade and clean activities...
+Última entrada | 2026-11-26T06:22:35-06:00 | 2091.72 s | user-1000.slice: Consumed 5.912s CPU time over 17.358s wall clock time, 45.7M memory peak.
+
+Arranque 2 | boot_id 2b5402a9631b45dcb74db269af889c56 | 1064 entradas recuperadas
+2026-07-27T14:44:24-06:00 | 25.51 s | Listening on ssh.socket - OpenBSD Secure Shell server socket.
+2026-07-27T14:44:26-06:00 | 28.37 s | Started ssh.service - OpenBSD Secure Shell server.
+2026-11-26T08:11:20-06:00 | 99.07 s | Starting apt-daily.service - Daily apt download activities...
+2026-11-26T08:11:24-06:00 | 102.33 s | Starting fwupd.service - Firmware update daemon...
+2026-11-26T08:11:30-06:00 | 108.36 s | Finished fstrim.service - Discard unused blocks on filesystems from /etc/fstab.
+Última entrada | 2026-11-26T08:11:30-06:00 | 108.36 s | Finished fstrim.service - Discard unused blocks on filesystems from /etc/fstab.
