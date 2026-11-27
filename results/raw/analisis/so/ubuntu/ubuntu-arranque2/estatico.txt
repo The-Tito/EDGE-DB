@@ -1,0 +1,145 @@
+## fecha_utc
+2026-11-26T14:57:03Z
+## estado_systemd
+running
+## modelo
+Raspberry Pi Zero 2 W Rev 1.0
+## serie
+Serial		: 00000000e7df6480
+## os_release
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+## dietpi_version
+no aplica
+## kernel
+Linux edge-a 7.0.0-1017-raspi #17-Ubuntu SMP PREEMPT_DYNAMIC Fri Aug  7 16:13:24 UTC 2026 aarch64 GNU/Linux
+## arquitectura
+arm64
+## glibc
+ldd (Ubuntu GLIBC 2.43-2ubuntu2.3) 2.43
+## openssl
+OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)
+## postgresql_disponible
+postgresql:
+  Installed: (none)
+  Candidate: 18+290ubuntu1
+  Version table:
+     18+290ubuntu1 500
+        500 http://archive.ubuntu.com/ubuntu resolute/main arm64 Packages
+## arranque
+Startup finished in 3.406s (kernel) + 5.571s (initrd) + 37.636s (userspace) = 46.614s
+graphical.target reached after 29.729s in userspace.
+## arranque_por_unidad
+16.652s console-setup.service
+14.447s snapd.seeded.service
+12.557s motd-news.service
+12.413s snapd.service
+11.789s man-db.service
+11.415s fwupd-refresh.service
+ 9.790s sys-devices-platform-soc-3f980000.usb-udc-3f980000.usb.device
+ 9.529s dev-disk-by\x2dpath-platform\x2d3f202000.mmc\x2dpart1.device
+ 9.529s dev-disk-by\x2dpath-platform\x2d3f202000.mmc\x2dpart-by\x2duuid-C402\x2d674E.device
+ 9.529s dev-mmcblk0p1.device
+ 9.529s dev-disk-by\x2duuid-C402\x2d674E.device
+ 9.529s dev-disk-by\x2ddiskseq-9\x2dpart1.device
+ 9.529s dev-disk-by\x2dpath-platform\x2d3f202000.mmc\x2dpart-by\x2dlabel-system\x2dboot.device
+ 9.529s sys-devices-platform-soc-3f202000.mmc-mmc_host-mmc0-mmc0:0001-block-mmcblk0-mmcblk0p1.device
+ 9.529s dev-disk-by\x2dpath-platform\x2d3f202000.mmc\x2dpart-by\x2dpartnum-1.device
+ 9.529s dev-disk-by\x2did-mmc\x2dUSD_0x0000ae54\x2dpart1.device
+ 9.529s dev-disk-by\x2dpath-platform\x2d3f202000.mmc\x2dpart-by\x2dpartuuid-c1b80844\x2d01.device
+ 9.529s dev-disk-by\x2dlabel-system\x2dboot.device
+ 9.529s dev-disk-by\x2dpartuuid-c1b80844\x2d01.device
+ 9.507s fstrim.service
+## servicios_activos
+chrony.service              loaded active running chrony, an NTP client/server
+cron.service                loaded active running Regular background program processing daemon
+dbus.service                loaded active running D-Bus System Message Bus
+fwupd.service               loaded active running Firmware update daemon
+getty@tty1.service          loaded active running Getty on tty1
+ModemManager.service        loaded active running Modem Manager
+netplan-wpa-wlan0.service   loaded active running WPA supplicant for netplan wlan0
+networkd-dispatcher.service loaded active running Dispatcher daemon for systemd-networkd
+polkit.service              loaded active running Authorization Manager
+rsyslog.service             loaded active running System Logging Service
+serial-getty@ttyS0.service  loaded active running Serial Getty on ttyS0
+snapd.service               loaded active running Snap Daemon
+ssh.service                 loaded active running OpenBSD Secure Shell server
+systemd-journald.service    loaded active running Journal Service
+systemd-logind.service      loaded active running User Login Management
+systemd-networkd.service    loaded active running Network Management
+systemd-resolved.service    loaded active running Network Name Resolution
+systemd-udevd.service       loaded active running Rule-based Manager for Device Events and Files
+udisks2.service             loaded active running Disk Manager
+unattended-upgrades.service loaded active running Unattended Upgrades Shutdown
+user@1000.service           loaded active running User Manager for UID 1000
+wpa_supplicant.service      loaded active running WPA supplicant
+## timers
+Thu 2026-11-26 09:00:00 CST 2min 45s Thu 2026-11-26 08:55:45 CST 1min 29s ago sysstat-collect.timer          sysstat-collect.service
+Thu 2026-11-26 09:00:21 CST  3min 6s -                                      - update-notifier-download.timer update-notifier-download.service
+Thu 2026-11-26 09:10:12 CST    12min -                                      - systemd-tmpfiles-clean.timer   systemd-tmpfiles-clean.service
+Thu 2026-11-26 09:11:03 CST    13min Thu 2026-11-26 08:55:45 CST 1min 29s ago fwupd-refresh.timer            fwupd-refresh.service
+Thu 2026-11-26 17:54:22 CST       8h Thu 2026-11-26 08:55:45 CST 1min 29s ago motd-news.timer                motd-news.service
+Fri 2026-11-27 00:00:00 CST      15h Thu 2026-11-26 08:55:45 CST 1min 29s ago dpkg-db-backup.timer           dpkg-db-backup.service
+Fri 2026-11-27 00:00:00 CST      15h Thu 2026-11-26 08:55:45 CST 1min 29s ago sysstat-rotate.timer           sysstat-rotate.service
+Fri 2026-11-27 00:05:11 CST      15h Thu 2026-11-26 08:55:45 CST 1min 29s ago logrotate.timer                logrotate.service
+Fri 2026-11-27 00:07:00 CST      15h Thu 2026-11-26 08:55:45 CST 1min 29s ago sysstat-summary.timer          sysstat-summary.service
+Fri 2026-11-27 09:13:39 CST      24h Thu 2026-11-26 08:55:45 CST 1min 29s ago man-db.timer                   man-db.service
+Sun 2026-11-29 03:10:09 CST   2 days Thu 2026-11-26 08:55:45 CST 1min 29s ago xfs_scrub_all.timer            xfs_scrub_all.service
+Sun 2026-11-29 03:10:32 CST   2 days Thu 2026-11-26 08:55:45 CST 1min 29s ago e2scrub_all.timer              e2scrub_all.service
+Mon 2026-11-30 01:19:35 CST   3 days Thu 2026-11-26 08:55:45 CST 1min 29s ago update-notifier-motd.timer     update-notifier-motd.service
+Mon 2026-11-30 01:27:28 CST   3 days Thu 2026-11-26 08:55:45 CST 1min 29s ago fstrim.timer                   fstrim.service
+-                                  - -                                      - apport-autoreport.timer        apport-autoreport.service
+-                                  - -                                      - apt-daily-upgrade.timer        -
+-                                  - -                                      - apt-daily.timer                -
+-                                  - -                                      - snapd.snap-repair.timer        snapd.snap-repair.service
+-                                  - -                                      - ua-timer.timer                 ua-timer.service
+## swap
+Filename				Type		Size		Used		Priority
+## zram
+sin zram
+## disco
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mmcblk0p2   29G  3.1G   24G  12% /
+## cmdline
+coherent_pool=1M 8250.nr_uarts=1 snd_bcm2835.enable_headphones=0 snd_bcm2835.enable_hdmi=1 snd_bcm2835.enable_hdmi=0 snd_bcm2835.enable_hdmi=0  smsc95xx.macaddr=B8:27:EB:DF:64:80 vc_mem.mem_base=0x1ec00000 vc_mem.mem_size=0x20000000  console=ttyS0,115200 multipath=off dwc_otg.lpm_enable=0 console=tty1 root=LABEL=writable rootfstype=ext4 panic=10 rootwait fixrtc systemd.mask=apt-daily.timer systemd.mask=apt-daily-upgrade.timer
+## reloj
+               Local time: Thu 2026-11-26 08:57:14 CST
+           Universal time: Thu 2026-11-26 14:57:14 UTC
+                 RTC time: n/a
+                Time zone: America/Mexico_City (CST, -0600)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+## red
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+wlan0            UP             172.20.10.3/28 metric 600 fe80::8aa2:9eff:fe89:cef1/64
+## vcgencmd_version
+Feb 11 2026 18:31:36
+Copyright (c) 2012 Broadcom
+version ce768004a1c9657e60b33b0cc413d8e07320cb0d (clean) (release) (start)
+## memoria_arm_gpu
+arm=448M
+gpu=64M
+## throttled_inicio
+throttled=0x0
+## dmesg_errores_avisos
+[    3.035709] mmc0: host does not support reading read-only switch, assuming write-enable
+[    7.110584] dwc2 3f980000.usb: supply vusb_d not found, using dummy regulator
+[    7.110894] dwc2 3f980000.usb: supply vusb_a not found, using dummy regulator
+[   17.221378] snd_bcm2835: module is from the staging directory, the quality is unknown, you have been warned.
+[   17.453158] bcm2835_v4l2: module is from the staging directory, the quality is unknown, you have been warned.
+[   17.494005] bcm2835_codec: module is from the staging directory, the quality is unknown, you have been warned.
+[   17.528021] hci_uart_bcm serial0-0: supply vbat not found, using dummy regulator
+[   17.528241] hci_uart_bcm serial0-0: supply vddio not found, using dummy regulator
+[   25.193444] kauditd_printk_skb: 170 callbacks suppressed
