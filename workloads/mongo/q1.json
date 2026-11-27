@@ -1,0 +1,13 @@
+[
+  {"$unwind": "$medicamentos"},
+  {"$match": {"medicamentos.duracion_dias": {"$gte": 60}}},
+  {"$set": {"dosis_diaria": {"$multiply": ["$medicamentos.dosis_mg", "$medicamentos.tomas_por_dia"]}}},
+  {"$group": {
+    "_id": {"anio": {"$year": {"date": "$fecha", "timezone": "UTC"}}, "farmaco": "$medicamentos.farmaco"},
+    "suma": {"$sum": "$dosis_diaria"},
+    "promedio": {"$avg": "$dosis_diaria"},
+    "conteo": {"$sum": 1}
+  }},
+  {"$sort": {"_id.anio": 1, "_id.farmaco": 1}},
+  {"$project": {"_id": 0, "anio": "$_id.anio", "farmaco": "$_id.farmaco", "suma": 1, "promedio": 1, "conteo": 1}}
+]
