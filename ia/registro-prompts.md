@@ -528,3 +528,13 @@ motores en Raspberry A por USB.
 y resultados en los cinco tamaños en Raspberry A. Se guardaron planes,
 configuración, almacenamiento y verificación de limpieza.
 **Revisión humana:** El alumno confirmó 4.4. Queda para revisión 4.5 y el cierre de la etapa.
+
+## 2026-11-27 — Investigar el apagado entre corridas y preparar la etapa 5 (A-11)
+
+**Modelo:** GPT-6.2 Sol en Codex, con revisión técnica del subagente `analisis`.
+**Prompt (resumen):** El alumno confirmó la fusión del PR #32 y pidió investigar
+si apagar la Pi diez segundos beneficia las pruebas y cuántos pasos quedan
+antes de la matriz final.
+**Resultado:** Cierre de la etapa 4, contraste con fuentes primarias y propuesta
+de la etapa 5. Quedan 5.1, 5.2 y 5.3 antes de la matriz.
+**Revisión humana:** Etapa 4 revisada. Plan de etapa 5 pendiente.
