@@ -598,3 +598,14 @@ el punto de entrada de la matriz con carga simulada y se verificaron
 16 celdas, 80 repeticiones, la pausa y la recuperación sin duplicados.
 **Revisión humana:** Plan revisado y fusionado. Configuración y pausa
 pendientes de revisión antes de ejecutar la matriz.
+
+## 2026-11-27 — Primera repetición de la matriz final (6.1)
+
+**Modelo:** GPT-6.2 Sol en Codex.
+**Prompt:** «listo, resueltas mis dudas, podemos continuar».
+**Resultado:** Se montó MongoDB 7.0.40 en Raspberry A y se verificó la
+primera repetición de Q1 con 1 000 visitas. Crudos en el commit
+`a475c0f`. El runner alcanzó la primera pausa con el intento válido
+persistido.
+**Revisión humana:** Configuración revisada y PR #38 fusionado.
+Primera corrida física pendiente de revisión del alumno.
