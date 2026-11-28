@@ -15,3 +15,13 @@ La consulta aislada validó los conteos de 100 000 visitas y grupos. En la ven
 El arranque cambió durante MongoDB. Los contadores corresponden a arranques distintos.
 
 [Tabla de escalones](tablas/oom-comparativo.md) · [Registro físico](../results/raw/oom-comparativo/edge-a-20261128)
+
+## Diagnóstico posterior y PostgreSQL
+
+Se observó un nuevo arranque al recuperar el acceso tras el ensayo de MongoDB. Los contadores corresponden a arranques distintos.
+
+PostgreSQL conservó el identificador de arranque. El contador OOM pasó de 0 a 0.
+
+Con 100000 visitas y `work_mem=2 MB`, PostgreSQL completó 2 ventanas. El mayor escalón completo fue de 2 clientes. El primer escalón interrumpido fue de 3 clientes.
+
+[Tabla de escalones](tablas/oom-comparativo.md) · [Registro físico](../results/raw/oom-comparativo/edge-a-20261128)

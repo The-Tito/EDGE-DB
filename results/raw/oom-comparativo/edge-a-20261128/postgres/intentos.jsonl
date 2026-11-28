@@ -1,0 +1,8 @@
+{"fase": "config", "visitas": 100000, "pid": 2888, "oom_inicial": 0, "ventana_s": 60}
+{"fase": "calibracion", "work_mem_mb": 2, "inicio": 1795858456.297747, "fin": 1795858528.418114, "resultado": {"grupos": 100000, "visitas": 100000, "bytes_muestra": 51011167}, "temp_written_blocks": 24863}
+{"fase": "inicio", "work_mem_mb": 2, "clientes": 1, "inicio": 1795858531.7407749}
+{"fase": "ventana", "work_mem_mb": 2, "clientes": 1, "inicio": 1795858531.7407749, "fin": 1795858601.2690198, "completo": true, "resultados": [{"respuestas": 4}], "seguridad": null}
+{"fase": "inicio", "work_mem_mb": 2, "clientes": 2, "inicio": 1795858604.593794}
+{"fase": "ventana", "work_mem_mb": 2, "clientes": 2, "inicio": 1795858604.593794, "fin": 1795858688.5979352, "completo": true, "resultados": [{"respuestas": 2}, {"respuestas": 2}], "seguridad": null}
+{"fase": "inicio", "work_mem_mb": 2, "clientes": 3, "inicio": 1795858691.918535}
+{"fase": "ventana", "work_mem_mb": 2, "clientes": 3, "inicio": 1795858691.918535, "fin": 1795858747.052355, "completo": false, "resultados": [{"respuestas": 0, "error": "canceling statement due to statement timeout", "codigo": "57014"}, {"respuestas": 0, "error": "canceling statement due to statement timeout", "codigo": "57014"}, {"respuestas": 0, "error": "canceling statement due to statement timeout", "codigo": "57014"}], "seguridad": null}
