@@ -5,3 +5,5 @@
 | PostgreSQL | 100000 | 2 | 1 | 1 | 4 | 300.77 | Completa |
 | PostgreSQL | 100000 | 2 | 2 | 2 | 4 | 295.21 | Completa |
 | PostgreSQL | 100000 | 2 | 3 | 3 | 0 | 289.26 | Interrumpida |
+| PostgreSQL | 100000 | 64 | 1 | 1 | 5 | 145.12 | Completa |
+| PostgreSQL | 100000 | 64 | 2 | 2 | 0 | 146.30 | OOM global confirmado |

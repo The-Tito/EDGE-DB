@@ -8,11 +8,11 @@ from pathlib import Path
 BASE = Path("results/raw/oom-comparativo/edge-a-20261128")
 
 
-def desfase(motor):
+def desfase(motor, carpeta):
     archivo = (
         BASE / "mongo-100k" / "mongo-red-presion.csv"
         if motor == "MongoDB"
-        else BASE / "postgres" / "red.csv"
+        else carpeta / "red.csv"
     )
     with archivo.open() as f:
         ancla = min(csv.DictReader(f), key=lambda r: int(r["ida_vuelta_ns"]))
@@ -23,7 +23,13 @@ def desfase(motor):
 
 
 def condiciones():
-    for nombre in ("mongo-100k", "mongo-50k", "postgres", "postgres-50k"):
+    for nombre in (
+        "mongo-100k",
+        "mongo-50k",
+        "postgres",
+        "postgres-50k",
+        "postgres-presion",
+    ):
         carpeta = BASE / nombre
         if not (carpeta / "intentos.jsonl").exists():
             continue
@@ -39,13 +45,27 @@ def condiciones():
         yield carpeta, motor, visitas, eventos
 
 
+def oom_postgres(carpeta):
+    if carpeta.name != "postgres-presion":
+        return False
+    registro = BASE / "postgres-presion-kernel-pi.log"
+    return (
+        registro.exists()
+        and "global_oom" in registro.read_text()
+        and re.search(r"Killed process \d+ \(postgres\)", registro.read_text())
+        is not None
+    )
+
+
 def generar():
     filas = [
         "| Motor | Visitas | `work_mem` | Clientes | Máximo activo observado | Respuestas | RAM mínima (MiB) | Resultado |",
         "|---|---:|---:|---:|---:|---:|---:|---|",
     ]
     for carpeta, motor, visitas, eventos in condiciones():
-        desplazamiento = desfase(motor)
+        desplazamiento = desfase(
+            motor, carpeta if carpeta.name != "postgres-50k" else BASE / "postgres"
+        )
         muestras = [
             linea.split()
             for linea in (carpeta / "telemetria.txt").read_text().splitlines()
@@ -59,6 +79,7 @@ def generar():
             if observador.exists()
             else []
         )
+        hubo_oom = oom_postgres(carpeta)
         comienzo = None
         for evento in eventos:
             if evento["fase"] == "inicio":
@@ -81,6 +102,8 @@ def generar():
             maximo = evento.get("activas_max", max(activas, default="—"))
             respuestas = sum(r["respuestas"] for r in evento["resultados"])
             estado = "Completa" if evento["completo"] else "Interrumpida"
+            if not evento["completo"] and hubo_oom:
+                estado = "OOM global confirmado"
             if evento.get("seguridad"):
                 estado += f" ({evento['seguridad']})"
             campos = [

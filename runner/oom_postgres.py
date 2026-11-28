@@ -191,7 +191,7 @@ def calibrar(destino, archivo, visitas, grupos, ruta, inicial, candidatos):
     return elegido
 
 
-def ejecutar(destino, visitas, solo_original):
+def ejecutar(destino, visitas, solo_original, solo_presion):
     grupos = oraculo()[visitas]
     ruta = destino / "telemetria.txt"
     with (
@@ -219,8 +219,11 @@ def ejecutar(destino, visitas, solo_original):
                     "ventana_s": 60,
                 },
             )
-            calibrar(destino, eventos, visitas, grupos, ruta, inicial, (2,))
-            completo = escaladas(eventos, ruta, inicial, visitas, grupos, 2)
+            if solo_presion:
+                completo = True
+            else:
+                calibrar(destino, eventos, visitas, grupos, ruta, inicial, (2,))
+                completo = escaladas(eventos, ruta, inicial, visitas, grupos, 2)
             if completo and not solo_original:
                 memoria = calibrar(
                     destino, eventos, visitas, grupos, ruta, inicial, (8, 16, 32, 64)
@@ -238,5 +241,6 @@ if __name__ == "__main__":
     parser.add_argument("--salida", required=True, type=Path)
     parser.add_argument("--visitas", required=True, type=int, choices=(50000, 100000))
     parser.add_argument("--solo-original", action="store_true")
+    parser.add_argument("--solo-presion", action="store_true")
     args = parser.parse_args()
-    ejecutar(args.salida, args.visitas, args.solo_original)
+    ejecutar(args.salida, args.visitas, args.solo_original, args.solo_presion)
