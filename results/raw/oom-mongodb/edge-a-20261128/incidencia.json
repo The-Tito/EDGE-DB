@@ -1,0 +1,8 @@
+{
+  "fase": "calibracion",
+  "visitas": 175000,
+  "clientes": 1,
+  "estado": "interrumpida",
+  "evidencia": "La corrida se detuvo en el tercer prefijo de la secuencia. El cliente registró _OperationCancelled y la Mac perdió telemetría y acceso SSH.",
+  "oom_confirmado": null
+}
