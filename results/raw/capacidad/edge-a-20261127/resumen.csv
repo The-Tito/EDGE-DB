@@ -34,6 +34,13 @@ concurrencia/postgres/visitas-50000/q1/c5/confirmacion-2,1,1,1.805,3434.93
 concurrencia/postgres/visitas-50000/q1/c5/confirmacion-3,1,1,1.828,3370.75
 concurrencia/postgres/visitas-50000/q1/c5/confirmacion-4,1,1,1.834,3425.61
 concurrencia/postgres/visitas-50000/q1/c5/sondeo,1,1,1.827,3401.26
+concurrencia/postgres/visitas-50000/q2/c1/control-cierre,1,1,10.877,93.12
+concurrencia/postgres/visitas-50000/q2/c1/control-inicio,1,1,10.827,93.62
+concurrencia/postgres/visitas-50000/q2/c5/confirmacion-1,1,1,38.935,184.92
+concurrencia/postgres/visitas-50000/q2/c5/confirmacion-2,1,1,39.166,181.22
+concurrencia/postgres/visitas-50000/q2/c5/confirmacion-3,1,1,39.195,180.79
+concurrencia/postgres/visitas-50000/q2/c5/confirmacion-4,1,1,39.257,182.09
+concurrencia/postgres/visitas-50000/q2/c5/sondeo,1,1,38.782,193.14
 inicial/mongo/visitas-100000/q1/c1/sondeo,1,1,0.204,4908.12
 inicial/mongo/visitas-100000/q2/c1/sondeo,1,1,2.19,459.12
 inicial/mongo/visitas-50000/q1/c1/sondeo,1,1,0.408,2456.31
