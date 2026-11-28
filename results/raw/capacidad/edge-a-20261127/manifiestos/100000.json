@@ -1,0 +1,345 @@
+{
+  "archivo": "visitas.ndjson",
+  "bytes_ndjson": 46298977,
+  "dataset_id": "visitas-100000",
+  "documentos": 100000,
+  "medicamentos_por_visita": {
+    "0": 12582,
+    "1": 12435,
+    "2": 12548,
+    "3": 24875,
+    "4": 12602,
+    "5": 12361,
+    "6": 12597
+  },
+  "pacientes": 33355,
+  "pacientes_ajustados_en_cortes": 4,
+  "periodo_utc": {
+    "fin_excluido": "2027-01-01T00:00:00Z",
+    "inicio_incluido": "2023-01-01T00:00:00Z"
+  },
+  "promedio_medicamentos_por_visita": 2.99951,
+  "python": "3.13.2",
+  "q1": {
+    "duracion_minima_dias": 60,
+    "grupos": [
+      {
+        "anio": 2023,
+        "farmaco": "M01",
+        "medicamentos": 3570
+      },
+      {
+        "anio": 2023,
+        "farmaco": "M02",
+        "medicamentos": 3570
+      },
+      {
+        "anio": 2023,
+        "farmaco": "M03",
+        "medicamentos": 3572
+      },
+      {
+        "anio": 2023,
+        "farmaco": "M04",
+        "medicamentos": 3631
+      },
+      {
+        "anio": 2023,
+        "farmaco": "M05",
+        "medicamentos": 3588
+      },
+      {
+        "anio": 2023,
+        "farmaco": "M06",
+        "medicamentos": 3687
+      },
+      {
+        "anio": 2023,
+        "farmaco": "M07",
+        "medicamentos": 3591
+      },
+      {
+        "anio": 2023,
+        "farmaco": "M08",
+        "medicamentos": 3544
+      },
+      {
+        "anio": 2023,
+        "farmaco": "M09",
+        "medicamentos": 3696
+      },
+      {
+        "anio": 2023,
+        "farmaco": "M10",
+        "medicamentos": 3499
+      },
+      {
+        "anio": 2023,
+        "farmaco": "M11",
+        "medicamentos": 3585
+      },
+      {
+        "anio": 2023,
+        "farmaco": "M12",
+        "medicamentos": 3578
+      },
+      {
+        "anio": 2024,
+        "farmaco": "M01",
+        "medicamentos": 3708
+      },
+      {
+        "anio": 2024,
+        "farmaco": "M02",
+        "medicamentos": 3535
+      },
+      {
+        "anio": 2024,
+        "farmaco": "M03",
+        "medicamentos": 3621
+      },
+      {
+        "anio": 2024,
+        "farmaco": "M04",
+        "medicamentos": 3570
+      },
+      {
+        "anio": 2024,
+        "farmaco": "M05",
+        "medicamentos": 3582
+      },
+      {
+        "anio": 2024,
+        "farmaco": "M06",
+        "medicamentos": 3652
+      },
+      {
+        "anio": 2024,
+        "farmaco": "M07",
+        "medicamentos": 3629
+      },
+      {
+        "anio": 2024,
+        "farmaco": "M08",
+        "medicamentos": 3536
+      },
+      {
+        "anio": 2024,
+        "farmaco": "M09",
+        "medicamentos": 3641
+      },
+      {
+        "anio": 2024,
+        "farmaco": "M10",
+        "medicamentos": 3595
+      },
+      {
+        "anio": 2024,
+        "farmaco": "M11",
+        "medicamentos": 3609
+      },
+      {
+        "anio": 2024,
+        "farmaco": "M12",
+        "medicamentos": 3572
+      },
+      {
+        "anio": 2025,
+        "farmaco": "M01",
+        "medicamentos": 3692
+      },
+      {
+        "anio": 2025,
+        "farmaco": "M02",
+        "medicamentos": 3558
+      },
+      {
+        "anio": 2025,
+        "farmaco": "M03",
+        "medicamentos": 3552
+      },
+      {
+        "anio": 2025,
+        "farmaco": "M04",
+        "medicamentos": 3617
+      },
+      {
+        "anio": 2025,
+        "farmaco": "M05",
+        "medicamentos": 3506
+      },
+      {
+        "anio": 2025,
+        "farmaco": "M06",
+        "medicamentos": 3679
+      },
+      {
+        "anio": 2025,
+        "farmaco": "M07",
+        "medicamentos": 3593
+      },
+      {
+        "anio": 2025,
+        "farmaco": "M08",
+        "medicamentos": 3620
+      },
+      {
+        "anio": 2025,
+        "farmaco": "M09",
+        "medicamentos": 3513
+      },
+      {
+        "anio": 2025,
+        "farmaco": "M10",
+        "medicamentos": 3700
+      },
+      {
+        "anio": 2025,
+        "farmaco": "M11",
+        "medicamentos": 3636
+      },
+      {
+        "anio": 2025,
+        "farmaco": "M12",
+        "medicamentos": 3547
+      },
+      {
+        "anio": 2026,
+        "farmaco": "M01",
+        "medicamentos": 3516
+      },
+      {
+        "anio": 2026,
+        "farmaco": "M02",
+        "medicamentos": 3519
+      },
+      {
+        "anio": 2026,
+        "farmaco": "M03",
+        "medicamentos": 3657
+      },
+      {
+        "anio": 2026,
+        "farmaco": "M04",
+        "medicamentos": 3574
+      },
+      {
+        "anio": 2026,
+        "farmaco": "M05",
+        "medicamentos": 3600
+      },
+      {
+        "anio": 2026,
+        "farmaco": "M06",
+        "medicamentos": 3525
+      },
+      {
+        "anio": 2026,
+        "farmaco": "M07",
+        "medicamentos": 3525
+      },
+      {
+        "anio": 2026,
+        "farmaco": "M08",
+        "medicamentos": 3535
+      },
+      {
+        "anio": 2026,
+        "farmaco": "M09",
+        "medicamentos": 3713
+      },
+      {
+        "anio": 2026,
+        "farmaco": "M10",
+        "medicamentos": 3481
+      },
+      {
+        "anio": 2026,
+        "farmaco": "M11",
+        "medicamentos": 3585
+      },
+      {
+        "anio": 2026,
+        "farmaco": "M12",
+        "medicamentos": 3651
+      }
+    ],
+    "medicamentos_aptos": 172455,
+    "proporcion_medicamentos_aptos": 0.5749439075048924,
+    "total_grupos": 48
+  },
+  "q2": {
+    "estado": "cerrada",
+    "fin_utc_excluido": "2027-01-01T00:00:00Z",
+    "inicio_utc_incluido": "2026-01-01T00:00:00Z",
+    "proporcion_visitas_candidatas": 0.18545,
+    "visitas_candidatas": 18545
+  },
+  "semilla": 20261127,
+  "sha256": "d9dc3bb878518d912e83691c88b82192de138bf9f45152479a612f009aee0113",
+  "total_medicamentos": 299951,
+  "version_generador": 1,
+  "visitas_por_anio_utc": {
+    "2023": 25122,
+    "2024": 25136,
+    "2025": 25008,
+    "2026": 24734
+  },
+  "visitas_por_mes_utc": {
+    "2023-01": 2123,
+    "2023-02": 1899,
+    "2023-03": 2057,
+    "2023-04": 2128,
+    "2023-05": 2087,
+    "2023-06": 2071,
+    "2023-07": 2135,
+    "2023-08": 2139,
+    "2023-09": 2067,
+    "2023-10": 2178,
+    "2023-11": 2094,
+    "2023-12": 2144,
+    "2024-01": 2167,
+    "2024-02": 1974,
+    "2024-03": 2087,
+    "2024-04": 2032,
+    "2024-05": 2132,
+    "2024-06": 1974,
+    "2024-07": 2150,
+    "2024-08": 2155,
+    "2024-09": 2015,
+    "2024-10": 2202,
+    "2024-11": 2102,
+    "2024-12": 2146,
+    "2025-01": 2184,
+    "2025-02": 1898,
+    "2025-03": 2098,
+    "2025-04": 2085,
+    "2025-05": 2125,
+    "2025-06": 2070,
+    "2025-07": 2117,
+    "2025-08": 2137,
+    "2025-09": 1984,
+    "2025-10": 2108,
+    "2025-11": 2085,
+    "2025-12": 2117,
+    "2026-01": 2100,
+    "2026-02": 1861,
+    "2026-03": 2179,
+    "2026-04": 2066,
+    "2026-05": 2089,
+    "2026-06": 1990,
+    "2026-07": 2093,
+    "2026-08": 2048,
+    "2026-09": 2163,
+    "2026-10": 2042,
+    "2026-11": 2031,
+    "2026-12": 2072
+  },
+  "visitas_por_paciente": {
+    "1": 6636,
+    "2": 6768,
+    "3": 6660,
+    "4": 6607,
+    "5": 6684
+  }
+}
