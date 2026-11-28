@@ -73,7 +73,7 @@ def generar_paciente(datos, paciente_id, primera_visita, cantidad):
         }
 
 
-def generar_tamanos(semilla, seleccion):
+def generar_tamanos(semilla, seleccion, cortes=TAMANOS):
     historiales = Random(f"historiales:{semilla}")
     datos = Random(f"datos:{semilla}")
     orden = Random(f"orden:{semilla}")
@@ -82,7 +82,7 @@ def generar_tamanos(semilla, seleccion):
     paciente_id = 0
     ajustes = 0
 
-    for corte in TAMANOS:
+    for corte in cortes:
         tramo = []
         restantes = corte - len(visitas)
         while restantes:
