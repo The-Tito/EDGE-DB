@@ -30,3 +30,5 @@ Cada punto representa la mediana entre corridas válidas de la misma condición.
 ![Q2, rendimiento y P95 frente a volumen y concurrencia](../results/figures/capacidad-edge-a/q2.png)
 
 Para reproducir las tablas y curvas desde la raíz del repositorio, ejecutar `python -m runner.anexo_capacidad` con Matplotlib instalado. El generador coteja los identificadores y estados de las matrices con los metadatos individuales. [Generador](../runner/anexo_capacidad.py)
+
+[Ensayo complementario de presión de memoria con 400 000 visitas](prueba-presion-memoria.md)

@@ -950,3 +950,7 @@ para reanudar el mismo bloque.
 ## 2026-11-28 — Anexo del extra de capacidad (T-10)
 
 Se cotejaron las matrices de la campaña con los metadatos individuales y se generaron tablas y curvas de volumen y concurrencia. Q1 presentó resultados mixtos al aumentar el volumen en ambos motores. La atribución del límite considera la fase del timeout, el techo de conexiones y las lecturas disponibles de memoria. [Anexo y evidencia](../report/anexo-capacidad.md)
+
+## 2026-11-28 — Volumen alto con concurrencia (T-10)
+
+El alumno aprobó un ensayo breve de Q2 sobre el corpus de 400 000 visitas con MongoDB. El control y los cuatro escalones adicionales completaron sus ventanas. El contador OOM se mantuvo en cero. Se retiró el montaje y se conservó el registro del kernel. [Diseño, resultados y datos](../report/prueba-presion-memoria.md)

@@ -4,3 +4,5 @@ Reporte en LaTeX y PDF con análisis exploratorio, descriptivo y diagnóstico. T
 desde `results/`. Tarea T-11.
 
 [Anexo de capacidad de Raspberry A](anexo-capacidad.md)
+
+[Ensayo de presión de memoria con volumen y concurrencia altos](prueba-presion-memoria.md)

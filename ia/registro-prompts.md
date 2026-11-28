@@ -616,3 +616,10 @@ Primera corrida física pendiente de revisión del alumno.
 **Prompt:** «continuamos», tras el cierre de las mediciones y la estimación del trabajo para publicar el anexo.
 **Resultado:** Anexo, tablas por condición y curvas reproducibles en `report/anexo-capacidad.md`, con revisión independiente de límites y conteos.
 **Revisión humana:** pendiente.
+
+## 2026-11-28 — Ensayo de presión de memoria (T-10)
+
+**Modelo:** GPT-6.2 Sol en Codex.
+**Prompt:** Provocar y documentar un posible OOM con un ensayo breve. El alumno aprobó el plan y la escalada propuesta.
+**Resultado:** Control y escalada de clientes de Q2 sobre 400 000 visitas, con captura de telemetría y comprobación del contador OOM del kernel. [Anexo](../report/prueba-presion-memoria.md).
+**Revisión humana:** plan aprobado. Resultados pendientes de revisión.
