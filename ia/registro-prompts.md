@@ -609,3 +609,10 @@ primera repetición de Q1 con 1 000 visitas. Crudos en el commit
 persistido.
 **Revisión humana:** Configuración revisada y PR #38 fusionado.
 Primera corrida física pendiente de revisión del alumno.
+
+## 2026-11-28 — Cierre del extra de capacidad (T-10)
+
+**Modelo:** GPT-6.2 Astra en Codex.
+**Prompt:** «continuamos», tras el cierre de las mediciones y la estimación del trabajo para publicar el anexo.
+**Resultado:** Anexo, tablas por condición y curvas reproducibles en `report/anexo-capacidad.md`, con revisión independiente de límites y conteos.
+**Revisión humana:** pendiente.
