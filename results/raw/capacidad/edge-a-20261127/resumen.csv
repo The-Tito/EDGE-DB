@@ -1,5 +1,13 @@
 condicion,validas,intentos,mediana_qps,mediana_p95_ms
 ampliado/mongo/visitas-50000/q1/c1/sondeo,0,1,,
+concurrencia/mongo/visitas-50000/q1/c1/control-cierre,1,1,0.407,2463.05
+concurrencia/mongo/visitas-50000/q1/c1/control-inicio,1,1,0.408,2453.32
+concurrencia/mongo/visitas-50000/q1/c5/confirmacion-1,1,1,1.548,3545.75
+concurrencia/mongo/visitas-50000/q1/c5/confirmacion-2,1,1,1.553,3488.69
+concurrencia/mongo/visitas-50000/q1/c5/confirmacion-3,1,1,1.552,3486.84
+concurrencia/mongo/visitas-50000/q1/c5/confirmacion-4,1,1,1.551,3482.01
+concurrencia/mongo/visitas-50000/q1/c5/sondeo,1,1,1.554,3500.49
+concurrencia/mongo/visitas-50000/q1/c6/sondeo,0,2,,
 inicial/mongo/visitas-100000/q1/c1/sondeo,1,1,0.204,4908.12
 inicial/mongo/visitas-100000/q2/c1/sondeo,1,1,2.19,459.12
 inicial/mongo/visitas-50000/q1/c1/sondeo,1,1,0.408,2456.31
