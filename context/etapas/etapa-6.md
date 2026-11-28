@@ -87,3 +87,8 @@ Si solo se dispone de A, el alcance de M4 queda en la caracterización de
 ese montaje. La temperatura ambiente sigue pendiente de medición.
 [Playbook §§8, 10–12](../../protocol/EDGE_DB_Playbook_Raspberry_Pi_Zero_2W.pdf) ·
 [A-12](../decisiones.md) · [DV-02](../../protocol/desviaciones.md)
+
+## Ampliación propuesta
+
+[Plan del extra de capacidad](extra-capacidad.md) para explorar los límites
+por volumen y concurrencia después del cierre de la matriz de Raspberry A.
