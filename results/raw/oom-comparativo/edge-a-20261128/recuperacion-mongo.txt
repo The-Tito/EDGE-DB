@@ -1,0 +1,1 @@
+ServerSelectionTimeoutError No servers found yet, Timeout: 6.99996037496021s, Topology Description: <TopologyDescription id: 6b0a9be7ab4222bef9022fbf, topology_type: Single, servers: [<ServerDescription ('127.0.0.1', 37018) server_type: Unknown, rtt: None>]>

@@ -644,3 +644,10 @@ Primera corrida física pendiente de revisión del alumno.
 **Prompt:** Reconexión de la Raspberry y autorización para comenzar de nuevo si hacía falta.
 **Resultado:** Se recuperó la conexión tras el reinicio y se reanudó desde el último prefijo válido. La prueba continua volvió a perder telemetría y acceso, con causa pendiente de corroborar. [Anexo](../report/oom-mongodb.md).
 **Revisión humana:** pendiente.
+
+## 2026-11-28 — Ensayo comparativo de presión de memoria (T-10)
+
+**Modelo:** GPT-6.2 Sol en Codex.
+**Prompt:** Ejecutar de principio a fin la repetición de MongoDB y el ensayo equivalente de PostgreSQL.
+**Resultado:** Se conservaron los escalones medidos de MongoDB y el diagnóstico de la interrupción. Se preparó el runner de PostgreSQL. [Anexo comparativo](../report/oom-comparativo.md).
+**Revisión humana:** pendiente.
