@@ -43,6 +43,7 @@ El comportamiento del asistente está definido en archivos versionados, que form
 | `.claude/skills/registro-ia/` | Skill | Mantiene este registro |
 | GPT-6.2 Astra | `gpt-6.2-astra` | Codex | 2026-11-28 | Anexo de capacidad de Raspberry A (T-10) |
 | GPT-6.2 Sol | `gpt-6.2-sol` | Codex | 2026-11-28 | Ensayo de presión de memoria de Raspberry A (T-10) |
+| GPT-6.2 Sol | `gpt-6.2-sol` | Codex | 2026-11-28 | Ensayo sintético de OOM global (T-10, D-49) |
 
 ## Criterio de uso
 
