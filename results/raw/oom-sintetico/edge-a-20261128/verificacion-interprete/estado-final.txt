@@ -1,0 +1,9 @@
+edge-a
+a236c31f-1249-49c8-833b-9b549f3439d5
+MemTotal:         473668 kB
+MemAvailable:     404076 kB
+oom_kill 0
+temp=36.5'C
+throttled=0x0
+LISTEN 0      1000   0.0.0.0:22 0.0.0.0:*
+LISTEN 0      1000      [::]:22    [::]:*

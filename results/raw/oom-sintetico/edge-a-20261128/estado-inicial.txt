@@ -1,0 +1,14 @@
+temp=36.5'C
+edge-a
+6.18.60+rpt-rpi-v8
+a236c31f-1249-49c8-833b-9b549f3439d5
+Filename				Type		Size		Used		Priority
+MemTotal:         473668 kB
+MemAvailable:     404088 kB
+oom_kill 0
+cpuset cpu io pids
+cgroup_disable=memory
+-- No entries --
+-- cursor: s=662c1f1302be4602ad662c8593af8f42;i=54b9;b=a236c31f124949c8833b9b549f3439d5;m=927544662;t=6614fea863099;x=9c42a466006ad274
+LISTEN 0      1000   0.0.0.0:22 0.0.0.0:*
+LISTEN 0      1000      [::]:22    [::]:*

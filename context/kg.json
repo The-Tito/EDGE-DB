@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-11-27",
+ "actualizado": "2026-11-28",
  "descripcion": "Índice del conocimiento de EDGE-DB. Los documentos son la fuente de verdad; aquí solo id, estado, título de una línea y dónde buscar (grep -n \"<buscar>\" <ruta>). Esquema y consultas: context/README.md.",
  "nodos": [
   {
@@ -919,6 +919,15 @@
    "ruta": "protocol/decisiones/ADR-010-matriz-del-piloto.md",
    "buscar": "## Decisión",
    "fecha": "2026-11-27"
+  },
+  {
+   "id": "D-49",
+   "tipo": "decision",
+   "titulo": "Medir el OOM global de Raspberry A con una carga sintética",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-49 |",
+   "fecha": "2026-11-28"
   }
  ],
  "aristas": [
@@ -1506,6 +1515,11 @@
    "de": "ADR-010",
    "rel": "respalda",
    "a": "D-48"
+  },
+  {
+   "de": "D-49",
+   "rel": "afecta",
+   "a": "T-10"
   }
  ]
 }

@@ -21,3 +21,5 @@ Los cinco escalones completaron la ventana y todos los clientes devolvieron resu
 El mayor rendimiento observado fue de 1,70 consultas/s con cuatro clientes. Con 16 clientes, el rendimiento fue de 1,64 consultas/s y el P95 subió de 2,83 a 10,78 s. La concurrencia alta aumentó la latencia y mantuvo el rendimiento en un rango parecido. La serie fue exploratoria, con una corrida por nivel, por lo que la variación entre escalones delimita observaciones que requerirían repetición para estimar un umbral estable. El resultado respalda que la Pi completó Q2 con 16 clientes en la ventana ensayada. El ensayo deja abierto el umbral de OOM. [Metadatos y latencias por cliente](../results/raw/presion-memoria/edge-a-20261128)
 
 Al terminar, MongoDB se detuvo correctamente y el montaje se retiró. [Verificación de limpieza](../results/raw/presion-memoria/edge-a-20261128/limpieza.txt)
+
+[Ensayo de OOM global con carga sintética](oom-sintetico.md)

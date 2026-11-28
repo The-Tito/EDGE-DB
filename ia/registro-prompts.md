@@ -623,3 +623,10 @@ Primera corrida física pendiente de revisión del alumno.
 **Prompt:** Provocar y documentar un posible OOM con un ensayo breve. El alumno aprobó el plan y la escalada propuesta.
 **Resultado:** Control y escalada de clientes de Q2 sobre 400 000 visitas, con captura de telemetría y comprobación del contador OOM del kernel. [Anexo](../report/prueba-presion-memoria.md).
 **Revisión humana:** plan aprobado. Resultados pendientes de revisión.
+
+## 2026-11-28 — OOM con carga sintética (T-10)
+
+**Modelo:** GPT-6.2 Sol en Codex.
+**Prompt:** «hagamos ese ensayo en busca del OOM como un aporte extra indicando en que punto lo encontramos».
+**Resultado:** Medición del OOM global en Raspberry A con una carga sintética. Se conservaron la evidencia del kernel y el intervalo de escalones. [Anexo](../report/oom-sintetico.md).
+**Revisión humana:** pendiente.
