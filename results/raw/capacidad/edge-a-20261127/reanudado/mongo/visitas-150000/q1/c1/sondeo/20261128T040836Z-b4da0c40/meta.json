@@ -1,0 +1,117 @@
+{
+  "consulta": "q1",
+  "referencia": {
+    "filas": 48,
+    "sha256": "0170ef7a9038d2b6241b7d4582845a509d2da20e7a4fc11110b4b48bf1bffc64"
+  },
+  "config": {
+    "uso": "extra_capacidad",
+    "dispositivo": {
+      "host_ssh": "edge-a-usb",
+      "id": "edge-a",
+      "condicion_termica": "con_disipador"
+    },
+    "version_motor": "7.0.40",
+    "corrida": {
+      "warmup_s": 12,
+      "cooldown_s": 5,
+      "timeout_consulta_s": 5,
+      "repeticiones": 1,
+      "revisar_primera": false,
+      "temperatura_parada_c": 70,
+      "silencio_telemetria_s": 4,
+      "inicio_termico": {
+        "max_c": 46,
+        "muestras": 3,
+        "max_espera_s": 90
+      },
+      "medir_costo_muestreador": true,
+      "concurrencias": [
+        1
+      ],
+      "medicion_s": 300
+    }
+  },
+  "carga": {
+    "motor": "mongo",
+    "base": "edge_visitas_150000",
+    "dataset_id": "visitas-150000",
+    "dataset_sha256": "94e2b64d4531a3ebd0beb77393f1c8dc20be58264090de28474a8b447535f4d0",
+    "documentos": 150000
+  },
+  "run_id": "20261128T040836Z-b4da0c40",
+  "creado": "2026-11-28T04:08:36.961+00:00",
+  "concurrencia": 1,
+  "repeticion": 1,
+  "status": "interrupted",
+  "uso": "extra_capacidad",
+  "espera_termica": [
+    {
+      "s": 0.22415812499821186,
+      "temp_mC": 45622
+    },
+    {
+      "s": 1.4646767909871414,
+      "temp_mC": 45084
+    },
+    {
+      "s": 2.7004182909731753,
+      "temp_mC": 45622
+    }
+  ],
+  "estado_inicial": {
+    "hostname": "edge-a",
+    "os_version": "Debian GNU/Linux 13 (trixie)",
+    "kernel_version": "6.18.60+rpt-rpi-v8",
+    "arquitectura": "aarch64",
+    "modelo": "Raspberry Pi Zero 2 W Rev 1.0",
+    "boot_id": "a236c31f-1249-49c8-833b-9b549f3439d5",
+    "temp_mC": 45622,
+    "mem_available_kib": 99000,
+    "oom_kill": 0,
+    "throttled": "0x0"
+  },
+  "red_reloj": {
+    "rtt_ssh_min_ns": 4409333,
+    "desfase_pi_menos_mac_ns": -7719466987267
+  },
+  "engine_version": "7.0.40",
+  "ancla_inicial": {
+    "rtt_s": 0.15265000000363216,
+    "monotonic_mac_s": 434553.50956416596,
+    "uptime_pi_s": 24791.94
+  },
+  "ultima_muestra": {
+    "epoch_s": "1795831209",
+    "uptime_s": "24798.54",
+    "cpu_pct": "26.316",
+    "cpu0_pct": "100.000",
+    "cpu1_pct": "1.010",
+    "cpu2_pct": "0.000",
+    "cpu3_pct": "2.970",
+    "mem_available_kib": "93876",
+    "engine_rss_kib": "330916",
+    "mmc_read_sectors": "4889057",
+    "mmc_written_sectors": "60131834",
+    "temp_mC": "45084",
+    "arm_Hz": "1000000000",
+    "throttled": "0x0",
+    "oom_kill": "0",
+    "sampler_cpu_s": "0.24",
+    "sampler_rss_kib": "7000"
+  },
+  "inicio_warmup_monotonic_mac_ns": 434555317700708,
+  "estado_final": {
+    "hostname": "edge-a",
+    "os_version": "Debian GNU/Linux 13 (trixie)",
+    "kernel_version": "6.18.60+rpt-rpi-v8",
+    "arquitectura": "aarch64",
+    "modelo": "Raspberry Pi Zero 2 W Rev 1.0",
+    "boot_id": "a236c31f-1249-49c8-833b-9b549f3439d5",
+    "temp_mC": 45084,
+    "mem_available_kib": 95068,
+    "oom_kill": 0,
+    "throttled": "0x0"
+  },
+  "causa": "Se perdió la conexión de un cliente (NetworkTimeout)."
+}

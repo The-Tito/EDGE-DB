@@ -1,0 +1,117 @@
+{
+  "consulta": "q2",
+  "referencia": {
+    "filas": 1000,
+    "sha256": "c1d298a96b62bc20400b1bc519cb668904642e3b840cb56c82e5b8c0cd3ac85f"
+  },
+  "config": {
+    "uso": "extra_capacidad",
+    "dispositivo": {
+      "host_ssh": "edge-a-usb",
+      "id": "edge-a",
+      "condicion_termica": "con_disipador"
+    },
+    "version_motor": "17.12 (Debian 17.12-0+deb13u1)",
+    "corrida": {
+      "warmup_s": 12,
+      "cooldown_s": 5,
+      "timeout_consulta_s": 5,
+      "repeticiones": 1,
+      "revisar_primera": false,
+      "temperatura_parada_c": 70,
+      "silencio_telemetria_s": 4,
+      "inicio_termico": {
+        "max_c": 46,
+        "muestras": 3,
+        "max_espera_s": 90
+      },
+      "medir_costo_muestreador": true,
+      "concurrencias": [
+        1
+      ],
+      "medicion_s": 30
+    }
+  },
+  "carga": {
+    "motor": "postgres",
+    "base": "edge_visitas_200000",
+    "dataset_id": "visitas-200000",
+    "dataset_sha256": "1e340f5a9f0d3cae5b1463b86bf26c20eb0228c8604e63468c9820fce2fc7c3f",
+    "documentos": 200000
+  },
+  "run_id": "20261128T033220Z-3cc27d80",
+  "creado": "2026-11-28T03:32:20.648+00:00",
+  "concurrencia": 1,
+  "repeticion": 1,
+  "status": "failed",
+  "uso": "extra_capacidad",
+  "espera_termica": [
+    {
+      "s": 0.21670550003182143,
+      "temp_mC": 45084
+    },
+    {
+      "s": 1.4490544580039568,
+      "temp_mC": 45084
+    },
+    {
+      "s": 2.680862750043161,
+      "temp_mC": 45084
+    }
+  ],
+  "estado_inicial": {
+    "hostname": "edge-a",
+    "os_version": "Debian GNU/Linux 13 (trixie)",
+    "kernel_version": "6.18.60+rpt-rpi-v8",
+    "arquitectura": "aarch64",
+    "modelo": "Raspberry Pi Zero 2 W Rev 1.0",
+    "boot_id": "a236c31f-1249-49c8-833b-9b549f3439d5",
+    "temp_mC": 45084,
+    "mem_available_kib": 319180,
+    "oom_kill": 0,
+    "throttled": "0x0"
+  },
+  "red_reloj": {
+    "rtt_ssh_min_ns": 4411167,
+    "desfase_pi_menos_mac_ns": -7719473010385
+  },
+  "engine_version": "17.12 (Debian 17.12-0+deb13u1)",
+  "ancla_inicial": {
+    "rtt_s": 0.1375329170259647,
+    "monotonic_mac_s": 432377.3993097495,
+    "uptime_pi_s": 22615.81
+  },
+  "ultima_muestra": {
+    "epoch_s": "1795829032",
+    "uptime_s": "22622.25",
+    "cpu_pct": "9.711",
+    "cpu0_pct": "2.083",
+    "cpu1_pct": "23.913",
+    "cpu2_pct": "10.101",
+    "cpu3_pct": "6.186",
+    "mem_available_kib": "315348",
+    "engine_rss_kib": "253792",
+    "mmc_read_sectors": "3864793",
+    "mmc_written_sectors": "50342026",
+    "temp_mC": "45084",
+    "arm_Hz": "800000000",
+    "throttled": "0x0",
+    "oom_kill": "0",
+    "sampler_cpu_s": "0.31",
+    "sampler_rss_kib": "7004"
+  },
+  "inicio_warmup_monotonic_mac_ns": 432379027084708,
+  "estado_final": {
+    "hostname": "edge-a",
+    "os_version": "Debian GNU/Linux 13 (trixie)",
+    "kernel_version": "6.18.60+rpt-rpi-v8",
+    "arquitectura": "aarch64",
+    "modelo": "Raspberry Pi Zero 2 W Rev 1.0",
+    "boot_id": "a236c31f-1249-49c8-833b-9b549f3439d5",
+    "temp_mC": 45084,
+    "mem_available_kib": 322980,
+    "oom_kill": 0,
+    "throttled": "0x0"
+  },
+  "causa": "ValueError: Un cliente falló durante caliente (QueryCanceled)."
+}
