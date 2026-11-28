@@ -1,0 +1,6 @@
+8576a94b-8ff0-46d4-9016-a5bfffae687d
+Filename				Type		Size		Used		Priority
+MemTotal:         473668 kB
+MemAvailable:     410160 kB
+oom_kill 1
+throttled=0x0
