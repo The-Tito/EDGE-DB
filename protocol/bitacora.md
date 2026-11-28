@@ -958,3 +958,7 @@ El alumno aprobó un ensayo breve de Q2 sobre el corpus de 400 000 visitas con
 ## 2026-11-28 — Agotamiento de RAM con carga sintética (T-10, D-49)
 
 El alumno solicitó buscar un OOM. La primera comprobación detectó que el intérprete de la Pi carecía de Time::HiRes. Con la pausa del intérprete base, el ensayo sintético completó el último escalón, agotó la memoria en el siguiente y el kernel mató el proceso preferente. La Pi respondió por USB con el mismo identificador de arranque. [Anexo](../report/oom-sintetico.md) · [Evidencia](../results/raw/oom-sintetico/edge-a-20261128)
+
+## 2026-11-28 — Agregación de alta cardinalidad en MongoDB (T-10)
+
+La calibración con un cliente completó los dos primeros prefijos. El siguiente intento perdió telemetría y dejó de responder por SSH. Se preservaron los registros capturados por la Mac y se documentó la causa como indeterminada. [Resultados](../report/oom-mongodb.md)

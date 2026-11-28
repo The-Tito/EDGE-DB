@@ -630,3 +630,10 @@ Primera corrida física pendiente de revisión del alumno.
 **Prompt:** «hagamos ese ensayo en busca del OOM como un aporte extra indicando en que punto lo encontramos».
 **Resultado:** Medición del OOM global en Raspberry A con una carga sintética. Se conservaron la evidencia del kernel y el intervalo de escalones. [Anexo](../report/oom-sintetico.md).
 **Revisión humana:** pendiente.
+
+## 2026-11-28 — Agregación de alta cardinalidad (T-10)
+
+**Modelo:** GPT-6.2 Sol en Codex.
+**Prompt:** El alumno pidió terminar el ensayo planteado mientras dormía y dejarlo listo para incorporarlo a los entregables.
+**Resultado:** Calibración física y diagnóstico del bloqueo de acceso, con registro de los niveles completados. [Anexo](../report/oom-mongodb.md).
+**Revisión humana:** pendiente.

@@ -8,3 +8,5 @@ desde `results/`. Tarea T-11.
 [Ensayo de presión de memoria con volumen y concurrencia altos](prueba-presion-memoria.md)
 
 [Ensayo de agotamiento de RAM con carga sintética](oom-sintetico.md)
+
+[Calibración de una agregación de alta cardinalidad](oom-mongodb.md)
