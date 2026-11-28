@@ -1,0 +1,16 @@
+2026-11-28 03:16:08 CST
+ping6: nodename nor servname provided, or not known
+Connection to fe80::c89c:edff:fee1:68aa%en10 port 22 [tcp/ssh] succeeded!
+Connection timed out during banner exchange
+Connection to fe80::c89c:edff:fee1:68aa%en10 port 22 timed out
+ssh: connect to host 172.20.10.3 port 22: Operation timed out
+2026-11-28 03:19:27 CST
+PING6(56=40+8+8 bytes) fe80::4fe:e86f:5be0:aadb%en10 --> fe80::c89c:edff:fee1:68aa%en10
+16 bytes from fe80::c89c:edff:fee1:68aa%en10, icmp_seq=0 hlim=64 time=0.513 ms
+16 bytes from fe80::c89c:edff:fee1:68aa%en10, icmp_seq=1 hlim=64 time=0.648 ms
+
+--- fe80::c89c:edff:fee1:68aa%en10 ping6 statistics ---
+2 packets transmitted, 2 packets received, 0.0% packet loss
+round-trip min/avg/max/std-dev = 0.513/0.581/0.648/0.068 ms
+Connection timed out during banner exchange
+Connection to fe80::c89c:edff:fee1:68aa%en10 port 22 timed out

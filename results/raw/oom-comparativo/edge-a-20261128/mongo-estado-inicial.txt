@@ -1,0 +1,8 @@
+edge-a
+a234f315-64a4-4ecb-8b45-42c4d33164cc
+Filename				Type		Size		Used		Priority
+MemTotal:         473668 kB
+MemAvailable:     413920 kB
+oom_kill 0
+throttled=0x0
+temp=35.4'C

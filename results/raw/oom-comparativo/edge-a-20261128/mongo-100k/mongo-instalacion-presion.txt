@@ -1,0 +1,16 @@
+Sin procesos, paquetes, servicios ni puertos de ensayo de MongoDB o PostgreSQL.
+mongodb.ce.pi4.r7.0.40.tar.gz: OK
+libssl1.1_1.1.1w-0+deb11u8_arm64.deb: OK
+db version v7.0.40
+Build Info: {
+    "version": "7.0.40",
+    "gitVersion": "d18b92bf3d150c32f129aba9317efb627d3f5ab1",
+    "openSSLVersion": "OpenSSL 1.1.1w  11 Sep 2023",
+    "modules": [],
+    "allocator": "tcmalloc",
+    "raspberryPi": "true",
+    "environment": {
+        "distarch": "aarch64",
+        "target_arch": "aarch64"
+    }
+}
