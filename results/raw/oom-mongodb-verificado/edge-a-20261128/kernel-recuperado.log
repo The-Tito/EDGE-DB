@@ -1,0 +1,92 @@
+[ 1797.323288] EDGE-MVER-PREFLIGHT
+[ 1919.785969] EDGE-MVER v50000 c1
+[ 1984.204669] EDGE-MVER v50000 c2
+[10237.469706] conn4 invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+[10237.469746] CPU: 1 UID: 1001 PID: 15405 Comm: conn4 Not tainted 6.18.60+rpt-rpi-v8 #1 PREEMPT  Debian 1:6.18.60-1+rpt1
+[10237.469760] Hardware name: Raspberry Pi Zero 2 W Rev 1.0 (DT)
+[10237.469765] Call trace:
+[10237.469770]  show_stack+0x20/0x38 (C)
+[10237.469790]  dump_stack_lvl+0x60/0x80
+[10237.469803]  dump_stack+0x18/0x24
+[10237.469814]  dump_header+0x48/0x178
+[10237.469825]  oom_kill_process+0x2a8/0x338
+[10237.469836]  out_of_memory+0xf4/0x5a8
+[10237.469845]  __alloc_frozen_pages_noprof+0xb24/0xf18
+[10237.469856]  alloc_pages_mpol+0x60/0x148
+[10237.469870]  alloc_frozen_pages_noprof+0x58/0x98
+[10237.469883]  folio_alloc_noprof+0x1c/0x40
+[10237.469895]  filemap_alloc_folio_noprof+0x144/0x160
+[10237.469908]  __filemap_get_folio+0x158/0x350
+[10237.469920]  filemap_fault+0x3a0/0xab0
+[10237.469932]  __do_fault+0x44/0x150
+[10237.469942]  __handle_mm_fault+0x554/0xd18
+[10237.469953]  handle_mm_fault+0xc8/0x340
+[10237.469963]  do_page_fault+0x13c/0x760
+[10237.469975]  do_translation_fault+0x4c/0x80
+[10237.469985]  do_mem_abort+0x48/0xa0
+[10237.469995]  el0_da+0x30/0xb8
+[10237.470005]  el0t_64_sync_handler+0xd0/0xe8
+[10237.470015]  el0t_64_sync+0x198/0x1a0
+[10237.470026] Mem-Info:
+[10237.470077] active_anon:73964 inactive_anon:29154 isolated_anon:0
+                active_file:0 inactive_file:219 isolated_file:0
+                unevictable:0 dirty:0 writeback:0
+                slab_reclaimable:2875 slab_unreclaimable:4666
+                mapped:454 shmem:1127 pagetables:654
+                sec_pagetables:0 bounce:0
+                kernel_misc_reclaimable:0
+                free:2083 free_pcp:0 free_cma:156
+[10237.470100] Node 0 active_anon:295856kB inactive_anon:116616kB active_file:0kB inactive_file:876kB unevictable:0kB isolated(anon):0kB isolated(file):0kB mapped:1816kB dirty:0kB writeback:0kB shmem:4508kB kernel_stack:2512kB pagetables:2616kB sec_pagetables:0kB all_unreclaimable? no Balloon:0kB
+[10237.470120] Node 0 DMA free:8332kB boost:6168kB min:8912kB low:9596kB high:10280kB reserved_highatomic:0KB free_highatomic:0KB active_anon:295856kB inactive_anon:116616kB active_file:0kB inactive_file:648kB unevictable:0kB writepending:0kB zspages:0kB present:507904kB managed:473668kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:624kB
+[10237.470151] lowmem_reserve[]: 0 0 0 0
+[10237.470180] Node 0 DMA: 264*4kB (UMEC) 55*8kB (UMEC) 64*16kB (UEC) 72*32kB (UE) 31*64kB (UE) 8*128kB (UE) 2*256kB (E) 0*512kB 0*1024kB 0*2048kB 0*4096kB = 8344kB
+[10237.470290] 1704 total pagecache pages
+[10237.470297] 0 pages in swap cache
+[10237.470304] Free swap  = 0kB
+[10237.470311] Total swap = 0kB
+[10237.470319] 126976 pages RAM
+[10237.470326] 0 pages HighMem/MovableOnly
+[10237.470333] 8559 pages reserved
+[10237.470340] 16384 pages cma reserved
+[10237.470347] Tasks state (memory values in pages):
+[10237.470354] [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+[10237.470394] [    177]     0   177     8616      460      416       44         0    86016        0         -1000 systemd-udevd
+[10237.470413] [    300]     0   300     1116       75       32       43         0    45056        0             0 cron
+[10237.470431] [    402]     0   402     4621      461      431       30         0    69632        0             0 wpa_supplicant
+[10237.470448] [    407]     0   407     1393      163      160        3         0    40960        0             0 dhclient
+[10237.470464] [    453]     0   453     1185       40       32        8         0    40960        0             0 dropbear
+[10237.470481] [    456]     0   456     1202       87       32       55         0    36864        0             0 agetty
+[10237.470498] [    457]     0   457     1202       55       32       23         0    36864        0             0 agetty
+[10237.470516] [  15244]     0 15244     6770      685      224       72       389    81920        0             0 journalctl
+[10237.470533] [  15339]  1001 15339   226444    98972    98944       28         0  1335296        0             0 mongod
+[10237.470550] [  15392]  1001 15392     1185      100       64       36         0    40960        0             0 dropbear
+[10237.470567] [  15408]  1001 15408     1102       94       32       62         0    32768        0             0 bash
+[10237.470585] [  16212]  1001 16212     2888       55        0       55         0    40960        0             0 sudo
+[10237.470602] [  16213]     0 16213     1185       47        0       47         0    40960        0             0 dropbear
+[10237.470619] [  16216]     0 16216     1185       11        0       11         0    40960        0             0 dropbear
+[10237.470636] [  16220]     0 16220     1183       55        0       55         0    40960        0             0 dropbear
+[10237.470653] [  16222]     0 16222     1183       47        0       47         0    36864        0             0 dropbear
+[10237.470670] [  16228]     0 16228     1152       17        0       17         0    32768        0             0 dropbear
+[10237.470687] [  16232]     0 16232     1354       68       35       33         0    45056        0             0 cron
+[10237.470704] [  16287]     0 16287     1224       86       35       51         0    45056        0             0 cron
+[10237.470728] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,global_oom,task_memcg=/,task=mongod,pid=15339,uid=1001
+[10237.471018] Out of memory: Killed process 15339 (mongod) total-vm:905776kB, anon-rss:395776kB, file-rss:112kB, shmem-rss:0kB, UID:1001 pgtables:1304kB oom_score_adj:0
+[10238.322139] systemd[1]: systemd-journald.service: Main process exited, code=killed, status=6/ABRT
+[10238.322802] systemd[1]: systemd-journald.service: Failed with result 'watchdog'.
+[10238.409282] systemd[1]: systemd-journald.service: Consumed 8.160s CPU time.
+[10238.552826] systemd[1]: edge-mongo-cap.service: Main process exited, code=killed, status=9/KILL
+[10238.553716] systemd[1]: edge-mongo-cap.service: Failed with result 'signal'.
+[10238.554593] systemd[1]: edge-mongo-cap.service: Consumed 33min 52.165s CPU time.
+[10238.565733] systemd[1]: edge-mver-kernel.service: Service reached runtime time limit. Stopping.
+[10238.568381] systemd[1]: systemd-journald.service: Scheduled restart job, restart counter is at 1.
+[10238.603806] systemd[1]: Started edge-mver-v50000-c2.service - [systemd-run] /usr/bin/systemctl stop edge-mongo-cap.service.
+[10238.608670] systemd[1]: Starting fake-hwclock-save.service - Save the current clock...
+[10238.619986] systemd[1]: Starting systemd-journald.service - Journal Service...
+[10238.621767] systemd[1]: edge-mver-kernel.service: Failed with result 'timeout'.
+[10238.874480] systemd[1]: fake-hwclock-save.service: Deactivated successfully.
+[10238.875129] systemd[1]: Finished fake-hwclock-save.service - Save the current clock.
+[10238.890128] systemd[1]: edge-mver-v50000-c2.service: Deactivated successfully.
+[10238.891046] systemd[1]: edge-mver-v50000-c2.timer: Deactivated successfully.
+[10238.998869] systemd-journald[16355]: Collecting audit messages is disabled.
+[10239.003740] systemd-journald[16355]: File /run/log/journal/7b96129967ea4f39bb596346977543aa/system.journal corrupted or uncleanly shut down, renaming and replacing.
+[10239.030736] systemd[1]: Started systemd-journald.service - Journal Service.

@@ -976,3 +976,7 @@ MongoDB completó el control concurrente con un cliente. Con dos clientes se per
 ## 2026-11-28 — Búsqueda de OOM de MongoDB con netconsole (T-10)
 
 La Mac recibió un marcador del kernel por UDP antes de aplicar carga y marcadores para ambos escalones. Con 50 000 visitas, el control de un cliente completó la ventana. Con dos se perdió la telemetría y se detuvo la escalada. La captura recibida deja sin confirmar un OOM de MongoDB. [Tabla y crudos](../report/oom-mongodb-verificado.md)
+
+## 2026-11-28 — Recuperación de la evidencia local de MongoDB (T-10)
+
+SSH se recuperó en el mismo arranque. El kernel local confirmó la muerte por OOM del proceso de MongoDB tras la interrupción inicial. Se conservó la diferencia entre las marcas temporales y se verificó la limpieza. [Anexo](../report/oom-mongodb-verificado.md)
