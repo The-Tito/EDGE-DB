@@ -1,0 +1,11 @@
+Running as unit: edge-oom-kernel.service; invocation ID: 543aed3530fd4c84b397339c4bc829b3
+Running as unit: edge-mongo-cap.service; invocation ID: 30c138461ce94869a819e897f40ec19f
+Calibración fijada en 100000 visitas
+Clientes 1, completas False, máximo activo 0
+Connection timed out during banner exchange
+Connection to fe80::c89c:edff:fee1:68aa%en10 port 22 timed out
+Connection timed out during banner exchange
+Connection to fe80::c89c:edff:fee1:68aa%en10 port 22 timed out
+Exit request sent.
+Connection timed out during banner exchange
+Connection to fe80::c89c:edff:fee1:68aa%en10 port 22 timed out

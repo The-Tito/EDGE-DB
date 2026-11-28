@@ -637,3 +637,10 @@ Primera corrida física pendiente de revisión del alumno.
 **Prompt:** El alumno pidió terminar el ensayo planteado mientras dormía y dejarlo listo para incorporarlo a los entregables.
 **Resultado:** Calibración física y diagnóstico del bloqueo de acceso, con registro de los niveles completados. [Anexo](../report/oom-mongodb.md).
 **Revisión humana:** pendiente.
+
+## 2026-11-28 — Reanudar la agregación de MongoDB (T-10)
+
+**Modelo:** GPT-6.2 Sol en Codex.
+**Prompt:** Reconexión de la Raspberry y autorización para comenzar de nuevo si hacía falta.
+**Resultado:** Se recuperó la conexión tras el reinicio y se reanudó desde el último prefijo válido. La prueba continua volvió a perder telemetría y acceso, con causa pendiente de corroborar. [Anexo](../report/oom-mongodb.md).
+**Revisión humana:** pendiente.
