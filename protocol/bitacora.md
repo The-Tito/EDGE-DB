@@ -972,3 +972,7 @@ SSH volvió en el mismo arranque. El contador final de OOM quedó en cero. Se ve
 ## 2026-11-28 — Cierre comparativo de presión de memoria (T-10)
 
 MongoDB completó el control concurrente con un cliente. Con dos clientes se perdió la telemetría y se recuperó el acceso en un nuevo arranque. En PostgreSQL con el perfil original, el primer fallo registrado fue por plazo. En un montaje independiente se aumentó `work_mem` por sesión y el kernel confirmó un OOM global con dos clientes tras completar la ventana con uno. Se verificó la limpieza del montaje. [Anexo y resultados](../report/oom-comparativo.md)
+
+## 2026-11-28 — Búsqueda de OOM de MongoDB con netconsole (T-10)
+
+La Mac recibió un marcador del kernel por UDP antes de aplicar carga y marcadores para ambos escalones. Con 50 000 visitas, el control de un cliente completó la ventana. Con dos se perdió la telemetría y se detuvo la escalada. La captura recibida deja sin confirmar un OOM de MongoDB. [Tabla y crudos](../report/oom-mongodb-verificado.md)

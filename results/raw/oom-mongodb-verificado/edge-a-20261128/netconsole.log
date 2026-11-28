@@ -1,0 +1,9 @@
+[   10.611852] Bluetooth: hci0: BCM: firmware Patch file not found, tried:
+[   10.619097] Bluetooth: hci0: BCM: 'brcm/BCM43430A1.raspberrypi,model-zero-2-w.hcd'
+[   10.627306] Bluetooth: hci0: BCM: 'brcm/BCM43430A1.hcd'
+[   10.633097] Bluetooth: hci0: BCM: 'brcm/BCM.raspberrypi,model-zero-2-w.hcd'
+[   10.640675] Bluetooth: hci0: BCM: 'brcm/BCM.hcd'
+[ 1339.957397] Out of memory: Killed process 13574 (postgres) total-vm:296696kB, anon-rss:152848kB, file-rss:192kB, shmem-rss:67348kB, UID:100 pgtables:556kB oom_score_adj:0
+[ 1797.323288] EDGE-MVER-PREFLIGHT
+[ 1919.785969] EDGE-MVER v50000 c1
+[ 1984.204669] EDGE-MVER v50000 c2
