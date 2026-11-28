@@ -649,5 +649,5 @@ Primera corrida física pendiente de revisión del alumno.
 
 **Modelo:** GPT-6.2 Sol en Codex.
 **Prompt:** Ejecutar de principio a fin la repetición de MongoDB y el ensayo equivalente de PostgreSQL.
-**Resultado:** Se conservaron los escalones medidos de MongoDB y el diagnóstico de la interrupción. Se preparó el runner de PostgreSQL. [Anexo comparativo](../report/oom-comparativo.md).
+**Resultado:** Se conservaron los escalones medidos de MongoDB y el diagnóstico de la interrupción. Se ejecutaron el perfil original y el perfil de presión de PostgreSQL. El kernel confirmó un OOM del segundo perfil. [Anexo comparativo](../report/oom-comparativo.md).
 **Revisión humana:** pendiente.

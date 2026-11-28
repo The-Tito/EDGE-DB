@@ -968,3 +968,7 @@ La calibración con un cliente completó los dos primeros prefijos. El siguiente
 El alumno reconectó la Pi. El arranque anterior carecía de diario persistente. Se retiró el montaje y se repitió el prefijo de 100 000 con captura al disco de la Pi. La consulta aislada completó la verificación y se perdió acceso durante la ventana continua con un cliente. Se preservó la evidencia local y se detuvo la escalada. [Anexo](../report/oom-mongodb.md)
 
 SSH volvió en el mismo arranque. El contador final de OOM quedó en cero. Se verificó que el montaje temporal fue retirado y quedó documentada la pérdida de acceso como el primer fallo operativo de la reanudación. [Comprobación posterior al fallo](../results/raw/oom-mongodb/edge-a-20261128-reanudado/comprobacion-final.txt)
+
+## 2026-11-28 — Cierre comparativo de presión de memoria (T-10)
+
+MongoDB completó el control concurrente con un cliente. Con dos clientes se perdió la telemetría y se recuperó el acceso en un nuevo arranque. En PostgreSQL con el perfil original, el primer fallo registrado fue por plazo. En un montaje independiente se aumentó `work_mem` por sesión y el kernel confirmó un OOM global con dos clientes tras completar la ventana con uno. Se verificó la limpieza del montaje. [Anexo y resultados](../report/oom-comparativo.md)
