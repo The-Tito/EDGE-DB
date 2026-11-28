@@ -31,6 +31,9 @@ def generar():
         linea.split() for linea in (BASE / "telemetria.txt").read_text().splitlines()
     ]
     consola = (BASE / "netconsole.log").read_text()
+    recuperado = BASE / "kernel-recuperado.log"
+    if recuperado.exists():
+        consola = recuperado.read_text()
     filas = COLUMNAS.copy()
     etapas = eventos(BASE / "escalones.jsonl")
     for etapa in etapas:
@@ -53,7 +56,7 @@ def generar():
             and inicio["epoch"] <= float(m[0]) + diferencia <= fin["epoch"]
         ]
         if oom and victima:
-            resultado = "OOM global confirmado"
+            resultado = "Interrumpida, OOM global posterior"
         elif not fin:
             resultado = "Sin resultado final"
         else:
