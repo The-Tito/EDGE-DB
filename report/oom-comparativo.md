@@ -10,4 +10,8 @@ Los máximos de operaciones activas corresponden a muestras recibidas del motor.
 
 La consulta aislada validó los conteos de 100 000 visitas y grupos. En la ventana con un cliente se validaron ocho respuestas y el mínimo de memoria disponible fue de 25,02 MiB. Con dos clientes se perdieron las muestras y ambos clientes cancelaron sin respuestas válidas. El contador OOM se mantuvo en cero hasta la última muestra recibida. Tras el fallo, la Pi conservó respuesta ICMPv6 y conexión TCP al puerto de SSH. El saludo de SSH quedó incompleto y el túnel de MongoDB dejó de responder. [Tabla de escalones](tablas/oom-comparativo.md) · [Intentos y telemetría](../results/raw/oom-comparativo/edge-a-20261128/mongo-100k) · [Pruebas de recuperación](../results/raw/oom-comparativo/edge-a-20261128/recuperacion-red.txt)
 
-Mientras SSH sigue sin completar el saludo, el registro del kernel de la microSD queda pendiente de lectura. Por ello, la causa de la interrupción con dos clientes queda abierta. La medición de PostgreSQL queda pendiente de recuperar el acceso y verificar la retirada de MongoDB. [Pruebas de recuperación](../results/raw/oom-comparativo/edge-a-20261128/recuperacion-red.txt)
+## Diagnóstico posterior y PostgreSQL
+
+El arranque cambió durante MongoDB. Los contadores corresponden a arranques distintos.
+
+[Tabla de escalones](tablas/oom-comparativo.md) · [Registro físico](../results/raw/oom-comparativo/edge-a-20261128)
