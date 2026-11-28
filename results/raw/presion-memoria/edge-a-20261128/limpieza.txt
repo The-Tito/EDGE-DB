@@ -1,0 +1,5 @@
+Result=success
+ExecMainStatus=0
+Sin procesos, paquetes, servicios ni puertos de ensayo de MongoDB o PostgreSQL.
+Montaje temporal retirado.
+Sin procesos, paquetes, servicios ni puertos de ensayo de MongoDB o PostgreSQL.
