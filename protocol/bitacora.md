@@ -962,3 +962,7 @@ El alumno solicitó buscar un OOM. La primera comprobación detectó que el int�
 ## 2026-11-28 — Agregación de alta cardinalidad en MongoDB (T-10)
 
 La calibración con un cliente completó los dos primeros prefijos. El siguiente intento perdió telemetría y dejó de responder por SSH. Se preservaron los registros capturados por la Mac y se documentó la causa como indeterminada. [Resultados](../report/oom-mongodb.md)
+
+### Reanudación del ensayo de MongoDB
+
+El alumno reconectó la Pi. El arranque anterior carecía de diario persistente. Se retiró el montaje y se repitió el prefijo de 100 000 con captura al disco de la Pi. La consulta aislada completó la verificación y se perdió acceso durante la ventana continua con un cliente. Se preservó la evidencia local y se detuvo la escalada. [Anexo](../report/oom-mongodb.md)

@@ -119,6 +119,9 @@ def ronda(cliente, n, grupos, cantidad, archivo, ruta, pid, oom):
         max_activas = 0
         seguridad = None
         while not all(t.done() for t in tareas):
+            if time.time() - ruta.stat().st_mtime > 6:
+                parar.set()
+                seguridad = seguridad or "silencio de telemetría"
             actual, contador, temp, flags = estado(ruta)
             if actual != pid or contador != oom:
                 parar.set()
@@ -192,7 +195,7 @@ def estado(ruta):
     return int(campos[1]), int(campos[4]), int(campos[5]), campos[6]
 
 
-def experimentar(destino):
+def experimentar(destino, visitas):
     acumulados = oraculo()
     with (
         MongoClient(
@@ -214,7 +217,7 @@ def experimentar(destino):
             if not pid or flags != "throttled=0x0":
                 raise RuntimeError("El estado inicial no permite empezar.")
             elegido = None
-            for n in (50000, 100000, 175000, 250000, 325000, 400000):
+            for n in visitas:
                 inicio = time.time()
                 try:
                     respuesta = consulta(cliente[BASE].visitas, n, acumulados[n])
@@ -294,4 +297,11 @@ def experimentar(destino):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--salida", required=True, type=Path)
-    experimentar(parser.parse_args().salida)
+    parser.add_argument("--visitas", type=int, choices=range(25000, 400001, 25000))
+    args = parser.parse_args()
+    prefijos = (
+        (args.visitas,)
+        if args.visitas
+        else (50000, 100000, 175000, 250000, 325000, 400000)
+    )
+    experimentar(args.salida, prefijos)
