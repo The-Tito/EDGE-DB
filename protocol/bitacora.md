@@ -946,3 +946,7 @@ correcta y el runner quedó en pausa. Se cotejaron la huella, el tiempo,
 las latencias, el throughput y la telemetría. MongoDB quedó activo
 para reanudar el mismo bloque.
 [Evidencia](../results/raw/matriz/edge-a-20261127/)
+
+## 2026-11-28 — Anexo del extra de capacidad (T-10)
+
+Se cotejaron las matrices de la campaña con los metadatos individuales y se generaron tablas y curvas de volumen y concurrencia. Q1 presentó resultados mixtos al aumentar el volumen en ambos motores. La atribución del límite considera la fase del timeout, el techo de conexiones y las lecturas disponibles de memoria. [Anexo y evidencia](../report/anexo-capacidad.md)
