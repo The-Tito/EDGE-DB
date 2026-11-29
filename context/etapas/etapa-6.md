@@ -92,3 +92,36 @@ ese montaje. La temperatura ambiente sigue pendiente de medición.
 
 [Plan del extra de capacidad](extra-capacidad.md) para explorar los límites
 por volumen y concurrencia después del cierre de la matriz de Raspberry A.
+
+## 6.5 · Runbook sin acceso a la Pi (T-12, D-57)
+
+**Objetivo.** Reunir en `protocol/runbook-dia-pi.md` los pasos para repetir el experimento, desde grabar
+la microSD hasta regenerar el reporte. Hoy esos pasos están repartidos en siete README y unos 20
+scripts, y la red cambió a mitad del experimento: primero el hotspot Wi-Fi y después Ethernet por USB.
+
+**Restricción.** Desde el 2026-11-28 no hay acceso a la placa, así que el ensayo de punta a punta que
+pedía el plan ya no es posible.
+
+| Opción | A favor | En contra |
+|---|---|---|
+| **A. Runbook con lo ejecutado y verificación sin la Pi** | Cada paso remite a un script y a la evidencia de una ejecución real; los comandos se comprueban en la Mac; un lector en frío prueba si se entiende | No se vuelve a ensayar en la placa y hay que declararlo |
+| B. Runbook sin verificación | Más rápido | No demuestra el criterio de cierre |
+| C. Dejar T-12 abierta | Honesto | La etapa 6 queda incompleta |
+
+**Decisión (D-57): opción A.** La eligió el alumno el 2026-11-28.
+
+**Pasos.**
+1. Registrar la decisión y este análisis.
+2. Escribir el borrador en ocho fases: Mac, microSD y DietPi, acceso y preflight, instalación del motor,
+   carga, matriz, retiro y respaldo. Cada paso lleva comando, resultado esperado, tiempo estimado, qué
+   hacer si falla y la evidencia de su ejecución.
+3. Verificar en la Mac cada comando, opción, ruta y enlace contra los scripts.
+4. Pedir a un agente sin contexto que siga el runbook y anote sus dudas, y corregirlas.
+5. Cerrar T-12 con sus preguntas «Para defender».
+
+**Criterio de cierre (reemplaza el del plan).**
+1. Cada paso cita su script y la evidencia de una ejecución real en la Raspberry A.
+2. Los tiempos estimados salen de los registros de las corridas.
+3. Los comandos y sus opciones se verificaron en la Mac.
+4. La lectura en frío no deja preguntas abiertas.
+5. Se declara que el runbook no se volvió a ensayar en la placa.
