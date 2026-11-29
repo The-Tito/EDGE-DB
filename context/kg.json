@@ -933,9 +933,18 @@
    "id": "D-50",
    "tipo": "decision",
    "titulo": "Presentar la ocupación de MongoDB como medición previa al checkpoint",
-   "estado": "tomada",
+   "estado": "reemplazada",
    "ruta": "context/decisiones.md",
    "buscar": "| D-50 |",
+   "fecha": "2026-11-28"
+  },
+  {
+   "id": "D-51",
+   "tipo": "decision",
+   "titulo": "Presentar la ocupación sincronizada de la validación y compararla entre motores",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-51 |",
    "fecha": "2026-11-28"
   }
  ],
@@ -1532,6 +1541,16 @@
   },
   {
    "de": "D-50",
+   "rel": "afecta",
+   "a": "T-11"
+  },
+  {
+   "de": "D-51",
+   "rel": "reemplaza",
+   "a": "D-50"
+  },
+  {
+   "de": "D-51",
    "rel": "afecta",
    "a": "T-11"
   }

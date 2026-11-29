@@ -157,7 +157,7 @@ El corpus sintético conserva el esquema lógico de visitas del antecedente del 
 
 \subsection{Configuración de carga}
 \begin{center}
-\captionof{table}{Ocupación en MB decimales tras cargar los subconjuntos de la matriz. Las cifras de MongoDB se tomaron antes de un checkpoint y no son comparables con las de PostgreSQL.}
+\captionof{table}{Ocupación en MB decimales de los subconjuntos de la matriz después de sincronizar los archivos de cada motor.}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Motor & Visitas & Datos & Índices & Total \\
@@ -166,7 +166,7 @@ Motor & Visitas & Datos & Índices & Total \\
 \bottomrule
 \end{tabular}
 \end{center}
-Los recibos muestran el espacio asignado al terminar la carga. En PostgreSQL, \texttt{pg\_total\_\allowbreak relation\_\allowbreak size} incluye tabla, índices y TOAST. En MongoDB, el cargador consultó el campo \texttt{storageSize} de \texttt{collStats} inmediatamente después de insertar, sin forzar un checkpoint de WiredTiger. El recibo de 1\,000 visitas registra \MongoDatosMil{} bytes de datos, que corresponden a un solo bloque, y el de 50\,000 visitas puede subestimar los datos persistidos por la misma razón. Por eso la tabla no permite comparar la ocupación entre motores ni estimar la compresión de MongoDB. Medir la ocupación después de un checkpoint queda pendiente. \fuente{dataset/cargar.py}{Cargador}. \href{https://github.com/The-Tito/EDGE-DB/tree/develop/results/raw/matriz/edge-a-20261127-v2/recibos}{Recibos y métodos de cálculo}.
+La ocupación se midió en Raspberry A durante la validación del corpus, con los mismos subconjuntos que la matriz. El generador del informe comprueba que la huella SHA-256 de cada registro de carga de la validación coincide con la del recibo de la matriz. Los recibos se usan solo para ese cotejo. Sus bytes de MongoDB se leyeron al terminar la carga, antes de sincronizar, y son menores que los de la tabla. La sincronización y las consultas de tamaño se ejecutaron a mano, sin un script ni un registro de los comandos. Cada archivo de tamaño guarda los valores y el método aplicado: MongoDB ejecutó \texttt{fsync} sin bloqueo, que lleva a disco las escrituras pendientes de WiredTiger, y PostgreSQL ejecutó \texttt{CHECKPOINT}. En MongoDB, la columna de datos es \texttt{storageSize} de \texttt{collStats} y la de índices, \texttt{totalIndexSize}. En PostgreSQL, el total es \texttt{pg\_total\_\allowbreak relation\_\allowbreak size}, y la columna de datos comprende la tabla y su TOAST. Con 50\,000 visitas, PostgreSQL ocupó \OcupacionRelacion{} veces el espacio de MongoDB. Las cifras abarcan la colección o la tabla con sus índices, no la instancia completa con su registro de transacciones. \fuente{results/raw/validacion/dataset-edge-a-20261127/README.md}{Tamaño almacenado y método}. \href{https://github.com/The-Tito/EDGE-DB/tree/develop/results/raw/matriz/edge-a-20261127-v2/recibos}{Recibos de carga de la matriz}.
 
 
 \subsection{Ventanas y criterios de parada}
