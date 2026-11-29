@@ -1,0 +1,352 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[spanish,es-nodecimaldot,es-tabla]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{graphicx,booktabs,array,xcolor}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,skip=5pt,hypcap=false}
+\graphicspath{{../hardware/fotos/}}
+
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{tinta}{HTML}{174740}
+\hypersetup{pdftitle={Bases de datos JSON en el borde},pdfauthor={Luis Antonio Selvas De León}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small EDGE-DB}
+\rhead{\small Raspberry Pi Zero 2 W}
+\cfoot{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\grafica}[3]{%
+  \begin{center}
+  \begin{minipage}{\linewidth}
+  \centering
+  \includegraphics[width=#1\linewidth]{#2}\par
+  \captionof{figure}{#3}
+  \end{minipage}
+  \end{center}}
+\newcommand{\fuente}[2]{\href{https://github.com/The-Tito/EDGE-DB/blob/develop/#1}{#2}}
+\input{generados/cifras.tex}
+\input{generados/sistemas.tex}
+\input{generados/rendimiento.tex}
+\input{generados/recursos.tex}
+\input{generados/trazas.tex}
+\input{generados/cobertura.tex}
+\input{generados/cargas.tex}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\vspace*{21mm}
+{\large Universidad Politécnica de Chiapas\par}
+{\normalsize Ingeniería en Tecnologías de la Información e Innovación Digital\par}
+{\normalsize Bases de Datos en la Nube\par}
+\vspace{27mm}
+{\color{tinta}\rule{0.82\linewidth}{0.8pt}\par}
+\vspace{7mm}
+{\Huge\bfseries\color{tinta} Bases de datos JSON en el borde\par}
+\vspace{4mm}
+{\Large MongoDB y PostgreSQL JSONB en Raspberry Pi Zero 2 W\par}
+\vspace{4mm}
+{\large Rendimiento, recursos y límites operativos de Raspberry A\par}
+\vspace{7mm}
+{\color{tinta}\rule{0.82\linewidth}{0.8pt}\par}
+\vfill
+{\large Luis Antonio Selvas De León\par}
+{\normalsize Matrícula 243472\par}
+\vspace{10mm}
+{\small Versión para revisión\par}
+\vspace{3mm}
+\href{https://github.com/The-Tito/EDGE-DB}{Repositorio EDGE-DB}
+\vspace*{14mm}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\section*{Resumen}
+\addcontentsline{toc}{section}{Resumen}
+Caracterizamos la capacidad de Raspberry A para ejecutar agregaciones JSON con MongoDB y PostgreSQL JSONB. Seleccionamos DietPi mediante mediciones en reposo y ejecutamos ambos motores de forma secuencial en la misma placa. La matriz contiene \Validas{} corridas válidas en \Celdas{} celdas. Ambos motores completaron Q1 y Q2 con hasta 50\,000 visitas y cinco clientes.
+
+En esa condición, Q2 alcanzó \PGDosQPS{} consultas/s con un P95 mediano de \PGDosPnoventa{} ms en PostgreSQL y \MongoDosQPS{} consultas/s con \MongoDosPnoventa{} ms en MongoDB. En Q1 los P95 fueron parecidos, con diferencias en escrituras de la microSD. Los ensayos de mayor presión registraron un OOM de PostgreSQL durante su escalón y un OOM de MongoDB posterior a la pérdida de telemetría. El rango viable depende de la consulta, la configuración y el objetivo de latencia. \fuente{results/processed/edge-a-20261127-v2.json}{Matriz formal}. \fuente{report/oom-comparativo.md}{PostgreSQL bajo presión}. \fuente{report/oom-mongodb-verificado.md}{Recuperación de MongoDB}.
+
+\tableofcontents
+\clearpage
+
+\section{Introducción}
+En un nodo de borde, las consultas comparten CPU y memoria con el sistema operativo y dependen de la microSD para el almacenamiento. Este trabajo estudia un montaje físico de Raspberry Pi Zero 2 W. La pregunta central es qué cargas JSON puede sostener y qué limita su rendimiento y estabilidad al aumentar el volumen o la concurrencia. Los resultados provienen de Raspberry A. \fuente{protocol/EDGE_DB_Playbook_Raspberry_Pi_Zero_2W.pdf}{Playbook, secciones 1 y 2}.
+
+\begin{center}
+\captionof{table}{Preguntas del playbook y alcance de la evidencia.}
+\begin{tabular}{@{}p{0.29\linewidth}p{0.66\linewidth}@{}}
+\toprule
+Pregunta & Evidencia en este informe \\
+\midrule
+M1. Cargas viables & Matriz de Q1 y Q2 y niveles alcanzados en los ensayos de capacidad. \\
+M2. Latencia y rendimiento & P95, P99 y consultas/s frente a volumen y concurrencia. \\
+M3. Recursos y fallos & CPU, RAM, microSD, planes de ejecución, interrupciones y eventos de OOM. \\
+M4. Disipación & Series de temperatura y frecuencia de Raspberry A con su carcasa instalada. El alcance térmico corresponde a ese montaje. \\
+M5. Energía & KPI sin medición eléctrica, según DV-02. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Alcance e inventario}
+El experimento caracteriza Raspberry A, identificada como \texttt{edge-a}, con su carcasa disipadora. Las consultas se ejecutaron en la Pi y los clientes, la validación y el almacenamiento de resultados se ejecutaron en la Mac. La escala del informe corresponde al hardware y la configuración de este montaje. \fuente{hardware/inventario.md}{Inventario físico y fotografías}. \fuente{hardware/edge-a.json}{Inventario capturado}.
+
+\begin{center}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.69\linewidth}@{}}
+\toprule
+Componente & Configuración registrada \\
+\midrule
+Dispositivo & Raspberry Pi Zero 2 W Rev. 1.0, placa ARM64 con Cortex-A53 de cuatro núcleos y 512 MB físicos. Linux reportó \RAMUtil{} MiB utilizables. \\
+Disipación & Carcasa metálica con almohadilla térmica y placa de cobre. \\
+Almacenamiento & ADATA microSDHC de 32 GB, clase A1. Capacidad detectada de \MicroSD{} GB. \\
+Sistema y kernel & DietPi 10.9.3 arm64, Debian 13 y kernel \texttt{6.18.60+rpt-rpi-v8}. Intercambio desactivado durante la matriz. \\
+Alimentación y red & Alimentación y Ethernet USB directo desde la Mac por el puerto de datos de la Pi. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La telemetría caracteriza la condición térmica del montaje con la carcasa instalada y registra temperatura del SoC, frecuencia ARM e indicadores de firmware. La temperatura ambiente quedó sin medir. La energía quedó fuera de la instrumentación según DV-02. \fuente{telemetry/fase0.md}{Línea base por USB}. \fuente{protocol/desviaciones.md}{Desviaciones}.
+
+\begin{center}
+\begin{minipage}[c]{0.29\linewidth}
+\centering\includegraphics[width=\linewidth,height=30mm,keepaspectratio]{pi-zero-2w-a-frente.jpg}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.29\linewidth}
+\centering\includegraphics[width=\linewidth,height=30mm,keepaspectratio]{disipador-carcasa-a.jpg}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.29\linewidth}
+\centering\includegraphics[width=\linewidth,height=30mm,keepaspectratio]{microsd-a-frente.jpg}
+\end{minipage}
+\captionof{figure}{Inventario fotografiado de Raspberry A, su carcasa disipadora y su microSD.}
+\end{center}
+
+\clearpage
+\section{Selección del sistema operativo y línea base}
+Se midió el reposo en tres arranques por distribución sobre la misma tarjeta. El objetivo fue seleccionar un entorno que dejara memoria suficiente para los motores y ofreciera un montaje reproducible. La tabla muestra la mediana de memoria disponible dentro de cada arranque. \fuente{protocol/sistema-operativo.md}{Protocolo y resultados de los nueve arranques}.
+
+\begin{center}
+\captionof{table}{Memoria disponible y comportamiento en reposo antes de elegir el sistema.}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Sistema & RAM 1 & RAM 2 & RAM 3 & CPU (\%) & Arranque (s) \\
+\midrule
+\FilasSistemas
+\bottomrule
+\end{tabular}
+
+\small RAM disponible en MiB por arranque. CPU y duración son medianas entre arranques.
+\end{center}
+
+DietPi ofreció el mayor margen de memoria y dejó alrededor de \BrechaSO{} MiB más que Raspberry Pi OS Lite al comparar las medianas entre arranques. Parte de la diferencia coincide con la cantidad de RAM que Linux reconoció en cada sistema. Las tres distribuciones se compararon en reposo. Los dos motores se midieron bajo carga en DietPi. Ubuntu se caracterizó con los temporizadores de APT pausados. DietPi tenía un archivo de intercambio activo durante la selección. Después se tomó una línea base en reposo con el intercambio desactivado y ese estado se usó en la matriz. \fuente{protocol/decisiones/ADR-005-sistema-operativo.md}{Decisión ADR-005}.
+
+\section{Método y factibilidad}
+\subsection{Motores y corpus}
+La prueba del binario oficial de MongoDB terminó con una instrucción ilegal en esta Pi. El montaje comunitario MongoDB 7.0.40 permitió iniciar, insertar, consultar y verificar persistencia. Se fijó una caché WiredTiger de 0,25 GiB. PostgreSQL 17.12 de Debian completó las verificaciones funcionales y de persistencia tras recuperar una instalación interrumpida. Se verificó el retiro de cada motor antes de preparar el siguiente. \fuente{protocol/factibilidad.md}{Registro de factibilidad}.
+
+El corpus sintético conserva el esquema lógico de visitas del antecedente del alumno. El generador deja semilla, tamaños, manifiestos y huellas para identificar el subconjunto usado. Q1 desanida medicamentos, filtra por duración, calcula la dosis diaria y agrupa por año y fármaco. Q2 filtra visitas cerradas y devuelve el ranking acotado por IMC, con desempate por identificador. Se cotejaron los conteos esperados del manifiesto y las salidas canónicas de ambos motores. La huella común se usó como referencia en la matriz. \fuente{protocol/equivalencias-orders.md}{Equivalencias}. \fuente{workloads/README.md}{Consultas y verificación}.
+
+\subsection{Configuración de carga}
+\begin{center}
+\captionof{table}{Ocupación en MB decimales tras cargar los subconjuntos de la matriz.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Motor & Visitas & Datos & Índices & Total \\
+\midrule
+\FilasCargas
+\bottomrule
+\end{tabular}
+\end{center}
+Los recibos muestran el espacio asignado al cargar. En MongoDB, \texttt{collStats} se tomó antes de renombrar la colección. \href{https://github.com/The-Tito/EDGE-DB/tree/develop/results/raw/matriz/edge-a-20261127-v2/recibos}{Recibos y métodos de cálculo}.
+
+\clearpage
+\subsection{Ventanas y criterios de parada}
+El piloto fijó la matriz formal en 1\,000 y 50\,000 visitas. El primer tamaño se probó con un cliente. Para 50\,000 visitas se usaron uno, dos y cinco clientes. Cada cliente espera la respuesta antes de emitir otra solicitud. La Mac mide el tiempo de punta a punta y compara las respuestas con la referencia. Las ventanas nominales de medición fueron de 20 s para 1\,000 visitas y de 300 s en Q1 y 30 s en Q2 para 50\,000 visitas. El protocolo controla la temperatura de inicio e interrumpe la carga ante pérdida del canal, temperatura insegura, reinicio u OOM. Los archivos crudos conservan intentos y puntos de reanudación. El piloto cuantificó el consumo de CPU y RSS del muestreador bajo carga. Ese resultado caracteriza el proceso de observación. \fuente{protocol/decisiones/ADR-010-matriz-del-piloto.md}{Costo del muestreador}. \fuente{runner/final.yaml}{Configuración de la matriz}. \fuente{runner/README.md}{Runner y recuperación}.
+
+\subsection{Controles de la corrida}
+\begin{center}
+\begin{tabular}{@{}p{0.22\linewidth}p{0.70\linewidth}@{}}
+\toprule
+Fase & Evidencia y criterio \\
+\midrule
+Antes de medir & Verificar el identificador de la Pi, la versión del motor, la huella del corpus, el estado de firmware y la banda térmica de inicio. \\
+Durante la carga & Ejecutar clientes en lazo cerrado, verificar la respuesta y observar CPU, memoria, microSD, temperatura, frecuencia y contador de OOM. \\
+Después de medir & Conservar latencias, telemetría, marcas de tiempo y estado final. Reanudar solo las repeticiones pendientes después de una interrupción. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Se exigieron tres lecturas consecutivas del SoC a 46 °C o menos antes de comenzar. El protocolo fijó el umbral de parada en 70 °C y diferencia la medición de las fases de calentamiento y enfriamiento. \fuente{runner/final.yaml}{Parámetros de control}.
+
+\subsection{Cómo leer las métricas}
+\begin{center}
+\captionof{table}{Fuentes y unidades para interpretar los resultados.}
+\begin{tabular}{@{}p{0.23\linewidth}p{0.72\linewidth}@{}}
+\toprule
+Métrica & Procedimiento \\
+\midrule
+Consultas/s & Respuestas válidas por duración medida. Se incluye el tiempo hasta que termina la última de las consultas iniciadas dentro de la ventana. \\
+P95 y P99 (ms) & Percentiles por rango más cercano sobre latencias de punta a punta en cada corrida. Las tablas resumen esos percentiles entre corridas. \\
+CPU y memoria & CPU ocupada del sistema, RSS de procesos del motor y memoria disponible del sistema. Se informan definiciones junto a la tabla de recursos. \\
+MicroSD y térmica & Diferencia de contadores del dispositivo y lecturas de temperatura y frecuencia alineadas con el reloj monotónico de la carga. \\
+Incidencias & Estado persistido, indicadores de firmware, arranque y contador de OOM. El diagnóstico coteja registros del kernel cuando están disponibles. \\
+\bottomrule
+\end{tabular}
+\end{center}
+\fuente{runner/README.md}{Definiciones del runner}. \fuente{telemetry/README.md}{Fuentes de telemetría}.
+
+\clearpage
+\section{Análisis exploratorio}
+La matriz final contiene \Celdas{} celdas, \Validas{} identificadores de corrida únicos y cinco ejecuciones válidas por celda. Los CSV conservaron la cabecera del playbook y dejaron vacíos los campos de energía. Una campaña inicial se reinició por decisión del alumno tras desconectar la Pi. Se preservaron \ExcluidasValidas{} corridas completadas y \ExcluidasInterrumpidas{} interrumpida fuera del consolidado. Las pruebas del piloto, la recuperación provocada y los ensayos de capacidad mantienen registros propios. \fuente{results/descartadas/edge-a-20261127/README.md}{Campaña inicial excluida}. La revisión por corrida se apoya en las latencias individuales, la validación de respuestas y las trazas del dispositivo. \fuente{results/processed/edge-a-20261127-v2.json}{Consolidado y trazabilidad}. \href{https://github.com/The-Tito/EDGE-DB/tree/develop/results/raw}{Crudos e incidencias}.
+
+
+\grafica{1}{generados/distribucion-latencia.pdf}{Distribución acumulada por consulta con 50\,000 visitas y cinco clientes. Cada respuesta aporta una observación. La línea horizontal marca el 95\%. En Q2 la curva de PostgreSQL se sitúa a la izquierda en ese percentil, lo que indica menor latencia. La tabla especifica la cobertura de cada curva.}
+
+\begin{center}
+\small
+\captionof{table}{Cobertura de las distribuciones de latencia.}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Motor & Consulta & Respuestas válidas & Corridas \\
+\midrule
+\FilasCobertura
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section{Análisis descriptivo}
+\label{sec:descriptivo}
+Cada métrica en la tabla se lee como mediana / rango intercuartílico (IQR) entre corridas por condición. C es el número de clientes, $n$ es el número de válidas y F/I cuenta fallidas e interrumpidas. Las latencias P95 y P99 se calculan en cada corrida con rango más cercano. El rendimiento es la cantidad de consultas completas dividida por la duración medida.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\captionof{table}{Rendimiento y latencia por condición de la matriz formal.}
+\begin{tabular}{@{}lrlrrrlll@{}}
+\toprule
+Motor & Visitas & Q & C & $n$ & F/I & Consultas/s & P95 (ms) & P99 (ms) \\
+\midrule
+\FilasRendimiento
+\bottomrule
+\end{tabular}
+\end{center}
+
+Con 50\,000 visitas y cinco clientes, Q2 alcanzó \PGDosQPS{} consultas/s y un P95 mediano de \PGDosPnoventa{} ms en PostgreSQL. MongoDB alcanzó \MongoDosQPS{} consultas/s y un P95 de \MongoDosPnoventa{} ms. En Q1, los P95 medianos con ese nivel de carga fueron \PGUnoPnoventa{} ms y \MongoUnoPnoventa{} ms, respectivamente. Al comparar los dos volúmenes de Q2, el resultado devolvió \QDosPequena{} filas en el subconjunto pequeño y \QDosGrande{} en el grande. Ese contraste incluye el trabajo de devolver más filas al cliente. \fuente{results/raw/validacion/dataset-edge-a-20261127/visitas-1000/comparacion.json}{Referencia del subconjunto pequeño}.
+
+\grafica{0.89}{generados/escalamiento.pdf}{Medianas de la matriz principal. Arriba se muestra P95 y P99 frente al volumen con un cliente. Abajo se muestra el rendimiento frente a la concurrencia con 50\,000 visitas. Los segmentos unen condiciones medidas. El aumento de clientes elevó el rendimiento en los dos motores. La mayor diferencia entre motores se observa en Q2.}
+
+\clearpage
+\section{Recursos y comportamiento térmico}
+La tabla muestra medianas por celda. CPU es el porcentaje medio ocupado del sistema y excluye la espera de E/S. RSS es el máximo de la suma residente de los procesos del motor y puede incluir páginas compartidas. RAM es la memoria mínima disponible del sistema. La E/S es la diferencia de contadores de la microSD entre las muestras interiores de la ventana. La columna térmica resume los máximos del SoC y la última columna muestra la frecuencia ARM media.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.3pt}
+\captionof{table}{Medianas de recursos por condición de la matriz formal.}
+\begin{tabular}{@{}lrlrrrrrrrr@{}}
+\toprule
+Motor & Visitas & Q & C & CPU \% & RSS MB & RAM MB & Lect. MB & Escr. MB & °C & MHz \\
+\midrule
+\FilasRecursos
+\bottomrule
+\end{tabular}
+\end{center}
+
+\grafica{0.95}{generados/termica-tiempo.pdf}{Evolución del SoC y de la frecuencia ARM con 50\,000 visitas y cinco clientes. Para cada motor y consulta se muestra la corrida más próxima a la mediana de rendimiento de su celda. Q1 y Q2 usan escalas de tiempo acordes a sus ventanas. En estas trazas, la frecuencia cae en algunos intervalos y vuelve a subir. La figura describe el montaje y se interpreta junto al indicador de firmware.}
+
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Motor & Consulta & Identificador de corrida de la figura térmica \\
+\midrule
+\FilasTrazas
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section{Análisis diagnóstico}
+
+\subsection{Planes de ejecución y uso de disco}
+Los planes corresponden a la validación de 50\,000 visitas. La tabla identifica los operadores que ayudan a interpretar el comportamiento observado posteriormente en la matriz. \fuente{results/raw/validacion/dataset-edge-a-20261127/visitas-50000/mongo-resultados.json}{Plan de MongoDB}. \fuente{results/raw/validacion/dataset-edge-a-20261127/visitas-50000/postgres-resultados.json}{Plan de PostgreSQL}.
+
+\begin{center}
+\captionof{table}{Operadores y uso de temporales en los planes de validación.}
+\begin{tabular}{@{}L{0.08\linewidth}L{0.42\linewidth}L{0.44\linewidth}@{}}
+\toprule
+Carga & MongoDB & PostgreSQL JSONB \\
+\midrule
+Q1 & Lectura de colección, desanidado y agregación de \GruposQuno{} grupos. El agrupamiento registra uso de disco: \MongoQunoDisco{}. & Lectura secuencial, expansión del arreglo y ordenamiento \texttt{\PGOrdenUno{}}. El ordenamiento registró \PGEspacioUno{} KiB en disco. El plan acumuló \PGTemporalesUno{} bloques temporales escritos. \\
+Q2 & Índice de estado y fecha, \CandidatasQdos{} documentos examinados y ordenamiento acotado. El ordenamiento registra uso de disco: \MongoQdosDisco{}. & Lectura por mapa de bits y \texttt{\PGOrdenDos{}} antes del límite. El ordenamiento ocupó \PGEspacioDos{} KiB en memoria y el plan registró \PGTemporalesDos{} bloques temporales escritos. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Qué cambió al escalar}
+Con 50\,000 visitas, subir de uno a cinco clientes aumentó el rendimiento y el P95 de ambos motores y consultas. La CPU media se acercó al total disponible. La CPU ocupada es compatible con contención de cómputo. Para ubicar dónde agregar clientes dejó de mejorar el rendimiento se usa la evidencia del extra de capacidad. En MongoDB Q2, con 50\,000 visitas, el escalón de seis clientes elevó P95 frente al de cinco y dio un rendimiento mediano ligeramente menor. \fuente{report/tablas/capacidad.md}{Resultados del extra}.
+
+En Q1 con cinco clientes, PostgreSQL registró \PGUnoEscritura{} MB escritos y MongoDB \MongoUnoEscritura{} MB, según las medianas por celda del contador de la microSD. El contador cubre la actividad del dispositivo completo y la atribución de esas escrituras a una operación interna requiere evidencia adicional. El plan de validación de PostgreSQL a ese volumen registra un ordenamiento externo para Q1. Eso hace plausible una contribución de temporales, aunque el plan pertenece a la validación y el contador de la matriz agrega toda la actividad del dispositivo. \fuente{results/raw/validacion/dataset-edge-a-20261127/visitas-50000/postgres-resultados.json}{Plan de validación}. \fuente{results/processed/edge-a-20261127-v2.json}{Métricas consolidadas}.
+
+\subsection{Límites de interpretación}
+La matriz caracteriza una Raspberry A, con DietPi y las configuraciones registradas. Los clientes en lazo cerrado reducen el ritmo de envío cuando las respuestas tardan más. Las muestras de temperatura describen ese montaje y la temperatura ambiente quedó sin medir. Los planes permiten identificar operaciones que usaron disco durante la validación. La telemetría de la matriz mide el dispositivo completo. Los ensayos de presión buscaron límites de servicio y se interpretan dentro de sus ventanas y parámetros. \fuente{context/etapas/etapa-6.md}{Alcance de etapa 6}. \fuente{telemetry/fase0.md}{Condiciones de línea base}.
+
+\clearpage
+\section{Límites operativos y conclusiones}
+\textbf{Viabilidad.} Ambos motores sostuvieron las consultas formales de la Raspberry A hasta el mayor tamaño y concurrencia de la matriz. Para estimar capacidad se deben observar juntos respuestas válidas, rendimiento y latencia. Por ejemplo, la ventaja de PostgreSQL en Q2 acompaña un comportamiento de escrituras muy distinto en Q1.
+
+\textbf{Escalamiento.} Los ensayos complementarios mostraron que el margen depende del volumen, la consulta y la configuración. Con MongoDB, Q2 alcanzó 400\,000 visitas con un cliente en la exploración de volumen. El ensayo posterior completó una ventana con ese corpus y dieciséis clientes, con más latencia que el escalón de cuatro clientes. \fuente{report/anexo-capacidad.md}{Anexo de capacidad}. \fuente{report/prueba-presion-memoria.md}{Ensayo combinado}.
+
+\textbf{Agotamiento de memoria.} Con la agregación de alta cardinalidad en PostgreSQL, un cliente completó la ventana y con dos se registró un OOM global en el perfil de \texttt{work\_mem} de 64 MB. Con MongoDB, el kernel confirmó un OOM en el mismo arranque \DemoraMongo{} después de iniciar el escalón interrumpido de dos clientes con 50\,000 visitas. La causa de la interrupción inicial queda abierta. En el ensayo sintético, el proceso completó \OOMUltimo{} MiB y el kernel lo terminó al intentar alcanzar \OOMSolicitado{} MiB de RAM solicitada. Ese intervalo corresponde a la carga sintética en reposo. \fuente{report/oom-comparativo.md}{PostgreSQL}. \fuente{report/oom-mongodb-verificado.md}{MongoDB}. \fuente{report/oom-sintetico.md}{Carga sintética}.
+
+\subsection*{Recomendaciones operativas}
+\begin{itemize}
+\item \textbf{Dimensionar la concurrencia según el P95 requerido.} Con 50\,000 visitas, los escalones más altos de la matriz elevaron la tasa de respuestas y también la latencia. El extra de Q2 en MongoDB muestra un escalón posterior donde aumentar clientes elevó P95 y redujo ligeramente el rendimiento. \fuente{report/tablas/capacidad.md}{Escalones del extra}.
+\item \textbf{Revisar temporales y RAM al ajustar PostgreSQL.} En Q1, el plan de validación usó ordenamiento externo. La prueba de presión documentó un OOM al ejecutar dos agregaciones concurrentes con \texttt{work\_mem} elevado. Antes de aplicar un cambio, verificar el plan y repetir la medición con la concurrencia prevista. \fuente{report/oom-comparativo.md}{Perfil de presión}.
+\item \textbf{Registrar la secuencia del fallo.} Guardar contador, arranque, PID y registro del kernel cuando se interrumpa la carga. En MongoDB, la captura recuperada permitió confirmar la muerte del proceso y situarla después del bloqueo inicial. \fuente{report/oom-mongodb-verificado.md}{Cronología de MongoDB}.
+\end{itemize}
+
+\section{Reproducibilidad y uso de IA}
+El repositorio contiene los scripts de inventario, carga, validación, telemetría y reanudación. \fuente{telemetry/overhead.md}{Verificación del costo del muestreador}. \texttt{python -m report.generar} regenera las tablas y las figuras desde las fuentes crudas. El informe se compila con Tectonic. El registro del proyecto documenta el uso de Claude Code y Codex, los modelos empleados y las auditorías técnicas. El informe queda disponible para revisión del alumno. \fuente{runner/README.md}{Ejecución y recuperación}. \fuente{ia/modelos.md}{Modelos de IA}. \href{https://github.com/The-Tito/EDGE-DB/tree/develop/ia/auditorias}{Auditorías}.
+
+\clearpage
+\appendix
+\section{Mapa de evidencia y regeneración}
+La tabla indica dónde localizar la evidencia detrás de los resultados. Los registros de la placa, los crudos transmitidos a la Mac y las salidas generadas permiten seguir una cifra desde la tabla hasta su corrida.
+
+\begin{center}
+\captionof{table}{Fuentes para verificar el reporte y sus ensayos complementarios.}
+\begin{tabular}{@{}L{0.28\linewidth}L{0.67\linewidth}@{}}
+\toprule
+Evidencia & Ubicación y uso \\
+\midrule
+Selección de DietPi & \fuente{protocol/sistema-operativo.md}{Comparación de sistemas}, con los crudos en \texttt{results/raw/analisis/so/}. \\
+Equivalencia de Q1 y Q2 & \href{https://github.com/The-Tito/EDGE-DB/tree/develop/results/raw/validacion/dataset-edge-a-20261127}{Planes, respuestas y huellas canónicas}. \\
+Matriz formal & \href{https://github.com/The-Tito/EDGE-DB/tree/develop/results/raw/matriz/edge-a-20261127-v2}{CSV por campaña, recibos y latencias por cliente}. El consolidado apunta al identificador de cada intento. \\
+Recuperación & \href{https://github.com/The-Tito/EDGE-DB/tree/develop/results/raw/recuperacion}{Intentos de recuperación} y \fuente{runner/README.md}{procedimiento del runner}. \\
+Escalamiento & \fuente{report/anexo-capacidad.md}{Límites por volumen y concurrencia} y \fuente{report/prueba-presion-memoria.md}{ensayo con ambos factores}. \\
+OOM & \fuente{report/oom-sintetico.md}{Ensayo sintético}, \fuente{report/oom-comparativo.md}{perfil de PostgreSQL} y \fuente{report/oom-mongodb-verificado.md}{evidencia recuperada de MongoDB}. \\
+Auditoría & \fuente{ia/modelos.md}{Modelos}, \fuente{ia/registro-prompts.md}{registro del trabajo} y \href{https://github.com/The-Tito/EDGE-DB/tree/develop/ia/auditorias}{revisiones técnicas}. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Para regenerar el informe desde la raíz del repositorio, usar un entorno de Python con las dependencias de \texttt{runner/requirements.txt} y \texttt{runner/requirements-figuras.txt}. Después ejecutar:
+
+\begin{verbatim}
+python -m report.generar
+(cd report && tectonic main.tex)
+\end{verbatim}
+
+El generador toma la configuración de la matriz, coteja los intentos con los CSV, verifica los conteos de latencias y regenera las tablas y gráficas. La compilación produce \texttt{report/main.pdf}. \fuente{runner/README.md}{Procedimiento para volver a medir en la Pi}.
+
+\end{document}
