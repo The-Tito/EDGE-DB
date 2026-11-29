@@ -14,6 +14,7 @@ repository-code: "https://github.com/The-Tito/EDGE-DB"
 license:
   - MIT
   - CC-BY-4.0
+version: "1.0.0"
 date-released: "2026-11-28"
 keywords:
   - edge computing
