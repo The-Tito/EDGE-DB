@@ -973,6 +973,15 @@
    "ruta": "context/decisiones.md",
    "buscar": "| D-54 |",
    "fecha": "2026-11-28"
+  },
+  {
+   "id": "D-55",
+   "tipo": "decision",
+   "titulo": "Atender la revisión externa del reporte V1 con evidencia existente",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-55 |",
+   "fecha": "2026-11-28"
   }
  ],
  "aristas": [
@@ -1605,6 +1614,11 @@
    "de": "D-54",
    "rel": "depende_de",
    "a": "D-52"
+  },
+  {
+   "de": "D-55",
+   "rel": "afecta",
+   "a": "T-11"
   }
  ]
 }

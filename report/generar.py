@@ -18,6 +18,7 @@ DATOS = RAIZ / "results"
 CRUDO = DATOS / "raw"
 MATRIZ = CRUDO / "matriz/edge-a-20261127-v2"
 VALIDACION = CRUDO / "validacion/dataset-edge-a-20261127"
+EXCLUIDA = DATOS / "descartadas/edge-a-20261127"
 DESTINO = Path(__file__).resolve().parent / "generados"
 
 
@@ -446,15 +447,44 @@ def capacidad():
     cifras["PresionPlazo"] = str(
         leer_json(meta)["config"]["corrida"]["timeout_consulta_s"]
     )
+    p95 = {}
     for visitas, nombre in ((50000, "Cincuenta"), (100000, "Cien")):
         validas = [
-            x["metricas"]["latency_p95_ms"]
+            x["metricas"]
             for (m, q, _, v, clientes), grupo in grupos.items()
             if (m, q, v, clientes) == ("postgres", "q2", visitas, 1)
             for x in grupo
             if x["status"] == "completed"
         ]
-        cifras[f"CapPGDosP{nombre}"] = formato(median(validas))
+        p95[visitas] = median(x["latency_p95_ms"] for x in validas)
+        cifras[f"CapPGDosP{nombre}"] = formato(p95[visitas])
+        cifras[f"CapPGDosCPU{nombre}"] = formato(
+            median(x["cpu_percent_mean"] for x in validas), 1
+        )
+        cifras[f"CapPGDosRAM{nombre}"] = formato(
+            min(x["available_memory_min_mb"] for x in validas), 0
+        )
+        cifras[f"CapPGDosLectura{nombre}"] = formato(
+            max(x["io_read_bytes"] for x in validas) / 1e6
+        )
+    cifras["CapPGDosRazon"] = formato(p95[100000] / p95[50000], 1)
+    return cifras
+
+
+def comparar_excluida():
+    """Compara la campaña excluida con la matriz final en las celdas comunes."""
+    cifras = {}
+    for consulta, sufijo in (("q1", "Uno"), ("q2", "Dos")):
+        for raiz, prefijo in ((EXCLUIDA, "Excl"), (MATRIZ, "Final")):
+            ruta = raiz / f"mongo/visitas-1000/{consulta}/matriz.csv"
+            with ruta.open() as f:
+                filas = [
+                    float(r["latency_p95_ms"])
+                    for r in csv.DictReader(f)
+                    if r["status"] == "completed" and r["concurrency"] == "1"
+                ]
+            cifras[f"{prefijo}MongoP{sufijo}"] = formato(median(filas))
+            cifras[f"{prefijo}MongoN{sufijo}"] = str(len(filas))
     return cifras
 
 
@@ -541,6 +571,7 @@ def main():
     valores.update(capacidad())
     valores.update(firmware())
     valores.update(ocupacion)
+    valores.update(comparar_excluida())
     valores["PlazoConsulta"] = str(plan["corrida"]["timeout_consulta_s"])
     for c in celdas:
         if (c["motor"], c["visitas"], c["consulta"]) == ("postgres", 50000, "q1"):
