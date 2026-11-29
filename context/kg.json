@@ -1027,6 +1027,15 @@
    "ruta": "context/decisiones.md",
    "buscar": "| D-60 |",
    "fecha": "2026-11-28"
+  },
+  {
+   "id": "D-61",
+   "tipo": "decision",
+   "titulo": "CSV único de mediciones generado desde los matriz.csv de la campaña",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-61 |",
+   "fecha": "2026-11-28"
   }
  ],
  "aristas": [
@@ -1694,6 +1703,11 @@
    "de": "D-60",
    "rel": "cierra",
    "a": "A-07"
+  },
+  {
+   "de": "D-61",
+   "rel": "afecta",
+   "a": "T-10"
   }
  ]
 }

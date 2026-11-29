@@ -74,6 +74,7 @@ decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y s
 | D-58 | 2026-11-28 | Cerrar T-04 y T-13 sin `provision/bootstrap.sh`, `configurar.sh` ni el script de ajustes del SO que pedía el plan: sus criterios principales se cumplieron con evidencia, y sin acceso a la Pi esos scripts no se pueden probar. Los pasos quedan en el runbook marcados como [sin registro] o [propuesta] | alumno | tomada | `protocol/runbook-dia-pi.md` |
 | D-59 | 2026-11-28 | Política del SO aplicada en toda la matriz: sin swap ni zram, 16 MiB de GPU y los servicios de la instalación mínima de DietPi, igual para ambos motores (cierra A-03) | alumno | tomada | `protocol/sistema-operativo.md` §8, D-41 |
 | D-60 | 2026-11-28 | Dejar fuera del alcance el motor documental alternativo: MongoDB 7.0.40 fue viable en la placa (cierra A-07) | alumno | tomada | ADR-006 |
+| D-61 | 2026-11-28 | Entregar un CSV único de mediciones (playbook §12.1): `runner/exportar_csv.py` une los `matriz.csv` de la campaña en `results/processed/edge-a-20261127-v2.csv`, con la cabecera validada contra las 35 columnas de §12.2 y sin duplicados | alumno | tomada | `results/processed/` |
 
 ## Abiertas
 
