@@ -116,6 +116,7 @@ Alimentación y red & Alimentación y Ethernet USB directo desde la Mac por el p
 La telemetría caracteriza la condición térmica del montaje con la carcasa instalada y registra temperatura del SoC, frecuencia ARM e indicadores de firmware. La temperatura ambiente quedó sin medir. La energía quedó fuera de la instrumentación según DV-02. \fuente{telemetry/fase0.md}{Línea base por USB}. \fuente{protocol/desviaciones.md}{Desviaciones}.
 
 \begin{center}
+\begin{minipage}{\linewidth}
 \begin{minipage}[c]{0.29\linewidth}
 \centering\includegraphics[width=\linewidth,height=30mm,keepaspectratio]{pi-zero-2w-a-frente.jpg}
 \end{minipage}\hfill
@@ -126,9 +127,10 @@ La telemetría caracteriza la condición térmica del montaje con la carcasa ins
 \centering\includegraphics[width=\linewidth,height=30mm,keepaspectratio]{microsd-a-frente.jpg}
 \end{minipage}
 \captionof{figure}{Inventario fotografiado de Raspberry A, su carcasa disipadora y su microSD.}
+\end{minipage}
 \end{center}
 
-\clearpage
+
 \section{Selección del sistema operativo y línea base}
 Se midió el reposo en tres arranques por distribución sobre la misma tarjeta. El objetivo fue seleccionar un entorno que dejara memoria suficiente para los motores y ofreciera un montaje reproducible. La tabla muestra la mediana de memoria disponible dentro de cada arranque. \fuente{protocol/sistema-operativo.md}{Protocolo y resultados de los nueve arranques}.
 
@@ -164,9 +166,9 @@ Motor & Visitas & Datos & Índices & Total \\
 \bottomrule
 \end{tabular}
 \end{center}
-Los recibos muestran el espacio asignado al terminar la carga. En PostgreSQL, \texttt{pg\_total\_relation\_size} incluye tabla, índices y TOAST. En MongoDB, el cargador consultó \texttt{collStats.storageSize} inmediatamente después de insertar, sin forzar un checkpoint de WiredTiger. El recibo de 1\,000 visitas registra \MongoDatosMil{} bytes de datos, que corresponden a un solo bloque, y el de 50\,000 visitas puede subestimar los datos persistidos por la misma razón. Por eso la tabla no permite comparar la ocupación entre motores ni estimar la compresión de MongoDB. Medir la ocupación después de un checkpoint queda pendiente. \fuente{dataset/cargar.py}{Cargador}. \href{https://github.com/The-Tito/EDGE-DB/tree/develop/results/raw/matriz/edge-a-20261127-v2/recibos}{Recibos y métodos de cálculo}.
+Los recibos muestran el espacio asignado al terminar la carga. En PostgreSQL, \texttt{pg\_total\_\allowbreak relation\_\allowbreak size} incluye tabla, índices y TOAST. En MongoDB, el cargador consultó el campo \texttt{storageSize} de \texttt{collStats} inmediatamente después de insertar, sin forzar un checkpoint de WiredTiger. El recibo de 1\,000 visitas registra \MongoDatosMil{} bytes de datos, que corresponden a un solo bloque, y el de 50\,000 visitas puede subestimar los datos persistidos por la misma razón. Por eso la tabla no permite comparar la ocupación entre motores ni estimar la compresión de MongoDB. Medir la ocupación después de un checkpoint queda pendiente. \fuente{dataset/cargar.py}{Cargador}. \href{https://github.com/The-Tito/EDGE-DB/tree/develop/results/raw/matriz/edge-a-20261127-v2/recibos}{Recibos y métodos de cálculo}.
 
-\clearpage
+
 \subsection{Ventanas y criterios de parada}
 El piloto fijó la matriz formal en 1\,000 y 50\,000 visitas. El primer tamaño se probó con un cliente. Para 50\,000 visitas se usaron uno, dos y cinco clientes. Cada cliente espera la respuesta antes de emitir otra solicitud. La Mac mide el tiempo de punta a punta y compara las respuestas con la referencia. Las ventanas nominales de medición fueron de 20 s para 1\,000 visitas y de 300 s en Q1 y 30 s en Q2 para 50\,000 visitas. El protocolo controla la temperatura de inicio e interrumpe la carga ante pérdida del canal, temperatura insegura, reinicio u OOM. Los archivos crudos conservan intentos y puntos de reanudación. El piloto cuantificó el consumo de CPU y RSS del muestreador bajo carga. Ese resultado caracteriza el proceso de observación. \fuente{protocol/decisiones/ADR-010-matriz-del-piloto.md}{Costo del muestreador}. \fuente{runner/final.yaml}{Configuración de la matriz}. \fuente{runner/README.md}{Runner y recuperación}.
 
@@ -187,6 +189,7 @@ Se exigieron tres lecturas consecutivas del SoC a 46 °C o menos antes de comenz
 
 \subsection{Cómo leer las métricas}
 \begin{center}
+\begin{minipage}{\linewidth}
 \captionof{table}{Fuentes y unidades para interpretar los resultados.}
 \begin{tabular}{@{}p{0.23\linewidth}p{0.72\linewidth}@{}}
 \toprule
@@ -199,6 +202,7 @@ MicroSD y térmica & Diferencia de contadores del dispositivo y lecturas de temp
 Incidencias & Estado persistido, indicadores de firmware, arranque y contador de OOM. El diagnóstico coteja registros del kernel cuando están disponibles. \\
 \bottomrule
 \end{tabular}
+\end{minipage}
 \end{center}
 \fuente{runner/README.md}{Definiciones del runner}. \fuente{telemetry/README.md}{Fuentes de telemetría}.
 
@@ -276,7 +280,7 @@ Motor & Consulta & Identificador de corrida de la figura térmica \\
 \end{tabular}
 \end{center}
 
-\clearpage
+
 \section{Análisis diagnóstico}
 
 \subsection{Planes de ejecución y uso de disco}
@@ -302,7 +306,7 @@ En Q1 con cinco clientes, PostgreSQL registró \PGUnoEscritura{} MB escritos y M
 \subsection{Límites de interpretación}
 La matriz caracteriza una Raspberry A, con DietPi y las configuraciones registradas. Los clientes en lazo cerrado reducen el ritmo de envío cuando las respuestas tardan más. Las muestras de temperatura describen ese montaje y la temperatura ambiente quedó sin medir. Los planes permiten identificar operaciones que usaron disco durante la validación. La telemetría de la matriz mide el dispositivo completo. Los ensayos de presión buscaron límites de servicio y se interpretan dentro de sus ventanas y parámetros. \fuente{context/etapas/etapa-6.md}{Alcance de etapa 6}. \fuente{telemetry/fase0.md}{Condiciones de línea base}.
 
-\clearpage
+
 \section{Límites operativos y conclusiones}
 \textbf{Viabilidad.} Ambos motores sostuvieron las consultas formales de la Raspberry A hasta el mayor tamaño y concurrencia de la matriz. Para estimar capacidad se deben observar juntos respuestas válidas, rendimiento y latencia. Por ejemplo, en Q1 con 50\,000 visitas y cinco clientes, los P95 de PostgreSQL y MongoDB fueron parecidos (\PGUnoPnoventa{} y \MongoUnoPnoventa{} ms). Sin embargo, PostgreSQL escribió \PGUnoEscritura{} MB en la microSD frente a \MongoUnoEscritura{} MB, un costo que la latencia sola no muestra.
 
