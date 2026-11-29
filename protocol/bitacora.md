@@ -877,6 +877,18 @@ flags `0x0` en la ventana. Se retiró el montaje y sus archivos temporales.
 La repetibilidad y la concurrencia se comprueban en los siguientes pasos.
 [Corrida](../results/raw/20261127T173714Z-d9eeaf26/) · [Runner](../runner/README.md)
 
+## 2026-11-27 — Estimación de la matriz final y cierre de sesión (etapa 6, T-09)
+
+Se estimó la duración de la matriz final: 300 corridas por Raspberry con dos motores (150 por motor).
+Con un ciclo de ~1.5, ~4.5 y ~7 min resultan ~7.5 h, ~22 h y ~35 h; solo con PostgreSQL y ~4.5 min,
+~11 h. Son supuestos del asistente, no medidas: la duración real depende de A-11 (piloto, paso 5.3) y
+no incluye cargas de dataset, cambio de motor ni reintentos. En 5.1, Q1 con 1 000 visitas y un cliente
+rindió ~18.6 consultas/s ([corrida](../results/raw/20261127T173714Z-d9eeaf26/)).
+Al cerrar se halló el `HANDOFF.md` local desfasado (seguía en la etapa 2) y se reconstruyó desde
+`git log`, `gh pr list` y `context/kg.json`: etapas 3 y 4 cerradas, etapa 5 en 5.1 con el PR #34 abierto.
+Raspberry A no respondió por `ssh edge-a-usb` al cierre (se asume apagada). Sin cambios de código ni de
+resultados.
+
 ## 2026-11-27 — Concurrencia y recuperación del runner (T-08, T-09, paso 5.2)
 
 Se confirmó la fusión del PR #34. Se añadió una campaña con clientes

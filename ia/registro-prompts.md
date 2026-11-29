@@ -549,6 +549,20 @@ por USB con Q1 y telemetría alineada. Cabecera y métricas cotejadas contra
 el playbook y las series crudas.
 **Revisión humana:** Plan aprobado. Implementación de 5.1 para revisión.
 
+## 2026-11-27 — Estimar la duración de la prueba final y cerrar la sesión (T-09, etapa 6)
+
+**Modelo:** Claude Sonnet 5.5 en Claude Code (extensión de VS Code).
+**Prompt (literal, tres mensajes):** «cuanto tiempo estimas que tardara la prueba final?»; «tienes
+conocimiento del estado actual para poder hacer /cerrar»; «hazlo».
+**Resultado:** Estimación de la matriz por escenarios (≈ 7.5 h a 35 h por Raspberry, según el ciclo que
+fije el piloto; supuestos del asistente, sin medición propia). Al preguntar por el cierre se comprobó
+que el HANDOFF estaba desfasado: el repositorio iba en la etapa 5 (PR #34 abierto) y la estimación inicial
+había partido del HANDOFF viejo, que daba por pendientes las etapas 3 y 4. Se reconstruyó el estado con
+`git`, `gh` y `context/kg.json`, y se reescribieron `HANDOFF.md` y `HISTORIAL.md` (locales) más la
+bitácora. No se modificó código ni resultados y no se hizo commit.
+**Revisión humana:** Pendiente. El alumno debe contrastar la estimación con el piloto (A-11) y revisar el
+HANDOFF reconstruido.
+
 ## 2026-11-27 — Concurrencia y recuperación del runner (T-09, paso 5.2)
 
 **Modelo:** GPT-6.2 Sol en Codex, con revisión técnica de solo lectura de
