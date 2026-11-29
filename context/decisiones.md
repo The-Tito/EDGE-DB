@@ -63,7 +63,8 @@ decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y s
 | D-47 | 2026-11-27 | Mantener Top-1000 de visitas cerradas de 2026 UTC en ambos motores (cierra A-10) | alumno | tomada | ADR-009 |
 | D-48 | 2026-11-27 | Fijar la matriz de Raspberry A en 16 celdas con cinco repeticiones válidas por celda. Usar calentamiento común, ventanas por tamaño y consulta, y control térmico con la Pi encendida y sin intercambio (cierra A-11) | alumno (indicó continuar tras la validación) | tomada | ADR-010 |
 | D-49 | 2026-11-28 | Medir el OOM global de Raspberry A con un proceso sintético y escalones de RAM anónima | alumno solicitó el ensayo, el agente definió el montaje | tomada | `report/oom-sintetico.md` |
-| D-50 | 2026-11-28 | Presentar la ocupación de MongoDB de la matriz como medición previa al checkpoint de WiredTiger, sin compararla con PostgreSQL, y dejar pendiente medirla tras un checkpoint | alumno (aprobó la corrección de la revisión de la V1) | tomada | `report/main.tex` |
+| D-50 | 2026-11-28 | Presentar la ocupación de MongoDB de la matriz como medición previa al checkpoint de WiredTiger, sin compararla con PostgreSQL, y dejar pendiente medirla tras un checkpoint | alumno (aprobó la corrección de la revisión de la V1) | reemplazada por D-51 | `report/main.tex` |
+| D-51 | 2026-11-28 | Presentar la ocupación de ambos motores con la medición posterior a la sincronización de la validación (paso 4.5: `fsync` en MongoDB, `CHECKPOINT` en PostgreSQL), que usa los mismos subconjuntos que la matriz (SHA-256 idénticos), y compararla entre motores; ya no hay acceso a la Pi para medir de nuevo | alumno | tomada | `results/raw/validacion/dataset-edge-a-20261127/` |
 
 ## Abiertas
 
