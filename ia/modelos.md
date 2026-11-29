@@ -49,6 +49,7 @@ El comportamiento del asistente está definido en archivos versionados, que form
 | GPT-6.2 Sol | `gpt-6.2-sol` | Codex | 2026-11-28 | Redacción y verificación del reporte V1 (T-11) |
 | Claude Opus 5.5 | `claude-opus-5-5` | Claude Code (extensión de VS Code) | 2026-11-28 | Revisión crítica y correcciones del reporte V1, y limpieza de worktrees (T-11) |
 | Claude Opus 5.5 | `claude-opus-5-5` | Claude Code (extensión de VS Code) | 2026-11-28 | Cierre de huecos del reporte V1 y correcciones de la revisión externa (T-11, D-51 a D-55) |
+| Claude Opus 5.5 | `claude-opus-5-5` | Claude Code (extensión de VS Code), con agentes sin contexto para lecturas en frío | 2026-11-28 | Presentación del repositorio, cierre de T-04, T-10 a T-13, runbook (D-57) y release v1.0.0 (D-56 a D-60) |
 | ChatGPT (versión no registrada) | — | ChatGPT, chat web de OpenAI usado por el alumno | 2026-11-28 | Lectura y revisión externa del reporte V1; solo emitió observaciones (T-11, D-55) |
 
 ## Criterio de uso

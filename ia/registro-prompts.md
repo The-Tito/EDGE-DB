@@ -872,3 +872,17 @@ con hechos verificables. Los 93 PR fusionados del repositorio los fusionó la cu
 todas las tareas citadas quedaron cerradas con su confirmación en la bitácora. Las notas no afirman una
 revisión línea por línea.
 **Revisión humana:** el alumno eligió esta forma de cierre.
+
+## 2026-11-28 — Release v1.0.0 y publicación del repositorio
+
+**Modelo:** Claude Opus 5.5 en Claude Code (extensión de VS Code).
+**Prompt (literal, varios mensajes):** «ya está fusionado» (PR #94 y #95); la descripción del repositorio
+«Misma, en inglés»; «yo decidi dejarlo publico»; «/cerrar».
+**Resultado:**
+- rama `release/1.0.0` con `CITATION.cff` en versión 1.0.0 y `CHANGELOG.md`;
+- etiqueta `v1.0.0` sobre `main` e integración de `main` en `develop`;
+- descripción y temas del repositorio en GitHub;
+- cierre de la sesión: `HANDOFF.md` y `HISTORIAL.md` locales, bitácora y este registro.
+
+**Revisión humana:** el alumno fusionó los PR #95 y #96, eligió la descripción en inglés y decidió hacer
+público el repositorio.

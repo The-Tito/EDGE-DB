@@ -1,5 +1,14 @@
 # Cambios
 
+## v1.0.1 · 2026-11-28 · Registros de la entrega
+
+Solo documentación. El reporte, los datos y el código no cambian.
+
+- **Bitácora:** entradas de las correcciones del reporte (D-51 a D-55), de la preparación del
+  repositorio (D-56) y del release v1.0.0.
+- **Registro de IA:** entrada del release y de la publicación del repositorio, y fila del modelo usado
+  en la sesión de entrega en `ia/modelos.md`.
+
 ## v1.0.0 · 2026-11-28 · Entrega
 
 Primera versión completa del experimento: MongoDB 7.0.40 y PostgreSQL 17.12 JSONB en la Raspberry A, una
