@@ -4,7 +4,9 @@ Pasos para repetir la medición, desde grabar la microSD hasta regenerar el repo
 ejecutó en la Raspberry A del 2026-11-26 al 2026-11-28 y remite a los scripts del repositorio.
 
 > **Estado de verificación (D-57).** Cada paso cita la evidencia de su ejecución real en la Raspberry A.
-> Los comandos y sus opciones se comprobaron en la Mac el 2026-11-28. El runbook completo **no se volvió
+> Los comandos y sus opciones se comprobaron en la Mac el 2026-11-28: existen los scripts, aceptan las
+> opciones citadas, los bloques de shell tienen sintaxis válida, los enlaces y sus anclas existen y el
+> corpus regenerado reproduce las huellas de los manifiestos. El runbook completo **no se volvió
 > a ensayar en la placa**, porque desde esa fecha no hay acceso a ella. Los pasos marcados como
 > **[sin script]** se hicieron a mano y no dejaron un registro de sus comandos; para ellos se da la forma
 > compatible con la configuración registrada.
@@ -181,6 +183,9 @@ matriz.
    mac$ scp <descargas>/* provision/mongo/* edge-a-usb:/var/tmp/edge-mongo-transfer/
    pi$  cd /var/tmp/edge-mongo-transfer && montaje=$(bash instalar.sh .) && echo "$montaje"
    ```
+   `instalar.sh` imprime la ruta del montaje (`/var/tmp/edge-mongo-37.XXXXXXXX`). **Anotarla:** las
+   fases 4 y 7 la usan como `$montaje`, y la variable se pierde al abrir otra sesión SSH. En una sesión
+   nueva, volver a asignarla con `montaje=<ruta anotada>`.
    **Revisar:** la salida empieza con «Sin procesos, paquetes, servicios ni puertos de ensayo de
    MongoDB o PostgreSQL», los dos hashes dicen `OK` y `mongod --version` informa `7.0.40`
    ([registro de la matriz](../results/raw/matriz/edge-a-20261127-v2/mongo-instalacion.txt)).
@@ -251,6 +256,10 @@ motores, el procedimiento es el de [`workloads/README.md`](../workloads/README.m
 
 ## Fase 6 · Ejecutar la matriz
 
+**Con otra placa,** cambiar antes en `runner/final.yaml` el bloque `dispositivo`: `host_ssh` (el alias
+SSH), `id` (el hostname que el runner comprueba antes de cada corrida) y `condicion_termica`. Si el
+hostname no coincide, el runner se detiene con «El dispositivo no coincide con la configuración».
+
 La matriz tiene 16 celdas: 2 motores × {1 000 visitas: Q1 y Q2 con 1 cliente; 50 000: Q1 y Q2 con 1, 2
 y 5 clientes}, con 5 repeticiones válidas por celda. Los parámetros están en
 [`runner/final.yaml`](../runner/final.yaml) (D-48, ADR-010). Una campaña cubre un motor, un tamaño y
@@ -309,6 +318,11 @@ se monta el siguiente motor (Fase 4).
    huella. Con los datos versionados, las tablas y las figuras salen idénticas
    ([cierre de T-10](bitacora.md)).
 
+   **Para una campaña nueva:** `report/generar.py` tiene escritas las rutas de esta campaña: la matriz
+   `edge-a-20261127-v2`, la validación, la campaña excluida y los ensayos de capacidad, presión de
+   memoria y OOM. Si no se cambian, el reporte se regenera con los datos anteriores **sin avisar**. Hay
+   que apuntar esas constantes y rutas a las carpetas nuevas antes de generar.
+
 ## Si algo falla
 
 | Síntoma | Causa y solución | Evidencia |
@@ -329,3 +343,5 @@ Para repetir el experimento con trazabilidad completa, estos pasos deberían con
 2. Configuración del clúster de PostgreSQL para TCP local y el rol `edge_experimento` (Fase 4,
    PostgreSQL, paso 2), con el registro de sus ajustes efectivos por corrida.
 3. Ajustes de DietPi posteriores al primer arranque (Fase 1, paso 4).
+4. Selección de la campaña en `report/generar.py`: hoy sus rutas están escritas en el código (Fase 8);
+   deberían pasarse como argumento.
