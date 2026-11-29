@@ -31,7 +31,8 @@
   \captionof{figure}{#3}
   \end{minipage}
   \end{center}}
-\newcommand{\fuente}[2]{\href{https://github.com/The-Tito/EDGE-DB/blob/develop/#1}{#2}}
+\newcommand{\versionentrega}{v1.0.3}
+\newcommand{\fuente}[2]{\href{https://github.com/The-Tito/EDGE-DB/blob/\versionentrega/#1}{#2}}
 \input{generados/cifras.tex}
 \input{generados/sistemas.tex}
 \input{generados/rendimiento.tex}
@@ -62,9 +63,9 @@
 {\large Luis Antonio Selvas De León\par}
 {\normalsize Matrícula 243472\par}
 \vspace{10mm}
-{\small Versión para revisión\par}
+{\small Entrega final, versión 1.0.3\par}
 \vspace{3mm}
-\href{https://github.com/The-Tito/EDGE-DB}{Repositorio EDGE-DB}
+\href{https://github.com/The-Tito/EDGE-DB/tree/\versionentrega}{Repositorio EDGE-DB, etiqueta \versionentrega}
 \vspace*{14mm}
 \end{titlepage}
 \hypersetup{pageanchor=true}
@@ -189,7 +190,7 @@ Motor & Visitas & Datos & Índices & Total \\
 \bottomrule
 \end{tabular}
 \end{center}
-La ocupación se midió en la placa durante la validación del corpus, con los mismos subconjuntos que la matriz. El generador del informe comprueba que la huella SHA-256 de cada registro de carga de la validación coincide con la del recibo de la matriz. Los recibos se usan solo para ese cotejo. Sus bytes de MongoDB se leyeron al terminar la carga, antes de sincronizar, y son menores que los de la tabla. La sincronización y las consultas de tamaño se ejecutaron a mano, sin un script ni un registro de los comandos. Cada archivo de tamaño guarda los valores y el método aplicado: MongoDB ejecutó \texttt{fsync} sin bloqueo, que lleva a disco las escrituras pendientes de WiredTiger, y PostgreSQL ejecutó \texttt{CHECKPOINT}. En MongoDB, la columna de datos es \texttt{storageSize} de \texttt{collStats} y la de índices, \texttt{totalIndexSize}. En PostgreSQL, el total es \texttt{pg\_total\_\allowbreak relation\_\allowbreak size}, y la columna de datos comprende la tabla y su TOAST. Con 50\,000 visitas, PostgreSQL ocupó \OcupacionRelacion{} veces el espacio de MongoDB. Las cifras abarcan la colección o la tabla con sus índices, no la instancia completa con su registro de transacciones. \fuente{results/raw/validacion/dataset-edge-a-20261127/README.md}{Tamaño almacenado y método}. \href{https://github.com/The-Tito/EDGE-DB/tree/develop/results/raw/matriz/edge-a-20261127-v2/recibos}{Recibos de carga de la matriz}.
+La ocupación se midió en la placa durante la validación del corpus, con los mismos subconjuntos que la matriz. El generador del informe comprueba que la huella SHA-256 de cada registro de carga de la validación coincide con la del recibo de la matriz. Los recibos se usan solo para ese cotejo. Sus bytes de MongoDB se leyeron al terminar la carga, antes de sincronizar, y son menores que los de la tabla. La sincronización y las consultas de tamaño se ejecutaron a mano, sin un script ni un registro de los comandos. Cada archivo de tamaño guarda los valores y el método aplicado: MongoDB ejecutó \texttt{fsync} sin bloqueo, que lleva a disco las escrituras pendientes de WiredTiger, y PostgreSQL ejecutó \texttt{CHECKPOINT}. En MongoDB, la columna de datos es \texttt{storageSize} de \texttt{collStats} y la de índices, \texttt{totalIndexSize}. En PostgreSQL, el total es \texttt{pg\_total\_\allowbreak relation\_\allowbreak size}, y la columna de datos comprende la tabla y su TOAST. Con 50\,000 visitas, PostgreSQL ocupó \OcupacionRelacion{} veces el espacio de MongoDB. Las cifras abarcan la colección o la tabla con sus índices, no la instancia completa con su registro de transacciones. \fuente{results/raw/validacion/dataset-edge-a-20261127/README.md}{Tamaño almacenado y método}. \href{https://github.com/The-Tito/EDGE-DB/tree/\versionentrega/results/raw/matriz/edge-a-20261127-v2/recibos}{Recibos de carga de la matriz}.
 
 
 \subsection{Ventanas y criterios de parada}\label{sec:ventanas}
@@ -231,7 +232,7 @@ Incidencias & Estado persistido, indicadores de firmware, arranque y contador de
 
 \clearpage
 \section{Análisis exploratorio}
-La matriz final contiene \Celdas{} celdas, \Validas{} identificadores de corrida únicos y cinco ejecuciones válidas por celda. Los CSV conservaron la cabecera del playbook y dejaron vacíos los campos de energía. Una campaña inicial se reinició por decisión del alumno tras desconectar la Pi. Se preservaron \ExcluidasValidas{} corridas completadas y \ExcluidasInterrumpidas{} interrumpida fuera del consolidado. Todas corresponden a MongoDB con 1\,000 visitas y un cliente. Frente a la matriz final en esas mismas celdas, la mediana del P95 de Q1 fue de \ExclMongoPUno{} ms en la campaña excluida y \FinalMongoPUno{} ms en la final, con \ExclMongoNUno{} y \FinalMongoNUno{} corridas. En Q2 fue de \ExclMongoPDos{} ms con \ExclMongoNDos{} corridas y \FinalMongoPDos{} ms con \FinalMongoNDos{}. La campaña excluida fue \ExclDifUno{} \% más lenta en Q1 y \ExclDifDos{} \% en Q2. En esas celdas, MongoDB superó el P95 de PostgreSQL en \MotoresDifUno{} \% y \MotoresDifDos{} \%, así que la exclusión no cambia la comparación entre motores. Las pruebas del piloto, la recuperación provocada y los ensayos de capacidad mantienen registros propios. \fuente{results/descartadas/edge-a-20261127/README.md}{Campaña inicial excluida}. La revisión por corrida se apoya en las latencias individuales, la validación de respuestas y las trazas del dispositivo. \fuente{results/processed/edge-a-20261127-v2.json}{Consolidado y trazabilidad}. \href{https://github.com/The-Tito/EDGE-DB/tree/develop/results/raw}{Crudos e incidencias}.
+La matriz final contiene \Celdas{} celdas, \Validas{} identificadores de corrida únicos y cinco ejecuciones válidas por celda. Los CSV conservaron la cabecera del playbook y dejaron vacíos los campos de energía. Una campaña inicial se reinició por decisión del alumno tras desconectar la Pi. Se preservaron \ExcluidasValidas{} corridas completadas y \ExcluidasInterrumpidas{} interrumpida fuera del consolidado. Todas corresponden a MongoDB con 1\,000 visitas y un cliente. Frente a la matriz final en esas mismas celdas, la mediana del P95 de Q1 fue de \ExclMongoPUno{} ms en la campaña excluida y \FinalMongoPUno{} ms en la final, con \ExclMongoNUno{} y \FinalMongoNUno{} corridas. En Q2 fue de \ExclMongoPDos{} ms con \ExclMongoNDos{} corridas y \FinalMongoPDos{} ms con \FinalMongoNDos{}. La campaña excluida fue \ExclDifUno{} \% más lenta en Q1 y \ExclDifDos{} \% en Q2. En esas celdas, MongoDB superó el P95 de PostgreSQL en \MotoresDifUno{} \% y \MotoresDifDos{} \%, así que la exclusión no cambia la comparación entre motores. Las pruebas del piloto, la recuperación provocada y los ensayos de capacidad mantienen registros propios. \fuente{results/descartadas/edge-a-20261127/README.md}{Campaña inicial excluida}. La revisión por corrida se apoya en las latencias individuales, la validación de respuestas y las trazas del dispositivo. \fuente{results/processed/edge-a-20261127-v2.json}{Consolidado y trazabilidad}. \href{https://github.com/The-Tito/EDGE-DB/tree/\versionentrega/results/raw}{Crudos e incidencias}.
 
 
 \grafica{1}{generados/distribucion-latencia.pdf}{Distribución acumulada por consulta con 50\,000 visitas y cinco clientes. Cada respuesta aporta una observación. La línea horizontal marca el 95\%. En Q2 la curva de PostgreSQL se sitúa a la izquierda en ese percentil, lo que indica menor latencia. La tabla especifica la cobertura de cada curva.}
@@ -345,7 +346,7 @@ La matriz caracteriza una sola placa, con DietPi y las configuraciones registrad
 \end{itemize}
 
 \section{Reproducibilidad y uso de IA}
-El repositorio contiene los scripts de inventario, carga, validación, telemetría y reanudación. \fuente{telemetry/overhead.md}{Verificación del costo del muestreador}. \texttt{python -m report.generar} regenera las tablas y las figuras desde las fuentes crudas. El informe se compila con Tectonic. El registro del proyecto documenta el uso de Claude Code y Codex, la revisión externa del reporte hecha con ChatGPT, los modelos empleados y las auditorías técnicas. El informe queda disponible para revisión del alumno. \fuente{runner/README.md}{Ejecución y recuperación}. \fuente{ia/modelos.md}{Modelos de IA}. \href{https://github.com/The-Tito/EDGE-DB/tree/develop/ia/auditorias}{Auditorías}.
+El repositorio contiene los scripts de inventario, carga, validación, telemetría y reanudación. \fuente{telemetry/overhead.md}{Verificación del costo del muestreador}. \texttt{python -m report.generar} regenera las tablas y las figuras desde las fuentes crudas. El informe se compila con Tectonic. El registro del proyecto documenta el uso de Claude Code y Codex, la revisión externa del reporte hecha con ChatGPT, los modelos empleados y las auditorías técnicas. \fuente{runner/README.md}{Ejecución y recuperación}. \fuente{ia/modelos.md}{Modelos de IA}. \href{https://github.com/The-Tito/EDGE-DB/tree/\versionentrega/ia/auditorias}{Auditorías}.
 
 \clearpage
 \appendix
@@ -359,12 +360,12 @@ La tabla indica dónde localizar la evidencia detrás de los resultados. Los reg
 Evidencia & Ubicación y uso \\
 \midrule
 Selección de DietPi & \fuente{protocol/sistema-operativo.md}{Comparación de sistemas}, con los crudos en \texttt{results/raw/analisis/so/}. \\
-Equivalencia de Q1 y Q2 & \href{https://github.com/The-Tito/EDGE-DB/tree/develop/results/raw/validacion/dataset-edge-a-20261127}{Planes, respuestas y huellas canónicas}. \\
-Matriz formal & \href{https://github.com/The-Tito/EDGE-DB/tree/develop/results/raw/matriz/edge-a-20261127-v2}{CSV por campaña, recibos y latencias por cliente}. El consolidado apunta al identificador de cada intento. \\
-Recuperación & \href{https://github.com/The-Tito/EDGE-DB/tree/develop/results/raw/recuperacion}{Intentos de recuperación} y \fuente{runner/README.md}{procedimiento del runner}. \\
+Equivalencia de Q1 y Q2 & \href{https://github.com/The-Tito/EDGE-DB/tree/\versionentrega/results/raw/validacion/dataset-edge-a-20261127}{Planes, respuestas y huellas canónicas}. \\
+Matriz formal & \href{https://github.com/The-Tito/EDGE-DB/tree/\versionentrega/results/raw/matriz/edge-a-20261127-v2}{CSV por campaña, recibos y latencias por cliente}. El consolidado apunta al identificador de cada intento. \\
+Recuperación & \href{https://github.com/The-Tito/EDGE-DB/tree/\versionentrega/results/raw/recuperacion}{Intentos de recuperación} y \fuente{runner/README.md}{procedimiento del runner}. \\
 Escalamiento & \fuente{report/anexo-capacidad.md}{Límites por volumen y concurrencia} y \fuente{report/prueba-presion-memoria.md}{ensayo con ambos factores}. \\
 OOM & \fuente{report/oom-sintetico.md}{Ensayo sintético}, \fuente{report/oom-comparativo.md}{perfil de PostgreSQL} y \fuente{report/oom-mongodb-verificado.md}{evidencia recuperada de MongoDB}. \\
-Auditoría & \fuente{ia/modelos.md}{Modelos}, \fuente{ia/registro-prompts.md}{registro del trabajo} y \href{https://github.com/The-Tito/EDGE-DB/tree/develop/ia/auditorias}{revisiones técnicas}. \\
+Auditoría & \fuente{ia/modelos.md}{Modelos}, \fuente{ia/registro-prompts.md}{registro del trabajo} y \href{https://github.com/The-Tito/EDGE-DB/tree/\versionentrega/ia/auditorias}{revisiones técnicas}. \\
 \bottomrule
 \end{tabular}
 \end{center}
