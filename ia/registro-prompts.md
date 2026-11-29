@@ -780,3 +780,14 @@ abiertas a ninguna bloqueante. La verificación encontró dos errores del runboo
 `%` del alias SSH) y dos limitaciones del repositorio, que quedaron declaradas.
 **Revisión humana:** el alumno aprobó la opción A, el borrador, el enfoque de la reescritura, el cierre y
 las preguntas «Para defender».
+
+## 2026-11-28 — Cierre de T-04 y T-13 (D-58, D-59, D-60)
+
+**Modelo:** Claude Opus 5.5 en Claude Code (extensión de VS Code).
+**Prompt (literal, varios mensajes):** «sigamos con T-04 y T-13»; «apruebo la opción A»; «apruebo las
+decisiones y las preguntas, haz el pr».
+**Resultado:** Se contrastaron los criterios de T-04 y T-13 con la evidencia. Las dos se cerraron con la
+desviación declarada (D-58), se registró la política del SO aplicada en la matriz (D-59, cierra A-03) y
+el motor alternativo quedó fuera del alcance (D-60, cierra A-07). La bitácora recibió seis preguntas
+«Para defender».
+**Revisión humana:** el alumno aprobó la opción de cierre, las tres decisiones y las seis preguntas.
