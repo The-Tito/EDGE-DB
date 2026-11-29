@@ -79,7 +79,7 @@ En esa condición, Q2 alcanzó \PGDosQPS{} consultas/s con un P95 mediano de \PG
 \clearpage
 
 \section{Introducción}
-En un nodo de borde, las consultas comparten CPU y memoria con el sistema operativo y dependen de la microSD para el almacenamiento. Este trabajo estudia un montaje físico de Raspberry Pi Zero 2 W. La pregunta central es qué cargas JSON puede sostener y qué limita su rendimiento y estabilidad al aumentar el volumen o la concurrencia. \fuente{protocol/EDGE_DB_Playbook_Raspberry_Pi_Zero_2W.pdf}{Playbook, secciones 1 y 2}. Los resultados provienen de una sola placa, descrita en la sección~\ref{sec:alcance}.
+En un nodo de borde, las consultas comparten CPU y memoria con el sistema operativo y dependen de la microSD para el almacenamiento. Este trabajo estudia un montaje físico de Raspberry Pi Zero 2 W. La pregunta central es qué cargas JSON puede sostener y qué limita su rendimiento y estabilidad al aumentar el volumen o la concurrencia. El objetivo es caracterizar el rendimiento, el uso de recursos y los límites operativos de MongoDB y PostgreSQL JSONB en esta placa, con el mismo corpus y las mismas consultas, e indicar con qué volumen y concurrencia cada motor responde de forma estable. \fuente{protocol/EDGE_DB_Playbook_Raspberry_Pi_Zero_2W.pdf}{Playbook, secciones 1 y 2}. Los resultados provienen de una sola placa, descrita en la sección~\ref{sec:alcance}.
 
 \begin{center}
 \captionof{table}{Preguntas del playbook y alcance de la evidencia.}
@@ -92,6 +92,28 @@ M2. Latencia y rendimiento & P95, P99 y consultas/s frente a volumen y concurren
 M3. Recursos y fallos & CPU, RAM, microSD, planes de ejecución, interrupciones y eventos de OOM. \\
 M4. Disipación & Series de temperatura y frecuencia de la placa con su carcasa disipadora. \\
 M5. Energía & KPI sin medición eléctrica, según DV-02. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\small
+\captionof{table}{Términos técnicos usados en el informe.}
+\begin{tabular}{@{}p{0.22\linewidth}p{0.73\linewidth}@{}}
+\toprule
+Término & Significado \\
+\midrule
+P95, P99 & Percentil 95 o 99 de la latencia: el 95\,\% o el 99\,\% de las consultas respondió en ese tiempo o menos. \\
+IQR & Rango intercuartílico: distancia entre el primer y el tercer cuartil de las repeticiones. Mide la dispersión. \\
+RSS & Memoria residente de un proceso, incluida la que comparte con otros procesos. \\
+OOM & Falta de memoria. El kernel de Linux termina un proceso para recuperar RAM. \\
+JSONB & Tipo de PostgreSQL que guarda documentos JSON en un formato binario. \\
+WiredTiger & Motor de almacenamiento de MongoDB, con caché propia y compresión de datos en disco. \\
+TOAST & Mecanismo de PostgreSQL que guarda fuera de la fila, y comprime, los valores grandes. \\
+\texttt{work\_mem} & Memoria que PostgreSQL asigna a cada ordenamiento o tabla hash antes de usar archivos temporales. \\
+\textit{external merge} & Ordenamiento de PostgreSQL que no cabe en \texttt{work\_mem} y se apoya en archivos temporales. \\
+\textit{top-N heapsort} & Ordenamiento que conserva en memoria solo las N primeras filas que pide la consulta. \\
+Lazo cerrado & Cada cliente envía la siguiente consulta solo después de recibir la respuesta anterior. \\
 \bottomrule
 \end{tabular}
 \end{center}
