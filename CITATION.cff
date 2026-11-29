@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Si usas este trabajo, cítalo con estos metadatos."
+title: "EDGE-DB: MongoDB y PostgreSQL JSONB en Raspberry Pi Zero 2 W"
+abstract: >-
+  Caracterización de rendimiento, uso de recursos, estabilidad y comportamiento térmico de MongoDB y
+  PostgreSQL JSONB en una Raspberry Pi Zero 2 W de 512 MB, con el mismo corpus sintético, dos consultas
+  de agregación y una matriz de volumen y concurrencia medida en hardware físico.
+type: software
+authors:
+  - family-names: "Selvas De León"
+    given-names: "Luis Antonio"
+    affiliation: "Universidad Politécnica de Chiapas"
+repository-code: "https://github.com/The-Tito/EDGE-DB"
+license:
+  - MIT
+  - CC-BY-4.0
+date-released: "2026-11-28"
+keywords:
+  - edge computing
+  - MongoDB
+  - PostgreSQL
+  - JSONB
+  - Raspberry Pi Zero 2 W
+  - benchmarking
