@@ -130,6 +130,9 @@ Cada tarea tiene criterios de cierre verificables. Orden sugerido: T-01 → T-12
 - `protocol/runbook-dia-pi.md`: pasos exactos desde grabar la microSD hasta respaldar resultados, con tiempos estimados y qué revisar en cada paso.
 - Ensayo de punta a punta en la Raspberry A.
 - **Cierre:** otra persona podría seguir el runbook sin preguntar.
+- **Cierre actualizado (2026-11-28, D-57):** sin acceso a la Pi, el ensayo de punta a punta se sustituye
+  por evidencia de ejecución por paso, verificación en la Mac y una lectura en frío
+  (`context/etapas/etapa-6.md` §6.5).
 
 ### T-13 · Selección y ajuste del sistema operativo **[Pi]**
 
