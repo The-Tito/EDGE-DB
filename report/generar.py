@@ -386,6 +386,10 @@ def capacidad():
             cifras[f"CapMax{prefijo}{sufijo}"] = f"{max(completas):,}".replace(
                 ",", r"\,"
             )
+            en_tope = estados[max(completas)]
+            cifras[f"CapMaxVI{prefijo}{sufijo}"] = (
+                f"{en_tope.count('completed')} de {len(en_tope)}"
+            )
             primera = [v for v in sin_validas if v > max(completas)]
             cifras[f"CapFallo{prefijo}{sufijo}"] = (
                 f"{min(primera):,}".replace(",", r"\,") if primera else "—"
