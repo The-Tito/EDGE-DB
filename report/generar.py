@@ -9,6 +9,7 @@ from statistics import median
 
 import yaml
 
+from runner.anexo_capacidad import leer as leer_capacidad
 from runner.consolidar import CONFIG, consolidar
 from runner.graficar import MOTORES, plt
 
@@ -365,6 +366,68 @@ def cargas():
     escribir_filas("Cargas", filas)
 
 
+def capacidad():
+    """Cifras del extra de capacidad citadas en el texto del reporte."""
+    grupos = leer_capacidad()
+    cifras = {}
+    for motor, prefijo in (("mongo", "Mongo"), ("postgres", "PG")):
+        for consulta, sufijo in (("q1", "Uno"), ("q2", "Dos")):
+            estados = {}
+            for (m, q, _, visitas, clientes), grupo in grupos.items():
+                if (m, q, clientes) == (motor, consulta, 1):
+                    estados.setdefault(visitas, []).extend(x["status"] for x in grupo)
+            completas = [v for v, e in estados.items() if "completed" in e]
+            sin_validas = [v for v, e in estados.items() if "completed" not in e]
+            cifras[f"CapMax{prefijo}{sufijo}"] = f"{max(completas):,}".replace(
+                ",", r"\,"
+            )
+            primera = [v for v in sin_validas if v > max(completas)]
+            cifras[f"CapFallo{prefijo}{sufijo}"] = (
+                f"{min(primera):,}".replace(",", r"\,") if primera else "—"
+            )
+    serie = {
+        clientes: [x["metricas"] for x in grupo if x["status"] == "completed"]
+        for (m, q, bloque, visitas, clientes), grupo in grupos.items()
+        if (m, q, bloque, visitas) == ("mongo", "q2", "concurrencia", 50000)
+    }
+    tope = max(c for c, v in serie.items() if v)
+    for clientes, nombre in ((5, "Cinco"), (6, "Seis"), (tope, "Tope")):
+        for campo, clave in (("throughput_qps", "QPS"), ("latency_p95_ms", "P")):
+            cifras[f"CapMongoDos{nombre}{clave}"] = formato(
+                median(x[campo] for x in serie[clientes])
+            )
+    cifras["CapMongoDosTopeClientes"] = str(tope)
+    seis_q1 = [
+        x["status"]
+        for (m, q, _, visitas, clientes), grupo in grupos.items()
+        if (m, q, visitas, clientes) == ("mongo", "q1", 50000, 6)
+        for x in grupo
+    ]
+    cifras["CapMongoUnoSeisValidas"] = str(seis_q1.count("completed"))
+    cifras["CapMongoUnoSeisIntentos"] = str(len(seis_q1))
+    presion = []
+    for ruta in (CRUDO / "presion-memoria/edge-a-20261128").glob("c*/matriz.csv"):
+        with ruta.open() as f:
+            presion += [r for r in csv.DictReader(f) if r["status"] == "completed"]
+    cifras["PresionVisitas"] = f"{int(presion[0]['document_count']):,}".replace(
+        ",", r"\,"
+    )
+    cifras["PresionClientes"] = str(max(int(r["concurrency"]) for r in presion))
+    return cifras
+
+
+def firmware():
+    """Cuenta las corridas válidas de la matriz sin indicadores de firmware."""
+    filas = []
+    for ruta in MATRIZ.glob("*/*/*/matriz.csv"):
+        with ruta.open() as f:
+            filas += [r for r in csv.DictReader(f) if r["status"] == "completed"]
+    return {
+        "FirmwareCero": str(sum(r["throttling_flags"] == "0x0" for r in filas)),
+        "FirmwareTotal": str(len(filas)),
+    }
+
+
 def main():
     DESTINO.mkdir(exist_ok=True)
     plan = yaml.safe_load((RAIZ / CONFIG).read_bytes())
@@ -433,6 +496,17 @@ def main():
             -1
         ]
     valores.update(evidencia_planes())
+    valores.update(capacidad())
+    valores.update(firmware())
+    valores["PlazoConsulta"] = str(plan["corrida"]["timeout_consulta_s"])
+    for c in celdas:
+        if (c["motor"], c["visitas"], c["consulta"]) == ("postgres", 50000, "q1"):
+            nombre = {1: "Uno", 2: "Dos", 5: "Cinco"}[c["clientes"]]
+            valores[f"PGUnoEscrituraC{nombre}"] = formato(
+                c["metricas"]["io_write_bytes"]["mediana"] / 1e6
+            )
+    recibo = leer_json(MATRIZ / "recibos/mongo-1000.json")
+    valores["MongoDatosMil"] = str(recibo["datos_bytes"])
     barra = chr(92)
     definiciones = [
         f"{barra}newcommand{{{barra}{k}}}{{{v}}}" for k, v in valores.items()
