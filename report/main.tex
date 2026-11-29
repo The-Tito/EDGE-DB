@@ -155,7 +155,7 @@ El corpus sintético conserva el esquema lógico de visitas del antecedente del 
 
 \subsection{Configuración de carga}
 \begin{center}
-\captionof{table}{Ocupación en MB decimales tras cargar los subconjuntos de la matriz.}
+\captionof{table}{Ocupación en MB decimales tras cargar los subconjuntos de la matriz. Las cifras de MongoDB se tomaron antes de un checkpoint y no son comparables con las de PostgreSQL.}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Motor & Visitas & Datos & Índices & Total \\
@@ -164,7 +164,7 @@ Motor & Visitas & Datos & Índices & Total \\
 \bottomrule
 \end{tabular}
 \end{center}
-Los recibos muestran el espacio asignado al cargar. En MongoDB, \texttt{collStats} se tomó antes de renombrar la colección. \href{https://github.com/The-Tito/EDGE-DB/tree/develop/results/raw/matriz/edge-a-20261127-v2/recibos}{Recibos y métodos de cálculo}.
+Los recibos muestran el espacio asignado al terminar la carga. En PostgreSQL, \texttt{pg\_total\_relation\_size} incluye tabla, índices y TOAST. En MongoDB, el cargador consultó \texttt{collStats.storageSize} inmediatamente después de insertar, sin forzar un checkpoint de WiredTiger. El recibo de 1\,000 visitas registra \MongoDatosMil{} bytes de datos, que corresponden a un solo bloque, y el de 50\,000 visitas puede subestimar los datos persistidos por la misma razón. Por eso la tabla no permite comparar la ocupación entre motores ni estimar la compresión de MongoDB. Medir la ocupación después de un checkpoint queda pendiente. \fuente{dataset/cargar.py}{Cargador}. \href{https://github.com/The-Tito/EDGE-DB/tree/develop/results/raw/matriz/edge-a-20261127-v2/recibos}{Recibos y métodos de cálculo}.
 
 \clearpage
 \subsection{Ventanas y criterios de parada}
