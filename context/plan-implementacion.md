@@ -73,6 +73,8 @@ Cada tarea tiene criterios de cierre verificables. Orden sugerido: T-01 → T-12
 - `provision/{mongo,postgres}/instalar.sh`, `desinstalar.sh`, `verificar_limpieza.sh` (sin procesos, servicios, puertos ni paquetes del motor), `configurar.sh` (archivos de configuración versionados: caché de WiredTiger, `shared_buffers`, `work_mem`, paralelismo, escucha en la red).
 - Prueba de humo por motor (Fase 1 del playbook): iniciar, insertar, consultar, reiniciar, verificar persistencia, apagar.
 - **Cierre:** ciclo completo instalar → humo → desinstalar → limpieza → otro motor, en la Raspberry A, con log exportado a la Mac.
+- **Cierre registrado (2026-11-28, D-58):** el ciclo se cumplió en la factibilidad y en la matriz v2;
+  `bootstrap.sh` y `configurar.sh` no se escribieron, y sus pasos están en `protocol/runbook-dia-pi.md`.
 
 ### T-05 · Pi simulada y factibilidad previa de MongoDB **[descartada]**
 
@@ -160,6 +162,8 @@ no tiene el motor, así que la elección se **mide**, no se supone.
   Se puede intentar si los ajustes no bastan, pero cuesta tiempo y reproducibilidad.
 - **Cierre:** tabla comparativa en `protocol/sistema-operativo.md`, ADR con la elección y los ajustes,
   imagen y versión fijadas, y el script de ajustes en `provision/`.
+- **Cierre registrado (2026-11-28, D-58, D-59):** tabla, ADR-005 e imagen fijada; el único ajuste
+  aplicado fue quitar el swap, así que no hay script de ajustes. Raspberry B quedó fuera (D-52).
 
 ### T-14 · Análisis de MongoDB y alternativas documentales **[Pi]**
 
