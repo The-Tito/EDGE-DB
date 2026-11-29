@@ -1111,3 +1111,60 @@ limitaciones del runbook. El alumno aprobó el cierre.
 
    El runbook declara todo esto como limitaciones. Con los datos versionados, en cambio, el reporte se
    regenera idéntico sin la Pi (cierre de T-10).
+
+## 2026-11-28 — Cierre de T-04 y T-13 (D-58, D-59, D-60)
+
+El alumno revisó los criterios de las dos tareas y aprobó cerrarlas con la desviación declarada
+(D-58).
+
+- **T-04:** se cumplió el ciclo instalar → humo → limpieza → otro motor, con los logs exportados, en
+  la factibilidad del 2026-11-27, y se repitió en la matriz v2. No existen `bootstrap.sh` ni
+  `configurar.sh`; sus pasos están en el runbook.
+- **T-13:** hay tabla comparativa, ADR-005 y la imagen fijada. No hay script de ajustes, porque el
+  único ajuste aplicado fue quitar el swap.
+
+Con D-59 se registró la política del SO aplicada en toda la matriz, que cierra A-03. D-60 deja fuera
+del alcance el motor documental alternativo y cierra A-07.
+[Factibilidad de MongoDB](../results/raw/factibilidad/mongo/edge-a-20261127/) ·
+[Factibilidad de PostgreSQL](../results/raw/factibilidad/postgres/edge-a-20261127/) ·
+[Selección del SO](sistema-operativo.md)
+
+### Para defender
+
+**T-04 · Aprovisionamiento**
+
+1. **¿Cómo garantizas que nunca hubo dos motores activos a la vez?** `verificar_limpieza.sh` comprueba
+   cuatro cosas: que no haya procesos `mongod`, `mongos` ni `postgres`; que no haya paquetes de ninguno
+   de los dos motores; que los puertos 5432, 27017 y 27018 estén libres; y que no haya servicios de
+   ninguno. `instalar.sh` lo ejecuta antes de instalar, y su salida quedó en cada registro de
+   instalación y de limpieza. En la matriz v2, el retiro de MongoDB quedó en el commit `1189c15` a las
+   23:01 UTC, y la primera corrida de PostgreSQL empezó a las 23:02 (regla 8).
+2. **¿Por qué MongoDB no se instaló como paquete oficial?** El binario oficial de MongoDB ≥ 5.0 exige
+   ARMv8.2-A. El Cortex-A53 de la Zero 2 W es ARMv8.0, y el binario oficial terminó con «instrucción
+   ilegal» (ADR-006). Se usó la build comunitaria 7.0.40 con `libssl1.1` de Debian. Sus SHA-256 se
+   comprueban en la Mac y otra vez en la Pi. Se monta en una carpeta temporal en `/var/tmp`, sin
+   paquetes, así que retirarlo es borrar esa carpeta y verificar la limpieza.
+3. **¿Qué no entregaste de lo que pedía el plan?** `bootstrap.sh` y `configurar.sh`. El criterio de
+   cierre, el ciclo completo con logs exportados, sí se cumplió en la factibilidad y se repitió en la
+   matriz v2. Esos pasos se hicieron a mano y el runbook los marca como [sin registro] o [propuesta].
+   No se escribieron después porque, sin la Pi, serían scripts nunca ejecutados (D-58).
+
+**T-13 · Sistema operativo**
+
+1. **¿Por qué DietPi?** Dejó más memoria libre para el motor. Las medianas de memoria disponible en
+   reposo, en tres arranques por sistema, fueron:
+   - DietPi: 403,7 a 404,0 MiB;
+   - Raspberry Pi OS Lite: 274,0 a 276,9 MiB;
+   - Ubuntu: 225,1 a 226,5 MiB.
+
+   Los tres cumplieron los criterios de descarte: 64 bits, glibc, PostgreSQL en sus repositorios y
+   soporte oficial de la Zero 2 W (ADR-005).
+2. **¿La comparación fue justa?** No del todo, y está declarado. DietPi tenía un archivo de swap
+   durante la selección, Ubuntu se midió con los temporizadores de APT pausados (D-39) y cada sistema
+   reconoció distinta cantidad de RAM. La diferencia es de unos 127 MiB, y se mantuvo al medir DietPi
+   sin swap: mediana de 405,0 MiB en 120 muestras (D-41). Ninguna de esas condiciones invierte el
+   resultado.
+3. **¿Por qué la matriz corrió sin swap?** El swap en la microSD comparte E/S con la base de datos y
+   habría mezclado la paginación con las escrituras que se miden. Sin swap, cuando la memoria se agota,
+   el kernel mata un proceso en vez de paginar; eso es lo que registraron los ensayos de OOM. La misma
+   política se aplicó a los dos motores (D-41, D-59).

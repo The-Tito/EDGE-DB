@@ -95,7 +95,7 @@
    "id": "T-04",
    "tipo": "tarea",
    "titulo": "Aprovisionamiento",
-   "estado": "en_curso",
+   "estado": "cerrada",
    "ruta": "context/plan-implementacion.md",
    "buscar": "### T-04"
   },
@@ -172,7 +172,7 @@
    "id": "T-13",
    "tipo": "tarea",
    "titulo": "Selección y ajuste del sistema operativo",
-   "estado": "en_curso",
+   "estado": "cerrada",
    "ruta": "context/plan-implementacion.md",
    "buscar": "### T-13"
   },
@@ -378,9 +378,9 @@
    "id": "A-03",
    "tipo": "decision",
    "titulo": "Ajustes del SO (servicios, GPU, swap/zram)",
-   "estado": "abierta",
+   "estado": "cerrada",
    "ruta": "context/decisiones.md",
-   "buscar": "| A-03 |"
+   "buscar": "| ~~A-03~~ |"
   },
   {
    "id": "A-04",
@@ -410,9 +410,9 @@
    "id": "A-07",
    "tipo": "decision",
    "titulo": "Motor documental alternativo como posible extensión fuera de la etapa 3",
-   "estado": "abierta",
+   "estado": "cerrada",
    "ruta": "context/decisiones.md",
-   "buscar": "| A-07 |"
+   "buscar": "| ~~A-07~~ |"
   },
   {
    "id": "A-08",
@@ -999,6 +999,33 @@
    "estado": "tomada",
    "ruta": "context/decisiones.md",
    "buscar": "| D-57 |",
+   "fecha": "2026-11-28"
+  },
+  {
+   "id": "D-58",
+   "tipo": "decision",
+   "titulo": "Cerrar T-04 y T-13 sin los scripts de aprovisionamiento y ajustes",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-58 |",
+   "fecha": "2026-11-28"
+  },
+  {
+   "id": "D-59",
+   "tipo": "decision",
+   "titulo": "Política del SO en la matriz: sin swap ni zram, GPU de 16 MiB",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-59 |",
+   "fecha": "2026-11-28"
+  },
+  {
+   "id": "D-60",
+   "tipo": "decision",
+   "titulo": "Motor documental alternativo fuera del alcance",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-60 |",
    "fecha": "2026-11-28"
   }
  ],
@@ -1647,6 +1674,26 @@
    "de": "D-57",
    "rel": "afecta",
    "a": "T-12"
+  },
+  {
+   "de": "D-58",
+   "rel": "afecta",
+   "a": "T-04"
+  },
+  {
+   "de": "D-58",
+   "rel": "afecta",
+   "a": "T-13"
+  },
+  {
+   "de": "D-59",
+   "rel": "cierra",
+   "a": "A-03"
+  },
+  {
+   "de": "D-60",
+   "rel": "cierra",
+   "a": "A-07"
   }
  ]
 }

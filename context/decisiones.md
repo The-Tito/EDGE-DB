@@ -71,6 +71,9 @@ decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y s
 | D-55 | 2026-11-28 | Atender la revisión externa del reporte V1 con evidencia existente: acotar con telemetría el salto de PostgreSQL Q2 entre 50 000 y 100 000 visitas (cómputo en un núcleo, sin límite de memoria ni de microSD), comparar la campaña excluida con la matriz final, precisar el evento de referencia del OOM de MongoDB en el resumen, aclarar RSS y ventanas, y agregar objetivo y glosario. Sin hipótesis formal ni marco teórico, que las instrucciones del profesor no piden | alumno | tomada | `report/main.tex`, `report/generar.py` |
 | D-56 | 2026-11-28 | Preparar el repositorio para hacerlo público: licencia MIT para el código y CC BY 4.0 para reporte, documentación y datos; `CITATION.cff`; README de presentación; borrar las ramas ya fusionadas en `develop`; el release a `main` se hace al cerrar T-11 y T-12; la captura del chat con el profesor y el playbook se publican solo si el profesor lo autoriza | alumno | tomada | `README.md`, `LICENSE`, `LICENSE-docs.md`, `CITATION.cff` |
 | D-57 | 2026-11-28 | Cerrar T-12 sin acceso a la Pi: runbook construido con lo que se ejecutó, con script y evidencia por paso, tiempos tomados de los registros, comandos verificados en la Mac y una lectura en frío; se declara que no se volvió a ensayar en la placa. Reemplaza el criterio del plan (ensayo de punta a punta) | alumno | tomada | `context/etapas/etapa-6.md` §6.5 |
+| D-58 | 2026-11-28 | Cerrar T-04 y T-13 sin `provision/bootstrap.sh`, `configurar.sh` ni el script de ajustes del SO que pedía el plan: sus criterios principales se cumplieron con evidencia, y sin acceso a la Pi esos scripts no se pueden probar. Los pasos quedan en el runbook marcados como [sin registro] o [propuesta] | alumno | tomada | `protocol/runbook-dia-pi.md` |
+| D-59 | 2026-11-28 | Política del SO aplicada en toda la matriz: sin swap ni zram, 16 MiB de GPU y los servicios de la instalación mínima de DietPi, igual para ambos motores (cierra A-03) | alumno | tomada | `protocol/sistema-operativo.md` §8, D-41 |
+| D-60 | 2026-11-28 | Dejar fuera del alcance el motor documental alternativo: MongoDB 7.0.40 fue viable en la placa (cierra A-07) | alumno | tomada | ADR-006 |
 
 ## Abiertas
 
@@ -81,11 +84,11 @@ decisión del alumno y su ADR; entonces pasan a «Tomadas» con un nuevo D-xx qu
 |---|---|---|---|
 | ~~A-01~~ | ¿Se retira la Pi simulada y QEMU (T-05)? **Cerrada el 2026-11-21 por D-28 (ADR-004): sí** | 0.2 | — |
 | ~~A-02~~ | DietPi 10.9.3 arm64. Cerrada por D-40 (ADR-005) | 1.1–1.4 | — |
-| A-03 | Ajustes del SO (servicios, GPU, swap/zram) | 1.5–1.6 | A-02 |
+| ~~A-03~~ | Ajustes del SO: sin swap ni zram, GPU de 16 MiB y servicios de la instalación mínima. Cerrada por D-59 | 1.5–1.6 | A-02 |
 | ~~A-04~~ | Ethernet USB directo y alimentación desde la Mac para la Fase 0. Medir el desfase por USB. Cerrada por D-43 | 2.5 | — |
 | ~~A-05~~ | Muestreador a 1 Hz en tmpfs para Fase 0 y piloto. Cerrada por D-42 | 2.4 | — |
 | ~~A-06~~ | MongoDB 7.0.40 comunitario para el piloto. Cerrada por D-44 (ADR-006) | 3.1–3.3 | A-02 |
-| A-07 | Motor documental alternativo como extensión. Fuera del alcance de la etapa 3 tras la factibilidad de MongoDB en A | 3.4 | A-06 |
+| ~~A-07~~ | Motor documental alternativo: fuera del alcance porque MongoDB fue viable. Cerrada por D-60 | 3.4 | A-06 |
 | ~~A-08~~ | PostgreSQL 17.12 de Debian y configuración inicial del piloto. Cerrada por D-45 (ADR-007) | 3.5–3.6 | A-02 |
 | ~~A-09~~ | Subconjuntos anidados por paciente (1k–50k). Cerrada por D-46 (ADR-008) | 4.1 | — |
 | ~~A-10~~ | Se mantiene Top-1000 para 2026 UTC. Cerrada por D-47 (ADR-009) | 4.3 | A-09 |
