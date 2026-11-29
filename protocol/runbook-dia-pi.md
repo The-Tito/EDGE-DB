@@ -85,7 +85,9 @@ vez (regla 8). La fase 8 cierra la campaña.
    mac$ git checkout v1.0.0          # o, si todavía no existe: git checkout develop
    ```
 
-2. **Entorno de Python 3.13.2**, la versión con la que se generaron los manifiestos.
+2. **Entorno de Python 3.13**, idealmente 3.13.2, la versión con la que se generaron los manifiestos.
+   Otra versión 3.13.x sirve si el paso 3 reproduce las huellas; si no las reproduce, se instala la 3.13.2
+   desde <https://www.python.org/downloads/release/python-3132/> y se recrea el entorno con ella.
    ```sh
    mac$ python3.13 -m venv .venv
    mac$ .venv/bin/pip install -r runner/requirements.txt -r runner/requirements-figuras.txt
@@ -147,7 +149,8 @@ vez (regla 8). La fase 8 cierra la campaña.
 1. **Imagen.** `DietPi_RPi234-ARMv8-Trixie.img.xz`, de la URL de
    [`imagen.txt`](../results/raw/analisis/so/dietpi/imagen.txt).
    ```sh
-   mac$ shasum -a 256 DietPi_RPi234-ARMv8-Trixie.img.xz
+   mac$ cd ~/edge-db-descargas && curl -fLO https://dietpi.com/downloads/images/DietPi_RPi234-ARMv8-Trixie.img.xz
+   mac$ shasum -a 256 DietPi_RPi234-ARMv8-Trixie.img.xz; cd -
    ```
    **Revisar:** el hash del experimento empieza por `5235ae57…`. DietPi publica la imagen con un nombre
    fijo y no conserva las anteriores: si el hash es otro, la imagen es más nueva. Anotar el hash nuevo
@@ -178,7 +181,12 @@ vez (regla 8). La fase 8 cierra la campaña.
    - **Lo que pasó en el experimento:** DietPi no terminó solo. Quedó en 10.8.2 y en la etapa 0, con la
      raíz sin redimensionar.
 
-     **Raíz sin redimensionar.** Si `df -h /` muestra menos de 1 GiB:
+     **Raíz sin redimensionar.** Si `df -h /` muestra menos de 1 GiB, se mira primero la partición con
+     `pi$ lsblk -o NAME,SIZE /dev/mmcblk0`. El marcador de abajo solo agranda el sistema de archivos
+     dentro de una partición que **ya** ocupa la tarjeta (unos 29 GB en `mmcblk0p2`), que fue el caso
+     registrado. Si la partición sigue chica, no se crea el marcador: se ejecuta solo
+     `systemctl enable dietpi-fs_partition_resize.service && reboot`, que agranda las dos [propuesta].
+     Con la partición ya extendida:
      ```sh
      pi$ touch /boot/dietpi_skip_partition_resize
      pi$ systemctl enable dietpi-fs_partition_resize.service && reboot
@@ -208,6 +216,8 @@ vez (regla 8). La fase 8 cierra la campaña.
 
 4. **Usuario `edge` [propuesta].** El experimento usó `edge`, con la llave dedicada y `sudo` sin
    contraseña; DietPi no lo crea desde `dietpi.txt`.
+   Si falta `sudo` o `adduser`, se instalan antes, mientras la Pi todavía tiene Internet por el hotspot:
+   `pi$ apt-get install -y sudo adduser`.
    ```sh
    pi$ adduser --disabled-password --gecos "" edge
    pi$ install -d -m 700 -o edge -g edge /home/edge/.ssh
@@ -243,11 +253,14 @@ vez (regla 8). La fase 8 cierra la campaña.
        HostKeyAlias <ip de la Pi>
        StrictHostKeyChecking yes
    ```
-   Con `StrictHostKeyChecking yes`, la huella se registra una sola vez y antes hay que comprobarla:
-   `pi$ ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` en la consola de la Pi, y después
-   `mac$ ssh-keyscan -t ed25519 <ip de la Pi> | sed 's/^[^ ]*/<ip de la Pi>/' >> ~/.ssh/edge_db_known_hosts`
-   [propuesta]. DietPi usa Dropbear: si no existe ese archivo, la huella se lee con
-   `dropbearkey -y -f /etc/dropbear/dropbear_ed25519_host_key`.
+   Con `StrictHostKeyChecking yes`, la huella se registra una sola vez y antes se compara [propuesta]:
+   ```sh
+   pi$  dropbearkey -y -f /etc/dropbear/dropbear_ed25519_host_key | grep Fingerprint
+   mac$ ssh-keyscan -t ed25519 <ip de la Pi> | ssh-keygen -lf -
+   ```
+   El primero se ejecuta en la sesión de `root` que ya está abierta; DietPi usa Dropbear como servidor
+   SSH. Si las dos huellas coinciden, se registra:
+   `mac$ ssh-keyscan -t ed25519 <ip de la Pi> | sed 's/^[^ ]*/<ip de la Pi>/' >> ~/.ssh/edge_db_known_hosts`.
    **Revisar:** `ssh edge-a hostname` devuelve `edge-a`.
 
 2. **Modo periférico.** Agregar al final de `/boot/config.txt` de la Pi la línea
@@ -385,8 +398,17 @@ vez (regla 8). La fase 8 cierra la campaña.
 
 Se monta solo después de retirar MongoDB (fase 7).
 
-1. **Preflight**, igual que la primera parte del de MongoDB, guardado como `postgres-preflight.txt` y
-   `postgres-red-antes.csv`. Este registro no se conservó en la matriz v2 y debe hacerse.
+1. **Preflight**, después de reiniciar la Pi como en la fase 3. Este registro no se conservó en la
+   matriz v2 y debe hacerse.
+   ```sh
+   mac$ scp provision/mongo/verificar_limpieza.sh edge-a-usb:/dev/shm/
+   mac$ ssh edge-a-usb 'bash /dev/shm/verificar_limpieza.sh; hostname; uname -m; uname -r;
+          cat /proc/sys/kernel/random/boot_id; cat /proc/swaps; df -h /; grep MemAvailable /proc/meminfo;
+          vcgencmd measure_temp; vcgencmd get_throttled; ip -br addr show usb0' \
+          > results/raw/matriz/<placa>/postgres-preflight.txt 2>&1
+   mac$ .venv/bin/python telemetry/red.py edge-a-usb > results/raw/matriz/<placa>/postgres-red-antes.csv
+   ```
+   **Revisar:** lo mismo que en MongoDB.
 
 2. **Transferir, verificar e instalar** ([procedimiento](../provision/postgres/README.md)). La carpeta
    tiene que ser `/var/tmp/edge-postgres-36`, porque `limpiar.sh` lo exige.
@@ -508,7 +530,8 @@ reinicio, un OOM, un aviso del firmware o la pérdida de la telemetría.
 ```sh
 mac$ grep -h '"status"' results/raw/matriz/<placa>/mongo/visitas-*/*/*/meta.json | sort | uniq -c
 ```
-Debe haber al menos 40 `completed`: 8 celdas × 5. Los intentos fallidos o interrumpidos se conservan con
+Debe haber al menos 40 `completed`: 8 celdas × 5. La primera corrida de cada celda, la que se aprobó con
+`--revisada`, cuenta entre esas cinco; en la matriz v2 hubo exactamente 40 por motor. Los intentos fallidos o interrumpidos se conservan con
 su causa. Cada `matriz.csv` tiene las 35 columnas del playbook §12.2, con las de energía vacías por DV-02
 (las columnas son las de `corrida.csv`, descritas en
 [interpretar los archivos](../runner/README.md#interpretar-los-archivos)).
@@ -540,7 +563,10 @@ su causa. Cada `matriz.csv` tiene las 35 columnas del playbook §12.2, con las d
 
 ### PostgreSQL
 
+Primero se exporta el log del servidor y se cierra el túnel 35432 con Ctrl+C en su terminal:
+
 ```sh
+mac$ ssh edge-a-usb 'sudo -n cat /var/log/postgresql/postgresql-17-main.log' > results/raw/matriz/<placa>/postgres-servidor.log
 pi$ cd /var/tmp/edge-postgres-36 && sudo -n bash limpiar.sh > /dev/shm/limpieza.txt 2>&1
 pi$ bash verificar_limpieza.sh >> /dev/shm/limpieza.txt 2>&1; vcgencmd get_throttled >> /dev/shm/limpieza.txt
 mac$ scp edge-a-usb:/dev/shm/limpieza.txt results/raw/matriz/<placa>/postgres-limpieza.txt
