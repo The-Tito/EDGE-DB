@@ -450,9 +450,9 @@
    "id": "A-12",
    "tipo": "decision",
    "titulo": "Diseño cruzado de disipadores / Raspberry B",
-   "estado": "abierta",
+   "estado": "cerrada",
    "ruta": "context/decisiones.md",
-   "buscar": "| A-12 |"
+   "buscar": "| ~~A-12~~ |"
   },
   {
    "id": "S1",
@@ -945,6 +945,15 @@
    "estado": "tomada",
    "ruta": "context/decisiones.md",
    "buscar": "| D-51 |",
+   "fecha": "2026-11-28"
+  },
+  {
+   "id": "D-52",
+   "tipo": "decision",
+   "titulo": "Declarar solo la Raspberry A en el reporte; Raspberry B fuera de alcance",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-52 |",
    "fecha": "2026-11-28"
   }
  ],
@@ -1551,6 +1560,16 @@
   },
   {
    "de": "D-51",
+   "rel": "afecta",
+   "a": "T-11"
+  },
+  {
+   "de": "D-52",
+   "rel": "cierra",
+   "a": "A-12"
+  },
+  {
+   "de": "D-52",
    "rel": "afecta",
    "a": "T-11"
   }
