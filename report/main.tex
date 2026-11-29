@@ -157,7 +157,7 @@ El corpus sintético conserva el esquema lógico de visitas del antecedente del 
 
 \subsection{Configuración de carga}
 \begin{center}
-\captionof{table}{Ocupación en MB decimales tras cargar los subconjuntos de la matriz. Las cifras de MongoDB se tomaron antes de un checkpoint y no son comparables con las de PostgreSQL.}
+\captionof{table}{Ocupación en MB decimales de los subconjuntos de la matriz después de sincronizar los archivos de cada motor.}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Motor & Visitas & Datos & Índices & Total \\
@@ -166,7 +166,7 @@ Motor & Visitas & Datos & Índices & Total \\
 \bottomrule
 \end{tabular}
 \end{center}
-Los recibos muestran el espacio asignado al terminar la carga. En PostgreSQL, \texttt{pg\_total\_\allowbreak relation\_\allowbreak size} incluye tabla, índices y TOAST. En MongoDB, el cargador consultó el campo \texttt{storageSize} de \texttt{collStats} inmediatamente después de insertar, sin forzar un checkpoint de WiredTiger. El recibo de 1\,000 visitas registra \MongoDatosMil{} bytes de datos, que corresponden a un solo bloque, y el de 50\,000 visitas puede subestimar los datos persistidos por la misma razón. Por eso la tabla no permite comparar la ocupación entre motores ni estimar la compresión de MongoDB. Medir la ocupación después de un checkpoint queda pendiente. \fuente{dataset/cargar.py}{Cargador}. \href{https://github.com/The-Tito/EDGE-DB/tree/develop/results/raw/matriz/edge-a-20261127-v2/recibos}{Recibos y métodos de cálculo}.
+La ocupación se midió en Raspberry A durante la validación del corpus, con los mismos subconjuntos que la matriz. El generador del informe comprueba que sus huellas SHA-256 coinciden con las de los recibos de carga de la matriz. Antes de medir, MongoDB ejecutó \texttt{fsync}, que lleva a disco las escrituras pendientes de WiredTiger, y PostgreSQL ejecutó \texttt{CHECKPOINT}. En MongoDB se sumaron \texttt{storageSize} y \texttt{totalIndexSize} de \texttt{collStats}. En PostgreSQL, \texttt{pg\_total\_\allowbreak relation\_\allowbreak size} incluye tabla, índices y TOAST. Con 50\,000 visitas, PostgreSQL ocupó \OcupacionRelacion{} veces el espacio de MongoDB. Las cifras abarcan la colección o la tabla con sus índices, no la instancia completa con su registro de transacciones. \fuente{results/raw/validacion/dataset-edge-a-20261127/README.md}{Tamaño almacenado y método}. \href{https://github.com/The-Tito/EDGE-DB/tree/develop/results/raw/matriz/edge-a-20261127-v2/recibos}{Recibos de carga de la matriz}.
 
 
 \subsection{Ventanas y criterios de parada}

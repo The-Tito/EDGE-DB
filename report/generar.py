@@ -17,6 +17,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 DATOS = RAIZ / "results"
 CRUDO = DATOS / "raw"
 MATRIZ = CRUDO / "matriz/edge-a-20261127-v2"
+VALIDACION = CRUDO / "validacion/dataset-edge-a-20261127"
 DESTINO = Path(__file__).resolve().parent / "generados"
 
 
@@ -349,18 +350,31 @@ def evidencia_planes():
 
 
 def cargas():
+    """Ocupación tras sincronizar, medida en la validación con los mismos subconjuntos (D-51)."""
     filas = []
+    totales = {}
     for ruta in sorted((MATRIZ / "recibos").glob("*.json")):
         dato = leer_json(ruta)
-        if dato.get("motor") not in MOTORES:
+        motor = dato.get("motor")
+        if motor not in MOTORES:
             continue
+        visitas = dato["documentos"]
+        carga = leer_json(VALIDACION / f"visitas-{visitas}/{motor}-carga.json")
+        if carga["dataset_sha256"] != dato["dataset_sha256"]:
+            raise ValueError(
+                f"El subconjunto de {ruta.name} no coincide con la validación."
+            )
+        espacio = leer_json(VALIDACION / f"{motor}-espacio.json")["visitas"][
+            str(visitas)
+        ]
+        totales[motor, visitas] = espacio["total_bytes"]
         filas.append(
             fila(
                 [
-                    MOTORES[dato["motor"]][0],
-                    dato["documentos"],
+                    MOTORES[motor][0],
+                    visitas,
                     *(
-                        formato(dato[k] / 1e6, 3)
+                        formato(espacio[k] / 1e6, 3)
                         for k in ("datos_bytes", "indices_bytes", "total_bytes")
                     ),
                 ]
@@ -369,6 +383,12 @@ def cargas():
     if len(filas) != 4:
         raise ValueError("Se esperan cuatro recibos en la matriz.")
     escribir_filas("Cargas", filas)
+    mayor = max(v for _, v in totales)
+    return {
+        "OcupacionRelacion": formato(
+            totales["postgres", mayor] / totales["mongo", mayor], 1
+        )
+    }
 
 
 def capacidad():
@@ -457,7 +477,7 @@ def main():
     if not celdas or any(c["esperadas"] != c["validas"] for c in celdas):
         raise ValueError("El informe requiere la matriz completa.")
     tablas(celdas)
-    cargas()
+    ocupacion = cargas()
     memorias = so()
     serie_temporal(celdas)
     distribuciones(celdas)
@@ -520,6 +540,7 @@ def main():
     valores.update(evidencia_planes())
     valores.update(capacidad())
     valores.update(firmware())
+    valores.update(ocupacion)
     valores["PlazoConsulta"] = str(plan["corrida"]["timeout_consulta_s"])
     for c in celdas:
         if (c["motor"], c["visitas"], c["consulta"]) == ("postgres", 50000, "q1"):
@@ -527,8 +548,6 @@ def main():
             valores[f"PGUnoEscrituraC{nombre}"] = formato(
                 c["metricas"]["io_write_bytes"]["mediana"] / 1e6
             )
-    recibo = leer_json(MATRIZ / "recibos/mongo-1000.json")
-    valores["MongoDatosMil"] = str(recibo["datos_bytes"])
     barra = chr(92)
     definiciones = [
         f"{barra}newcommand{{{barra}{k}}}{{{v}}}" for k, v in valores.items()
