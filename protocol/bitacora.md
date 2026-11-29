@@ -992,3 +992,13 @@ La Mac recibió un marcador del kernel por UDP antes de aplicar carga y marcador
 ## 2026-11-28 — Recuperación de la evidencia local de MongoDB (T-10)
 
 SSH se recuperó en el mismo arranque. El kernel local confirmó la muerte por OOM del proceso de MongoDB tras la interrupción inicial. Se conservó la diferencia entre las marcas temporales y se verificó la limpieza. [Anexo](../report/oom-mongodb-verificado.md)
+
+## 2026-11-28 — Revisión crítica del reporte V1 y limpieza de worktrees (T-11)
+
+Se regeneró el reporte y el consolidado sin diferencias. La revisión encontró afirmaciones
+exageradas, cifras escritas a mano y una tabla de ocupación no comparable; cada corrección quedó en
+un commit de `feature/T-11-reporte-v1` y la de ocupación como D-50. Los catorce cambios se resumen en
+la [auditoría](../ia/auditorias/reporte-v1.md). Se retiró el worktree `EDGE-DB-reporte-v1` tras
+commitear su contenido y nueve worktrees de `/tmp` con ramas ya fusionadas. Los cambios pendientes del
+checkout principal (registro de la sesión del 2026-11-27) se commitearon en la misma rama.
+Revisión del alumno pendiente.

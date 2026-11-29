@@ -34,3 +34,27 @@ tasa de respuestas y se amplió la precisión de los tamaños almacenados de
 los recibos. Se agregaron las recomendaciones con sus fuentes y una guía
 de acceso a los archivos de evidencia. El PDF revisado se recompiló e
 inspeccionó página por página.
+
+## Revisión crítica con Claude Code (2026-11-28)
+
+Se regeneraron `report/generados/` y `results/processed/edge-a-20261127-v2.json` desde los crudos y
+coincidieron byte a byte con lo versionado. Se aplicó la lista de `.claude/agents/auditor-reporte.md`.
+
+| # | Afirmación original | Clase | Evidencia | Corrección |
+|---|---|---|---|---|
+| 1 | Tabla de ocupación comparable entre motores | CONTRADICTORIA | `recibos/mongo-1000.json`: 4096 bytes de datos; `dataset/cargar.py` sin checkpoint | Aclaración y D-50 |
+| 2 | Solo MongoDB Q2 con 400 000 visitas | EXAGERADA | `report/tablas/capacidad.md`: PostgreSQL falla desde 125 000 por `QueryCanceled` | Límites de ambos motores y plazo |
+| 3 | OOM de MongoDB equiparado al de PostgreSQL | EXAGERADA | `kernel-recuperado.log`: 2 h 17 min 33 s después; mismo arranque que el OOM de PostgreSQL | Se acota su atribución |
+| 4 | «400 000», «dieciséis», «seis clientes» | Cifras a mano | `main.tex` | Macros desde `report/generar.py` |
+| 5 | Indicador de firmware sin valor | SIN EVIDENCIA | `throttling_flags = 0x0` en 80 de 80 corridas | Se informa |
+| 6 | Escrituras de PostgreSQL Q1 solo con cinco clientes | SIN EVIDENCIA | Mediana de 2,03 y 1,99 MB con uno y dos clientes | Hipótesis explícita |
+| 7 | Ventaja en Q2 ligada a escrituras de Q1 | CONTRADICTORIA | Consultas distintas | Ejemplo de Q1 |
+| 8 | M4 sin mención de Raspberry B | EXAGERADA | A-12 | Se declara |
+| 9 | Recomendación de concurrencia sin umbral | GENÉRICA | Rendimiento estable desde cinco clientes en MongoDB Q2 | Umbral concreto |
+| 10 | «PostgreSQL validó Q1 hasta 100 000» | EXAGERADA | 1 de 3 intentos válidos | Se cita el conteo |
+| 11 | «La frecuencia cae» en Q2 | CONTRADICTORIA | Variaciones de 0,002 MHz con escala automática | Escala común |
+| 12 | «El rango viable depende de…» | GENÉRICA | Regla 10 del CLAUDE.md | Límites medidos |
+
+Pendientes que no se resuelven con texto: ocupación de MongoDB tras checkpoint, gobernador de
+frecuencia sin registrar y verificación de la hipótesis de escrituras con `vm.dirty_*` y
+`log_temp_files`. La revisión humana del informe sigue pendiente.

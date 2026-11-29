@@ -47,6 +47,7 @@ El comportamiento del asistente está definido en archivos versionados, que form
 | GPT-6.2 Sol | `gpt-6.2-sol` | Codex | 2026-11-28 | Ensayo sintético de OOM global (T-10, D-49) |
 | GPT-6.2 Sol | `gpt-6.2-sol` | Codex | 2026-11-28 | Calibración de la agregación de MongoDB para observar OOM (T-10) |
 | GPT-6.2 Sol | `gpt-6.2-sol` | Codex | 2026-11-28 | Redacción y verificación del reporte V1 (T-11) |
+| Claude Opus 5.5 | `claude-opus-5-5` | Claude Code (extensión de VS Code) | 2026-11-28 | Revisión crítica y correcciones del reporte V1, y limpieza de worktrees (T-11) |
 
 ## Criterio de uso
 

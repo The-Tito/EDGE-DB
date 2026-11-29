@@ -691,3 +691,20 @@ definiciones de métricas, tabla de planes, recomendaciones vinculadas a
 resultados y mapa de evidencia. La fuente y el PDF quedaron en la misma rama
 local de revisión.
 **Revisión humana:** pendiente.
+
+## 2026-11-28 — Revisión crítica y correcciones del reporte V1 (T-11)
+
+**Modelo:** Claude Opus 5.5 en Claude Code (extensión de VS Code).
+**Prompt (literal, dos mensajes):** «necestio que revices el documento final, lo corrobores y
+cuestiones, despues de eso, por que tenemos otra carpeta solo para el reporte V1?»; «sí, aplica las
+correcciones una por una, y limpiemos el repo, no hemos realizado commits ni prs».
+**Resultado:** Se regeneraron las tablas y el consolidado (idénticos a los versionados) y se cotejaron
+las cifras con los crudos. Se identificaron nueve problemas y se corrigieron en commits separados:
+ocupación de MongoDB previa al checkpoint (D-50), límites de volumen de ambos motores fijados por el
+plazo de 5 s, alcance del OOM de MongoDB, cifras escritas a mano, indicador de firmware de las 80
+corridas, hipótesis sobre las escrituras de PostgreSQL Q1, ejemplo de viabilidad que mezclaba Q1 y Q2,
+falta de Raspberry B en M4 y saturación de MongoDB Q2. La revisión de la figura térmica mostró que las
+«caídas» de frecuencia de Q2 eran variaciones de milésimas de MHz y se igualó la escala. La carpeta
+`EDGE-DB-reporte-v1` era un worktree creado por Codex; se commiteó su contenido y se retiraron ese
+worktree y nueve más de `/tmp`, todos con ramas ya fusionadas.
+**Revisión humana:** pendiente. El alumno debe revisar cada commit del PR de T-11.
