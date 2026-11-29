@@ -210,6 +210,11 @@ def serie_temporal(celdas):
         ejes[1, col].set_xlabel("Tiempo desde el inicio de la medición (s)")
     ejes[0, 0].set_ylabel("Temperatura del SoC (°C)")
     ejes[1, 0].set_ylabel("Frecuencia ARM (MHz)")
+    for eje in ejes[1]:
+        eje.ticklabel_format(axis="y", useOffset=False, style="plain")
+    # Misma escala en ambas consultas: las variaciones de milésimas de MHz no
+    # deben verse como caídas de frecuencia.
+    ejes[1, 1].set_ylim(ejes[1, 0].get_ylim())
     ejes[0, 0].legend()
     for eje in ejes.flat:
         eje.grid(alpha=0.2)
