@@ -1168,3 +1168,45 @@ del alcance el motor documental alternativo y cierra A-07.
    habría mezclado la paginación con las escrituras que se miden. Sin swap, cuando la memoria se agota,
    el kernel mata un proceso en vez de paginar; eso es lo que registraron los ensayos de OOM. La misma
    política se aplicó a los dos motores (D-41, D-59).
+
+## 2026-11-28 — Correcciones del reporte V1 sin acceso a la Pi (T-11, D-51 a D-55)
+
+Sin acceso a la placa, el alumno pidió que el reporte no tuviera huecos. Los cambios, cada uno con su
+auditoría de afirmaciones y fusionado por el alumno:
+
+- **Ocupación:** se compara entre motores con la medición posterior a la sincronización de la
+  validación, que usa los mismos subconjuntos que la matriz (D-51, PR #85).
+- **Fila M4:** describe solo la placa usada, y A-12 se cerró (D-52, PR #86).
+- **Gobernador de frecuencia:** se quitó la frase, porque el profesor lo mide por separado (D-53, PR #87).
+- **Nombre de la placa:** el texto dice «la placa», y la sección 2 la identifica como la Raspberry A
+  del playbook (D-54, PR #88).
+- **Revisión externa con ChatGPT** (D-55, PR #89):
+  - el salto de PostgreSQL Q2 se acotó con telemetría;
+  - la campaña excluida se comparó con la final;
+  - se aclararon RSS y las ventanas;
+  - se agregaron el objetivo y un glosario.
+
+Siguen como límites declarados las escrituras de PostgreSQL en Q1, la temperatura ambiente y la energía
+(DV-02).
+[Auditoría de la revisión externa](../ia/auditorias/2026-11-28-revision-externa.md)
+
+## 2026-11-28 — Preparación del repositorio para publicarlo (D-56)
+
+Revisión previa a la publicación:
+- gitleaks no encontró secretos en el historial;
+- no hay rutas personales ni ubicación GPS en las fotos.
+
+Se escribieron un README de presentación, las licencias MIT (código) y CC BY 4.0 (reporte, documentación
+y datos) y `CITATION.cff`, y se borraron 89 ramas ya fusionadas (PR #90). La sección de uso de IA del
+reporte declara la revisión con ChatGPT. Las 35 entradas del registro de IA con la revisión humana
+pendiente recibieron una nota de cierre factual (PR #94).
+
+## 2026-11-28 — Release v1.0.0 de la entrega
+
+El alumno fusionó `release/1.0.0` en `main` (PR #95), con `CITATION.cff` en versión 1.0.0 y
+`CHANGELOG.md`. Se creó la etiqueta anotada `v1.0.0` sobre `main` y se volvió a integrar `main` en
+`develop` (PR #96). La descripción y los temas del repositorio quedaron en inglés en GitHub.
+
+El alumno hizo público el repositorio por decisión propia. Incluye la captura del chat con el profesor
+y el playbook del curso.
+[Cambios](../CHANGELOG.md)
