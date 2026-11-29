@@ -65,6 +65,7 @@ decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y s
 | D-49 | 2026-11-28 | Medir el OOM global de Raspberry A con un proceso sintético y escalones de RAM anónima | alumno solicitó el ensayo, el agente definió el montaje | tomada | `report/oom-sintetico.md` |
 | D-50 | 2026-11-28 | Presentar la ocupación de MongoDB de la matriz como medición previa al checkpoint de WiredTiger, sin compararla con PostgreSQL, y dejar pendiente medirla tras un checkpoint | alumno (aprobó la corrección de la revisión de la V1) | reemplazada por D-51 | `report/main.tex` |
 | D-51 | 2026-11-28 | Presentar la ocupación de ambos motores con la medición posterior a la sincronización de la validación (paso 4.5: `fsync` en MongoDB, `CHECKPOINT` en PostgreSQL), que usa los mismos subconjuntos que la matriz (SHA-256 idénticos), y compararla entre motores; ya no hay acceso a la Pi para medir de nuevo | alumno | tomada | `results/raw/validacion/dataset-edge-a-20261127/` |
+| D-52 | 2026-11-28 | Declarar en el reporte solo la Raspberry A, la única asignada al alumno, sin mencionar la Raspberry B; el diseño cruzado de disipadores queda fuera del alcance (cierra A-12) | alumno (indicación del profesor) | tomada | `report/main.tex` (M4) |
 
 ## Abiertas
 
@@ -84,4 +85,4 @@ decisión del alumno y su ADR; entonces pasan a «Tomadas» con un nuevo D-xx qu
 | ~~A-09~~ | Subconjuntos anidados por paciente (1k–50k). Cerrada por D-46 (ADR-008) | 4.1 | — |
 | ~~A-10~~ | Se mantiene Top-1000 para 2026 UTC. Cerrada por D-47 (ADR-009) | 4.3 | A-09 |
 | ~~A-11~~ | Alcance y parámetros de la matriz de Raspberry A fijados por D-48 (ADR-010) | 5.3 (piloto) | A-06, A-08 |
-| A-12 | Diseño cruzado de disipadores / Raspberry B | 6.4 | — |
+| ~~A-12~~ | Fuera de alcance: el reporte caracteriza solo la Raspberry A asignada al alumno. Cerrada por D-52 | 6.4 | — |
