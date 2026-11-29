@@ -1210,3 +1210,17 @@ El alumno fusionó `release/1.0.0` en `main` (PR #95), con `CITATION.cff` en ver
 El alumno hizo público el repositorio por decisión propia. Incluye la captura del chat con el profesor
 y el playbook del curso.
 [Cambios](../CHANGELOG.md)
+
+## 2026-11-28 — CSV único de mediciones (T-10, D-61)
+
+Para la entrega en Classroom, el alumno pidió un solo CSV de mediciones (playbook §12.1).
+`runner/exportar_csv.py` une los ocho `matriz.csv` de la matriz v2 en
+`results/processed/edge-a-20261127-v2.csv`.
+
+Comprobaciones:
+- tiene 80 filas, 40 por motor, todas `completed`;
+- usa las 35 columnas de §12.2, validadas contra `CSV_COLUMNAS`, con las de energía vacías por DV-02;
+- sus filas son idénticas a las de los archivos de origen;
+- la salida es reproducible byte a byte.
+
+[CSV](../results/processed/edge-a-20261127-v2.csv) · [Exportador](../runner/exportar_csv.py)

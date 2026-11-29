@@ -51,6 +51,8 @@ sus corridas válidas.
 - **Memoria.** Con 64 MB de `work_mem` y dos agregaciones concurrentes, se registró un OOM global del
   sistema con PostgreSQL. Las fallas se registraron con su secuencia del kernel.
 
+Las 80 corridas, con las 35 columnas del playbook, están en un solo CSV:
+[`results/processed/edge-a-20261127-v2.csv`](results/processed/edge-a-20261127-v2.csv).
 Las cifras salen de [`report/generados/cifras.tex`](report/generados/cifras.tex), que
 [`report/generar.py`](report/generar.py) produce a partir de [`results/`](results/). Ninguna se escribe a
 mano en el reporte.
