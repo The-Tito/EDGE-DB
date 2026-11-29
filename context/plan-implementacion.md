@@ -122,6 +122,9 @@ Cada tarea tiene criterios de cierre verificables. Orden sugerido: T-01 → T-12
 - `report/generar.py` escribe tablas y copia figuras; compila con Tectonic.
 - Texto de resultados **vacío o con marcadores** hasta tener datos reales.
 - **Cierre:** compila con los datos del ensayo marcados como `entorno_prueba`.
+- **Cierre actualizado (2026-11-28):** compila desde `develop` limpio con los datos reales de la Raspberry A,
+  cada corrección del texto pasó por la auditoría de afirmaciones y el alumno revisó el PDF y confirmó el
+  cierre.
 
 ### T-12 · Ensayo general y runbook
 - `protocol/runbook-dia-pi.md`: pasos exactos desde grabar la microSD hasta respaldar resultados, con tiempos estimados y qué revisar en cada paso.

@@ -148,7 +148,7 @@
    "id": "T-10",
    "tipo": "tarea",
    "titulo": "Análisis",
-   "estado": "en_curso",
+   "estado": "cerrada",
    "ruta": "context/plan-implementacion.md",
    "buscar": "### T-10"
   },
@@ -156,7 +156,7 @@
    "id": "T-11",
    "tipo": "tarea",
    "titulo": "Reporte",
-   "estado": "en_curso",
+   "estado": "cerrada",
    "ruta": "context/plan-implementacion.md",
    "buscar": "### T-11"
   },
