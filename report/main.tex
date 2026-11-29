@@ -260,7 +260,9 @@ Motor & Visitas & Q & C & CPU \% & RSS MB & RAM MB & Lect. MB & Escr. MB & °C &
 \end{tabular}
 \end{center}
 
-\grafica{0.95}{generados/termica-tiempo.pdf}{Evolución del SoC y de la frecuencia ARM con 50\,000 visitas y cinco clientes. Para cada motor y consulta se muestra la corrida más próxima a la mediana de rendimiento de su celda. Q1 y Q2 usan escalas de tiempo acordes a sus ventanas. En estas trazas, la frecuencia cae en algunos intervalos y vuelve a subir. La figura describe el montaje y se interpreta junto al indicador de firmware.}
+\grafica{0.95}{generados/termica-tiempo.pdf}{Evolución del SoC y de la frecuencia ARM con 50\,000 visitas y cinco clientes. Para cada motor y consulta se muestra la corrida más próxima a la mediana de rendimiento de su celda. Q1 y Q2 usan escalas de tiempo acordes a sus ventanas. En estas trazas, la frecuencia cae en algunos intervalos y vuelve a subir. La figura describe el montaje.}
+
+Las \FirmwareCero{} de \FirmwareTotal{} corridas válidas registraron el indicador de firmware \texttt{throttled=0x0}. El firmware no señaló subvoltaje ni limitación térmica, aunque la Pi se alimentó desde el puerto USB de la Mac. Las caídas de frecuencia de la figura y de la columna MHz no se explican por esos indicadores. El gobernador de frecuencia del kernel no quedó registrado en el inventario, así que su causa queda sin verificar. \fuente{results/raw/matriz/edge-a-20261127-v2}{Columna \texttt{throttling\_flags} de los CSV}.
 
 
 \begin{center}
