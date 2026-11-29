@@ -55,7 +55,7 @@
 \vspace{4mm}
 {\Large MongoDB y PostgreSQL JSONB en Raspberry Pi Zero 2 W\par}
 \vspace{4mm}
-{\large Rendimiento, recursos y límites operativos de Raspberry A\par}
+{\large Rendimiento, recursos y límites operativos de una placa con carcasa disipadora\par}
 \vspace{7mm}
 {\color{tinta}\rule{0.82\linewidth}{0.8pt}\par}
 \vfill
@@ -71,7 +71,7 @@
 
 \section*{Resumen}
 \addcontentsline{toc}{section}{Resumen}
-Se caracterizó la capacidad de Raspberry A para ejecutar agregaciones JSON con MongoDB y PostgreSQL JSONB. DietPi se seleccionó mediante mediciones en reposo y ambos motores se ejecutaron de forma secuencial en la misma placa. La matriz contiene \Validas{} corridas válidas en \Celdas{} celdas. Ambos motores completaron Q1 y Q2 con hasta 50\,000 visitas y cinco clientes.
+Se caracterizó la capacidad de una Raspberry Pi Zero 2 W con carcasa disipadora para ejecutar agregaciones JSON con MongoDB y PostgreSQL JSONB. DietPi se seleccionó mediante mediciones en reposo y ambos motores se ejecutaron de forma secuencial en la misma placa. La matriz contiene \Validas{} corridas válidas en \Celdas{} celdas. Ambos motores completaron Q1 y Q2 con hasta 50\,000 visitas y cinco clientes.
 
 En esa condición, Q2 alcanzó \PGDosQPS{} consultas/s con un P95 mediano de \PGDosPnoventa{} ms en PostgreSQL y \MongoDosQPS{} consultas/s con \MongoDosPnoventa{} ms en MongoDB. En Q1 los P95 fueron parecidos, con diferencias en escrituras de la microSD. Con un cliente y el plazo de \PlazoConsulta{} s por consulta, PostgreSQL obtuvo corridas válidas hasta \CapMaxPGUno{} visitas en ambas consultas, aunque en Q1 solo \CapMaxVIPGUno{} intentos fueron válidos con ese volumen. MongoDB obtuvo corridas válidas hasta \CapMaxMongoUno{} visitas en Q1 y \CapMaxMongoDos{} en Q2. En el ensayo de presión de memoria, PostgreSQL sufrió un OOM global durante el escalón de dos clientes con \texttt{work\_mem} de 64 MB. En MongoDB, el escalón equivalente perdió la telemetría sin respuestas válidas. El kernel mató a \texttt{mongod} por OOM \DemoraMongo{} después, cuando ya habían terminado la ventana y los plazos, por lo que ese evento no se atribuye a la carga medida. \fuente{results/processed/edge-a-20261127-v2.json}{Matriz formal}. \fuente{report/oom-comparativo.md}{PostgreSQL bajo presión}. \fuente{report/oom-mongodb-verificado.md}{Recuperación de MongoDB}.
 
@@ -79,7 +79,7 @@ En esa condición, Q2 alcanzó \PGDosQPS{} consultas/s con un P95 mediano de \PG
 \clearpage
 
 \section{Introducción}
-En un nodo de borde, las consultas comparten CPU y memoria con el sistema operativo y dependen de la microSD para el almacenamiento. Este trabajo estudia un montaje físico de Raspberry Pi Zero 2 W. La pregunta central es qué cargas JSON puede sostener y qué limita su rendimiento y estabilidad al aumentar el volumen o la concurrencia. Los resultados provienen de Raspberry A. \fuente{protocol/EDGE_DB_Playbook_Raspberry_Pi_Zero_2W.pdf}{Playbook, secciones 1 y 2}.
+En un nodo de borde, las consultas comparten CPU y memoria con el sistema operativo y dependen de la microSD para el almacenamiento. Este trabajo estudia un montaje físico de Raspberry Pi Zero 2 W. La pregunta central es qué cargas JSON puede sostener y qué limita su rendimiento y estabilidad al aumentar el volumen o la concurrencia. Los resultados provienen de una sola placa, descrita en la sección~\ref{sec:alcance}. \fuente{protocol/EDGE_DB_Playbook_Raspberry_Pi_Zero_2W.pdf}{Playbook, secciones 1 y 2}.
 
 \begin{center}
 \captionof{table}{Preguntas del playbook y alcance de la evidencia.}
@@ -90,14 +90,14 @@ Pregunta & Evidencia en este informe \\
 M1. Cargas viables & Matriz de Q1 y Q2 y niveles alcanzados en los ensayos de capacidad. \\
 M2. Latencia y rendimiento & P95, P99 y consultas/s frente a volumen y concurrencia. \\
 M3. Recursos y fallos & CPU, RAM, microSD, planes de ejecución, interrupciones y eventos de OOM. \\
-M4. Disipación & Series de temperatura y frecuencia de Raspberry A con su carcasa disipadora. \\
+M4. Disipación & Series de temperatura y frecuencia de la placa con su carcasa disipadora. \\
 M5. Energía & KPI sin medición eléctrica, según DV-02. \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\section{Alcance e inventario}
-El experimento caracteriza Raspberry A, identificada como \texttt{edge-a}, con su carcasa disipadora. Las consultas se ejecutaron en la Pi y los clientes, la validación y el almacenamiento de resultados se ejecutaron en la Mac. La escala del informe corresponde al hardware y la configuración de este montaje. \fuente{hardware/inventario.md}{Inventario físico y fotografías}. \fuente{hardware/edge-a.json}{Inventario capturado}.
+\section{Alcance e inventario}\label{sec:alcance}
+El experimento caracteriza una sola placa con su carcasa disipadora. Corresponde a la Raspberry A del playbook, la unidad con disipador que entregó el profesor. En los archivos de resultados se identifica como \texttt{edge-a}. Las consultas se ejecutaron en la Pi y los clientes, la validación y el almacenamiento de resultados se ejecutaron en la Mac. La escala del informe corresponde al hardware y la configuración de este montaje. \fuente{hardware/inventario.md}{Inventario físico y fotografías}. \fuente{hardware/edge-a.json}{Inventario capturado}.
 
 \begin{center}
 \begin{tabular}{@{}p{0.24\linewidth}p{0.69\linewidth}@{}}
@@ -126,7 +126,7 @@ La telemetría caracteriza la condición térmica del montaje con la carcasa ins
 \begin{minipage}[c]{0.29\linewidth}
 \centering\includegraphics[width=\linewidth,height=30mm,keepaspectratio]{microsd-a-frente.jpg}
 \end{minipage}
-\captionof{figure}{Inventario fotografiado de Raspberry A, su carcasa disipadora y su microSD.}
+\captionof{figure}{Inventario fotografiado de la placa, su carcasa disipadora y su microSD.}
 \end{minipage}
 \end{center}
 
@@ -166,7 +166,7 @@ Motor & Visitas & Datos & Índices & Total \\
 \bottomrule
 \end{tabular}
 \end{center}
-La ocupación se midió en Raspberry A durante la validación del corpus, con los mismos subconjuntos que la matriz. El generador del informe comprueba que la huella SHA-256 de cada registro de carga de la validación coincide con la del recibo de la matriz. Los recibos se usan solo para ese cotejo. Sus bytes de MongoDB se leyeron al terminar la carga, antes de sincronizar, y son menores que los de la tabla. La sincronización y las consultas de tamaño se ejecutaron a mano, sin un script ni un registro de los comandos. Cada archivo de tamaño guarda los valores y el método aplicado: MongoDB ejecutó \texttt{fsync} sin bloqueo, que lleva a disco las escrituras pendientes de WiredTiger, y PostgreSQL ejecutó \texttt{CHECKPOINT}. En MongoDB, la columna de datos es \texttt{storageSize} de \texttt{collStats} y la de índices, \texttt{totalIndexSize}. En PostgreSQL, el total es \texttt{pg\_total\_\allowbreak relation\_\allowbreak size}, y la columna de datos comprende la tabla y su TOAST. Con 50\,000 visitas, PostgreSQL ocupó \OcupacionRelacion{} veces el espacio de MongoDB. Las cifras abarcan la colección o la tabla con sus índices, no la instancia completa con su registro de transacciones. \fuente{results/raw/validacion/dataset-edge-a-20261127/README.md}{Tamaño almacenado y método}. \href{https://github.com/The-Tito/EDGE-DB/tree/develop/results/raw/matriz/edge-a-20261127-v2/recibos}{Recibos de carga de la matriz}.
+La ocupación se midió en la placa durante la validación del corpus, con los mismos subconjuntos que la matriz. El generador del informe comprueba que la huella SHA-256 de cada registro de carga de la validación coincide con la del recibo de la matriz. Los recibos se usan solo para ese cotejo. Sus bytes de MongoDB se leyeron al terminar la carga, antes de sincronizar, y son menores que los de la tabla. La sincronización y las consultas de tamaño se ejecutaron a mano, sin un script ni un registro de los comandos. Cada archivo de tamaño guarda los valores y el método aplicado: MongoDB ejecutó \texttt{fsync} sin bloqueo, que lleva a disco las escrituras pendientes de WiredTiger, y PostgreSQL ejecutó \texttt{CHECKPOINT}. En MongoDB, la columna de datos es \texttt{storageSize} de \texttt{collStats} y la de índices, \texttt{totalIndexSize}. En PostgreSQL, el total es \texttt{pg\_total\_\allowbreak relation\_\allowbreak size}, y la columna de datos comprende la tabla y su TOAST. Con 50\,000 visitas, PostgreSQL ocupó \OcupacionRelacion{} veces el espacio de MongoDB. Las cifras abarcan la colección o la tabla con sus índices, no la instancia completa con su registro de transacciones. \fuente{results/raw/validacion/dataset-edge-a-20261127/README.md}{Tamaño almacenado y método}. \href{https://github.com/The-Tito/EDGE-DB/tree/develop/results/raw/matriz/edge-a-20261127-v2/recibos}{Recibos de carga de la matriz}.
 
 
 \subsection{Ventanas y criterios de parada}
@@ -304,11 +304,11 @@ Con 50\,000 visitas, subir de uno a cinco clientes aumentó el rendimiento y el 
 En Q1 con cinco clientes, PostgreSQL registró \PGUnoEscritura{} MB escritos y MongoDB \MongoUnoEscritura{} MB, según las medianas por celda del contador de la microSD. El contador cubre la actividad del dispositivo completo y la atribución de esas escrituras a una operación interna requiere evidencia adicional. El plan de validación de PostgreSQL a ese volumen registra un ordenamiento externo para Q1. Eso hace plausible una contribución de temporales, aunque el plan pertenece a la validación y el contador de la matriz agrega toda la actividad del dispositivo. Con uno y dos clientes, en cambio, PostgreSQL escribió \PGUnoEscrituraCUno{} y \PGUnoEscrituraCDos{} MB, aunque cada consulta tiene el mismo plan. Una hipótesis compatible, no verificada, es que con pocos clientes los archivos temporales se crean y se borran mientras siguen en la caché de páginas, sin llegar a la microSD. Con cinco ordenamientos simultáneos, las páginas pendientes superarían el umbral a partir del cual el kernel las escribe en segundo plano. Comprobarlo requiere registrar \texttt{vm.dirty\_*} y activar \texttt{log\_temp\_files} en una corrida nueva. \fuente{results/raw/validacion/dataset-edge-a-20261127/visitas-50000/postgres-resultados.json}{Plan de validación}. \fuente{results/processed/edge-a-20261127-v2.json}{Métricas consolidadas}.
 
 \subsection{Límites de interpretación}
-La matriz caracteriza una Raspberry A, con DietPi y las configuraciones registradas. Los clientes en lazo cerrado reducen el ritmo de envío cuando las respuestas tardan más. Las muestras de temperatura describen ese montaje y la temperatura ambiente quedó sin medir. Los planes permiten identificar operaciones que usaron disco durante la validación. La telemetría de la matriz mide el dispositivo completo. Los ensayos de presión buscaron límites de servicio y se interpretan dentro de sus ventanas y parámetros. \fuente{context/etapas/etapa-6.md}{Alcance de etapa 6}. \fuente{telemetry/fase0.md}{Condiciones de línea base}.
+La matriz caracteriza una sola placa, con DietPi y las configuraciones registradas. Los clientes en lazo cerrado reducen el ritmo de envío cuando las respuestas tardan más. Las muestras de temperatura describen ese montaje y la temperatura ambiente quedó sin medir. Los planes permiten identificar operaciones que usaron disco durante la validación. La telemetría de la matriz mide el dispositivo completo. Los ensayos de presión buscaron límites de servicio y se interpretan dentro de sus ventanas y parámetros. \fuente{context/etapas/etapa-6.md}{Alcance de etapa 6}. \fuente{telemetry/fase0.md}{Condiciones de línea base}.
 
 
 \section{Límites operativos y conclusiones}
-\textbf{Viabilidad.} Ambos motores sostuvieron las consultas formales de la Raspberry A hasta el mayor tamaño y concurrencia de la matriz. Para estimar capacidad se deben observar juntos respuestas válidas, rendimiento y latencia. Por ejemplo, en Q1 con 50\,000 visitas y cinco clientes, los P95 de PostgreSQL y MongoDB fueron parecidos (\PGUnoPnoventa{} y \MongoUnoPnoventa{} ms). Sin embargo, PostgreSQL escribió \PGUnoEscritura{} MB en la microSD frente a \MongoUnoEscritura{} MB, un costo que la latencia sola no muestra.
+\textbf{Viabilidad.} Ambos motores sostuvieron las consultas formales en la placa hasta el mayor tamaño y concurrencia de la matriz. Para estimar capacidad se deben observar juntos respuestas válidas, rendimiento y latencia. Por ejemplo, en Q1 con 50\,000 visitas y cinco clientes, los P95 de PostgreSQL y MongoDB fueron parecidos (\PGUnoPnoventa{} y \MongoUnoPnoventa{} ms). Sin embargo, PostgreSQL escribió \PGUnoEscritura{} MB en la microSD frente a \MongoUnoEscritura{} MB, un costo que la latencia sola no muestra.
 
 \textbf{Escalamiento.} En la exploración de volumen con un cliente, el límite lo fijó el plazo de \PlazoConsulta{} s por consulta del protocolo, no una caída del motor ni un OOM. PostgreSQL obtuvo corridas válidas de Q1 hasta \CapMaxPGUno{} visitas, con \CapMaxVIPGUno{} intentos válidos en ese volumen, y de Q2 hasta \CapMaxPGDos{}, con \CapMaxVIPGDos{}. Desde \CapFalloPGUno{} visitas, ambas consultas se cancelaron por plazo (\texttt{QueryCanceled}) sin respuestas válidas. En Q2, la mediana del P95 de PostgreSQL pasó de \CapPGDosPCincuenta{} ms con 50\,000 visitas a \CapPGDosPCien{} ms con 100\,000, antes de superar el plazo. La causa de ese salto no se diagnosticó. MongoDB obtuvo corridas válidas de Q1 hasta \CapMaxMongoUno{} visitas, con \CapMaxVIMongoUno{} intentos válidos en ese volumen, y, desde \CapFalloMongoUno{}, los clientes se interrumpieron por \texttt{NetworkTimeout}. En Q2 obtuvo \CapMaxVIMongoDos{} intentos válidos con \CapMaxMongoDos{} visitas, el mayor corpus cargado. El ensayo combinado completó Q2 con \PresionVisitas{} visitas y \PresionClientes{} clientes, con el plazo ampliado a \PresionPlazo{} s y una corrida por nivel. \fuente{report/tablas/capacidad.md}{Estados y causas por volumen}. \fuente{report/anexo-capacidad.md}{Anexo de capacidad}. \fuente{report/prueba-presion-memoria.md}{Ensayo combinado}.
 

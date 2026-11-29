@@ -964,6 +964,15 @@
    "ruta": "context/decisiones.md",
    "buscar": "| D-53 |",
    "fecha": "2026-11-28"
+  },
+  {
+   "id": "D-54",
+   "tipo": "decision",
+   "titulo": "Nombrar «la placa» en el reporte e identificarla una vez como la Raspberry A del playbook",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-54 |",
+   "fecha": "2026-11-28"
   }
  ],
  "aristas": [
@@ -1586,6 +1595,16 @@
    "de": "D-53",
    "rel": "afecta",
    "a": "T-11"
+  },
+  {
+   "de": "D-54",
+   "rel": "afecta",
+   "a": "T-11"
+  },
+  {
+   "de": "D-54",
+   "rel": "depende_de",
+   "a": "D-52"
   }
  ]
 }
