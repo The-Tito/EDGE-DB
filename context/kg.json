@@ -164,7 +164,7 @@
    "id": "T-12",
    "tipo": "tarea",
    "titulo": "Ensayo general y runbook",
-   "estado": "en_curso",
+   "estado": "cerrada",
    "ruta": "context/plan-implementacion.md",
    "buscar": "### T-12"
   },

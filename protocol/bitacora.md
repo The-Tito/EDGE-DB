@@ -1056,3 +1056,58 @@ de tener datos y se actualizó.
    disipador confunde el efecto del disipador con la identidad de cada placa. Por eso no se atribuye
    ningún efecto a la carcasa. Lo que sí se documenta: en las 80 corridas el firmware marcó
    `throttled=0x0`, sin limitación térmica ni subvoltaje.
+
+## 2026-11-28 — Cierre de T-12: runbook sin acceso a la Pi (D-57)
+
+Sin acceso a la placa, el alumno eligió cerrar T-12 con un runbook verificado sin volver a ensayarlo
+(D-57). `protocol/runbook-dia-pi.md` cubre la matriz formal en ocho fases, desde preparar la Mac y la
+microSD hasta consolidar los resultados. Cada paso cita su script y la evidencia de una ejecución real
+en la Raspberry A. Lo que no tiene registro está marcado como [sin registro] o [propuesta].
+
+Verificación en la Mac: los 38 bloques de shell tienen sintaxis válida, existen todos los enlaces y sus
+anclas, el corpus regenerado reproduce las huellas de los manifiestos, y `runner.consolidar` y el conteo
+de `status` funcionan sobre la matriz v2. Hubo tres lecturas en frío con un agente sin contexto:
+
+- la primera dejó 21 preguntas abiertas y 11 contradicciones;
+- la segunda encontró dos errores que habrían hecho fallar el runbook: nombres de paquetes codificados
+  por `curl -O` y el `%` sin duplicar del alias SSH;
+- la tercera no encontró preguntas bloqueantes.
+
+La verificación también encontró que `report/generar.py` tiene escritas las rutas de esta campaña y
+que el ensayo de capacidad no registró los ajustes efectivos de PostgreSQL. Las dos cosas quedaron como
+limitaciones del runbook. El alumno aprobó el cierre.
+[Runbook](runbook-dia-pi.md) · [Análisis de T-12](../context/etapas/etapa-6.md)
+
+### Para defender
+
+1. **El plan pedía un ensayo de punta a punta en la Pi. ¿Cómo cerraste T-12 sin ella?** Desde el
+   2026-11-28 no hay acceso a la placa, así que el criterio cambió con D-57. Cada paso cita la evidencia
+   de una ejecución real en la Raspberry A y los comandos se verificaron en la Mac. Tres lecturas en
+   frío comprobaron si otra persona podría seguirlo:
+   - la primera dejó 21 preguntas abiertas;
+   - la segunda encontró dos errores que habrían hecho fallar el runbook (la descarga de paquetes y el
+     `%` del alias SSH);
+   - la tercera no encontró preguntas bloqueantes.
+
+   El runbook declara que no se volvió a ensayar en la placa.
+2. **¿Qué partes del procedimiento no están respaldadas por un registro?** Hay pasos marcados como
+   [sin registro]: el arranque persistente de `mongod` para la matriz y la preparación de DietPi después
+   del primer arranque. Otros son [propuesta]: la configuración de PostgreSQL por TCP con el rol
+   `edge_experimento`, el usuario `edge` y la verificación de la huella SSH. Lo que sí está registrado:
+   - las 25 URL y los SHA-256 de los paquetes de PostgreSQL;
+   - los ajustes efectivos de PostgreSQL, guardados en la validación;
+   - los preflight y los registros de limpieza de la matriz v2.
+
+   El runbook pide registrar desde ahora los ajustes de PostgreSQL en cada campaña, porque el ensayo de
+   capacidad no lo hizo y ADR-007 lo exige.
+   [Paquetes](../results/raw/factibilidad/postgres/edge-a-20261127/) ·
+   [Ajustes efectivos](../results/raw/validacion/dataset-edge-a-20261127/visitas-50000/postgres-resultados.json)
+3. **Si alguien repite el experimento, ¿obtiene tu mismo reporte?** No en automático. Con una campaña
+   nueva, la fase 8 produce el consolidado y las figuras con `runner.consolidar` y `runner.graficar`.
+   `report/generar.py` tiene escritas las rutas de esta campaña, de la validación y de los ensayos de
+   capacidad, presión de memoria, OOM y selección del SO. Además:
+   - `provision/postgres/limpiar.sh` exige el hostname `edge-a` y exactamente 25 paquetes;
+   - DietPi y PostgreSQL pueden haber cambiado de versión.
+
+   El runbook declara todo esto como limitaciones. Con los datos versionados, en cambio, el reporte se
+   regenera idéntico sin la Pi (cierre de T-10).
