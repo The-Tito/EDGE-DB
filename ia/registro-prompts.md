@@ -729,9 +729,9 @@ PR #88). Cada cambio pasó por una auditoría de afirmaciones con las instruccio
 
 ## 2026-11-28 — Revisión externa del reporte V1 con otra IA (T-11)
 
-**Modelo:** revisión externa hecha por el alumno con otra IA, cuyo modelo no quedó registrado. Las
+**Modelo:** revisión externa hecha por el alumno con ChatGPT (OpenAI), sin versión registrada. Las
 correcciones se hicieron con Claude Opus 5.5 en Claude Code (extensión de VS Code).
-**Prompt (resumen fiel):** el alumno pidió a otra IA que explicara de qué trata el reporte y señalara
+**Prompt (resumen fiel):** el alumno pidió a ChatGPT que explicara de qué trata el reporte y señalara
 incoherencias. Pegó su respuesta y pidió evaluarla; después escribió «apruebo todo, sube la rama y haz el
 pr».
 **Resultado:** Se contrastó cada observación con el reporte y los datos. Sin acceso a la Pi, se atendieron
