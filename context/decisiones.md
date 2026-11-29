@@ -67,6 +67,7 @@ decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y s
 | D-51 | 2026-11-28 | Presentar la ocupación de ambos motores con la medición posterior a la sincronización de la validación (paso 4.5: `fsync` en MongoDB, `CHECKPOINT` en PostgreSQL), que usa los mismos subconjuntos que la matriz (SHA-256 idénticos), y compararla entre motores; ya no hay acceso a la Pi para medir de nuevo | alumno | tomada | `results/raw/validacion/dataset-edge-a-20261127/` |
 | D-52 | 2026-11-28 | Declarar en el reporte solo la Raspberry A, la única asignada al alumno, sin mencionar la Raspberry B; el diseño cruzado de disipadores queda fuera del alcance (cierra A-12) | alumno (indicación del profesor) | tomada | `report/main.tex` (M4) |
 | D-53 | 2026-11-28 | Quitar del reporte la mención del gobernador de frecuencia: el profesor lo mide por separado | alumno (indicación del profesor) | tomada | `report/main.tex` (firmware y frecuencia) |
+| D-54 | 2026-11-28 | Nombrar en el reporte «la placa» en lugar de «Raspberry A»: la etiqueta solo tiene sentido frente a la B, que quedó fuera (D-52). La sección 2 la identifica una vez como la Raspberry A del playbook entregada por el profesor y como `edge-a` en los archivos | alumno | tomada | `report/main.tex` |
 
 ## Abiertas
 
