@@ -79,7 +79,7 @@ En esa condición, Q2 alcanzó \PGDosQPS{} consultas/s con un P95 mediano de \PG
 \clearpage
 
 \section{Introducción}
-En un nodo de borde, las consultas comparten CPU y memoria con el sistema operativo y dependen de la microSD para el almacenamiento. Este trabajo estudia un montaje físico de Raspberry Pi Zero 2 W. La pregunta central es qué cargas JSON puede sostener y qué limita su rendimiento y estabilidad al aumentar el volumen o la concurrencia. Los resultados provienen de una sola placa, descrita en la sección~\ref{sec:alcance}. \fuente{protocol/EDGE_DB_Playbook_Raspberry_Pi_Zero_2W.pdf}{Playbook, secciones 1 y 2}.
+En un nodo de borde, las consultas comparten CPU y memoria con el sistema operativo y dependen de la microSD para el almacenamiento. Este trabajo estudia un montaje físico de Raspberry Pi Zero 2 W. La pregunta central es qué cargas JSON puede sostener y qué limita su rendimiento y estabilidad al aumentar el volumen o la concurrencia. \fuente{protocol/EDGE_DB_Playbook_Raspberry_Pi_Zero_2W.pdf}{Playbook, secciones 1 y 2}. Los resultados provienen de una sola placa, descrita en la sección~\ref{sec:alcance}.
 
 \begin{center}
 \captionof{table}{Preguntas del playbook y alcance de la evidencia.}
@@ -105,7 +105,7 @@ El experimento caracteriza una sola placa con su carcasa disipadora. Corresponde
 Componente & Configuración registrada \\
 \midrule
 Dispositivo & Raspberry Pi Zero 2 W Rev. 1.0, placa ARM64 con Cortex-A53 de cuatro núcleos y 512 MB físicos. Linux reportó \RAMUtil{} MiB utilizables. \\
-Disipación & Carcasa metálica con almohadilla térmica y placa de cobre. \\
+Disipación & Carcasa metálica con almohadilla térmica y lámina de cobre. \\
 Almacenamiento & ADATA microSDHC de 32 GB, clase A1. Capacidad detectada de \MicroSD{} GB. \\
 Sistema y kernel & DietPi 10.9.3 arm64, Debian 13 y kernel \texttt{6.18.60+rpt-rpi-v8}. Intercambio desactivado durante la matriz. \\
 Alimentación y red & Alimentación y Ethernet USB directo desde la Mac por el puerto de datos de la Pi. \\
