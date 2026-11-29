@@ -1,5 +1,13 @@
 # Cambios
 
+## v1.0.3 · 2026-11-28 · Entrega final
+
+- **Portada:** el reporte se marca como «Entrega final, versión 1.0.3» y se retira la frase de revisión
+  pendiente (D-62).
+- **Enlaces:** los enlaces del reporte apuntan a la etiqueta `v1.0.3` en vez de a `develop`, para que
+  siempre muestren la versión entregada.
+- **Runbook:** clona la etiqueta más reciente. Las cifras, los datos y el código no cambian.
+
 ## v1.0.2 · 2026-11-28 · CSV único de mediciones
 
 - **CSV de mediciones** (playbook §12.1): `results/processed/edge-a-20261127-v2.csv` reúne las 80
