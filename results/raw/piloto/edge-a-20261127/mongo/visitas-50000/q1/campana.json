@@ -1,0 +1,42 @@
+{
+  "config": {
+    "uso": "piloto_5.3",
+    "dispositivo": {
+      "host_ssh": "edge-a-usb",
+      "id": "edge-a",
+      "condicion_termica": "con_disipador"
+    },
+    "corrida": {
+      "warmup_s": 4,
+      "medicion_s": 12,
+      "cooldown_s": 4,
+      "timeout_consulta_s": 5,
+      "concurrencias": [
+        1,
+        2,
+        5
+      ],
+      "repeticiones": 3,
+      "temperatura_parada_c": 70,
+      "silencio_telemetria_s": 4,
+      "inicio_termico": {
+        "max_c": 46,
+        "muestras": 3,
+        "max_espera_s": 90
+      },
+      "medir_costo_muestreador": true
+    }
+  },
+  "carga": {
+    "motor": "mongo",
+    "base": "edge_visitas_50000",
+    "dataset_id": "visitas-50000",
+    "dataset_sha256": "5732e82b2e7b96116e1153fdcdb8680dd500871d0bf58b894ef489b35fa1bfb9",
+    "documentos": 50000
+  },
+  "consulta": "q1",
+  "referencia": {
+    "filas": 48,
+    "sha256": "01354d5c5f46e1486df9bd231594af0afd73a0dcc11125e8f6d76f398c1ac6d2"
+  }
+}

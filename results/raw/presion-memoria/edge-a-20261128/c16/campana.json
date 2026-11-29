@@ -1,0 +1,42 @@
+{
+  "consulta": "q2",
+  "referencia": {
+    "filas": 1000,
+    "sha256": "635f71af0a67a0b6a02a4715221cff011683bf1b9d213fac943ca1be2c9e576a"
+  },
+  "config": {
+    "uso": "extra_presion_memoria",
+    "dispositivo": {
+      "host_ssh": "edge-a-usb",
+      "id": "edge-a",
+      "condicion_termica": "con_disipador"
+    },
+    "version_motor": "7.0.40",
+    "corrida": {
+      "warmup_s": 12,
+      "cooldown_s": 5,
+      "timeout_consulta_s": 30,
+      "repeticiones": 1,
+      "revisar_primera": false,
+      "temperatura_parada_c": 70,
+      "silencio_telemetria_s": 4,
+      "inicio_termico": {
+        "max_c": 46,
+        "muestras": 3,
+        "max_espera_s": 90
+      },
+      "medir_costo_muestreador": true,
+      "concurrencias": [
+        16
+      ],
+      "medicion_s": 60
+    }
+  },
+  "carga": {
+    "motor": "mongo",
+    "base": "edge_visitas_400000",
+    "dataset_id": "visitas-400000",
+    "dataset_sha256": "cacd16bf4ede8a7f7ac7606029bf59d22195fac45a523c63c435254ab33ffb43",
+    "documentos": 400000
+  }
+}

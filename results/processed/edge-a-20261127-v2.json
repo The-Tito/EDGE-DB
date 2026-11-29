@@ -1,0 +1,1493 @@
+{
+  "faltantes": 0,
+  "celdas": [
+    {
+      "motor": "mongo",
+      "visitas": 1000,
+      "consulta": "q1",
+      "clientes": 1,
+      "esperadas": 5,
+      "validas": 5,
+      "fallidas": 0,
+      "interrumpidas": 0,
+      "p99_soporte_limitado": 0,
+      "intentos": [
+        {
+          "run_id": "20261127T211714Z-b5f5db5e",
+          "status": "completed",
+          "respuestas": 368,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T211809Z-4d3f033a",
+          "status": "completed",
+          "respuestas": 373,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T211852Z-a91798ef",
+          "status": "completed",
+          "respuestas": 373,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T211936Z-1e263bde",
+          "status": "completed",
+          "respuestas": 374,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T212020Z-211ec5ef",
+          "status": "completed",
+          "respuestas": 372,
+          "causa": null
+        }
+      ],
+      "metricas": {
+        "throughput_qps": {
+          "mediana": 18.61140340083144,
+          "iqr": 0.052940590177346536
+        },
+        "latency_p50_ms": {
+          "mediana": 53.471583,
+          "iqr": 0.3665009999999995
+        },
+        "latency_p95_ms": {
+          "mediana": 54.422,
+          "iqr": 0.3298330000000007
+        },
+        "latency_p99_ms": {
+          "mediana": 55.242375,
+          "iqr": 0.305499999999995
+        },
+        "cpu_percent_mean": {
+          "mediana": 25.425894736842103,
+          "iqr": 0.09805263157894828
+        },
+        "cpu_percent_max": {
+          "mediana": 26.448,
+          "iqr": 0.8559999999999981
+        },
+        "rss_max_mb": {
+          "mediana": 156.680192,
+          "iqr": 0.22937600000000202
+        },
+        "available_memory_min_mb": {
+          "mediana": 341.15584,
+          "iqr": 3.686399999999992
+        },
+        "io_read_bytes": {
+          "mediana": 0.0,
+          "iqr": 0.0
+        },
+        "io_write_bytes": {
+          "mediana": 274432.0,
+          "iqr": 155648.0
+        },
+        "temperature_max_c": {
+          "mediana": 41.318,
+          "iqr": 1.0760000000000005
+        },
+        "cpu_frequency_mean_mhz": {
+          "mediana": 1000.0,
+          "iqr": 0.0
+        }
+      }
+    },
+    {
+      "motor": "mongo",
+      "visitas": 1000,
+      "consulta": "q2",
+      "clientes": 1,
+      "esperadas": 5,
+      "validas": 5,
+      "fallidas": 0,
+      "interrumpidas": 0,
+      "p99_soporte_limitado": 0,
+      "intentos": [
+        {
+          "run_id": "20261127T212104Z-7827cd44",
+          "status": "completed",
+          "respuestas": 1552,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T212157Z-a479beb0",
+          "status": "completed",
+          "respuestas": 1570,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T212240Z-e53a92b1",
+          "status": "completed",
+          "respuestas": 1558,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T212324Z-01a42886",
+          "status": "completed",
+          "respuestas": 1561,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T212408Z-6e27ca01",
+          "status": "completed",
+          "respuestas": 1579,
+          "causa": null
+        }
+      ],
+      "metricas": {
+        "throughput_qps": {
+          "mediana": 78.03396987173909,
+          "iqr": 0.5838179744549024
+        },
+        "latency_p50_ms": {
+          "mediana": 12.652167,
+          "iqr": 0.018875000000001307
+        },
+        "latency_p95_ms": {
+          "mediana": 13.360625,
+          "iqr": 0.21458300000000108
+        },
+        "latency_p99_ms": {
+          "mediana": 14.380208,
+          "iqr": 0.40237499999999926
+        },
+        "cpu_percent_mean": {
+          "mediana": 23.106157894736842,
+          "iqr": 0.13384210526315954
+        },
+        "cpu_percent_max": {
+          "mediana": 24.557,
+          "iqr": 0.44200000000000017
+        },
+        "rss_max_mb": {
+          "mediana": 157.925376,
+          "iqr": 0.2990080000000148
+        },
+        "available_memory_min_mb": {
+          "mediana": 340.447232,
+          "iqr": 0.7782399999999825
+        },
+        "io_read_bytes": {
+          "mediana": 0.0,
+          "iqr": 0.0
+        },
+        "io_write_bytes": {
+          "mediana": 200704.0,
+          "iqr": 65536.0
+        },
+        "temperature_max_c": {
+          "mediana": 42.394,
+          "iqr": 0.5379999999999967
+        },
+        "cpu_frequency_mean_mhz": {
+          "mediana": 999.9998,
+          "iqr": 4.999900000000025
+        }
+      }
+    },
+    {
+      "motor": "mongo",
+      "visitas": 50000,
+      "consulta": "q1",
+      "clientes": 1,
+      "esperadas": 5,
+      "validas": 5,
+      "fallidas": 0,
+      "interrumpidas": 0,
+      "p99_soporte_limitado": 0,
+      "intentos": [
+        {
+          "run_id": "20261127T212500Z-97b0d2f9",
+          "status": "completed",
+          "respuestas": 123,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T213036Z-f319d2b2",
+          "status": "completed",
+          "respuestas": 123,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T213602Z-8956ac1f",
+          "status": "completed",
+          "respuestas": 123,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T214128Z-0a5b4945",
+          "status": "completed",
+          "respuestas": 123,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T214655Z-9b4d29fe",
+          "status": "completed",
+          "respuestas": 123,
+          "causa": null
+        }
+      ],
+      "metricas": {
+        "throughput_qps": {
+          "mediana": 0.4077153748812788,
+          "iqr": 0.0003996554558969856
+        },
+        "latency_p50_ms": {
+          "mediana": 2452.220333,
+          "iqr": 2.47854099999995
+        },
+        "latency_p95_ms": {
+          "mediana": 2457.886292,
+          "iqr": 4.138666999999714
+        },
+        "latency_p99_ms": {
+          "mediana": 2460.53975,
+          "iqr": 3.613043000000289
+        },
+        "cpu_percent_mean": {
+          "mediana": 26.093433333333333,
+          "iqr": 0.03738538205980291
+        },
+        "cpu_percent_max": {
+          "mediana": 28.643,
+          "iqr": 0.4319999999999986
+        },
+        "rss_max_mb": {
+          "mediana": 202.985472,
+          "iqr": 0.5242880000000127
+        },
+        "available_memory_min_mb": {
+          "mediana": 292.6592,
+          "iqr": 2.084863999999982
+        },
+        "io_read_bytes": {
+          "mediana": 0.0,
+          "iqr": 4096.0
+        },
+        "io_write_bytes": {
+          "mediana": 3690496.0,
+          "iqr": 57344.0
+        },
+        "temperature_max_c": {
+          "mediana": 44.546,
+          "iqr": 0.5380000000000038
+        },
+        "cpu_frequency_mean_mhz": {
+          "mediana": 999.9999401993356,
+          "iqr": 4.6357615929082385e-05
+        }
+      }
+    },
+    {
+      "motor": "mongo",
+      "visitas": 50000,
+      "consulta": "q1",
+      "clientes": 2,
+      "esperadas": 5,
+      "validas": 5,
+      "fallidas": 0,
+      "interrumpidas": 0,
+      "p99_soporte_limitado": 0,
+      "intentos": [
+        {
+          "run_id": "20261127T215221Z-cd44f6f4",
+          "status": "completed",
+          "respuestas": 244,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T215755Z-95b61f6a",
+          "status": "completed",
+          "respuestas": 243,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T220321Z-13153d6e",
+          "status": "completed",
+          "respuestas": 244,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T220847Z-fd05d528",
+          "status": "completed",
+          "respuestas": 244,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T221412Z-f3766c98",
+          "status": "completed",
+          "respuestas": 243,
+          "causa": null
+        }
+      ],
+      "metricas": {
+        "throughput_qps": {
+          "mediana": 0.8100585577544802,
+          "iqr": 0.0036029334292609905
+        },
+        "latency_p50_ms": {
+          "mediana": 2467.036,
+          "iqr": 6.469499999999698
+        },
+        "latency_p95_ms": {
+          "mediana": 2478.920916,
+          "iqr": 9.334792000000107
+        },
+        "latency_p99_ms": {
+          "mediana": 2482.746292,
+          "iqr": 12.82504199999994
+        },
+        "cpu_percent_mean": {
+          "mediana": 51.26911,
+          "iqr": 0.05231000000000563
+        },
+        "cpu_percent_max": {
+          "mediana": 52.723,
+          "iqr": 1.2990000000000066
+        },
+        "rss_max_mb": {
+          "mediana": 211.853312,
+          "iqr": 0.6103040000000135
+        },
+        "available_memory_min_mb": {
+          "mediana": 284.614656,
+          "iqr": 0.11878400000000511
+        },
+        "io_read_bytes": {
+          "mediana": 0.0,
+          "iqr": 0.0
+        },
+        "io_write_bytes": {
+          "mediana": 3919872.0,
+          "iqr": 45056.0
+        },
+        "temperature_max_c": {
+          "mediana": 43.47,
+          "iqr": 1.6139999999999972
+        },
+        "cpu_frequency_mean_mhz": {
+          "mediana": 999.9999601328904,
+          "iqr": 6.64451828242818e-05
+        }
+      }
+    },
+    {
+      "motor": "mongo",
+      "visitas": 50000,
+      "consulta": "q1",
+      "clientes": 5,
+      "esperadas": 5,
+      "validas": 5,
+      "fallidas": 0,
+      "interrumpidas": 0,
+      "p99_soporte_limitado": 0,
+      "intentos": [
+        {
+          "run_id": "20261127T221937Z-7ef48212",
+          "status": "completed",
+          "respuestas": 471,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T222515Z-c64a81ed",
+          "status": "completed",
+          "respuestas": 469,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T223042Z-61dc49b2",
+          "status": "completed",
+          "respuestas": 468,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T223609Z-0dd505d9",
+          "status": "completed",
+          "respuestas": 469,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T224137Z-aaed18ee",
+          "status": "completed",
+          "respuestas": 468,
+          "causa": null
+        }
+      ],
+      "metricas": {
+        "throughput_qps": {
+          "mediana": 1.553762390239012,
+          "iqr": 0.002385249836793113
+        },
+        "latency_p50_ms": {
+          "mediana": 3196.619417,
+          "iqr": 8.457499999999982
+        },
+        "latency_p95_ms": {
+          "mediana": 3497.877708,
+          "iqr": 8.850750999999946
+        },
+        "latency_p99_ms": {
+          "mediana": 3622.81225,
+          "iqr": 47.909541999999874
+        },
+        "cpu_percent_mean": {
+          "mediana": 99.87541528239203,
+          "iqr": 0.10502070874862568
+        },
+        "cpu_percent_max": {
+          "mediana": 100.0,
+          "iqr": 0.0
+        },
+        "rss_max_mb": {
+          "mediana": 237.490176,
+          "iqr": 0.6103040000000135
+        },
+        "available_memory_min_mb": {
+          "mediana": 257.31072,
+          "iqr": 0.7413760000000025
+        },
+        "io_read_bytes": {
+          "mediana": 0.0,
+          "iqr": 0.0
+        },
+        "io_write_bytes": {
+          "mediana": 4325376.0,
+          "iqr": 16384.0
+        },
+        "temperature_max_c": {
+          "mediana": 49.388,
+          "iqr": 0.5380000000000038
+        },
+        "cpu_frequency_mean_mhz": {
+          "mediana": 999.9999536423841,
+          "iqr": 3.988911146279861e-05
+        }
+      }
+    },
+    {
+      "motor": "mongo",
+      "visitas": 50000,
+      "consulta": "q2",
+      "clientes": 1,
+      "esperadas": 5,
+      "validas": 5,
+      "fallidas": 0,
+      "interrumpidas": 0,
+      "p99_soporte_limitado": 0,
+      "intentos": [
+        {
+          "run_id": "20261127T224703Z-f08b67b8",
+          "status": "completed",
+          "respuestas": 122,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T224807Z-eb3d4ade",
+          "status": "completed",
+          "respuestas": 122,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T224901Z-375c8f97",
+          "status": "completed",
+          "respuestas": 122,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T224956Z-78170080",
+          "status": "completed",
+          "respuestas": 121,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T225050Z-c263c482",
+          "status": "completed",
+          "respuestas": 122,
+          "causa": null
+        }
+      ],
+      "metricas": {
+        "throughput_qps": {
+          "mediana": 4.038630872530932,
+          "iqr": 0.0027216175415381016
+        },
+        "latency_p50_ms": {
+          "mediana": 246.793417,
+          "iqr": 0.2937919999999963
+        },
+        "latency_p95_ms": {
+          "mediana": 249.767458,
+          "iqr": 0.683084000000008
+        },
+        "latency_p99_ms": {
+          "mediana": 250.921583,
+          "iqr": 0.9046659999999918
+        },
+        "cpu_percent_mean": {
+          "mediana": 25.758206896551723,
+          "iqr": 0.012586206896553875
+        },
+        "cpu_percent_max": {
+          "mediana": 26.617,
+          "iqr": 0.1490000000000009
+        },
+        "rss_max_mb": {
+          "mediana": 233.30816,
+          "iqr": 5.69344000000001
+        },
+        "available_memory_min_mb": {
+          "mediana": 262.885376,
+          "iqr": 4.6243840000000205
+        },
+        "io_read_bytes": {
+          "mediana": 0.0,
+          "iqr": 0.0
+        },
+        "io_write_bytes": {
+          "mediana": 446464.0,
+          "iqr": 106496.0
+        },
+        "temperature_max_c": {
+          "mediana": 40.78,
+          "iqr": 2.152000000000001
+        },
+        "cpu_frequency_mean_mhz": {
+          "mediana": 999.9999333333334,
+          "iqr": 0.0001999999999497959
+        }
+      }
+    },
+    {
+      "motor": "mongo",
+      "visitas": 50000,
+      "consulta": "q2",
+      "clientes": 2,
+      "esperadas": 5,
+      "validas": 5,
+      "fallidas": 0,
+      "interrumpidas": 0,
+      "p99_soporte_limitado": 0,
+      "intentos": [
+        {
+          "run_id": "20261127T225145Z-a754a56b",
+          "status": "completed",
+          "respuestas": 236,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T225248Z-d98a7235",
+          "status": "completed",
+          "respuestas": 236,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T225342Z-c57ebc5d",
+          "status": "completed",
+          "respuestas": 236,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T225437Z-c3dab8d1",
+          "status": "completed",
+          "respuestas": 236,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T225531Z-70a8b19e",
+          "status": "completed",
+          "respuestas": 236,
+          "causa": null
+        }
+      ],
+      "metricas": {
+        "throughput_qps": {
+          "mediana": 7.821707221881329,
+          "iqr": 0.006444724368513732
+        },
+        "latency_p50_ms": {
+          "mediana": 254.982834,
+          "iqr": 0.2942920000000129
+        },
+        "latency_p95_ms": {
+          "mediana": 257.858584,
+          "iqr": 0.33950000000004366
+        },
+        "latency_p99_ms": {
+          "mediana": 261.703375,
+          "iqr": 0.5057090000000244
+        },
+        "cpu_percent_mean": {
+          "mediana": 50.50527586206896,
+          "iqr": 0.04975862068965142
+        },
+        "cpu_percent_max": {
+          "mediana": 51.5,
+          "iqr": 0.25099999999999767
+        },
+        "rss_max_mb": {
+          "mediana": 219.193344,
+          "iqr": 6.561791999999997
+        },
+        "available_memory_min_mb": {
+          "mediana": 276.168704,
+          "iqr": 7.409664000000021
+        },
+        "io_read_bytes": {
+          "mediana": 0.0,
+          "iqr": 0.0
+        },
+        "io_write_bytes": {
+          "mediana": 655360.0,
+          "iqr": 45056.0
+        },
+        "temperature_max_c": {
+          "mediana": 40.78,
+          "iqr": 0.0
+        },
+        "cpu_frequency_mean_mhz": {
+          "mediana": 1000.0,
+          "iqr": 6.666666661203635e-05
+        }
+      }
+    },
+    {
+      "motor": "mongo",
+      "visitas": 50000,
+      "consulta": "q2",
+      "clientes": 5,
+      "esperadas": 5,
+      "validas": 5,
+      "fallidas": 0,
+      "interrumpidas": 0,
+      "p99_soporte_limitado": 0,
+      "intentos": [
+        {
+          "run_id": "20261127T225625Z-82760690",
+          "status": "completed",
+          "respuestas": 444,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T225730Z-b245c6e8",
+          "status": "completed",
+          "respuestas": 444,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T225824Z-846f9044",
+          "status": "completed",
+          "respuestas": 446,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T225919Z-0e4c95a4",
+          "status": "completed",
+          "respuestas": 445,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T230014Z-2de40df1",
+          "status": "completed",
+          "respuestas": 446,
+          "causa": null
+        }
+      ],
+      "metricas": {
+        "throughput_qps": {
+          "mediana": 14.740640175507487,
+          "iqr": 0.00927661505567201
+        },
+        "latency_p50_ms": {
+          "mediana": 329.748125,
+          "iqr": 3.303958000000023
+        },
+        "latency_p95_ms": {
+          "mediana": 427.269875,
+          "iqr": 7.862290999999971
+        },
+        "latency_p99_ms": {
+          "mediana": 497.538,
+          "iqr": 21.202167999999972
+        },
+        "cpu_percent_mean": {
+          "mediana": 99.49924137931035,
+          "iqr": 0.06003448275862411
+        },
+        "cpu_percent_max": {
+          "mediana": 99.751,
+          "iqr": 0.000999999999990564
+        },
+        "rss_max_mb": {
+          "mediana": 206.80704,
+          "iqr": 3.923968000000002
+        },
+        "available_memory_min_mb": {
+          "mediana": 288.022528,
+          "iqr": 3.690495999999996
+        },
+        "io_read_bytes": {
+          "mediana": 0.0,
+          "iqr": 0.0
+        },
+        "io_write_bytes": {
+          "mediana": 675840.0,
+          "iqr": 159744.0
+        },
+        "temperature_max_c": {
+          "mediana": 45.084,
+          "iqr": 0.5380000000000038
+        },
+        "cpu_frequency_mean_mhz": {
+          "mediana": 1000.0,
+          "iqr": 6.666666661203635e-05
+        }
+      }
+    },
+    {
+      "motor": "postgres",
+      "visitas": 1000,
+      "consulta": "q1",
+      "clientes": 1,
+      "esperadas": 5,
+      "validas": 5,
+      "fallidas": 0,
+      "interrumpidas": 0,
+      "p99_soporte_limitado": 0,
+      "intentos": [
+        {
+          "run_id": "20261127T230255Z-a33e076c",
+          "status": "completed",
+          "respuestas": 519,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T230348Z-63586522",
+          "status": "completed",
+          "respuestas": 520,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T230432Z-f276c75e",
+          "status": "completed",
+          "respuestas": 517,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T230516Z-1d4b8d20",
+          "status": "completed",
+          "respuestas": 520,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T230600Z-4a7dad99",
+          "status": "completed",
+          "respuestas": 521,
+          "causa": null
+        }
+      ],
+      "metricas": {
+        "throughput_qps": {
+          "mediana": 25.96141711543618,
+          "iqr": 0.03896005144240178
+        },
+        "latency_p50_ms": {
+          "mediana": 38.298958,
+          "iqr": 0.09587499999999949
+        },
+        "latency_p95_ms": {
+          "mediana": 39.0385,
+          "iqr": 0.1234579999999994
+        },
+        "latency_p99_ms": {
+          "mediana": 39.610083,
+          "iqr": 0.139249999999997
+        },
+        "cpu_percent_mean": {
+          "mediana": 25.21742105263158,
+          "iqr": 0.15478947368421103
+        },
+        "cpu_percent_max": {
+          "mediana": 26.0,
+          "iqr": 2.195999999999998
+        },
+        "rss_max_mb": {
+          "mediana": 89.23136,
+          "iqr": 0.13926399999999717
+        },
+        "available_memory_min_mb": {
+          "mediana": 360.824832,
+          "iqr": 0.34406400000000303
+        },
+        "io_read_bytes": {
+          "mediana": 0.0,
+          "iqr": 0.0
+        },
+        "io_write_bytes": {
+          "mediana": 98304.0,
+          "iqr": 17645568.0
+        },
+        "temperature_max_c": {
+          "mediana": 38.628,
+          "iqr": 0.5379999999999967
+        },
+        "cpu_frequency_mean_mhz": {
+          "mediana": 1000.0,
+          "iqr": 0.00029999999992469384
+        }
+      }
+    },
+    {
+      "motor": "postgres",
+      "visitas": 1000,
+      "consulta": "q2",
+      "clientes": 1,
+      "esperadas": 5,
+      "validas": 5,
+      "fallidas": 0,
+      "interrumpidas": 0,
+      "p99_soporte_limitado": 0,
+      "intentos": [
+        {
+          "run_id": "20261127T230644Z-e6597b52",
+          "status": "completed",
+          "respuestas": 3740,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T230740Z-13d330d3",
+          "status": "completed",
+          "respuestas": 3762,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T230824Z-2cbf7d60",
+          "status": "completed",
+          "respuestas": 3649,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T230908Z-1256edbd",
+          "status": "completed",
+          "respuestas": 3830,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T230952Z-05c776f9",
+          "status": "completed",
+          "respuestas": 3622,
+          "causa": null
+        }
+      ],
+      "metricas": {
+        "throughput_qps": {
+          "mediana": 186.98085432914704,
+          "iqr": 5.658256825689676
+        },
+        "latency_p50_ms": {
+          "mediana": 5.124709,
+          "iqr": 0.0416249999999998
+        },
+        "latency_p95_ms": {
+          "mediana": 5.73175,
+          "iqr": 0.07729199999999992
+        },
+        "latency_p99_ms": {
+          "mediana": 6.082875,
+          "iqr": 0.48145799999999994
+        },
+        "cpu_percent_mean": {
+          "mediana": 21.733,
+          "iqr": 0.06668421052631501
+        },
+        "cpu_percent_max": {
+          "mediana": 22.807,
+          "iqr": 0.48300000000000054
+        },
+        "rss_max_mb": {
+          "mediana": 105.259008,
+          "iqr": 13.012991999999997
+        },
+        "available_memory_min_mb": {
+          "mediana": 360.005632,
+          "iqr": 0.5201920000000086
+        },
+        "io_read_bytes": {
+          "mediana": 0.0,
+          "iqr": 0.0
+        },
+        "io_write_bytes": {
+          "mediana": 2297856.0,
+          "iqr": 32768.0
+        },
+        "temperature_max_c": {
+          "mediana": 37.552,
+          "iqr": 0.0
+        },
+        "cpu_frequency_mean_mhz": {
+          "mediana": 959.9997,
+          "iqr": 25.000099999999975
+        }
+      }
+    },
+    {
+      "motor": "postgres",
+      "visitas": 50000,
+      "consulta": "q1",
+      "clientes": 1,
+      "esperadas": 5,
+      "validas": 5,
+      "fallidas": 0,
+      "interrumpidas": 0,
+      "p99_soporte_limitado": 0,
+      "intentos": [
+        {
+          "run_id": "20261127T231036Z-cb144e00",
+          "status": "completed",
+          "respuestas": 149,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T231612Z-7461760d",
+          "status": "completed",
+          "respuestas": 150,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T232138Z-54981052",
+          "status": "completed",
+          "respuestas": 151,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T232703Z-5a3cd47e",
+          "status": "completed",
+          "respuestas": 150,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T233229Z-44131b39",
+          "status": "completed",
+          "respuestas": 151,
+          "causa": null
+        }
+      ],
+      "metricas": {
+        "throughput_qps": {
+          "mediana": 0.499419695261433,
+          "iqr": 0.003583208145724437
+        },
+        "latency_p50_ms": {
+          "mediana": 1999.434292,
+          "iqr": 15.454459000000043
+        },
+        "latency_p95_ms": {
+          "mediana": 2010.377583,
+          "iqr": 17.096500000000106
+        },
+        "latency_p99_ms": {
+          "mediana": 2014.4025,
+          "iqr": 18.492874999999913
+        },
+        "cpu_percent_mean": {
+          "mediana": 25.749423333333333,
+          "iqr": 0.040862876254180946
+        },
+        "cpu_percent_max": {
+          "mediana": 28.321,
+          "iqr": 0.4280000000000008
+        },
+        "rss_max_mb": {
+          "mediana": 171.3152,
+          "iqr": 0.0
+        },
+        "available_memory_min_mb": {
+          "mediana": 319.504384,
+          "iqr": 6.20544000000001
+        },
+        "io_read_bytes": {
+          "mediana": 0.0,
+          "iqr": 0.0
+        },
+        "io_write_bytes": {
+          "mediana": 2027520.0,
+          "iqr": 8400896.0
+        },
+        "temperature_max_c": {
+          "mediana": 38.09,
+          "iqr": 0.5379999999999967
+        },
+        "cpu_frequency_mean_mhz": {
+          "mediana": 999.9999468438539,
+          "iqr": 3.9867109649094346e-05
+        }
+      }
+    },
+    {
+      "motor": "postgres",
+      "visitas": 50000,
+      "consulta": "q1",
+      "clientes": 2,
+      "esperadas": 5,
+      "validas": 5,
+      "fallidas": 0,
+      "interrumpidas": 0,
+      "p99_soporte_limitado": 0,
+      "intentos": [
+        {
+          "run_id": "20261127T233756Z-8312c195",
+          "status": "completed",
+          "respuestas": 298,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T234330Z-48adb298",
+          "status": "completed",
+          "respuestas": 300,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T234856Z-443d7a6a",
+          "status": "completed",
+          "respuestas": 301,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T235422Z-f347e21c",
+          "status": "completed",
+          "respuestas": 298,
+          "causa": null
+        },
+        {
+          "run_id": "20261127T235946Z-e3923bbd",
+          "status": "completed",
+          "respuestas": 300,
+          "causa": null
+        }
+      ],
+      "metricas": {
+        "throughput_qps": {
+          "mediana": 0.9951387747270962,
+          "iqr": 0.0023156774035507643
+        },
+        "latency_p50_ms": {
+          "mediana": 2009.255417,
+          "iqr": 2.433499999999867
+        },
+        "latency_p95_ms": {
+          "mediana": 2020.310917,
+          "iqr": 5.41983399999981
+        },
+        "latency_p99_ms": {
+          "mediana": 2023.253166,
+          "iqr": 4.6237500000002
+        },
+        "cpu_percent_mean": {
+          "mediana": 50.781528428093644,
+          "iqr": 0.15122000000000213
+        },
+        "cpu_percent_max": {
+          "mediana": 53.518,
+          "iqr": 1.889000000000003
+        },
+        "rss_max_mb": {
+          "mediana": 238.4896,
+          "iqr": 0.2539519999999982
+        },
+        "available_memory_min_mb": {
+          "mediana": 306.843648,
+          "iqr": 4.3991040000000226
+        },
+        "io_read_bytes": {
+          "mediana": 0.0,
+          "iqr": 0.0
+        },
+        "io_write_bytes": {
+          "mediana": 1994752.0,
+          "iqr": 36864.0
+        },
+        "temperature_max_c": {
+          "mediana": 41.318,
+          "iqr": 0.0
+        },
+        "cpu_frequency_mean_mhz": {
+          "mediana": 999.9999668874171,
+          "iqr": 3.977851611125516e-05
+        }
+      }
+    },
+    {
+      "motor": "postgres",
+      "visitas": 50000,
+      "consulta": "q1",
+      "clientes": 5,
+      "esperadas": 5,
+      "validas": 5,
+      "fallidas": 0,
+      "interrumpidas": 0,
+      "p99_soporte_limitado": 0,
+      "intentos": [
+        {
+          "run_id": "20261128T000512Z-767fa0e4",
+          "status": "completed",
+          "respuestas": 548,
+          "causa": null
+        },
+        {
+          "run_id": "20261128T001049Z-c39995df",
+          "status": "completed",
+          "respuestas": 550,
+          "causa": null
+        },
+        {
+          "run_id": "20261128T001617Z-6c03448a",
+          "status": "completed",
+          "respuestas": 530,
+          "causa": null
+        },
+        {
+          "run_id": "20261128T002145Z-d579524f",
+          "status": "completed",
+          "respuestas": 553,
+          "causa": null
+        },
+        {
+          "run_id": "20261128T002713Z-5f5e3708",
+          "status": "completed",
+          "respuestas": 551,
+          "causa": null
+        }
+      ],
+      "metricas": {
+        "throughput_qps": {
+          "mediana": 1.821020567262268,
+          "iqr": 0.013664463126471738
+        },
+        "latency_p50_ms": {
+          "mediana": 2662.773667,
+          "iqr": 14.105165999999826
+        },
+        "latency_p95_ms": {
+          "mediana": 3473.448125,
+          "iqr": 140.29320800000005
+        },
+        "latency_p99_ms": {
+          "mediana": 3877.959666,
+          "iqr": 270.911959
+        },
+        "cpu_percent_mean": {
+          "mediana": 95.67231229235881,
+          "iqr": 0.5800398671096332
+        },
+        "cpu_percent_max": {
+          "mediana": 100.0,
+          "iqr": 0.0
+        },
+        "rss_max_mb": {
+          "mediana": 443.691008,
+          "iqr": 0.11878400000000511
+        },
+        "available_memory_min_mb": {
+          "mediana": 280.383488,
+          "iqr": 1.5400960000000055
+        },
+        "io_read_bytes": {
+          "mediana": 0.0,
+          "iqr": 0.0
+        },
+        "io_write_bytes": {
+          "mediana": 4086370304.0,
+          "iqr": 143777792.0
+        },
+        "temperature_max_c": {
+          "mediana": 48.312,
+          "iqr": 1.0760000000000005
+        },
+        "cpu_frequency_mean_mhz": {
+          "mediana": 995.0331324503311,
+          "iqr": 2.317814569536381
+        }
+      }
+    },
+    {
+      "motor": "postgres",
+      "visitas": 50000,
+      "consulta": "q2",
+      "clientes": 1,
+      "esperadas": 5,
+      "validas": 5,
+      "fallidas": 0,
+      "interrumpidas": 0,
+      "p99_soporte_limitado": 0,
+      "intentos": [
+        {
+          "run_id": "20261128T003240Z-e0c2c66e",
+          "status": "completed",
+          "respuestas": 326,
+          "causa": null
+        },
+        {
+          "run_id": "20261128T003344Z-9be76ec6",
+          "status": "completed",
+          "respuestas": 326,
+          "causa": null
+        },
+        {
+          "run_id": "20261128T003438Z-cd59d499",
+          "status": "completed",
+          "respuestas": 326,
+          "causa": null
+        },
+        {
+          "run_id": "20261128T003532Z-78fb5994",
+          "status": "completed",
+          "respuestas": 326,
+          "causa": null
+        },
+        {
+          "run_id": "20261128T003626Z-3b0c7a39",
+          "status": "completed",
+          "respuestas": 326,
+          "causa": null
+        }
+      ],
+      "metricas": {
+        "throughput_qps": {
+          "mediana": 10.851564183074277,
+          "iqr": 0.0018370164153900248
+        },
+        "latency_p50_ms": {
+          "mediana": 91.732917,
+          "iqr": 0.022582999999997355
+        },
+        "latency_p95_ms": {
+          "mediana": 93.244875,
+          "iqr": 0.024625999999997816
+        },
+        "latency_p99_ms": {
+          "mediana": 93.729,
+          "iqr": 0.020417999999992276
+        },
+        "cpu_percent_mean": {
+          "mediana": 25.35762068965517,
+          "iqr": 0.03972413793103513
+        },
+        "cpu_percent_max": {
+          "mediana": 26.131,
+          "iqr": 0.4349999999999987
+        },
+        "rss_max_mb": {
+          "mediana": 169.148416,
+          "iqr": 0.0
+        },
+        "available_memory_min_mb": {
+          "mediana": 330.252288,
+          "iqr": 1.4172159999999963
+        },
+        "io_read_bytes": {
+          "mediana": 0.0,
+          "iqr": 0.0
+        },
+        "io_write_bytes": {
+          "mediana": 0.0,
+          "iqr": 0.0
+        },
+        "temperature_max_c": {
+          "mediana": 40.242,
+          "iqr": 1.6139999999999972
+        },
+        "cpu_frequency_mean_mhz": {
+          "mediana": 999.9999333333334,
+          "iqr": 0.00013333333333775954
+        }
+      }
+    },
+    {
+      "motor": "postgres",
+      "visitas": 50000,
+      "consulta": "q2",
+      "clientes": 2,
+      "esperadas": 5,
+      "validas": 5,
+      "fallidas": 0,
+      "interrumpidas": 0,
+      "p99_soporte_limitado": 0,
+      "intentos": [
+        {
+          "run_id": "20261128T003720Z-c8677812",
+          "status": "completed",
+          "respuestas": 622,
+          "causa": null
+        },
+        {
+          "run_id": "20261128T003823Z-7ade501f",
+          "status": "completed",
+          "respuestas": 624,
+          "causa": null
+        },
+        {
+          "run_id": "20261128T003917Z-2c9d90b4",
+          "status": "completed",
+          "respuestas": 622,
+          "causa": null
+        },
+        {
+          "run_id": "20261128T004011Z-d8e93006",
+          "status": "completed",
+          "respuestas": 624,
+          "causa": null
+        },
+        {
+          "run_id": "20261128T004105Z-8d7311c9",
+          "status": "completed",
+          "respuestas": 622,
+          "causa": null
+        }
+      ],
+      "metricas": {
+        "throughput_qps": {
+          "mediana": 20.719938238594384,
+          "iqr": 0.03549254507091604
+        },
+        "latency_p50_ms": {
+          "mediana": 96.092875,
+          "iqr": 0.10275000000000034
+        },
+        "latency_p95_ms": {
+          "mediana": 97.453042,
+          "iqr": 0.2572499999999991
+        },
+        "latency_p99_ms": {
+          "mediana": 98.63025,
+          "iqr": 0.478123999999994
+        },
+        "cpu_percent_mean": {
+          "mediana": 49.82248275862069,
+          "iqr": 0.00879310344827644
+        },
+        "cpu_percent_max": {
+          "mediana": 50.627,
+          "iqr": 0.12700000000000244
+        },
+        "rss_max_mb": {
+          "mediana": 233.725952,
+          "iqr": 0.47104000000001633
+        },
+        "available_memory_min_mb": {
+          "mediana": 326.47168,
+          "iqr": 0.7372799999999984
+        },
+        "io_read_bytes": {
+          "mediana": 0.0,
+          "iqr": 0.0
+        },
+        "io_write_bytes": {
+          "mediana": 0.0,
+          "iqr": 0.0
+        },
+        "temperature_max_c": {
+          "mediana": 40.242,
+          "iqr": 0.0
+        },
+        "cpu_frequency_mean_mhz": {
+          "mediana": 999.9999333333334,
+          "iqr": 0.0
+        }
+      }
+    },
+    {
+      "motor": "postgres",
+      "visitas": 50000,
+      "consulta": "q2",
+      "clientes": 5,
+      "esperadas": 5,
+      "validas": 5,
+      "fallidas": 0,
+      "interrumpidas": 0,
+      "p99_soporte_limitado": 0,
+      "intentos": [
+        {
+          "run_id": "20261128T004159Z-e646d1db",
+          "status": "completed",
+          "respuestas": 1174,
+          "causa": null
+        },
+        {
+          "run_id": "20261128T004303Z-c5e08e76",
+          "status": "completed",
+          "respuestas": 1185,
+          "causa": null
+        },
+        {
+          "run_id": "20261128T004357Z-5716f214",
+          "status": "completed",
+          "respuestas": 1185,
+          "causa": null
+        },
+        {
+          "run_id": "20261128T004452Z-0598dc93",
+          "status": "completed",
+          "respuestas": 1187,
+          "causa": null
+        },
+        {
+          "run_id": "20261128T004546Z-6883c485",
+          "status": "completed",
+          "respuestas": 1185,
+          "causa": null
+        }
+      ],
+      "metricas": {
+        "throughput_qps": {
+          "mediana": 39.3704403023023,
+          "iqr": 0.0617232958043914
+        },
+        "latency_p50_ms": {
+          "mediana": 120.806167,
+          "iqr": 1.1664169999999956
+        },
+        "latency_p95_ms": {
+          "mediana": 177.536584,
+          "iqr": 4.362625000000008
+        },
+        "latency_p99_ms": {
+          "mediana": 197.462959,
+          "iqr": 2.072374999999994
+        },
+        "cpu_percent_mean": {
+          "mediana": 99.22437931034483,
+          "iqr": 0.12875862068965205
+        },
+        "cpu_percent_max": {
+          "mediana": 99.505,
+          "iqr": 0.24399999999999977
+        },
+        "rss_max_mb": {
+          "mediana": 432.467968,
+          "iqr": 0.5242880000000127
+        },
+        "available_memory_min_mb": {
+          "mediana": 315.744256,
+          "iqr": 0.684032000000002
+        },
+        "io_read_bytes": {
+          "mediana": 0.0,
+          "iqr": 0.0
+        },
+        "io_write_bytes": {
+          "mediana": 0.0,
+          "iqr": 0.0
+        },
+        "temperature_max_c": {
+          "mediana": 44.546,
+          "iqr": 1.0760000000000005
+        },
+        "cpu_frequency_mean_mhz": {
+          "mediana": 1000.0,
+          "iqr": 6.666666661203635e-05
+        }
+      }
+    }
+  ]
+}

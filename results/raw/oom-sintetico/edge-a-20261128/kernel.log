@@ -1,0 +1,69 @@
+[39423.944293] edge-a kernel: perl invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_ZERO|__GFP_COMP), order=0, oom_score_adj=1000
+[39424.165437] edge-a kernel: CPU: 0 UID: 1001 PID: 81282 Comm: perl Not tainted 6.18.60+rpt-rpi-v8 #1 PREEMPT  Debian 1:6.18.60-1+rpt1
+[39424.165685] edge-a kernel: Hardware name: Raspberry Pi Zero 2 W Rev 1.0 (DT)
+[39424.165845] edge-a kernel: Call trace:
+[39424.165992] edge-a kernel:  show_stack+0x20/0x38 (C)
+[39424.166147] edge-a kernel:  dump_stack_lvl+0x60/0x80
+[39424.166331] edge-a kernel:  dump_stack+0x18/0x24
+[39424.166484] edge-a kernel:  dump_header+0x48/0x178
+[39424.166632] edge-a kernel:  oom_kill_process+0x2a8/0x338
+[39424.166778] edge-a kernel:  out_of_memory+0xf4/0x5a8
+[39424.166922] edge-a kernel:  __alloc_frozen_pages_noprof+0xb24/0xf18
+[39424.167070] edge-a kernel:  alloc_pages_mpol+0x60/0x148
+[39424.167220] edge-a kernel:  vma_alloc_folio_noprof+0x88/0xf0
+[39424.167376] edge-a kernel:  vma_alloc_zeroed_movable_folio+0x3c/0x50
+[39424.167541] edge-a kernel:  __handle_mm_fault+0x61c/0xd18
+[39424.167688] edge-a kernel:  handle_mm_fault+0xc8/0x340
+[39424.167833] edge-a kernel:  do_page_fault+0x1c4/0x760
+[39424.167983] edge-a kernel:  do_translation_fault+0x4c/0x80
+[39424.168229] edge-a kernel:  do_mem_abort+0x48/0xa0
+[39424.168375] edge-a kernel:  el1_abort+0x44/0x70
+[39424.168521] edge-a kernel:  el1h_64_sync_handler+0x50/0xb0
+[39424.168670] edge-a kernel:  el1h_64_sync+0x6c/0x70
+[39424.168814] edge-a kernel:  __arch_clear_user+0x30/0xc0 (P)
+[39424.168976] edge-a kernel:  vfs_read+0xcc/0x330
+[39424.169121] edge-a kernel:  ksys_read+0x78/0x120
+[39424.169266] edge-a kernel:  __arm64_sys_read+0x24/0x40
+[39424.169410] edge-a kernel:  invoke_syscall+0x4c/0x100
+[39424.169553] edge-a kernel:  el0_svc_common.constprop.0+0x48/0xf0
+[39424.169701] edge-a kernel:  do_el0_svc+0x24/0x38
+[39424.169847] edge-a kernel:  el0_svc+0x38/0x120
+[39424.169990] edge-a kernel:  el0t_64_sync_handler+0xa0/0xe8
+[39424.170136] edge-a kernel:  el0t_64_sync+0x198/0x1a0
+[39424.170295] edge-a kernel: Mem-Info:
+[39424.170441] edge-a kernel: active_anon:97143 inactive_anon:7548 isolated_anon:0
+                               active_file:0 inactive_file:67 isolated_file:0
+                               unevictable:0 dirty:0 writeback:0
+                               slab_reclaimable:2899 slab_unreclaimable:4566
+                               mapped:210 shmem:2313 pagetables:487
+                               sec_pagetables:0 bounce:0
+                               kernel_misc_reclaimable:0
+                               free:1564 free_pcp:259 free_cma:0
+[39424.170609] edge-a kernel: Node 0 active_anon:388572kB inactive_anon:30192kB active_file:144kB inactive_file:268kB unevictable:0kB isolated(anon):0kB isolated(file):0kB mapped:840kB dirty:0kB writeback:0kB shmem:9252kB kernel_stack:1664kB pagetables:1948kB sec_pagetables:0kB all_unreclaimable? no Balloon:0kB
+[39424.170765] edge-a kernel: Node 0 DMA free:6256kB boost:0kB min:2744kB low:3428kB high:4112kB reserved_highatomic:0KB free_highatomic:0KB active_anon:392472kB inactive_anon:26292kB active_file:144kB inactive_file:268kB unevictable:0kB writepending:0kB zspages:0kB present:507904kB managed:473668kB mlocked:0kB bounce:0kB free_pcp:1036kB local_pcp:252kB free_cma:0kB
+[39424.170922] edge-a kernel: lowmem_reserve[]: 0 0 0 0
+[39424.171067] edge-a kernel: Node 0 DMA: 1*4kB (E) 1*8kB (E) 0*16kB 115*32kB (UE) 31*64kB (UE) 4*128kB (UE) 0*256kB 0*512kB 0*1024kB 0*2048kB 0*4096kB = 6188kB
+[39424.171217] edge-a kernel: 2449 total pagecache pages
+[39424.171387] edge-a kernel: 0 pages in swap cache
+[39424.171531] edge-a kernel: Free swap  = 0kB
+[39424.171680] edge-a kernel: Total swap = 0kB
+[39424.171825] edge-a kernel: 126976 pages RAM
+[39424.171970] edge-a kernel: 0 pages HighMem/MovableOnly
+[39424.172302] edge-a kernel: 8559 pages reserved
+[39424.172454] edge-a kernel: 16384 pages cma reserved
+[39424.172600] edge-a kernel: Tasks state (memory values in pages):
+[39424.172765] edge-a kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+[39424.172917] edge-a kernel: [    125]     0   125     7293      418      256       35       127    73728        0          -250 systemd-journal
+[39424.173065] edge-a kernel: [    178]     0   178     8649      554      480       74         0    81920        0         -1000 systemd-udevd
+[39424.173213] edge-a kernel: [    298]     0   298     1116       69       32       37         0    36864        0             0 cron
+[39424.173361] edge-a kernel: [    401]     0   401     4621      468      399       69         0    73728        0             0 wpa_supplicant
+[39424.173514] edge-a kernel: [    406]     0   406     1393      252      192       60         0    40960        0             0 dhclient
+[39424.173665] edge-a kernel: [    443]     0   443     1185       12        0       12         0    36864        0             0 dropbear
+[39424.173829] edge-a kernel: [    447]     0   447     1202       91       32       59         0    36864        0             0 agetty
+[39424.173979] edge-a kernel: [    448]     0   448     1202       73       32       41         0    40960        0             0 agetty
+[39424.174128] edge-a kernel: [  81279]  1001 81279     1185       80       32       48         0    45056        0             0 dropbear
+[39424.174277] edge-a kernel: [  81280]  1001 81280      697       18        0       18         0    36864        0             0 timeout
+[39424.174431] edge-a kernel: [  81281]  1001 81281     2433      644      576       68         0    49152        0             0 perl
+[39424.174581] edge-a kernel: [  81282]  1001 81282   101858    99558    99521       37         0   847872        0          1000 perl
+[39424.174732] edge-a kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,global_oom,task_memcg=/,task=perl,pid=81282,uid=1001
+[39424.174882] edge-a kernel: Out of memory: Killed process 81282 (perl) total-vm:407432kB, anon-rss:398084kB, file-rss:148kB, shmem-rss:0kB, UID:1001 pgtables:828kB oom_score_adj:1000

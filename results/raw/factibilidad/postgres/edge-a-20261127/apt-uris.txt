@@ -1,0 +1,49 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  libedit2 libgdbm-compat4t64 libgdbm6t64 libicu76 libio-pty-perl
+  libipc-run-perl libjson-perl libllvm19 libperl5.40 libpq5
+  libtext-charwidth-perl libtext-wrapi18n-perl libxml2 libxslt1.1 libz3-4
+  netbase perl perl-modules-5.40 postgresql-client-common postgresql-common
+  postgresql-common-dev ssl-cert ucf
+Suggested packages:
+  gdbm-l10n perl-doc libterm-readline-gnu-perl | libterm-readline-perl-perl
+  make libtap-harness-archive-perl postgresql-doc-17
+Recommended packages:
+  libjson-xs-perl sysstat logrotate
+The following NEW packages will be installed:
+  libedit2 libgdbm-compat4t64 libgdbm6t64 libicu76 libio-pty-perl
+  libipc-run-perl libjson-perl libllvm19 libperl5.40 libpq5
+  libtext-charwidth-perl libtext-wrapi18n-perl libxml2 libxslt1.1 libz3-4
+  netbase perl perl-modules-5.40 postgresql-17 postgresql-client-17
+  postgresql-client-common postgresql-common postgresql-common-dev ssl-cert
+  ucf
+0 upgraded, 25 newly installed, 0 to remove and 0 not upgraded.
+Need to get 67.9 MB of archives.
+After this operation, 323 MB of additional disk space will be used.
+'https://deb.debian.org/debian/pool/main/p/perl/perl-modules-5.40_5.40.1-6%2bdeb13u1_all.deb' perl-modules-5.40_5.40.1-6+deb13u1_all.deb 3013728 MD5Sum:8898e8a6ac5bd932c35e473dcc36c0a0
+'https://deb.debian.org/debian/pool/main/g/gdbm/libgdbm6t64_1.24-2_arm64.deb' libgdbm6t64_1.24-2_arm64.deb 74028 MD5Sum:e56de47bb1f185f41a1894cb53085aae
+'https://deb.debian.org/debian/pool/main/g/gdbm/libgdbm-compat4t64_1.24-2_arm64.deb' libgdbm-compat4t64_1.24-2_arm64.deb 50320 MD5Sum:fe7bfb01f23565b679a60eb42bedbe40
+'https://deb.debian.org/debian/pool/main/p/perl/libperl5.40_5.40.1-6%2bdeb13u1_arm64.deb' libperl5.40_5.40.1-6+deb13u1_arm64.deb 4137968 MD5Sum:e7e7d1d6415c3ef36e0ac94f73654935
+'https://deb.debian.org/debian/pool/main/p/perl/perl_5.40.1-6%2bdeb13u1_arm64.deb' perl_5.40.1-6+deb13u1_arm64.deb 267732 MD5Sum:c711b0e21d61aad215e3e7eb7dc091bd
+'https://deb.debian.org/debian/pool/main/libj/libjson-perl/libjson-perl_4.10000-1_all.deb' libjson-perl_4.10000-1_all.deb 87516 MD5Sum:b480f0d61d1a7b295bc7a47f8667c8d3
+'https://deb.debian.org/debian/pool/main/n/netbase/netbase_6.5_all.deb' netbase_6.5_all.deb 12436 MD5Sum:fd96ad393ce05e5bb055165dd214150d
+'https://deb.debian.org/debian/pool/main/p/postgresql-common/postgresql-client-common_278%2bdeb13u1_all.deb' postgresql-client-common_278+deb13u1_all.deb 47200 MD5Sum:365e6f73c5942b4728cf4617af4f66e5
+'https://deb.debian.org/debian/pool/main/libi/libio-pty-perl/libio-pty-perl_1.20-1%2bb3_arm64.deb' libio-pty-perl_1%3a1.20-1+b3_arm64.deb 34004 MD5Sum:61cfef7cc2b0634a2e3f1e23a520039b
+'https://deb.debian.org/debian/pool/main/libi/libipc-run-perl/libipc-run-perl_20231003.0-2_all.deb' libipc-run-perl_20231003.0-2_all.deb 101224 MD5Sum:36a2acbed58a91f8bb97941c08a69e8e
+'https://deb.debian.org/debian/pool/main/p/postgresql-common/postgresql-common-dev_278%2bdeb13u1_all.deb' postgresql-common-dev_278+deb13u1_all.deb 72860 MD5Sum:f71fd2432a1dea6d16366b5dcf57799b
+'https://deb.debian.org/debian/pool/main/s/ssl-cert/ssl-cert_1.1.3_all.deb' ssl-cert_1.1.3_all.deb 16816 MD5Sum:a0f8cc67abc0f465a4a067a3ce0c3314
+'https://deb.debian.org/debian/pool/main/libt/libtext-charwidth-perl/libtext-charwidth-perl_0.04-11%2bb4_arm64.deb' libtext-charwidth-perl_0.04-11+b4_arm64.deb 9652 MD5Sum:0ec8e5bc310989e655691bdb298df5e9
+'https://deb.debian.org/debian/pool/main/libt/libtext-wrapi18n-perl/libtext-wrapi18n-perl_0.06-10_all.deb' libtext-wrapi18n-perl_0.06-10_all.deb 8808 MD5Sum:b57a11d040f8e9055f8f2e83ed3dd70b
+'https://deb.debian.org/debian/pool/main/u/ucf/ucf_3.0052_all.deb' ucf_3.0052_all.deb 43296 MD5Sum:8d0a4645c9d089fbe2cb5fd9c6d8e14c
+'https://deb.debian.org/debian/pool/main/p/postgresql-common/postgresql-common_278%2bdeb13u1_all.deb' postgresql-common_278+deb13u1_all.deb 112104 MD5Sum:8d4401e4f2353c256a92deeb6b2d48fd
+'https://deb.debian.org/debian/pool/main/libe/libedit/libedit2_3.1-20250104-1_arm64.deb' libedit2_3.1-20250104-1_arm64.deb 89296 MD5Sum:2ed86497112d630d9973a4041d1e7af9
+'https://deb.debian.org/debian/pool/main/i/icu/libicu76_76.1-4_arm64.deb' libicu76_76.1-4_arm64.deb 9523672 MD5Sum:13a3d27db14961c0b9bddaae53c1e53f
+'https://deb.debian.org/debian/pool/main/libx/libxml2/libxml2_2.12.7%2bdfsg%2breally2.9.14-2.1%2bdeb13u3_arm64.deb' libxml2_2.12.7+dfsg+really2.9.14-2.1+deb13u3_arm64.deb 631428 MD5Sum:a9e8d99406f5d5185074c9cb4523cec9
+'https://deb.debian.org/debian/pool/main/z/z3/libz3-4_4.13.3-1_arm64.deb' libz3-4_4.13.3-1_arm64.deb 7506868 MD5Sum:484bf18daaeb4fab0c8a1d7d53d6714f
+'https://deb.debian.org/debian/pool/main/l/llvm-toolchain-19/libllvm19_19.1.7-3%2bb1_arm64.deb' libllvm19_1%3a19.1.7-3+b1_arm64.deb 23285344 MD5Sum:7559baa773117c7b713d8104645662c1
+'https://deb.debian.org/debian/pool/main/p/postgresql-17/libpq5_17.12-0%2bdeb13u1_arm64.deb' libpq5_17.12-0+deb13u1_arm64.deb 228808 MD5Sum:2894f45fa8d21aa40f13f7ddae29c7f0
+'https://deb.debian.org/debian/pool/main/libx/libxslt/libxslt1.1_1.1.35-1.2%2bdeb13u3_arm64.deb' libxslt1.1_1.1.35-1.2+deb13u3_arm64.deb 222332 MD5Sum:54a6c7e3930387d0c201b02250c5c8e6
+'https://deb.debian.org/debian/pool/main/p/postgresql-17/postgresql-client-17_17.12-0%2bdeb13u1_arm64.deb' postgresql-client-17_17.12-0+deb13u1_arm64.deb 2014788 MD5Sum:8c36e73ae0d08bbb99165f03c4a2f168
+'https://deb.debian.org/debian/pool/main/p/postgresql-17/postgresql-17_17.12-0%2bdeb13u1_arm64.deb' postgresql-17_17.12-0+deb13u1_arm64.deb 16298464 MD5Sum:1ca92ab15f5e2ce8503eea6c5d258b6a

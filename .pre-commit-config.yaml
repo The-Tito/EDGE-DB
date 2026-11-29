@@ -1,0 +1,50 @@
+# Revisiones automáticas antes de cada commit (paso 0.1, D-20).
+# Instalar una vez: brew install pre-commit && pre-commit install
+# Correr sobre todo el repo: pre-commit run --all-files
+# Versiones fijas, con al menos dos semanas de publicadas al fijarlas (2026-11-21).
+
+repos:
+  # Revisiones básicas de archivos
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0  # 2025-08-09
+    hooks:
+      - id: detect-private-key        # llaves privadas (SSH de la Pi)
+      - id: check-added-large-files   # >500 KB: datos o CSV pesados no van a git
+      - id: check-json                # sintaxis de context/kg.json
+      - id: check-yaml                # sintaxis de runner/config.yaml y otros YAML
+      - id: check-merge-conflict      # marcas <<<<<<< olvidadas
+      # Conservar los bytes de las capturas de Raspberry A para cotejar sus SHA-256.
+      - id: end-of-file-fixer
+        exclude: &capturas_pi '^results/raw/(analisis/mongodb|factibilidad/postgres)/([^/]+-)?edge-a-20261127/[^/]+\.(txt|log)$'
+      - id: trailing-whitespace
+        exclude: *capturas_pi
+        args: [--markdown-linebreak-ext=md]
+
+  # Secretos por patrón: tokens, contraseñas, llaves
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1  # 2026-03-12
+    hooks:
+      - id: gitleaks
+
+  # Python: errores y formato (generador, runner, análisis)
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.4  # 2026-11-05
+    hooks:
+      - id: ruff-check
+      - id: ruff-format
+
+  # Scripts de shell (aprovisionamiento y medición en la Pi)
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.11.0.1  # 2025-08-09
+    hooks:
+      - id: shellcheck
+
+  # Consistencia del grafo de conocimiento (D-23)
+  - repo: local
+    hooks:
+      - id: validar-kg
+        name: validar grafo de conocimiento (context/kg.json)
+        entry: python3 context/validar_kg.py
+        language: system
+        files: ^context/(kg\.json|validar_kg\.py)$
+        pass_filenames: false

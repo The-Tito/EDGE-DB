@@ -1,0 +1,1862 @@
+{
+  "motor": "mongo",
+  "base": "edge_visitas_1000",
+  "dataset_id": "visitas-1000",
+  "dataset_sha256": "a5df9c1dd621e66fbd2ae619cbb3f846af4058af5224553d4c57f26ac954b97a",
+  "documentos": 1000,
+  "esperado": {
+    "q1_grupos": [
+      [
+        2023,
+        "M01",
+        39
+      ],
+      [
+        2023,
+        "M02",
+        42
+      ],
+      [
+        2023,
+        "M03",
+        31
+      ],
+      [
+        2023,
+        "M04",
+        40
+      ],
+      [
+        2023,
+        "M05",
+        37
+      ],
+      [
+        2023,
+        "M06",
+        43
+      ],
+      [
+        2023,
+        "M07",
+        45
+      ],
+      [
+        2023,
+        "M08",
+        39
+      ],
+      [
+        2023,
+        "M09",
+        44
+      ],
+      [
+        2023,
+        "M10",
+        37
+      ],
+      [
+        2023,
+        "M11",
+        30
+      ],
+      [
+        2023,
+        "M12",
+        28
+      ],
+      [
+        2024,
+        "M01",
+        37
+      ],
+      [
+        2024,
+        "M02",
+        37
+      ],
+      [
+        2024,
+        "M03",
+        26
+      ],
+      [
+        2024,
+        "M04",
+        26
+      ],
+      [
+        2024,
+        "M05",
+        39
+      ],
+      [
+        2024,
+        "M06",
+        29
+      ],
+      [
+        2024,
+        "M07",
+        41
+      ],
+      [
+        2024,
+        "M08",
+        39
+      ],
+      [
+        2024,
+        "M09",
+        38
+      ],
+      [
+        2024,
+        "M10",
+        38
+      ],
+      [
+        2024,
+        "M11",
+        27
+      ],
+      [
+        2024,
+        "M12",
+        40
+      ],
+      [
+        2025,
+        "M01",
+        44
+      ],
+      [
+        2025,
+        "M02",
+        38
+      ],
+      [
+        2025,
+        "M03",
+        25
+      ],
+      [
+        2025,
+        "M04",
+        34
+      ],
+      [
+        2025,
+        "M05",
+        33
+      ],
+      [
+        2025,
+        "M06",
+        28
+      ],
+      [
+        2025,
+        "M07",
+        37
+      ],
+      [
+        2025,
+        "M08",
+        41
+      ],
+      [
+        2025,
+        "M09",
+        36
+      ],
+      [
+        2025,
+        "M10",
+        36
+      ],
+      [
+        2025,
+        "M11",
+        19
+      ],
+      [
+        2025,
+        "M12",
+        40
+      ],
+      [
+        2026,
+        "M01",
+        23
+      ],
+      [
+        2026,
+        "M02",
+        32
+      ],
+      [
+        2026,
+        "M03",
+        37
+      ],
+      [
+        2026,
+        "M04",
+        32
+      ],
+      [
+        2026,
+        "M05",
+        32
+      ],
+      [
+        2026,
+        "M06",
+        35
+      ],
+      [
+        2026,
+        "M07",
+        33
+      ],
+      [
+        2026,
+        "M08",
+        32
+      ],
+      [
+        2026,
+        "M09",
+        41
+      ],
+      [
+        2026,
+        "M10",
+        38
+      ],
+      [
+        2026,
+        "M11",
+        34
+      ],
+      [
+        2026,
+        "M12",
+        25
+      ]
+    ],
+    "q2_filas": 189
+  },
+  "segundos_carga_y_verificacion": 0.32038458302849904,
+  "datos_bytes": 4096,
+  "indices_bytes": 32768,
+  "total_bytes": 36864,
+  "metodo_bytes": "collStats.storageSize + totalIndexSize",
+  "configuracion": {
+    "version": "7.0.40",
+    "allowDiskUse": true,
+    "wiredTiger_cacheSizeGB": 0.25
+  },
+  "consultas": {
+    "q1": {
+      "filas": 48,
+      "sha256": "c6268aff3f9bbdc7dbc8776a4c47286c0b6e76a12b3fef6e8786691a69b1a6e1",
+      "resultado": [
+        {
+          "suma": 2940,
+          "promedio": "75.384615385",
+          "conteo": 39,
+          "anio": 2023,
+          "farmaco": "M01"
+        },
+        {
+          "suma": 2815,
+          "promedio": "67.023809524",
+          "conteo": 42,
+          "anio": 2023,
+          "farmaco": "M02"
+        },
+        {
+          "suma": 2635,
+          "promedio": "85.000000000",
+          "conteo": 31,
+          "anio": 2023,
+          "farmaco": "M03"
+        },
+        {
+          "suma": 2650,
+          "promedio": "66.250000000",
+          "conteo": 40,
+          "anio": 2023,
+          "farmaco": "M04"
+        },
+        {
+          "suma": 2280,
+          "promedio": "61.621621622",
+          "conteo": 37,
+          "anio": 2023,
+          "farmaco": "M05"
+        },
+        {
+          "suma": 2260,
+          "promedio": "52.558139535",
+          "conteo": 43,
+          "anio": 2023,
+          "farmaco": "M06"
+        },
+        {
+          "suma": 3325,
+          "promedio": "73.888888889",
+          "conteo": 45,
+          "anio": 2023,
+          "farmaco": "M07"
+        },
+        {
+          "suma": 3200,
+          "promedio": "82.051282051",
+          "conteo": 39,
+          "anio": 2023,
+          "farmaco": "M08"
+        },
+        {
+          "suma": 2965,
+          "promedio": "67.386363636",
+          "conteo": 44,
+          "anio": 2023,
+          "farmaco": "M09"
+        },
+        {
+          "suma": 3785,
+          "promedio": "102.297297297",
+          "conteo": 37,
+          "anio": 2023,
+          "farmaco": "M10"
+        },
+        {
+          "suma": 1665,
+          "promedio": "55.500000000",
+          "conteo": 30,
+          "anio": 2023,
+          "farmaco": "M11"
+        },
+        {
+          "suma": 2090,
+          "promedio": "74.642857143",
+          "conteo": 28,
+          "anio": 2023,
+          "farmaco": "M12"
+        },
+        {
+          "suma": 2740,
+          "promedio": "74.054054054",
+          "conteo": 37,
+          "anio": 2024,
+          "farmaco": "M01"
+        },
+        {
+          "suma": 2720,
+          "promedio": "73.513513514",
+          "conteo": 37,
+          "anio": 2024,
+          "farmaco": "M02"
+        },
+        {
+          "suma": 1740,
+          "promedio": "66.923076923",
+          "conteo": 26,
+          "anio": 2024,
+          "farmaco": "M03"
+        },
+        {
+          "suma": 1975,
+          "promedio": "75.961538462",
+          "conteo": 26,
+          "anio": 2024,
+          "farmaco": "M04"
+        },
+        {
+          "suma": 2775,
+          "promedio": "71.153846154",
+          "conteo": 39,
+          "anio": 2024,
+          "farmaco": "M05"
+        },
+        {
+          "suma": 3135,
+          "promedio": "108.103448276",
+          "conteo": 29,
+          "anio": 2024,
+          "farmaco": "M06"
+        },
+        {
+          "suma": 2185,
+          "promedio": "53.292682927",
+          "conteo": 41,
+          "anio": 2024,
+          "farmaco": "M07"
+        },
+        {
+          "suma": 3010,
+          "promedio": "77.179487179",
+          "conteo": 39,
+          "anio": 2024,
+          "farmaco": "M08"
+        },
+        {
+          "suma": 2300,
+          "promedio": "60.526315789",
+          "conteo": 38,
+          "anio": 2024,
+          "farmaco": "M09"
+        },
+        {
+          "suma": 3000,
+          "promedio": "78.947368421",
+          "conteo": 38,
+          "anio": 2024,
+          "farmaco": "M10"
+        },
+        {
+          "suma": 2195,
+          "promedio": "81.296296296",
+          "conteo": 27,
+          "anio": 2024,
+          "farmaco": "M11"
+        },
+        {
+          "suma": 3280,
+          "promedio": "82.000000000",
+          "conteo": 40,
+          "anio": 2024,
+          "farmaco": "M12"
+        },
+        {
+          "suma": 2915,
+          "promedio": "66.250000000",
+          "conteo": 44,
+          "anio": 2025,
+          "farmaco": "M01"
+        },
+        {
+          "suma": 3005,
+          "promedio": "79.078947368",
+          "conteo": 38,
+          "anio": 2025,
+          "farmaco": "M02"
+        },
+        {
+          "suma": 1605,
+          "promedio": "64.200000000",
+          "conteo": 25,
+          "anio": 2025,
+          "farmaco": "M03"
+        },
+        {
+          "suma": 2405,
+          "promedio": "70.735294118",
+          "conteo": 34,
+          "anio": 2025,
+          "farmaco": "M04"
+        },
+        {
+          "suma": 2225,
+          "promedio": "67.424242424",
+          "conteo": 33,
+          "anio": 2025,
+          "farmaco": "M05"
+        },
+        {
+          "suma": 1380,
+          "promedio": "49.285714286",
+          "conteo": 28,
+          "anio": 2025,
+          "farmaco": "M06"
+        },
+        {
+          "suma": 2305,
+          "promedio": "62.297297297",
+          "conteo": 37,
+          "anio": 2025,
+          "farmaco": "M07"
+        },
+        {
+          "suma": 2180,
+          "promedio": "53.170731707",
+          "conteo": 41,
+          "anio": 2025,
+          "farmaco": "M08"
+        },
+        {
+          "suma": 1755,
+          "promedio": "48.750000000",
+          "conteo": 36,
+          "anio": 2025,
+          "farmaco": "M09"
+        },
+        {
+          "suma": 2100,
+          "promedio": "58.333333333",
+          "conteo": 36,
+          "anio": 2025,
+          "farmaco": "M10"
+        },
+        {
+          "suma": 1735,
+          "promedio": "91.315789474",
+          "conteo": 19,
+          "anio": 2025,
+          "farmaco": "M11"
+        },
+        {
+          "suma": 2700,
+          "promedio": "67.500000000",
+          "conteo": 40,
+          "anio": 2025,
+          "farmaco": "M12"
+        },
+        {
+          "suma": 1565,
+          "promedio": "68.043478261",
+          "conteo": 23,
+          "anio": 2026,
+          "farmaco": "M01"
+        },
+        {
+          "suma": 1595,
+          "promedio": "49.843750000",
+          "conteo": 32,
+          "anio": 2026,
+          "farmaco": "M02"
+        },
+        {
+          "suma": 2240,
+          "promedio": "60.540540541",
+          "conteo": 37,
+          "anio": 2026,
+          "farmaco": "M03"
+        },
+        {
+          "suma": 2405,
+          "promedio": "75.156250000",
+          "conteo": 32,
+          "anio": 2026,
+          "farmaco": "M04"
+        },
+        {
+          "suma": 1815,
+          "promedio": "56.718750000",
+          "conteo": 32,
+          "anio": 2026,
+          "farmaco": "M05"
+        },
+        {
+          "suma": 3135,
+          "promedio": "89.571428571",
+          "conteo": 35,
+          "anio": 2026,
+          "farmaco": "M06"
+        },
+        {
+          "suma": 2675,
+          "promedio": "81.060606061",
+          "conteo": 33,
+          "anio": 2026,
+          "farmaco": "M07"
+        },
+        {
+          "suma": 2225,
+          "promedio": "69.531250000",
+          "conteo": 32,
+          "anio": 2026,
+          "farmaco": "M08"
+        },
+        {
+          "suma": 2770,
+          "promedio": "67.560975610",
+          "conteo": 41,
+          "anio": 2026,
+          "farmaco": "M09"
+        },
+        {
+          "suma": 2665,
+          "promedio": "70.131578947",
+          "conteo": 38,
+          "anio": 2026,
+          "farmaco": "M10"
+        },
+        {
+          "suma": 2220,
+          "promedio": "65.294117647",
+          "conteo": 34,
+          "anio": 2026,
+          "farmaco": "M11"
+        },
+        {
+          "suma": 1060,
+          "promedio": "42.400000000",
+          "conteo": 25,
+          "anio": 2026,
+          "farmaco": "M12"
+        }
+      ],
+      "plan": {
+        "explainVersion": "1",
+        "stages": [
+          {
+            "$cursor": {
+              "queryPlanner": {
+                "namespace": "edge_visitas_1000.visitas",
+                "indexFilterSet": false,
+                "parsedQuery": {},
+                "queryHash": "7B0A19B4",
+                "planCacheKey": "7B0A19B4",
+                "optimizationTimeMillis": 0,
+                "maxIndexedOrSolutionsReached": false,
+                "maxIndexedAndSolutionsReached": false,
+                "maxScansToExplodeReached": false,
+                "winningPlan": {
+                  "stage": "PROJECTION_SIMPLE",
+                  "transformBy": {
+                    "fecha": 1,
+                    "medicamentos": 1,
+                    "_id": 0
+                  },
+                  "inputStage": {
+                    "stage": "COLLSCAN",
+                    "direction": "forward"
+                  }
+                },
+                "rejectedPlans": []
+              },
+              "executionStats": {
+                "executionSuccess": true,
+                "nReturned": 1000,
+                "executionTimeMillis": 52,
+                "totalKeysExamined": 0,
+                "totalDocsExamined": 1000,
+                "executionStages": {
+                  "stage": "PROJECTION_SIMPLE",
+                  "nReturned": 1000,
+                  "executionTimeMillisEstimate": 7,
+                  "works": 1001,
+                  "advanced": 1000,
+                  "needTime": 0,
+                  "needYield": 0,
+                  "saveState": 2,
+                  "restoreState": 2,
+                  "isEOF": 1,
+                  "transformBy": {
+                    "fecha": 1,
+                    "medicamentos": 1,
+                    "_id": 0
+                  },
+                  "inputStage": {
+                    "stage": "COLLSCAN",
+                    "nReturned": 1000,
+                    "executionTimeMillisEstimate": 7,
+                    "works": 1001,
+                    "advanced": 1000,
+                    "needTime": 0,
+                    "needYield": 0,
+                    "saveState": 2,
+                    "restoreState": 2,
+                    "isEOF": 1,
+                    "direction": "forward",
+                    "docsExamined": 1000
+                  }
+                }
+              }
+            },
+            "nReturned": 1000,
+            "executionTimeMillisEstimate": 13
+          },
+          {
+            "$unwind": {
+              "path": "$medicamentos"
+            },
+            "nReturned": 2935,
+            "executionTimeMillisEstimate": 13
+          },
+          {
+            "$match": {
+              "medicamentos.duracion_dias": {
+                "$gte": 60
+              }
+            },
+            "nReturned": 1677,
+            "executionTimeMillisEstimate": 17
+          },
+          {
+            "$set": {
+              "dosis_diaria": {
+                "$multiply": [
+                  "$medicamentos.dosis_mg",
+                  "$medicamentos.tomas_por_dia"
+                ]
+              }
+            },
+            "nReturned": 1677,
+            "executionTimeMillisEstimate": 17
+          },
+          {
+            "$group": {
+              "_id": {
+                "anio": {
+                  "$year": {
+                    "date": "$fecha",
+                    "timezone": {
+                      "$const": "UTC"
+                    }
+                  }
+                },
+                "farmaco": "$medicamentos.farmaco"
+              },
+              "suma": {
+                "$sum": "$dosis_diaria"
+              },
+              "promedio": {
+                "$avg": "$dosis_diaria"
+              },
+              "conteo": {
+                "$sum": {
+                  "$const": 1
+                }
+              }
+            },
+            "maxAccumulatorMemoryUsageBytes": {
+              "suma": 4608,
+              "promedio": 4992,
+              "conteo": 4608
+            },
+            "totalOutputDataSizeBytes": 26592,
+            "usedDisk": false,
+            "spills": 0,
+            "spilledDataStorageSize": 0,
+            "numBytesSpilledEstimate": 0,
+            "spilledRecords": 0,
+            "nReturned": 48,
+            "executionTimeMillisEstimate": 47
+          },
+          {
+            "$sort": {
+              "sortKey": {
+                "_id.anio": 1,
+                "_id.farmaco": 1
+              }
+            },
+            "totalDataSizeSortedBytesEstimate": 30432,
+            "usedDisk": false,
+            "spills": 0,
+            "spilledDataStorageSize": 0,
+            "nReturned": 48,
+            "executionTimeMillisEstimate": 47
+          },
+          {
+            "$project": {
+              "suma": true,
+              "promedio": true,
+              "conteo": true,
+              "anio": "$_id.anio",
+              "farmaco": "$_id.farmaco",
+              "_id": false
+            },
+            "nReturned": 48,
+            "executionTimeMillisEstimate": 47
+          }
+        ],
+        "serverInfo": {
+          "host": "edge-a",
+          "port": 27018,
+          "version": "7.0.40",
+          "gitVersion": "d18b92bf3d150c32f129aba9317efb627d3f5ab1"
+        },
+        "serverParameters": {
+          "internalQueryFacetBufferSizeBytes": 104857600,
+          "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+          "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+          "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+          "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+          "internalQueryProhibitBlockingMergeOnMongoS": 0,
+          "internalQueryMaxAddToSetBytes": 104857600,
+          "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+          "internalQueryFrameworkControl": "forceClassicEngine"
+        },
+        "command": {
+          "aggregate": "visitas",
+          "pipeline": [
+            {
+              "$unwind": "$medicamentos"
+            },
+            {
+              "$match": {
+                "medicamentos.duracion_dias": {
+                  "$gte": 60
+                }
+              }
+            },
+            {
+              "$set": {
+                "dosis_diaria": {
+                  "$multiply": [
+                    "$medicamentos.dosis_mg",
+                    "$medicamentos.tomas_por_dia"
+                  ]
+                }
+              }
+            },
+            {
+              "$group": {
+                "_id": {
+                  "anio": {
+                    "$year": {
+                      "date": "$fecha",
+                      "timezone": "UTC"
+                    }
+                  },
+                  "farmaco": "$medicamentos.farmaco"
+                },
+                "suma": {
+                  "$sum": "$dosis_diaria"
+                },
+                "promedio": {
+                  "$avg": "$dosis_diaria"
+                },
+                "conteo": {
+                  "$sum": 1
+                }
+              }
+            },
+            {
+              "$sort": {
+                "_id.anio": 1,
+                "_id.farmaco": 1
+              }
+            },
+            {
+              "$project": {
+                "_id": 0,
+                "anio": "$_id.anio",
+                "farmaco": "$_id.farmaco",
+                "suma": 1,
+                "promedio": 1,
+                "conteo": 1
+              }
+            }
+          ],
+          "cursor": {},
+          "allowDiskUse": true,
+          "$db": "edge_visitas_1000"
+        },
+        "ok": 1.0
+      }
+    },
+    "q2": {
+      "filas": 189,
+      "sha256": "a142afbb598fa974ed740f6127dd249c54b64d42244c9b046af846a3b2fd2c68",
+      "resultado": [
+        {
+          "_id": 930,
+          "imc": "66.9"
+        },
+        {
+          "_id": 6,
+          "imc": "62.0"
+        },
+        {
+          "_id": 731,
+          "imc": "61.0"
+        },
+        {
+          "_id": 743,
+          "imc": "59.4"
+        },
+        {
+          "_id": 938,
+          "imc": "59.2"
+        },
+        {
+          "_id": 865,
+          "imc": "58.9"
+        },
+        {
+          "_id": 381,
+          "imc": "58.8"
+        },
+        {
+          "_id": 467,
+          "imc": "58.6"
+        },
+        {
+          "_id": 77,
+          "imc": "58.5"
+        },
+        {
+          "_id": 468,
+          "imc": "58.5"
+        },
+        {
+          "_id": 494,
+          "imc": "57.8"
+        },
+        {
+          "_id": 760,
+          "imc": "57.0"
+        },
+        {
+          "_id": 700,
+          "imc": "56.8"
+        },
+        {
+          "_id": 744,
+          "imc": "56.7"
+        },
+        {
+          "_id": 960,
+          "imc": "56.4"
+        },
+        {
+          "_id": 76,
+          "imc": "56.1"
+        },
+        {
+          "_id": 862,
+          "imc": "56.0"
+        },
+        {
+          "_id": 120,
+          "imc": "55.7"
+        },
+        {
+          "_id": 459,
+          "imc": "54.4"
+        },
+        {
+          "_id": 839,
+          "imc": "54.4"
+        },
+        {
+          "_id": 185,
+          "imc": "53.5"
+        },
+        {
+          "_id": 662,
+          "imc": "53.4"
+        },
+        {
+          "_id": 506,
+          "imc": "51.6"
+        },
+        {
+          "_id": 546,
+          "imc": "50.4"
+        },
+        {
+          "_id": 915,
+          "imc": "50.4"
+        },
+        {
+          "_id": 300,
+          "imc": "49.6"
+        },
+        {
+          "_id": 104,
+          "imc": "49.5"
+        },
+        {
+          "_id": 353,
+          "imc": "49.2"
+        },
+        {
+          "_id": 411,
+          "imc": "48.8"
+        },
+        {
+          "_id": 870,
+          "imc": "48.3"
+        },
+        {
+          "_id": 127,
+          "imc": "47.8"
+        },
+        {
+          "_id": 685,
+          "imc": "47.7"
+        },
+        {
+          "_id": 896,
+          "imc": "47.6"
+        },
+        {
+          "_id": 146,
+          "imc": "47.2"
+        },
+        {
+          "_id": 354,
+          "imc": "46.9"
+        },
+        {
+          "_id": 684,
+          "imc": "46.9"
+        },
+        {
+          "_id": 128,
+          "imc": "46.8"
+        },
+        {
+          "_id": 707,
+          "imc": "46.7"
+        },
+        {
+          "_id": 750,
+          "imc": "46.4"
+        },
+        {
+          "_id": 286,
+          "imc": "46.3"
+        },
+        {
+          "_id": 522,
+          "imc": "45.3"
+        },
+        {
+          "_id": 331,
+          "imc": "44.9"
+        },
+        {
+          "_id": 348,
+          "imc": "44.3"
+        },
+        {
+          "_id": 35,
+          "imc": "43.9"
+        },
+        {
+          "_id": 302,
+          "imc": "43.9"
+        },
+        {
+          "_id": 285,
+          "imc": "43.6"
+        },
+        {
+          "_id": 205,
+          "imc": "43.2"
+        },
+        {
+          "_id": 241,
+          "imc": "43.2"
+        },
+        {
+          "_id": 347,
+          "imc": "43.2"
+        },
+        {
+          "_id": 391,
+          "imc": "43.0"
+        },
+        {
+          "_id": 529,
+          "imc": "42.8"
+        },
+        {
+          "_id": 349,
+          "imc": "42.7"
+        },
+        {
+          "_id": 196,
+          "imc": "42.5"
+        },
+        {
+          "_id": 613,
+          "imc": "42.2"
+        },
+        {
+          "_id": 197,
+          "imc": "41.9"
+        },
+        {
+          "_id": 437,
+          "imc": "41.9"
+        },
+        {
+          "_id": 792,
+          "imc": "41.8"
+        },
+        {
+          "_id": 934,
+          "imc": "41.8"
+        },
+        {
+          "_id": 512,
+          "imc": "41.5"
+        },
+        {
+          "_id": 106,
+          "imc": "41.4"
+        },
+        {
+          "_id": 305,
+          "imc": "41.3"
+        },
+        {
+          "_id": 982,
+          "imc": "41.3"
+        },
+        {
+          "_id": 340,
+          "imc": "41.1"
+        },
+        {
+          "_id": 558,
+          "imc": "40.8"
+        },
+        {
+          "_id": 363,
+          "imc": "40.6"
+        },
+        {
+          "_id": 310,
+          "imc": "40.5"
+        },
+        {
+          "_id": 248,
+          "imc": "40.4"
+        },
+        {
+          "_id": 563,
+          "imc": "40.4"
+        },
+        {
+          "_id": 87,
+          "imc": "40.3"
+        },
+        {
+          "_id": 124,
+          "imc": "40.2"
+        },
+        {
+          "_id": 655,
+          "imc": "40.2"
+        },
+        {
+          "_id": 38,
+          "imc": "40.0"
+        },
+        {
+          "_id": 535,
+          "imc": "40.0"
+        },
+        {
+          "_id": 114,
+          "imc": "39.9"
+        },
+        {
+          "_id": 398,
+          "imc": "39.9"
+        },
+        {
+          "_id": 672,
+          "imc": "39.9"
+        },
+        {
+          "_id": 115,
+          "imc": "39.8"
+        },
+        {
+          "_id": 783,
+          "imc": "39.7"
+        },
+        {
+          "_id": 364,
+          "imc": "39.4"
+        },
+        {
+          "_id": 977,
+          "imc": "39.4"
+        },
+        {
+          "_id": 254,
+          "imc": "39.3"
+        },
+        {
+          "_id": 295,
+          "imc": "39.3"
+        },
+        {
+          "_id": 190,
+          "imc": "39.1"
+        },
+        {
+          "_id": 206,
+          "imc": "39.1"
+        },
+        {
+          "_id": 618,
+          "imc": "39.1"
+        },
+        {
+          "_id": 673,
+          "imc": "38.7"
+        },
+        {
+          "_id": 94,
+          "imc": "38.5"
+        },
+        {
+          "_id": 831,
+          "imc": "38.4"
+        },
+        {
+          "_id": 358,
+          "imc": "38.3"
+        },
+        {
+          "_id": 359,
+          "imc": "38.1"
+        },
+        {
+          "_id": 56,
+          "imc": "38.0"
+        },
+        {
+          "_id": 832,
+          "imc": "37.9"
+        },
+        {
+          "_id": 596,
+          "imc": "37.7"
+        },
+        {
+          "_id": 877,
+          "imc": "37.5"
+        },
+        {
+          "_id": 229,
+          "imc": "37.1"
+        },
+        {
+          "_id": 569,
+          "imc": "37.1"
+        },
+        {
+          "_id": 956,
+          "imc": "37.1"
+        },
+        {
+          "_id": 192,
+          "imc": "37.0"
+        },
+        {
+          "_id": 710,
+          "imc": "37.0"
+        },
+        {
+          "_id": 739,
+          "imc": "37.0"
+        },
+        {
+          "_id": 318,
+          "imc": "36.9"
+        },
+        {
+          "_id": 846,
+          "imc": "36.9"
+        },
+        {
+          "_id": 428,
+          "imc": "36.8"
+        },
+        {
+          "_id": 920,
+          "imc": "36.7"
+        },
+        {
+          "_id": 367,
+          "imc": "36.4"
+        },
+        {
+          "_id": 250,
+          "imc": "36.3"
+        },
+        {
+          "_id": 245,
+          "imc": "36.2"
+        },
+        {
+          "_id": 403,
+          "imc": "36.2"
+        },
+        {
+          "_id": 876,
+          "imc": "36.1"
+        },
+        {
+          "_id": 541,
+          "imc": "36.0"
+        },
+        {
+          "_id": 60,
+          "imc": "35.8"
+        },
+        {
+          "_id": 443,
+          "imc": "35.7"
+        },
+        {
+          "_id": 246,
+          "imc": "35.5"
+        },
+        {
+          "_id": 427,
+          "imc": "35.5"
+        },
+        {
+          "_id": 647,
+          "imc": "35.4"
+        },
+        {
+          "_id": 235,
+          "imc": "35.3"
+        },
+        {
+          "_id": 384,
+          "imc": "35.3"
+        },
+        {
+          "_id": 394,
+          "imc": "35.3"
+        },
+        {
+          "_id": 230,
+          "imc": "35.2"
+        },
+        {
+          "_id": 786,
+          "imc": "35.1"
+        },
+        {
+          "_id": 222,
+          "imc": "34.8"
+        },
+        {
+          "_id": 345,
+          "imc": "34.8"
+        },
+        {
+          "_id": 415,
+          "imc": "34.7"
+        },
+        {
+          "_id": 912,
+          "imc": "34.7"
+        },
+        {
+          "_id": 611,
+          "imc": "34.6"
+        },
+        {
+          "_id": 711,
+          "imc": "34.3"
+        },
+        {
+          "_id": 14,
+          "imc": "34.2"
+        },
+        {
+          "_id": 414,
+          "imc": "34.0"
+        },
+        {
+          "_id": 416,
+          "imc": "33.9"
+        },
+        {
+          "_id": 41,
+          "imc": "33.8"
+        },
+        {
+          "_id": 444,
+          "imc": "33.7"
+        },
+        {
+          "_id": 406,
+          "imc": "33.5"
+        },
+        {
+          "_id": 622,
+          "imc": "33.3"
+        },
+        {
+          "_id": 903,
+          "imc": "33.1"
+        },
+        {
+          "_id": 410,
+          "imc": "33.0"
+        },
+        {
+          "_id": 802,
+          "imc": "32.9"
+        },
+        {
+          "_id": 581,
+          "imc": "32.8"
+        },
+        {
+          "_id": 774,
+          "imc": "32.8"
+        },
+        {
+          "_id": 808,
+          "imc": "32.6"
+        },
+        {
+          "_id": 204,
+          "imc": "32.5"
+        },
+        {
+          "_id": 234,
+          "imc": "32.5"
+        },
+        {
+          "_id": 668,
+          "imc": "32.5"
+        },
+        {
+          "_id": 456,
+          "imc": "32.2"
+        },
+        {
+          "_id": 519,
+          "imc": "32.2"
+        },
+        {
+          "_id": 464,
+          "imc": "31.9"
+        },
+        {
+          "_id": 968,
+          "imc": "31.8"
+        },
+        {
+          "_id": 803,
+          "imc": "31.7"
+        },
+        {
+          "_id": 902,
+          "imc": "31.5"
+        },
+        {
+          "_id": 131,
+          "imc": "31.2"
+        },
+        {
+          "_id": 967,
+          "imc": "31.2"
+        },
+        {
+          "_id": 130,
+          "imc": "30.7"
+        },
+        {
+          "_id": 923,
+          "imc": "30.5"
+        },
+        {
+          "_id": 49,
+          "imc": "30.3"
+        },
+        {
+          "_id": 588,
+          "imc": "30.3"
+        },
+        {
+          "_id": 139,
+          "imc": "30.0"
+        },
+        {
+          "_id": 140,
+          "imc": "29.9"
+        },
+        {
+          "_id": 969,
+          "imc": "29.9"
+        },
+        {
+          "_id": 64,
+          "imc": "29.8"
+        },
+        {
+          "_id": 634,
+          "imc": "29.8"
+        },
+        {
+          "_id": 822,
+          "imc": "29.8"
+        },
+        {
+          "_id": 280,
+          "imc": "29.6"
+        },
+        {
+          "_id": 212,
+          "imc": "29.1"
+        },
+        {
+          "_id": 589,
+          "imc": "29.0"
+        },
+        {
+          "_id": 134,
+          "imc": "28.9"
+        },
+        {
+          "_id": 65,
+          "imc": "28.8"
+        },
+        {
+          "_id": 181,
+          "imc": "28.8"
+        },
+        {
+          "_id": 323,
+          "imc": "28.8"
+        },
+        {
+          "_id": 718,
+          "imc": "28.5"
+        },
+        {
+          "_id": 322,
+          "imc": "28.4"
+        },
+        {
+          "_id": 996,
+          "imc": "28.4"
+        },
+        {
+          "_id": 281,
+          "imc": "28.3"
+        },
+        {
+          "_id": 110,
+          "imc": "28.2"
+        },
+        {
+          "_id": 180,
+          "imc": "28.0"
+        },
+        {
+          "_id": 490,
+          "imc": "27.8"
+        },
+        {
+          "_id": 336,
+          "imc": "27.2"
+        },
+        {
+          "_id": 549,
+          "imc": "27.2"
+        },
+        {
+          "_id": 392,
+          "imc": "26.7"
+        },
+        {
+          "_id": 659,
+          "imc": "26.7"
+        },
+        {
+          "_id": 53,
+          "imc": "26.4"
+        },
+        {
+          "_id": 433,
+          "imc": "26.2"
+        },
+        {
+          "_id": 489,
+          "imc": "26.2"
+        },
+        {
+          "_id": 796,
+          "imc": "26.2"
+        },
+        {
+          "_id": 179,
+          "imc": "26.1"
+        },
+        {
+          "_id": 432,
+          "imc": "25.9"
+        },
+        {
+          "_id": 778,
+          "imc": "25.5"
+        },
+        {
+          "_id": 942,
+          "imc": "25.4"
+        },
+        {
+          "_id": 625,
+          "imc": "23.9"
+        },
+        {
+          "_id": 777,
+          "imc": "23.3"
+        },
+        {
+          "_id": 371,
+          "imc": "23.2"
+        }
+      ],
+      "plan": {
+        "explainVersion": "1",
+        "stages": [
+          {
+            "$cursor": {
+              "queryPlanner": {
+                "namespace": "edge_visitas_1000.visitas",
+                "indexFilterSet": false,
+                "parsedQuery": {
+                  "$and": [
+                    {
+                      "estado": {
+                        "$eq": "cerrada"
+                      }
+                    },
+                    {
+                      "fecha": {
+                        "$lt": "2027-01-01 00:00:00"
+                      }
+                    },
+                    {
+                      "fecha": {
+                        "$gte": "2026-01-01 00:00:00"
+                      }
+                    }
+                  ]
+                },
+                "queryHash": "90F5D3B7",
+                "planCacheKey": "BD98DBE5",
+                "optimizationTimeMillis": 0,
+                "maxIndexedOrSolutionsReached": false,
+                "maxIndexedAndSolutionsReached": false,
+                "maxScansToExplodeReached": false,
+                "winningPlan": {
+                  "stage": "PROJECTION_DEFAULT",
+                  "transformBy": {
+                    "_id": 1,
+                    "resumen.imc": 1
+                  },
+                  "inputStage": {
+                    "stage": "SORT",
+                    "sortPattern": {
+                      "resumen.imc": -1,
+                      "_id": 1
+                    },
+                    "memLimit": 104857600,
+                    "limitAmount": 1000,
+                    "type": "simple",
+                    "inputStage": {
+                      "stage": "FETCH",
+                      "inputStage": {
+                        "stage": "IXSCAN",
+                        "keyPattern": {
+                          "estado": 1,
+                          "fecha": 1
+                        },
+                        "indexName": "visitas_estado_fecha",
+                        "isMultiKey": false,
+                        "multiKeyPaths": {
+                          "estado": [],
+                          "fecha": []
+                        },
+                        "isUnique": false,
+                        "isSparse": false,
+                        "isPartial": false,
+                        "indexVersion": 2,
+                        "direction": "forward",
+                        "indexBounds": {
+                          "estado": [
+                            "[\"cerrada\", \"cerrada\"]"
+                          ],
+                          "fecha": [
+                            "[new Date(1767225600000), new Date(1798761600000))"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "rejectedPlans": []
+              },
+              "executionStats": {
+                "executionSuccess": true,
+                "nReturned": 189,
+                "executionTimeMillis": 8,
+                "totalKeysExamined": 189,
+                "totalDocsExamined": 189,
+                "executionStages": {
+                  "stage": "PROJECTION_DEFAULT",
+                  "nReturned": 189,
+                  "executionTimeMillisEstimate": 0,
+                  "works": 380,
+                  "advanced": 189,
+                  "needTime": 190,
+                  "needYield": 0,
+                  "saveState": 1,
+                  "restoreState": 1,
+                  "isEOF": 1,
+                  "transformBy": {
+                    "_id": 1,
+                    "resumen.imc": 1
+                  },
+                  "inputStage": {
+                    "stage": "SORT",
+                    "nReturned": 189,
+                    "executionTimeMillisEstimate": 0,
+                    "works": 380,
+                    "advanced": 189,
+                    "needTime": 190,
+                    "needYield": 0,
+                    "saveState": 1,
+                    "restoreState": 1,
+                    "isEOF": 1,
+                    "sortPattern": {
+                      "resumen.imc": -1,
+                      "_id": 1
+                    },
+                    "memLimit": 104857600,
+                    "limitAmount": 1000,
+                    "type": "simple",
+                    "totalDataSizeSorted": 110159,
+                    "usedDisk": false,
+                    "spills": 0,
+                    "spilledDataStorageSize": 0,
+                    "inputStage": {
+                      "stage": "FETCH",
+                      "nReturned": 189,
+                      "executionTimeMillisEstimate": 0,
+                      "works": 190,
+                      "advanced": 189,
+                      "needTime": 0,
+                      "needYield": 0,
+                      "saveState": 1,
+                      "restoreState": 1,
+                      "isEOF": 1,
+                      "docsExamined": 189,
+                      "alreadyHasObj": 0,
+                      "inputStage": {
+                        "stage": "IXSCAN",
+                        "nReturned": 189,
+                        "executionTimeMillisEstimate": 0,
+                        "works": 190,
+                        "advanced": 189,
+                        "needTime": 0,
+                        "needYield": 0,
+                        "saveState": 1,
+                        "restoreState": 1,
+                        "isEOF": 1,
+                        "keyPattern": {
+                          "estado": 1,
+                          "fecha": 1
+                        },
+                        "indexName": "visitas_estado_fecha",
+                        "isMultiKey": false,
+                        "multiKeyPaths": {
+                          "estado": [],
+                          "fecha": []
+                        },
+                        "isUnique": false,
+                        "isSparse": false,
+                        "isPartial": false,
+                        "indexVersion": 2,
+                        "direction": "forward",
+                        "indexBounds": {
+                          "estado": [
+                            "[\"cerrada\", \"cerrada\"]"
+                          ],
+                          "fecha": [
+                            "[new Date(1767225600000), new Date(1798761600000))"
+                          ]
+                        },
+                        "keysExamined": 189,
+                        "seeks": 1,
+                        "dupsTested": 0,
+                        "dupsDropped": 0
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "nReturned": 189,
+            "executionTimeMillisEstimate": 0
+          },
+          {
+            "$project": {
+              "_id": true,
+              "imc": "$resumen.imc"
+            },
+            "nReturned": 189,
+            "executionTimeMillisEstimate": 7
+          }
+        ],
+        "serverInfo": {
+          "host": "edge-a",
+          "port": 27018,
+          "version": "7.0.40",
+          "gitVersion": "d18b92bf3d150c32f129aba9317efb627d3f5ab1"
+        },
+        "serverParameters": {
+          "internalQueryFacetBufferSizeBytes": 104857600,
+          "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+          "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+          "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+          "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+          "internalQueryProhibitBlockingMergeOnMongoS": 0,
+          "internalQueryMaxAddToSetBytes": 104857600,
+          "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+          "internalQueryFrameworkControl": "forceClassicEngine"
+        },
+        "command": {
+          "aggregate": "visitas",
+          "pipeline": [
+            {
+              "$match": {
+                "estado": "cerrada",
+                "fecha": {
+                  "$gte": "2026-01-01 00:00:00",
+                  "$lt": "2027-01-01 00:00:00"
+                }
+              }
+            },
+            {
+              "$sort": {
+                "resumen.imc": -1,
+                "_id": 1
+              }
+            },
+            {
+              "$limit": 1000
+            },
+            {
+              "$project": {
+                "_id": 1,
+                "imc": "$resumen.imc"
+              }
+            }
+          ],
+          "cursor": {},
+          "allowDiskUse": true,
+          "$db": "edge_visitas_1000"
+        },
+        "ok": 1.0
+      }
+    }
+  }
+}

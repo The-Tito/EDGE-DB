@@ -1,0 +1,12 @@
+[ 1339.957292] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,global_oom,task_memcg=/,task=postgres,pid=13574,uid=100
+[ 1339.957397] Out of memory: Killed process 13574 (postgres) total-vm:296696kB, anon-rss:152848kB, file-rss:192kB, shmem-rss:67348kB, UID:100 pgtables:556kB oom_score_adj:0
+[ 1797.258266] netconsole: netconsole: local port 6665
+[ 1797.258306] netconsole: netconsole: local IPv6 address fe80::c89c:edff:fee1:68aa
+[ 1797.258326] netconsole: netconsole: interface name 'usb0'
+[ 1797.258338] netconsole: netconsole: local ethernet address 'ff:ff:ff:ff:ff:ff'
+[ 1797.258351] netconsole: netconsole: remote port 16666
+[ 1797.258363] netconsole: netconsole: remote IPv6 address fe80::4fe:e86f:5be0:aadb
+[ 1797.258378] netconsole: netconsole: remote ethernet address be:31:42:9d:e8:51
+[ 1797.269288] printk: legacy console [netcon0] enabled
+[ 1797.270576] netconsole: network logging started
+[ 1797.323288] EDGE-MVER-PREFLIGHT

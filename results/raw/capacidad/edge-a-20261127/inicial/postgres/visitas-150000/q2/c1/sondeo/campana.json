@@ -1,0 +1,42 @@
+{
+  "consulta": "q2",
+  "referencia": {
+    "filas": 1000,
+    "sha256": "0dd046212c0a77aaf7913869f0b5c8c319de6d99a20c51d1762e6a6d3120ff92"
+  },
+  "config": {
+    "uso": "extra_capacidad",
+    "dispositivo": {
+      "host_ssh": "edge-a-usb",
+      "id": "edge-a",
+      "condicion_termica": "con_disipador"
+    },
+    "version_motor": "17.12 (Debian 17.12-0+deb13u1)",
+    "corrida": {
+      "warmup_s": 12,
+      "cooldown_s": 5,
+      "timeout_consulta_s": 5,
+      "repeticiones": 1,
+      "revisar_primera": false,
+      "temperatura_parada_c": 70,
+      "silencio_telemetria_s": 4,
+      "inicio_termico": {
+        "max_c": 46,
+        "muestras": 3,
+        "max_espera_s": 90
+      },
+      "medir_costo_muestreador": true,
+      "concurrencias": [
+        1
+      ],
+      "medicion_s": 30
+    }
+  },
+  "carga": {
+    "motor": "postgres",
+    "base": "edge_visitas_150000",
+    "dataset_id": "visitas-150000",
+    "dataset_sha256": "94e2b64d4531a3ebd0beb77393f1c8dc20be58264090de28474a8b447535f4d0",
+    "documentos": 150000
+  }
+}

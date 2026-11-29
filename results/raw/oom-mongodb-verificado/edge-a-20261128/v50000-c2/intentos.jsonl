@@ -1,0 +1,2 @@
+{"fase": "inicio", "clientes": 2, "epoch": 1795860035.742444}
+{"fase": "fin", "clientes": 2, "epoch": 1795860111.941616, "completo": false, "activas_max": 2, "seguridad": "silencio de telemetría", "resultados": [{"respuestas": 0, "error": "operation cancelled", "codigo": null}, {"respuestas": 0, "error": "operation cancelled", "codigo": null}]}

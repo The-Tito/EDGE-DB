@@ -1,0 +1,6 @@
+Imagen: DietPi_RPi234-ARMv8-Trixie.img.xz
+URL de origen (nombre fijo): https://dietpi.com/downloads/images/DietPi_RPi234-ARMv8-Trixie.img.xz
+Fecha local de creación del archivo: 2026-11-21
+Fecha de verificación y grabación: 2026-11-26
+SHA-256: 5235ae578b9c9d8ea7ca0056d71dda2ac84fd0f1ef4969684647d9741d256ca7
+Raspberry Pi Imager: 2.0.12

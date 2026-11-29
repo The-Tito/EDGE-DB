@@ -1,0 +1,5 @@
+edge-a
+a234f315-64a4-4ecb-8b45-42c4d33164cc
+IDX BOOT ID                          FIRST ENTRY                 LAST ENTRY
+  0 a234f31564a44ecb8b4542c4d33164cc Sat 2026-11-28 00:00:10 CST Sat 2026-11-28 00:12:48 CST
+Specifying boot ID or boot offset has no effect, no persistent journal was found.

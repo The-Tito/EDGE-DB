@@ -1,0 +1,4 @@
+{"t":{"$date":"2026-11-27T11:19:08.216-06:00"},"s":"I",  "c":"CONTROL",  "id":23138,   "ctx":"SignalHandler","msg":"Shutting down","attr":{"exitCode":0}}
+Sin procesos, paquetes, servicios ni puertos de ensayo de MongoDB o PostgreSQL.
+Montaje temporal retirado.
+Transferencia de MongoDB retirada.

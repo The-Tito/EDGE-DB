@@ -1,0 +1,145 @@
+[  905.676147] edge-a kernel: kswapd0: page allocation failure: order:0, mode:0x820(GFP_ATOMIC), nodemask=(null),cpuset=/,mems_allowed=0
+[  905.676494] edge-a kernel: CPU: 1 UID: 0 PID: 59 Comm: kswapd0 Not tainted 6.18.60+rpt-rpi-v8 #1 PREEMPT  Debian 1:6.18.60-1+rpt1
+[  905.676684] edge-a kernel: Hardware name: Raspberry Pi Zero 2 W Rev 1.0 (DT)
+[  905.676812] edge-a kernel: Call trace:
+[  905.676905] edge-a kernel:  show_stack+0x20/0x38 (C)
+[  905.677029] edge-a kernel:  dump_stack_lvl+0x60/0x80
+[  905.677128] edge-a kernel:  dump_stack+0x18/0x24
+[  905.677221] edge-a kernel:  warn_alloc+0x138/0x1c8
+[  905.677314] edge-a kernel:  __alloc_frozen_pages_noprof+0x528/0xf18
+[  905.677407] edge-a kernel:  __alloc_pages_noprof+0x18/0x40
+[  905.677498] edge-a kernel:  __page_frag_alloc_align+0x1c0/0x200
+[  905.677613] edge-a kernel:  __netdev_alloc_skb+0xdc/0x1d8
+[  905.677706] edge-a kernel:  rx_submit+0x98/0x1a8 [u_ether]
+[  905.677796] edge-a kernel:  rx_complete+0x98/0x260 [u_ether]
+[  905.677894] edge-a kernel:  usb_gadget_giveback_request+0x34/0x100
+[  905.677985] edge-a kernel:  dwc2_hsotg_complete_request+0x88/0x180
+[  905.678075] edge-a kernel:  dwc2_hsotg_handle_outdone+0xc0/0x1e0
+[  905.678164] edge-a kernel:  dwc2_hsotg_epint+0x298/0xf28
+[  905.678256] edge-a kernel:  dwc2_hsotg_irq+0x8a4/0xc50
+[  905.678376] edge-a kernel:  __handle_irq_event_percpu+0x64/0x2a8
+[  905.678467] edge-a kernel:  handle_irq_event+0x54/0xc0
+[  905.678561] edge-a kernel:  handle_level_irq+0xec/0x188
+[  905.678650] edge-a kernel:  handle_irq_desc+0x3c/0x68
+[  905.678738] edge-a kernel:  generic_handle_domain_irq+0x24/0x40
+[  905.678827] edge-a kernel:  bcm2836_chained_handle_irq+0x30/0x60
+[  905.678919] edge-a kernel:  handle_irq_desc+0x3c/0x68
+[  905.679007] edge-a kernel:  generic_handle_domain_irq+0x24/0x40
+[  905.679095] edge-a kernel:  bcm2836_arm_irqchip_handle_irq+0x54/0x80
+[  905.679199] edge-a kernel:  call_on_irq_stack+0x30/0x88
+[  905.679289] edge-a kernel:  do_interrupt_handler+0x88/0x98
+[  905.679379] edge-a kernel:  el1_interrupt+0x3c/0x60
+[  905.679468] edge-a kernel:  el1h_64_irq_handler+0x18/0x28
+[  905.679557] edge-a kernel:  el1h_64_irq+0x6c/0x70
+[  905.679646] edge-a kernel:  _raw_spin_unlock_irqrestore+0x10/0x60 (P)
+[  905.679742] edge-a kernel:  free_frozen_page_commit+0x16c/0x320
+[  905.679833] edge-a kernel:  free_unref_folios+0x2ac/0x840
+[  905.679924] edge-a kernel:  shrink_folio_list+0x9ec/0x1020
+[  905.680127] edge-a kernel:  evict_folios+0x290/0x750
+[  905.680230] edge-a kernel:  try_to_shrink_lruvec+0x16c/0x270
+[  905.680325] edge-a kernel:  shrink_one+0x78/0x220
+[  905.680422] edge-a kernel:  shrink_node+0xa84/0xdc0
+[  905.680512] edge-a kernel:  balance_pgdat+0x494/0x9f8
+[  905.680602] edge-a kernel:  kswapd+0x21c/0x4c0
+[  905.680690] edge-a kernel:  kthread+0x14c/0x210
+[  905.680794] edge-a kernel:  ret_from_fork+0x10/0x20
+[  905.680890] edge-a kernel: Mem-Info:
+[  905.680978] edge-a kernel: active_anon:23770 inactive_anon:0 isolated_anon:0
+                               active_file:20512 inactive_file:53657 isolated_file:0
+                               unevictable:0 dirty:7656 writeback:481
+                               slab_reclaimable:7589 slab_unreclaimable:4741
+                               mapped:21065 shmem:18593 pagetables:551
+                               sec_pagetables:0 bounce:0
+                               kernel_misc_reclaimable:0
+                               free:297 free_pcp:2707 free_cma:200
+[  905.681093] edge-a kernel: Node 0 active_anon:95080kB inactive_anon:0kB active_file:82048kB inactive_file:214628kB unevictable:0kB isolated(anon):0kB isolated(file):0kB mapped:84260kB dirty:30624kB writeback:1924kB shmem:74372kB kernel_stack:1888kB pagetables:2204kB sec_pagetables:0kB all_unreclaimable? no Balloon:0kB
+[  905.681192] edge-a kernel: Node 0 DMA free:1188kB boost:6168kB min:8912kB low:9596kB high:10280kB reserved_highatomic:0KB free_highatomic:0KB active_anon:95080kB inactive_anon:0kB active_file:82048kB inactive_file:214628kB unevictable:0kB writepending:32548kB zspages:0kB present:507904kB managed:473668kB mlocked:0kB bounce:0kB free_pcp:10828kB local_pcp:184kB free_cma:800kB
+[  905.681292] edge-a kernel: lowmem_reserve[]: 0 0 0 0
+[  905.681390] edge-a kernel: Node 0 DMA: 5*4kB (MC) 38*8kB (MC) 0*16kB 0*32kB 9*64kB (C) 1*128kB (C) 0*256kB 0*512kB 0*1024kB 0*2048kB 0*4096kB = 1028kB
+[  905.681518] edge-a kernel: 92805 total pagecache pages
+[  905.681620] edge-a kernel: 0 pages in swap cache
+[  905.681710] edge-a kernel: Free swap  = 0kB
+[  905.681800] edge-a kernel: Total swap = 0kB
+[  905.681896] edge-a kernel: 126976 pages RAM
+[  905.681991] edge-a kernel: 0 pages HighMem/MovableOnly
+[  905.682196] edge-a kernel: 8559 pages reserved
+[  905.682317] edge-a kernel: 16384 pages cma reserved
+[ 1340.095592] edge-a kernel: wpa_supplicant invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+[ 1340.516981] edge-a kernel: CPU: 2 UID: 0 PID: 402 Comm: wpa_supplicant Not tainted 6.18.60+rpt-rpi-v8 #1 PREEMPT  Debian 1:6.18.60-1+rpt1
+[ 1340.517254] edge-a kernel: Hardware name: Raspberry Pi Zero 2 W Rev 1.0 (DT)
+[ 1340.517406] edge-a kernel: Call trace:
+[ 1340.517552] edge-a kernel:  show_stack+0x20/0x38 (C)
+[ 1340.517699] edge-a kernel:  dump_stack_lvl+0x60/0x80
+[ 1340.517853] edge-a kernel:  dump_stack+0x18/0x24
+[ 1340.518002] edge-a kernel:  dump_header+0x48/0x178
+[ 1340.518150] edge-a kernel:  oom_kill_process+0x2a8/0x338
+[ 1340.518312] edge-a kernel:  out_of_memory+0xf4/0x5a8
+[ 1340.518458] edge-a kernel:  __alloc_frozen_pages_noprof+0xb24/0xf18
+[ 1340.518607] edge-a kernel:  alloc_pages_mpol+0x60/0x148
+[ 1340.518756] edge-a kernel:  alloc_frozen_pages_noprof+0x58/0x98
+[ 1340.518903] edge-a kernel:  folio_alloc_noprof+0x1c/0x40
+[ 1340.519059] edge-a kernel:  filemap_alloc_folio_noprof+0x144/0x160
+[ 1340.519205] edge-a kernel:  __filemap_get_folio+0x158/0x350
+[ 1340.519352] edge-a kernel:  filemap_fault+0x3a0/0xab0
+[ 1340.519514] edge-a kernel:  __do_fault+0x44/0x150
+[ 1340.519662] edge-a kernel:  __handle_mm_fault+0x554/0xd18
+[ 1340.519806] edge-a kernel:  handle_mm_fault+0xc8/0x340
+[ 1340.519950] edge-a kernel:  do_page_fault+0x13c/0x760
+[ 1340.520242] edge-a kernel:  do_translation_fault+0x4c/0x80
+[ 1340.520413] edge-a kernel:  do_mem_abort+0x48/0xa0
+[ 1340.520562] edge-a kernel:  el0_ia+0x58/0x110
+[ 1340.520707] edge-a kernel:  el0t_64_sync_handler+0xe0/0xe8
+[ 1340.520851] edge-a kernel:  el0t_64_sync+0x198/0x1a0
+[ 1340.521018] edge-a kernel: Mem-Info:
+[ 1340.521167] edge-a kernel: active_anon:30845 inactive_anon:69608 isolated_anon:0
+                               active_file:0 inactive_file:82 isolated_file:0
+                               unevictable:0 dirty:0 writeback:0
+                               slab_reclaimable:6438 slab_unreclaimable:4679
+                               mapped:18051 shmem:18839 pagetables:920
+                               sec_pagetables:0 bounce:0
+                               kernel_misc_reclaimable:0
+                               free:1858 free_pcp:0 free_cma:41
+[ 1340.521335] edge-a kernel: Node 0 active_anon:123380kB inactive_anon:278432kB active_file:8kB inactive_file:252kB unevictable:0kB isolated(anon):0kB isolated(file):0kB mapped:72204kB dirty:0kB writeback:0kB shmem:75356kB kernel_stack:1968kB pagetables:3680kB sec_pagetables:0kB all_unreclaimable? no Balloon:0kB
+[ 1340.521507] edge-a kernel: Node 0 DMA free:7432kB boost:6168kB min:8912kB low:9596kB high:10280kB reserved_highatomic:0KB free_highatomic:0KB active_anon:123380kB inactive_anon:278432kB active_file:8kB inactive_file:252kB unevictable:0kB writepending:0kB zspages:0kB present:507904kB managed:473668kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:164kB
+[ 1340.521668] edge-a kernel: lowmem_reserve[]: 0 0 0 0
+[ 1340.521815] edge-a kernel: Node 0 DMA: 169*4kB (UMEC) 50*8kB (UMEC) 220*16kB (UEC) 63*32kB (UE) 9*64kB (UE) 3*128kB (E) 0*256kB 0*512kB 0*1024kB 0*2048kB 0*4096kB = 7572kB
+[ 1340.521969] edge-a kernel: 18945 total pagecache pages
+[ 1340.522139] edge-a kernel: 0 pages in swap cache
+[ 1340.522287] edge-a kernel: Free swap  = 0kB
+[ 1340.522431] edge-a kernel: Total swap = 0kB
+[ 1340.522578] edge-a kernel: 126976 pages RAM
+[ 1340.522726] edge-a kernel: 0 pages HighMem/MovableOnly
+[ 1340.522872] edge-a kernel: 8559 pages reserved
+[ 1340.523015] edge-a kernel: 16384 pages cma reserved
+[ 1340.523186] edge-a kernel: Tasks state (memory values in pages):
+[ 1340.523334] edge-a kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+[ 1340.523484] edge-a kernel: [    128]     0   128     7293      438      256       56       126    77824        0          -250 systemd-journal
+[ 1340.523635] edge-a kernel: [    177]     0   177     8616      456      416       40         0    86016        0         -1000 systemd-udevd
+[ 1340.523791] edge-a kernel: [    300]     0   300     1116       53       32       21         0    45056        0             0 cron
+[ 1340.523943] edge-a kernel: [    402]     0   402     4621      480      431       49         0    69632        0             0 wpa_supplicant
+[ 1340.524156] edge-a kernel: [    407]     0   407     1393      222      160       62         0    40960        0             0 dhclient
+[ 1340.524307] edge-a kernel: [    453]     0   453     1185       69       32       37         0    40960        0             0 dropbear
+[ 1340.524475] edge-a kernel: [    456]     0   456     1202       59       32       27         0    36864        0             0 agetty
+[ 1340.524625] edge-a kernel: [    457]     0   457     1202       74       32       42         0    36864        0             0 agetty
+[ 1340.524775] edge-a kernel: [   8095]     0  8095     6473      534      256       46       232    86016        0             0 journalctl
+[ 1340.524925] edge-a kernel: [   8096]  1001  8096     1185       81       32       49         0    36864        0             0 dropbear
+[ 1340.525076] edge-a kernel: [   8098]  1001  8098     4303      283      256       27         0    69632        0             0 sudo
+[ 1340.525225] edge-a kernel: [   8103]     0  8103      705       37        0       37         0    40960        0             0 tail
+[ 1340.525376] edge-a kernel: [  10344]   100 10344    35628     1765      576       37      1152   131072        0          -900 postgres
+[ 1340.525538] edge-a kernel: [  10345]   100 10345    35923     1097      804       53       240   131072        0             0 postgres
+[ 1340.525687] edge-a kernel: [  10346]   100 10346    35871    17380      772       25     16583   262144        0             0 postgres
+[ 1340.525835] edge-a kernel: [  10348]   100 10348    35628     1194      612       38       544   122880        0             0 postgres
+[ 1340.525986] edge-a kernel: [  10349]   100 10349    36019     1088      676       21       391   167936        0             0 postgres
+[ 1340.526134] edge-a kernel: [  10350]   100 10350    35985      822      644       70       108   126976        0             0 postgres
+[ 1340.526282] edge-a kernel: [  10369]  1001 10369     1200       83       32       51         0    40960        0             0 dropbear
+[ 1340.526430] edge-a kernel: [  10407]  1001 10407     1185       47       32       15         0    40960        0             0 dropbear
+[ 1340.526579] edge-a kernel: [  10408]  1001 10408     1185       51       32       19         0    36864        0             0 dropbear
+[ 1340.526746] edge-a kernel: [  10409]  1001 10409     1102       99       32       67         0    36864        0             0 bash
+[ 1340.526978] edge-a kernel: [  10410]  1001 10410     1102       57       32       25         0    45056        0             0 bash
+[ 1340.527132] edge-a kernel: [  10411]  1001 10411     4303      311      256       55         0    65536        0             0 sudo
+[ 1340.527282] edge-a kernel: [  10416]   100 10416     4169      284      224       60         0    65536        0             0 psql
+[ 1340.527431] edge-a kernel: [  10428]   100 10428    36336     1646      988       68       590   143360        0             0 postgres
+[ 1340.527580] edge-a kernel: [  13573]   100 13573    74164    55092    38212       55     16825   569344        0             0 postgres
+[ 1340.527734] edge-a kernel: [  13574]   100 13574    74174    55097    38212       48     16837   569344        0             0 postgres
+[ 1340.527882] edge-a kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,global_oom,task_memcg=/,task=postgres,pid=13574,uid=100
+[ 1340.528097] edge-a kernel: Out of memory: Killed process 13574 (postgres) total-vm:296696kB, anon-rss:152848kB, file-rss:192kB, shmem-rss:67348kB, UID:100 pgtables:556kB oom_score_adj:0

@@ -1,0 +1,7 @@
+edge-a
+6.18.60+rpt-rpi-v8
+15d11dd0-9f28-4d3e-9a33-73161d157445
+Filename				Type		Size		Used		Priority
+throttled=0x0
+temp=37.0'C
+LISTEN 0      4096   127.0.0.1:27018 0.0.0.0:*

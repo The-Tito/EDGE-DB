@@ -1,0 +1,6 @@
+{"fase": "calibracion", "visitas": 100000, "inicio": 1795857158.9505348, "fin": 1795857164.3049548, "respuesta": {"_id": null, "grupos": 100000, "visitas": 100000, "bytes_muestra": 48696227}}
+{"fase": "config", "visitas": 100000, "allowDiskUse": false, "pid": 1218, "oom_inicial": 0, "ventana_s": 60}
+{"fase": "inicio", "clientes": 1, "epoch": 1795857167.62121}
+{"fase": "fin", "clientes": 1, "epoch": 1795857235.0849202, "completo": true, "activas_max": 1, "seguridad": null, "resultados": [{"respuestas": 8}]}
+{"fase": "inicio", "clientes": 2, "epoch": 1795857238.4008782}
+{"fase": "fin", "clientes": 2, "epoch": 1795857315.871357, "completo": false, "activas_max": 0, "seguridad": "silencio de telemetría", "resultados": [{"respuestas": 0, "error": "operation cancelled", "codigo": null}, {"respuestas": 0, "error": "operation cancelled", "codigo": null}]}

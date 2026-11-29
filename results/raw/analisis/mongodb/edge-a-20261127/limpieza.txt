@@ -1,0 +1,5 @@
+Sin proceso mongod ni escucha en 27018
+Archivos temporales del ensayo retirados
+un  postgresql-15-pllua
+un  postgresql-17-pllua
+un  postgresql-pgmp

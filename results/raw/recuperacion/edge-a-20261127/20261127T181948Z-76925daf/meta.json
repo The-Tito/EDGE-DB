@@ -1,0 +1,131 @@
+{
+  "config": {
+    "dispositivo": {
+      "host_ssh": "edge-a-usb",
+      "id": "edge-a",
+      "condicion_termica": "con_disipador"
+    },
+    "corrida": {
+      "warmup_s": 4,
+      "medicion_s": 12,
+      "cooldown_s": 4,
+      "timeout_consulta_s": 5,
+      "concurrencias": [
+        1,
+        2,
+        5
+      ],
+      "repeticiones": 1,
+      "temperatura_parada_c": 70,
+      "silencio_telemetria_s": 4
+    }
+  },
+  "carga": {
+    "motor": "mongo",
+    "base": "edge_visitas_1000",
+    "dataset_id": "visitas-1000",
+    "dataset_sha256": "a5df9c1dd621e66fbd2ae619cbb3f846af4058af5224553d4c57f26ac954b97a",
+    "documentos": 1000
+  },
+  "consulta": "q1",
+  "referencia": {
+    "filas": 48,
+    "sha256": "c6268aff3f9bbdc7dbc8776a4c47286c0b6e76a12b3fef6e8786691a69b1a6e1"
+  },
+  "run_id": "20261127T181948Z-76925daf",
+  "creado": "2026-11-27T18:19:48.353+00:00",
+  "concurrencia": 1,
+  "repeticion": 1,
+  "status": "completed",
+  "uso": "prueba_instrumental_5.2",
+  "estado_inicial": {
+    "hostname": "edge-a",
+    "os_version": "Debian GNU/Linux 13 (trixie)",
+    "kernel_version": "6.18.60+rpt-rpi-v8",
+    "arquitectura": "aarch64",
+    "modelo": "Raspberry Pi Zero 2 W Rev 1.0",
+    "boot_id": "2a91ff63-556b-426b-ae52-cbe4e16e471c",
+    "temp_mC": 38628,
+    "mem_available_kib": 334168,
+    "oom_kill": 0,
+    "throttled": "0x0"
+  },
+  "red_reloj": {
+    "rtt_ssh_min_ns": 4565542,
+    "desfase_pi_menos_mac_ns": -925212020699
+  },
+  "engine_version": "7.0.40",
+  "ancla_inicial": {
+    "rtt_s": 0.12719950004247949,
+    "monotonic_mac_s": 403231.73453041597,
+    "uptime_pi_s": 259.16
+  },
+  "ultima_muestra": {
+    "epoch_s": "1795802686",
+    "uptime_s": "280.69",
+    "cpu_pct": "1.008",
+    "cpu0_pct": "3.960",
+    "cpu1_pct": "0.000",
+    "cpu2_pct": "0.000",
+    "cpu3_pct": "1.000",
+    "mem_available_kib": "332480",
+    "engine_rss_kib": "156140",
+    "mmc_read_sectors": "250817",
+    "mmc_written_sectors": "555922",
+    "temp_mC": "39704",
+    "arm_Hz": "700000000",
+    "throttled": "0x0",
+    "oom_kill": "0"
+  },
+  "timestamp_start": "2026-11-27T18:19:55.912+00:00",
+  "inicio_monotonic_mac_ns": 403237508424625,
+  "estado_final": {
+    "hostname": "edge-a",
+    "os_version": "Debian GNU/Linux 13 (trixie)",
+    "kernel_version": "6.18.60+rpt-rpi-v8",
+    "arquitectura": "aarch64",
+    "modelo": "Raspberry Pi Zero 2 W Rev 1.0",
+    "boot_id": "2a91ff63-556b-426b-ae52-cbe4e16e471c",
+    "temp_mC": 39166,
+    "mem_available_kib": 332524,
+    "oom_kill": 0,
+    "throttled": "0x0"
+  },
+  "ancla_final": {
+    "rtt_s": 0.1406131669646129,
+    "monotonic_mac_s": 403253.9016871245,
+    "uptime_pi_s": 281.33
+  },
+  "fin_monotonic_mac_ns": 403249513040041,
+  "duracion_medida_s": 12.004615416,
+  "consultas_completas": 221,
+  "respuestas_por_cliente": [
+    221
+  ],
+  "intervalo_telemetria": {
+    "inicio_medido_uptime_pi_s": 265.0074939589831,
+    "fin_medido_uptime_pi_s": 276.864909875032,
+    "primera_muestra_uptime_pi_s": 265.69,
+    "ultima_muestra_uptime_pi_s": 276.69,
+    "muestras": 12,
+    "desfase_uptime_menos_monotonic_s": [
+      -402972.648130166,
+      -402972.500930666
+    ]
+  },
+  "metricas": {
+    "throughput_qps": 18.409586008515245,
+    "latency_p50_ms": 54.15125,
+    "latency_p95_ms": 55.094,
+    "latency_p99_ms": 55.685709,
+    "cpu_percent_mean": 25.15290909090909,
+    "cpu_percent_max": 26.0,
+    "rss_max_mb": 159.88736,
+    "available_memory_min_mb": 340.217856,
+    "io_read_bytes": 0,
+    "io_write_bytes": 110592,
+    "temperature_max_c": 40.242,
+    "cpu_frequency_mean_mhz": 1000.0,
+    "throttling_flags": "0x0"
+  }
+}

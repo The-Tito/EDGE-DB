@@ -1,0 +1,5 @@
+edge-a
+fe80::4fe:e86f:5be0:aadb%usb0 53601 fe80::c89c:edff:fee1:68aa%usb0 22
+aarch64
+Filename				Type		Size		Used		Priority
+throttled=0x0

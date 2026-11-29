@@ -1,0 +1,4 @@
+{"fase": "calibracion", "visitas": 100000, "inicio": 1795855651.640109, "fin": 1795855657.864871, "respuesta": {"_id": null, "grupos": 100000, "visitas": 100000, "bytes_muestra": 48696227}}
+{"fase": "config", "visitas": 100000, "allowDiskUse": false, "pid": 701, "oom_inicial": 0, "ventana_s": 60}
+{"fase": "inicio", "clientes": 1, "epoch": 1795855661.17907}
+{"fase": "fin", "clientes": 1, "epoch": 1795855737.910173, "completo": false, "activas_max": 0, "seguridad": "silencio de telemetría", "resultados": [{"respuestas": 0, "error": "127.0.0.1:37018: timed out (configured timeouts: timeoutMS: 75000.0ms, connectTimeoutMS: 20000.0ms)", "codigo": null}]}

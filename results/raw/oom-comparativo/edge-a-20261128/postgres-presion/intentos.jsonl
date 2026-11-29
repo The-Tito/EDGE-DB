@@ -1,0 +1,9 @@
+{"fase": "config", "visitas": 100000, "pid": 10344, "oom_inicial": 0, "ventana_s": 60}
+{"fase": "calibracion", "work_mem_mb": 8, "inicio": 1795859128.001142, "fin": 1795859194.226049, "resultado": {"grupos": 100000, "visitas": 100000, "bytes_muestra": 51011167}, "temp_written_blocks": 15805}
+{"fase": "calibracion", "work_mem_mb": 16, "inicio": 1795859197.641827, "fin": 1795859231.755132, "resultado": {"grupos": 100000, "visitas": 100000, "bytes_muestra": 51011167}, "temp_written_blocks": 15795}
+{"fase": "calibracion", "work_mem_mb": 32, "inicio": 1795859235.176179, "fin": 1795859270.148584, "resultado": {"grupos": 100000, "visitas": 100000, "bytes_muestra": 51011167}, "temp_written_blocks": 15793}
+{"fase": "calibracion", "work_mem_mb": 64, "inicio": 1795859273.575403, "fin": 1795859306.005004, "resultado": {"grupos": 100000, "visitas": 100000, "bytes_muestra": 51011167}, "temp_written_blocks": 6759}
+{"fase": "inicio", "work_mem_mb": 64, "clientes": 1, "inicio": 1795859309.3306189}
+{"fase": "ventana", "work_mem_mb": 64, "clientes": 1, "inicio": 1795859309.3306189, "fin": 1795859374.8840342, "completo": true, "resultados": [{"respuestas": 5}], "seguridad": null}
+{"fase": "inicio", "work_mem_mb": 64, "clientes": 2, "inicio": 1795859378.214714}
+{"fase": "ventana", "work_mem_mb": 64, "clientes": 2, "inicio": 1795859378.214714, "fin": 1795859392.431364, "completo": false, "resultados": [{"respuestas": 0, "error": "consuming input failed: SSL error: unexpected eof while reading", "codigo": null}, {"respuestas": 0, "error": "consuming input failed: SSL error: unexpected eof while reading", "codigo": null}], "seguridad": null}

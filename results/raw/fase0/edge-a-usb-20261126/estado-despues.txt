@@ -1,0 +1,6 @@
+2026-11-26T22:40:13-06:00
+694.17 2707.96
+wlan0            DOWN           88:a2:9e:89:ce:f1 <BROADCAST,MULTICAST>
+usb0             UP             ca:9c:ed:e1:68:aa <BROADCAST,MULTICAST,UP,LOWER_UP>
+throttled=0x0
+-- No entries --

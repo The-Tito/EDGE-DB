@@ -1,0 +1,142 @@
+## fecha_utc
+2026-11-26T08:02:45Z
+## estado_systemd
+running
+## modelo
+Raspberry Pi Zero 2 W Rev 1.0
+## serie
+Serial		: 00000000e7df6480
+## os_release
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.7
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+## dietpi_version
+no aplica
+## kernel
+Linux edge-a 6.18.50+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.50-1+rpt1 (2026-09-11) aarch64 GNU/Linux
+## arquitectura
+arm64
+## glibc
+ldd (Debian GLIBC 2.41-12+rpt1+deb13u4) 2.41
+## openssl
+OpenSSL 3.5.7 9 Jun 2026 (Library: OpenSSL 3.5.7 9 Jun 2026)
+## postgresql_disponible
+postgresql:
+  Installed: (none)
+  Candidate: 17+278
+  Version table:
+     17+278 500
+        500 http://deb.debian.org/debian trixie/main arm64 Packages
+        500 http://deb.debian.org/debian trixie/main armhf Packages
+## arranque
+Startup finished in 5.225s (kernel) + 1min 7.174s (userspace) = 1min 12.399s
+multi-user.target reached after 29.220s in userspace.
+## arranque_por_unidad
+37.419s NetworkManager-wait-online.service
+14.469s NetworkManager.service
+ 3.884s cloud-init-main.service
+ 2.504s rpi-resize-swap-file.service
+ 2.112s dev-mmcblk0p2.device
+ 1.344s cloud-init-local.service
+ 1.270s systemd-fsck@dev-disk-by\x2dpartuuid-65749d8a\x2d01.service
+  947ms e2scrub_reap.service
+  898ms user@1000.service
+  635ms keyboard-setup.service
+  604ms systemd-udev-trigger.service
+  498ms systemd-journald.service
+  469ms cloud-final.service
+  429ms avahi-daemon.service
+  421ms bluetooth.service
+  412ms systemd-zram-setup@zram0.service
+  405ms systemd-rfkill.service
+  402ms systemd-udevd.service
+  393ms cloud-config.service
+  364ms cloud-init-network.service
+## servicios_activos
+avahi-daemon.service      loaded active running Avahi mDNS/DNS-SD Stack
+bluetooth.service         loaded active running Bluetooth service
+cron.service              loaded active running Regular background program processing daemon
+dbus.service              loaded active running D-Bus System Message Bus
+getty@tty1.service        loaded active running Getty on tty1
+NetworkManager.service    loaded active running Network Manager
+ssh.service               loaded active running OpenBSD Secure Shell server
+systemd-journald.service  loaded active running Journal Service
+systemd-logind.service    loaded active running User Login Management
+systemd-timesyncd.service loaded active running Network Time Synchronization
+systemd-udevd.service     loaded active running Rule-based Manager for Device Events and Files
+user@1000.service         loaded active running User Manager for UID 1000
+wpa_supplicant.service    loaded active running WPA supplicant
+## timers
+Thu 2026-11-26 02:14:03 CST    11min -                           - systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Thu 2026-11-26 02:37:35 CST    34min Mon 2026-10-05 18:28:28 CST - apt-daily-upgrade.timer      apt-daily-upgrade.service
+Thu 2026-11-26 02:45:40 CST    42min Mon 2026-10-05 18:28:28 CST - logrotate.timer              logrotate.service
+Thu 2026-11-26 03:32:36 CST 1h 29min Mon 2026-10-05 18:28:28 CST - apt-daily.timer              apt-daily.service
+Thu 2026-11-26 04:59:03 CST 2h 56min -                           - rpi-zram-writeback.timer     rpi-zram-writeback.service
+Thu 2026-11-26 13:52:23 CST      11h Mon 2026-10-05 18:28:28 CST - man-db.timer                 man-db.service
+Fri 2026-11-27 00:00:00 CST      21h Thu 2026-11-26 01:25:31 CST - dpkg-db-backup.timer         dpkg-db-backup.service
+Sun 2026-11-29 03:10:28 CST   3 days Thu 2026-11-26 01:25:31 CST - e2scrub_all.timer            e2scrub_all.service
+Mon 2026-11-30 01:12:00 CST   3 days Thu 2026-11-26 01:41:13 CST - fstrim.timer                 fstrim.service
+## swap
+Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	424956		0		100
+## zram
+/sys/block/zram0
+## disco
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mmcblk0p2   29G  2.3G   25G   9% /
+## cmdline
+coherent_pool=1M 8250.nr_uarts=0 snd_bcm2835.enable_headphones=0 cgroup_disable=memory snd_bcm2835.enable_hdmi=1 snd_bcm2835.enable_hdmi=0  smsc95xx.macaddr=B8:27:EB:DF:64:80 vc_mem.mem_base=0x1ec00000 vc_mem.mem_size=0x20000000  console=ttyS0,115200 console=tty1 root=PARTUUID=65749d8a-02 rootfstype=ext4 fsck.repair=yes rootwait cfg80211.ieee80211_regdom=MX
+## reloj
+               Local time: Thu 2026-11-26 02:02:53 CST
+           Universal time: Thu 2026-11-26 08:02:53 UTC
+                 RTC time: n/a
+                Time zone: America/Mexico_City (CST, -0600)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+## red
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+wlan0            UP             172.20.10.3/28 fe80::8aa2:9eff:fe89:cef1/64
+## vcgencmd_version
+Sep 14 2026 14:50:41
+Copyright (c) 2012 Broadcom
+version a86983925695a7e63166327d7c002d64040ed31d (clean) (release) (start)
+## memoria_arm_gpu
+arm=448M
+gpu=64M
+## throttled_inicio
+throttled=0x0
+## dmesg_errores_avisos
+[    2.596405] Core Release: 2.80a
+[    2.597240] Setting default values for core params
+[    2.598063] Finished setting default values for core params
+[    2.799115] Using Buffer DMA mode
+[    2.799907] Periodic Transfer Interrupt Enhancement - disabled
+[    2.800724] Multiprocessor Interrupt Enhancement - disabled
+[    2.801579] OTG VER PARAM: 0, OTG VER FLAG: 0
+[    2.802398] Dedicated Tx FIFOs mode
+[    2.806064] INFO:: FIQ DMA bounce buffers: virt = ffffffc080cd3000 dma = 0x00000000cb400000 len=9024
+[    2.807784] FIQ FSM acceleration enabled for :
+               Non-periodic Split Transactions
+               Periodic Split Transactions
+               High-Speed Isochronous Endpoints
+               Interrupt/Control Split Transaction hack enabled
+[    2.811680] INFO:: MPHI regs_base at ffffffc08006d000
+[    2.814785] Init: Port Power? op_state=1
+[    2.815508] Init: Power Port (0)
+[    3.085553] mmc0: host does not support reading read-only switch, assuming write-enable
+[   12.863249] snd_bcm2835: module is from the staging directory, the quality is unknown, you have been warned.
+[   13.053347] vc_sm_cma: module is from the staging directory, the quality is unknown, you have been warned.
+[   13.095911] bcm2835_mmal_vchiq: module is from the staging directory, the quality is unknown, you have been warned.
+[   13.125432] bcm2835_isp: module is from the staging directory, the quality is unknown, you have been warned.
+[   13.128369] bcm2835_v4l2: module is from the staging directory, the quality is unknown, you have been warned.
+[   13.147626] hci_uart_bcm serial0-0: supply vbat not found, using dummy regulator
+[   13.147888] hci_uart_bcm serial0-0: supply vddio not found, using dummy regulator
+[   13.448607] bcm2835_codec: module is from the staging directory, the quality is unknown, you have been warned.

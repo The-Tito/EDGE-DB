@@ -1,20 +1,20 @@
 # Protocolo
 
-Especificación, decisiones y registro del experimento.
+Especificación, decisiones (ADR) y registro del experimento, según el playbook §13. El plan, el análisis
+inicial y la memoria de trabajo (grafo de conocimiento, análisis por etapa) están en `../context/`.
 
 | Archivo | Contenido |
 |---|---|
 | `EDGE_DB_Playbook_Raspberry_Pi_Zero_2W.pdf` | Playbook del profesor (especificación) |
-| `analisis-inicial.md` | Análisis del playbook: qué se pide, cambios respecto al antecedente, supuestos S1–S10, riesgos |
-| `plan-implementacion.md` | Tareas T-01 a T-12 con criterios de cierre |
 | `decisiones/` | Decisiones de diseño (ADR) |
 | `evidencia/` | Capturas y documentos que respaldan decisiones externas (profesor, compras) |
 | `bitacora.md` | Registro cronológico: paso · resultado · decisión · evidencia |
-| `HANDOFF.md` | Estado vigente y siguiente tarea (se lee al retomar una sesión) |
-| `HISTORIAL.md` | Lo que dejó de ser vigente en el HANDOFF |
+| `supuestos.md` | Supuestos S1–S10 del playbook con estado, forma de verificarse, etapa y evidencia |
+| `desviaciones.md` | Diferencias con el playbook (DV-xx): motivo, impacto y ADR |
+| `sistema-operativo.md` | Selección del SO (T-13): criterios, descartes, candidatos, protocolo y comparación |
+| `runbook-dia-pi.md` | Pasos para repetir la matriz formal en la placa, desde la microSD hasta consolidar (T-12, D-57) |
 
-Se agregarán: `supuestos.md`, `desviaciones.md`, `equivalencias-orders.md`, `factibilidad.md` y
-`runbook-dia-pi.md` (ver el plan).
+[Equivalencias de Q1 y Q2](equivalencias-orders.md) · [Factibilidad](factibilidad.md)
 
 ## Fuentes
 

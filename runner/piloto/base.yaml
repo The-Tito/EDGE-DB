@@ -1,0 +1,20 @@
+# Ventanas exploratorias del piloto 5.3 en Raspberry A.
+uso: piloto_5.3
+dispositivo:
+  host_ssh: edge-a-usb
+  id: edge-a
+  condicion_termica: con_disipador
+corrida:
+  warmup_s: 4
+  medicion_s: 12
+  cooldown_s: 4
+  timeout_consulta_s: 5
+  concurrencias: [1]
+  repeticiones: 3
+  temperatura_parada_c: 70
+  silencio_telemetria_s: 4
+  inicio_termico:
+    max_c: 46
+    muestras: 3
+    max_espera_s: 90
+  medir_costo_muestreador: true

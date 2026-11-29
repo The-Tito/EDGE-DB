@@ -1,0 +1,13 @@
+Sin procesos, paquetes, servicios ni puertos de ensayo de MongoDB o PostgreSQL.
+edge-a
+aarch64
+6.18.60+rpt-rpi-v8
+8576a94b-8ff0-46d4-9016-a5bfffae687d
+Filename				Type		Size		Used		Priority
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G  805M   27G   3% /
+MemAvailable:     404428 kB
+temp=41.9'C
+throttled=0x0
+usb0             UP             fe80::c89c:edff:fee1:68aa/64
+LISTEN 0      4096   127.0.0.1:27018 0.0.0.0:*

@@ -1,0 +1,33 @@
+# Matriz de Raspberry A autorizada por D-48 (ADR-010).
+uso: matriz_final_6.1
+dispositivo:
+  host_ssh: edge-a-usb
+  id: edge-a
+  condicion_termica: con_disipador
+versiones:
+  mongo: "7.0.40"
+  postgres: "17.12 (Debian 17.12-0+deb13u1)"
+corrida:
+  warmup_s: 12
+  cooldown_s: 5
+  timeout_consulta_s: 5
+  repeticiones: 5
+  revisar_primera: true
+  temperatura_parada_c: 70
+  silencio_telemetria_s: 4
+  inicio_termico:
+    max_c: 46
+    muestras: 3
+    max_espera_s: 90
+  medir_costo_muestreador: true
+tamanos:
+  1000:
+    concurrencias: [1]
+    medicion_s:
+      q1: 20
+      q2: 20
+  50000:
+    concurrencias: [1, 2, 5]
+    medicion_s:
+      q1: 300
+      q2: 30

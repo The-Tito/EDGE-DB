@@ -1,0 +1,80 @@
+Running as unit: edge-mongo-cap.service; invocation ID: 8b1725365da34e8c88e445ee3433ef30
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/private/tmp/edge-oom-db/runner/oom_mongodb.py", line 297, in <module>
+    experimentar(parser.parse_args().salida)
+  File "/private/tmp/edge-oom-db/runner/oom_mongodb.py", line 220, in experimentar
+    respuesta = consulta(cliente[BASE].visitas, n, acumulados[n])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/edge-oom-db/runner/oom_mongodb.py", line 58, in consulta
+    (recibida,) = coleccion.aggregate(
+                  ^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/edge-oom-db/.venv/lib/python3.12/site-packages/pymongo/synchronous/collection.py", line 3025, in aggregate
+    return self._aggregate(
+           ^^^^^^^^^^^^^^^^
+  File "/private/tmp/edge-oom-db/.venv/lib/python3.12/site-packages/pymongo/_csot.py", line 136, in csot_wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/edge-oom-db/.venv/lib/python3.12/site-packages/pymongo/synchronous/collection.py", line 2919, in _aggregate
+    return self._database.client._retryable_read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/edge-oom-db/.venv/lib/python3.12/site-packages/pymongo/synchronous/mongo_client.py", line 2149, in _retryable_read
+    return self._retry_internal(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/edge-oom-db/.venv/lib/python3.12/site-packages/pymongo/_csot.py", line 136, in csot_wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/edge-oom-db/.venv/lib/python3.12/site-packages/pymongo/synchronous/mongo_client.py", line 2109, in _retry_internal
+    ).run()
+      ^^^^^
+  File "/private/tmp/edge-oom-db/.venv/lib/python3.12/site-packages/pymongo/synchronous/mongo_client.py", line 2928, in run
+    self._check_last_error()
+  File "/private/tmp/edge-oom-db/.venv/lib/python3.12/site-packages/pymongo/mongo_client_shared.py", line 239, in _check_last_error
+    raise self._last_error
+  File "/private/tmp/edge-oom-db/.venv/lib/python3.12/site-packages/pymongo/synchronous/mongo_client.py", line 2917, in run
+    res = self._read() if self._is_read else self._write()
+          ^^^^^^^^^^^^
+  File "/private/tmp/edge-oom-db/.venv/lib/python3.12/site-packages/pymongo/synchronous/mongo_client.py", line 3123, in _read
+    return self._run_read_func(conn, read_pref)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/edge-oom-db/.venv/lib/python3.12/site-packages/pymongo/synchronous/mongo_client.py", line 3132, in _run_read_func
+    return self._func(self._session, self._server, conn, read_pref)  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/edge-oom-db/.venv/lib/python3.12/site-packages/pymongo/synchronous/aggregation.py", line 162, in get_cursor
+    result = conn.command(
+             ^^^^^^^^^^^^^
+  File "/private/tmp/edge-oom-db/.venv/lib/python3.12/site-packages/pymongo/synchronous/helpers.py", line 50, in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/edge-oom-db/.venv/lib/python3.12/site-packages/pymongo/synchronous/pool.py", line 311, in command
+    self._raise_connection_failure(error)
+  File "/private/tmp/edge-oom-db/.venv/lib/python3.12/site-packages/pymongo/synchronous/pool.py", line 416, in _raise_connection_failure
+    raise error
+  File "/private/tmp/edge-oom-db/.venv/lib/python3.12/site-packages/pymongo/synchronous/pool.py", line 286, in command
+    return run_command(
+           ^^^^^^^^^^^^
+  File "/private/tmp/edge-oom-db/.venv/lib/python3.12/site-packages/pymongo/synchronous/command_runner.py", line 444, in run_command
+    docs, _, _ = _run_command(
+                 ^^^^^^^^^^^^^
+  File "/private/tmp/edge-oom-db/.venv/lib/python3.12/site-packages/pymongo/synchronous/command_runner.py", line 192, in _run_command
+    reply = conn.receive_message(request_id)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/edge-oom-db/.venv/lib/python3.12/site-packages/pymongo/synchronous/pool.py", line 339, in receive_message
+    self._raise_connection_failure(error)
+  File "/private/tmp/edge-oom-db/.venv/lib/python3.12/site-packages/pymongo/synchronous/pool.py", line 416, in _raise_connection_failure
+    raise error
+  File "/private/tmp/edge-oom-db/.venv/lib/python3.12/site-packages/pymongo/synchronous/pool.py", line 336, in receive_message
+    return receive_message(self, request_id, self.max_message_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/edge-oom-db/.venv/lib/python3.12/site-packages/pymongo/network_layer.py", line 751, in receive_message
+    length, _, response_to, op_code = _UNPACK_HEADER(receive_data(conn, 16, deadline))
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/edge-oom-db/.venv/lib/python3.12/site-packages/pymongo/network_layer.py", line 339, in receive_data
+    raise _OperationCancelled("operation cancelled") from None
+pymongo.errors._OperationCancelled: operation cancelled
+Connection timed out during banner exchange
+Connection to fe80::c89c:edff:fee1:68aa%en10 port 22 timed out
+Exit request sent.
+Connection timed out during banner exchange
+Connection to fe80::c89c:edff:fee1:68aa%en10 port 22 timed out

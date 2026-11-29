@@ -1,6 +1,6 @@
 ---
 name: factibilidad-motor
-description: Ejecuta y documenta la fase de factibilidad de un motor (MongoDB o PostgreSQL) en la Raspberry Pi o en la Pi simulada, siguiendo el playbook §7 y §8 Fase 1. Úsala cuando el usuario pida instalar, probar o cambiar de motor, o verificar que no quedaron restos del motor anterior.
+description: Ejecuta y documenta la fase de factibilidad de un motor (MongoDB o PostgreSQL) en la Raspberry Pi, siguiendo el playbook §7 y §8 Fase 1. Úsala cuando el usuario pida instalar, probar o cambiar de motor, o verificar que no quedaron restos del motor anterior.
 ---
 
 # Factibilidad de un motor
@@ -11,12 +11,12 @@ sustituye en silencio (playbook §7).
 
 ## Antes de empezar
 
-1. Identifica el destino: `edge-a`, `edge-b` o la Pi simulada. Si es la simulada, todo lo medido va a
-   `results/entorno_prueba/` y no es un resultado.
+1. Identifica el destino: `edge-a` o `edge-b`. No hay Pi simulada (ADR-004); nada medido fuera de la
+   tarjeta es un resultado (ADR-003).
 2. Verifica que **el otro motor no esté instalado ni activo** (`provision/<otro>/verificar_limpieza.sh`).
    Si quedan restos, detente y avisa.
-3. Confirma con el usuario la versión e instalación a usar si hay más de una opción (en MongoDB, ver la
-   tabla de factibilidad previa de QEMU en `protocol/`). No elijas tú una versión distinta a la acordada.
+3. Confirma con el usuario la versión e instalación a usar si hay más de una opción (en MongoDB, ver el
+   análisis de T-14 y la decisión A-06). No elijas tú una versión distinta a la acordada.
 
 ## Pasos (playbook §7)
 

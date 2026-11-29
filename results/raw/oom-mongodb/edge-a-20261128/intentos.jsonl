@@ -1,0 +1,2 @@
+{"fase": "calibracion", "visitas": 50000, "inicio": 1795854465.039228, "fin": 1795854467.521214, "respuesta": {"_id": null, "grupos": 50000, "visitas": 50000, "bytes_muestra": 24328902}}
+{"fase": "calibracion", "visitas": 100000, "inicio": 1795854467.5214741, "fin": 1795854472.9251041, "respuesta": {"_id": null, "grupos": 100000, "visitas": 100000, "bytes_muestra": 48696227}}

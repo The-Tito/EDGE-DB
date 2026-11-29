@@ -1,0 +1,13 @@
+{
+  "dataset_sha256": "ecab751b0b334b4d9d4669067bdae8dbf3a4459c6c752051eafa47b5163f4f74",
+  "coincidencias": {
+    "q1": {
+      "filas": 48,
+      "sha256": "284a98991ab747eef98a88c4b9d8c52483a717fc6575b89bfac4b9d533afe107"
+    },
+    "q2": {
+      "filas": 1000,
+      "sha256": "5e6a5087274c0b71f2290993a9525f4e71eb6efefb60d121f9772e55ca9ff181"
+    }
+  }
+}

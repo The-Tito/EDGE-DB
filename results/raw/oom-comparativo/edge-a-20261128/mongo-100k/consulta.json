@@ -1,0 +1,44 @@
+[
+  {
+    "$match": {
+      "_id": {
+        "$lte": 100000
+      }
+    }
+  },
+  {
+    "$group": {
+      "_id": {
+        "paciente": "$paciente_id",
+        "dia": {
+          "$dateTrunc": {
+            "date": "$fecha",
+            "unit": "day"
+          }
+        }
+      },
+      "visitas": {
+        "$sum": 1
+      },
+      "primera": {
+        "$first": "$$ROOT"
+      }
+    }
+  },
+  {
+    "$group": {
+      "_id": null,
+      "grupos": {
+        "$sum": 1
+      },
+      "visitas": {
+        "$sum": "$visitas"
+      },
+      "bytes_muestra": {
+        "$sum": {
+          "$bsonSize": "$primera"
+        }
+      }
+    }
+  }
+]
