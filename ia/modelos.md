@@ -20,6 +20,7 @@ petición está en `registro-prompts.md`; las revisiones del texto generado, en 
 | GPT-6.2 Sol | `gpt-6.2-sol` | Codex, subagente `analisis` con esfuerzo `high` | 2026-11-27 | Revisión técnica del plan de la etapa 3 (T-04, T-14) |
 | GPT-6 (Codex) | Identificador exacto del hilo sin confirmar | Codex con búsqueda web | 2026-11-27 | Investigación documental de MongoDB e inspección de artefactos (T-14, 3.1) |
 | GPT-6.2 Sol | `gpt-6.2-sol` | Codex, subagente de análisis con esfuerzo `high` | 2026-11-27 | Revisión técnica de fuentes de MongoDB en ARMv8.0 (T-14, 3.1) |
+| Claude Sonnet 5.5 | `claude-sonnet-5-5` | Claude Code (extensión de VS Code) | 2026-11-27 | Estimación de la duración de la matriz final y reconstrucción del estado al cerrar la sesión (HANDOFF, HISTORIAL, bitácora) |
 | GPT-6.2 Astra | `gpt-6.2-astra` | Codex | 2026-11-27 | Auditoría documental de alternativas MongoDB (T-14, 3.1) |
 | GPT-6.2 Sol | `gpt-6.2-sol` | Codex | 2026-11-27 | Ensayo preliminar de MongoDB en Raspberry A (T-14, 3.2) |
 | GPT-6.2 Sol | `gpt-6.2-sol` | Codex | 2026-11-27 | Investigación y comprobación de PostgreSQL (A-08, 3.5) |
@@ -45,6 +46,8 @@ El comportamiento del asistente está definido en archivos versionados, que form
 | GPT-6.2 Sol | `gpt-6.2-sol` | Codex | 2026-11-28 | Ensayo de presión de memoria de Raspberry A (T-10) |
 | GPT-6.2 Sol | `gpt-6.2-sol` | Codex | 2026-11-28 | Ensayo sintético de OOM global (T-10, D-49) |
 | GPT-6.2 Sol | `gpt-6.2-sol` | Codex | 2026-11-28 | Calibración de la agregación de MongoDB para observar OOM (T-10) |
+| GPT-6.2 Sol | `gpt-6.2-sol` | Codex | 2026-11-28 | Redacción y verificación del reporte V1 (T-11) |
+| Claude Opus 5.5 | `claude-opus-5-5` | Claude Code (extensión de VS Code) | 2026-11-28 | Revisión crítica y correcciones del reporte V1, y limpieza de worktrees (T-11) |
 
 ## Criterio de uso
 

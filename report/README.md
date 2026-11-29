@@ -14,3 +14,18 @@ desde `results/`. Tarea T-11.
 [Ensayo comparativo de presión de memoria](oom-comparativo.md)
 
 [Búsqueda de OOM en MongoDB con captura del kernel](oom-mongodb-verificado.md)
+
+## Reporte V1 para revisión
+
+Desde la raíz, con Python 3.13, Tectonic y las dependencias de
+`runner/requirements.txt` y `runner/requirements-figuras.txt` instaladas:
+
+```sh
+python -m report.generar
+(cd report && tectonic --keep-logs main.tex)
+```
+
+El generador consolida la matriz física, comprueba la cobertura de los
+archivos de latencias y produce tablas y figuras en `report/generados/`.
+El PDF queda en `report/main.pdf`. La regla de selección de las trazas
+térmicas y sus identificadores se muestran en el reporte.

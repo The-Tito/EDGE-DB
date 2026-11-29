@@ -549,6 +549,20 @@ por USB con Q1 y telemetría alineada. Cabecera y métricas cotejadas contra
 el playbook y las series crudas.
 **Revisión humana:** Plan aprobado. Implementación de 5.1 para revisión.
 
+## 2026-11-27 — Estimar la duración de la prueba final y cerrar la sesión (T-09, etapa 6)
+
+**Modelo:** Claude Sonnet 5.5 en Claude Code (extensión de VS Code).
+**Prompt (literal, tres mensajes):** «cuanto tiempo estimas que tardara la prueba final?»; «tienes
+conocimiento del estado actual para poder hacer /cerrar»; «hazlo».
+**Resultado:** Estimación de la matriz por escenarios (≈ 7.5 h a 35 h por Raspberry, según el ciclo que
+fije el piloto; supuestos del asistente, sin medición propia). Al preguntar por el cierre se comprobó
+que el HANDOFF estaba desfasado: el repositorio iba en la etapa 5 (PR #34 abierto) y la estimación inicial
+había partido del HANDOFF viejo, que daba por pendientes las etapas 3 y 4. Se reconstruyó el estado con
+`git`, `gh` y `context/kg.json`, y se reescribieron `HANDOFF.md` y `HISTORIAL.md` (locales) más la
+bitácora. No se modificó código ni resultados y no se hizo commit.
+**Revisión humana:** Pendiente. El alumno debe contrastar la estimación con el piloto (A-11) y revisar el
+HANDOFF reconstruido.
+
 ## 2026-11-27 — Concurrencia y recuperación del runner (T-09, paso 5.2)
 
 **Modelo:** GPT-6.2 Sol en Codex, con revisión técnica de solo lectura de
@@ -658,3 +672,39 @@ Primera corrida física pendiente de revisión del alumno.
 **Prompt:** Ejecutar el nuevo plan y resolver de forma autónoma si se pierde SSH.
 **Resultado:** Se probó la captura por netconsole y se ejecutaron el control y el primer escalón de dos clientes. [Anexo](../report/oom-mongodb-verificado.md).
 **Revisión humana:** pendiente.
+
+## 2026-11-28 — Reporte V1 (T-11)
+
+**Modelo:** GPT-6.2 Sol en Codex.
+**Prompt:** Continuar desde el plan local con el reporte V1 de Raspberry A.
+**Resultado:** Fuente LaTeX, PDF para revisión, tablas y figuras regenerables
+y cotejo técnico de resultados y alcance.
+**Revisión humana:** pendiente.
+
+## 2026-11-28 — Revisión del informe con el antecedente (T-11)
+
+**Modelo:** GPT-6.2 Sol en Codex.
+**Prompt:** Mejorar el informe de Raspberry A a partir de las fortalezas del
+reporte anterior.
+**Resultado:** Portada propia, resumen con cifras, preguntas de investigación,
+definiciones de métricas, tabla de planes, recomendaciones vinculadas a
+resultados y mapa de evidencia. La fuente y el PDF quedaron en la misma rama
+local de revisión.
+**Revisión humana:** pendiente.
+
+## 2026-11-28 — Revisión crítica y correcciones del reporte V1 (T-11)
+
+**Modelo:** Claude Opus 5.5 en Claude Code (extensión de VS Code).
+**Prompt (literal, dos mensajes):** «necestio que revices el documento final, lo corrobores y
+cuestiones, despues de eso, por que tenemos otra carpeta solo para el reporte V1?»; «sí, aplica las
+correcciones una por una, y limpiemos el repo, no hemos realizado commits ni prs».
+**Resultado:** Se regeneraron las tablas y el consolidado (idénticos a los versionados) y se cotejaron
+las cifras con los crudos. Se identificaron nueve problemas y se corrigieron en commits separados:
+ocupación de MongoDB previa al checkpoint (D-50), límites de volumen de ambos motores fijados por el
+plazo de 5 s, alcance del OOM de MongoDB, cifras escritas a mano, indicador de firmware de las 80
+corridas, hipótesis sobre las escrituras de PostgreSQL Q1, ejemplo de viabilidad que mezclaba Q1 y Q2,
+falta de Raspberry B en M4 y saturación de MongoDB Q2. La revisión de la figura térmica mostró que las
+«caídas» de frecuencia de Q2 eran variaciones de milésimas de MHz y se igualó la escala. La carpeta
+`EDGE-DB-reporte-v1` era un worktree creado por Codex; se commiteó su contenido y se retiraron ese
+worktree y nueve más de `/tmp`, todos con ramas ya fusionadas.
+**Revisión humana:** pendiente. El alumno debe revisar cada commit del PR de T-11.

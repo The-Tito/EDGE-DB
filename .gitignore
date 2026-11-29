@@ -31,3 +31,6 @@ report/*.toc
 
 # Configuración personal de Claude Code
 .claude/settings.local.json
+
+# Candados del coordinador de campañas (se crean al ejecutar)
+.coordinador.lock

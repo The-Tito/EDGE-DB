@@ -877,6 +877,18 @@ flags `0x0` en la ventana. Se retiró el montaje y sus archivos temporales.
 La repetibilidad y la concurrencia se comprueban en los siguientes pasos.
 [Corrida](../results/raw/20261127T173714Z-d9eeaf26/) · [Runner](../runner/README.md)
 
+## 2026-11-27 — Estimación de la matriz final y cierre de sesión (etapa 6, T-09)
+
+Se estimó la duración de la matriz final: 300 corridas por Raspberry con dos motores (150 por motor).
+Con un ciclo de ~1.5, ~4.5 y ~7 min resultan ~7.5 h, ~22 h y ~35 h; solo con PostgreSQL y ~4.5 min,
+~11 h. Son supuestos del asistente, no medidas: la duración real depende de A-11 (piloto, paso 5.3) y
+no incluye cargas de dataset, cambio de motor ni reintentos. En 5.1, Q1 con 1 000 visitas y un cliente
+rindió ~18.6 consultas/s ([corrida](../results/raw/20261127T173714Z-d9eeaf26/)).
+Al cerrar se halló el `HANDOFF.md` local desfasado (seguía en la etapa 2) y se reconstruyó desde
+`git log`, `gh pr list` y `context/kg.json`: etapas 3 y 4 cerradas, etapa 5 en 5.1 con el PR #34 abierto.
+Raspberry A no respondió por `ssh edge-a-usb` al cierre (se asume apagada). Sin cambios de código ni de
+resultados.
+
 ## 2026-11-27 — Concurrencia y recuperación del runner (T-08, T-09, paso 5.2)
 
 Se confirmó la fusión del PR #34. Se añadió una campaña con clientes
@@ -980,3 +992,13 @@ La Mac recibió un marcador del kernel por UDP antes de aplicar carga y marcador
 ## 2026-11-28 — Recuperación de la evidencia local de MongoDB (T-10)
 
 SSH se recuperó en el mismo arranque. El kernel local confirmó la muerte por OOM del proceso de MongoDB tras la interrupción inicial. Se conservó la diferencia entre las marcas temporales y se verificó la limpieza. [Anexo](../report/oom-mongodb-verificado.md)
+
+## 2026-11-28 — Revisión crítica del reporte V1 y limpieza de worktrees (T-11)
+
+Se regeneró el reporte y el consolidado sin diferencias. La revisión encontró afirmaciones
+exageradas, cifras escritas a mano y una tabla de ocupación no comparable; cada corrección quedó en
+un commit de `feature/T-11-reporte-v1` y la de ocupación como D-50. Los catorce cambios se resumen en
+la [auditoría](../ia/auditorias/reporte-v1.md). Se retiró el worktree `EDGE-DB-reporte-v1` tras
+commitear su contenido y nueve worktrees de `/tmp` con ramas ya fusionadas. Los cambios pendientes del
+checkout principal (registro de la sesión del 2026-11-27) se commitearon en la misma rama.
+Revisión del alumno pendiente.
