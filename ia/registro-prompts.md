@@ -658,3 +658,22 @@ Primera corrida física pendiente de revisión del alumno.
 **Prompt:** Ejecutar el nuevo plan y resolver de forma autónoma si se pierde SSH.
 **Resultado:** Se probó la captura por netconsole y se ejecutaron el control y el primer escalón de dos clientes. [Anexo](../report/oom-mongodb-verificado.md).
 **Revisión humana:** pendiente.
+
+## 2026-11-28 — Reporte V1 (T-11)
+
+**Modelo:** GPT-6.2 Sol en Codex.
+**Prompt:** Continuar desde el plan local con el reporte V1 de Raspberry A.
+**Resultado:** Fuente LaTeX, PDF para revisión, tablas y figuras regenerables
+y cotejo técnico de resultados y alcance.
+**Revisión humana:** pendiente.
+
+## 2026-11-28 — Revisión del informe con el antecedente (T-11)
+
+**Modelo:** GPT-6.2 Sol en Codex.
+**Prompt:** Mejorar el informe de Raspberry A a partir de las fortalezas del
+reporte anterior.
+**Resultado:** Portada propia, resumen con cifras, preguntas de investigación,
+definiciones de métricas, tabla de planes, recomendaciones vinculadas a
+resultados y mapa de evidencia. La fuente y el PDF quedaron en la misma rama
+local de revisión.
+**Revisión humana:** pendiente.
