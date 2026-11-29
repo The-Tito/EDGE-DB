@@ -413,6 +413,19 @@ def capacidad():
         ",", r"\,"
     )
     cifras["PresionClientes"] = str(max(int(r["concurrency"]) for r in presion))
+    meta = next((CRUDO / "presion-memoria/edge-a-20261128").glob("c*/*/meta.json"))
+    cifras["PresionPlazo"] = str(
+        leer_json(meta)["config"]["corrida"]["timeout_consulta_s"]
+    )
+    for visitas, nombre in ((50000, "Cincuenta"), (100000, "Cien")):
+        validas = [
+            x["metricas"]["latency_p95_ms"]
+            for (m, q, _, v, clientes), grupo in grupos.items()
+            if (m, q, v, clientes) == ("postgres", "q2", visitas, 1)
+            for x in grupo
+            if x["status"] == "completed"
+        ]
+        cifras[f"CapPGDosP{nombre}"] = formato(median(validas))
     return cifras
 
 
