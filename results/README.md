@@ -25,5 +25,13 @@ python -m runner.graficar results/processed/edge-a-20261127-v2.json \
   results/figures/edge-a-20261127-v2
 ```
 
+El CSV único de mediciones (playbook §12.1) reúne las 80 corridas con las 35 columnas de §12.2. Se
+genera desde los `matriz.csv` de la campaña:
+
+```sh
+python -m runner.exportar_csv results/raw/matriz/edge-a-20261127-v2 \
+  > results/processed/edge-a-20261127-v2.csv
+```
+
 Para generar los PDF instalar las dependencias de `runner/requirements.txt`
 y `runner/requirements-figuras.txt` en el entorno de análisis.

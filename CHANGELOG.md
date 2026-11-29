@@ -1,5 +1,12 @@
 # Cambios
 
+## v1.0.2 · 2026-11-28 · CSV único de mediciones
+
+- **CSV de mediciones** (playbook §12.1): `results/processed/edge-a-20261127-v2.csv` reúne las 80
+  corridas con las 35 columnas de §12.2. Lo genera `runner/exportar_csv.py` desde los `matriz.csv` de la
+  campaña (D-61).
+- El reporte y los datos crudos no cambian.
+
 ## v1.0.1 · 2026-11-28 · Registros de la entrega
 
 Solo documentación. El reporte, los datos y el código no cambian.

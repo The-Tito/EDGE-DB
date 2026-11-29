@@ -886,3 +886,12 @@ revisión línea por línea.
 
 **Revisión humana:** el alumno fusionó los PR #95 y #96, eligió la descripción en inglés y decidió hacer
 público el repositorio.
+
+## 2026-11-28 — CSV único de mediciones para la entrega (T-10, D-61)
+
+**Modelo:** Claude Opus 5.5 en Claude Code (extensión de VS Code).
+**Prompt (literal):** «cuales seran los entregables en classroom, ya fusione, tenemos algun csv para
+entregar»; después eligió generar un CSV único.
+**Resultado:** `runner/exportar_csv.py` y `results/processed/edge-a-20261127-v2.csv`: 80 filas y 35
+columnas, idénticas a los ocho `matriz.csv` de origen y reproducibles.
+**Revisión humana:** el alumno eligió la opción del CSV único; falta que revise el PR.
