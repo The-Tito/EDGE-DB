@@ -708,3 +708,38 @@ falta de Raspberry B en M4 y saturación de MongoDB Q2. La revisión de la figur
 `EDGE-DB-reporte-v1` era un worktree creado por Codex; se commiteó su contenido y se retiraron ese
 worktree y nueve más de `/tmp`, todos con ramas ya fusionadas.
 **Revisión humana:** pendiente. El alumno debe revisar cada commit del PR de T-11.
+
+## 2026-11-28 — Huecos del reporte V1 sin acceso a la Pi (T-11)
+
+**Modelo:** Claude Opus 5.5 en Claude Code (extensión de VS Code).
+**Prompt (literal, varios mensajes):** «no quiero que dejemos huecos en el reporte, por ejemplo el de
+ocupacion de mongoDB tras un checkpoint no quiero que tengamos algo en el reporte como no medido, dime si
+esto quedara asi, si afecta o si solo era extra. Por parte de la Rasp B, se dejo en claro que en el
+reporte solo se debe aclarar la utilizada»; «Línea 269: el profesor indico que esa medicion la realizara
+el aparte»; «en el resumen del reporte dice "Se caracterizó la capacidad de Raspberry A" alguien que lea
+el reporte no sabra que es la RaspBerry A, evalua como tomamos esto en el reporte completo»; «el profesor
+debe saber que esta es la Pi A, en donde podemos agregar esa especificacion?».
+**Resultado:** La ocupación de MongoDB tras sincronizar ya existía en la validación del paso 4.5, con los
+mismos subconjuntos que la matriz. El reporte la compara entre motores (D-51, PR #85). La fila M4 describe
+solo la placa usada y A-12 se cerró como fuera de alcance (D-52, PR #86). Se quitó la frase del
+gobernador de frecuencia (D-53, PR #87). La etiqueta «Raspberry A» se sustituyó por «la placa», y la
+sección 2 la identifica una vez como la Raspberry A del playbook entregada por el profesor (D-54,
+PR #88). Cada cambio pasó por una auditoría de afirmaciones con las instrucciones de `auditor-reporte`.
+**Revisión humana:** el alumno aprobó cada cambio y fusionó los PR #85 a #88.
+
+## 2026-11-28 — Revisión externa del reporte V1 con otra IA (T-11)
+
+**Modelo:** revisión externa hecha por el alumno con otra IA, cuyo modelo no quedó registrado. Las
+correcciones se hicieron con Claude Opus 5.5 en Claude Code (extensión de VS Code).
+**Prompt (resumen fiel):** el alumno pidió a otra IA que explicara de qué trata el reporte y señalara
+incoherencias. Pegó su respuesta y pidió evaluarla; después escribió «apruebo todo, sube la rama y haz el
+pr».
+**Resultado:** Se contrastó cada observación con el reporte y los datos. Sin acceso a la Pi, se atendieron
+con evidencia existente (D-55). Con la telemetría del ensayo de capacidad se acotó el salto de PostgreSQL
+Q2 entre 50 000 y 100 000 visitas: sin límite de memoria ni de microSD y con la CPU de un núcleo. Se
+compararon las corridas de la campaña excluida con la matriz final y no resultaron más rápidas. También
+se precisó el evento de referencia del OOM de MongoDB en el resumen, se aclararon RSS y las ventanas, y
+se agregaron el objetivo y un glosario. Las escrituras de PostgreSQL Q1, la comparación de sistemas
+operativos y el efecto del disipador siguen como límites declarados. No se agregaron hipótesis formal
+ni marco teórico porque las instrucciones del profesor no los piden.
+**Revisión humana:** el alumno aprobó el plan; falta que revise el texto final del PR.
