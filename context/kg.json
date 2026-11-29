@@ -982,6 +982,15 @@
    "ruta": "context/decisiones.md",
    "buscar": "| D-55 |",
    "fecha": "2026-11-28"
+  },
+  {
+   "id": "D-56",
+   "tipo": "decision",
+   "titulo": "Preparar el repositorio para publicarlo: licencias, cita, README y limpieza de ramas",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-56 |",
+   "fecha": "2026-11-28"
   }
  ],
  "aristas": [
@@ -1617,6 +1626,11 @@
   },
   {
    "de": "D-55",
+   "rel": "afecta",
+   "a": "T-11"
+  },
+  {
+   "de": "D-56",
    "rel": "afecta",
    "a": "T-11"
   }
