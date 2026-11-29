@@ -955,6 +955,15 @@
    "ruta": "context/decisiones.md",
    "buscar": "| D-52 |",
    "fecha": "2026-11-28"
+  },
+  {
+   "id": "D-53",
+   "tipo": "decision",
+   "titulo": "Quitar la mención del gobernador de frecuencia; lo mide el profesor",
+   "estado": "tomada",
+   "ruta": "context/decisiones.md",
+   "buscar": "| D-53 |",
+   "fecha": "2026-11-28"
   }
  ],
  "aristas": [
@@ -1570,6 +1579,11 @@
   },
   {
    "de": "D-52",
+   "rel": "afecta",
+   "a": "T-11"
+  },
+  {
+   "de": "D-53",
    "rel": "afecta",
    "a": "T-11"
   }

@@ -66,6 +66,7 @@ decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y s
 | D-50 | 2026-11-28 | Presentar la ocupación de MongoDB de la matriz como medición previa al checkpoint de WiredTiger, sin compararla con PostgreSQL, y dejar pendiente medirla tras un checkpoint | alumno (aprobó la corrección de la revisión de la V1) | reemplazada por D-51 | `report/main.tex` |
 | D-51 | 2026-11-28 | Presentar la ocupación de ambos motores con la medición posterior a la sincronización de la validación (paso 4.5: `fsync` en MongoDB, `CHECKPOINT` en PostgreSQL), que usa los mismos subconjuntos que la matriz (SHA-256 idénticos), y compararla entre motores; ya no hay acceso a la Pi para medir de nuevo | alumno | tomada | `results/raw/validacion/dataset-edge-a-20261127/` |
 | D-52 | 2026-11-28 | Declarar en el reporte solo la Raspberry A, la única asignada al alumno, sin mencionar la Raspberry B; el diseño cruzado de disipadores queda fuera del alcance (cierra A-12) | alumno (indicación del profesor) | tomada | `report/main.tex` (M4) |
+| D-53 | 2026-11-28 | Quitar del reporte la mención del gobernador de frecuencia: el profesor lo mide por separado | alumno (indicación del profesor) | tomada | `report/main.tex` (firmware y frecuencia) |
 
 ## Abiertas
 
