@@ -629,49 +629,56 @@ Primera corrida física pendiente de revisión del alumno.
 **Modelo:** GPT-6.2 Astra en Codex.
 **Prompt:** «continuamos», tras el cierre de las mediciones y la estimación del trabajo para publicar el anexo.
 **Resultado:** Anexo, tablas por condición y curvas reproducibles en `report/anexo-capacidad.md`, con revisión independiente de límites y conteos.
-**Revisión humana:** pendiente.
+**Revisión humana:** el alumno revisó el reporte final y confirmó el cierre de T-10 y T-11 el
+2026-11-28.
 
 ## 2026-11-28 — Ensayo de presión de memoria (T-10)
 
 **Modelo:** GPT-6.2 Sol en Codex.
 **Prompt:** Provocar y documentar un posible OOM con un ensayo breve. El alumno aprobó el plan y la escalada propuesta.
 **Resultado:** Control y escalada de clientes de Q2 sobre 400 000 visitas, con captura de telemetría y comprobación del contador OOM del kernel. [Anexo](../report/prueba-presion-memoria.md).
-**Revisión humana:** plan aprobado. Resultados pendientes de revisión.
+**Revisión humana:** el alumno revisó el reporte final y confirmó el cierre de T-10 y T-11 el
+2026-11-28.
 
 ## 2026-11-28 — OOM con carga sintética (T-10)
 
 **Modelo:** GPT-6.2 Sol en Codex.
 **Prompt:** «hagamos ese ensayo en busca del OOM como un aporte extra indicando en que punto lo encontramos».
 **Resultado:** Medición del OOM global en Raspberry A con una carga sintética. Se conservaron la evidencia del kernel y el intervalo de escalones. [Anexo](../report/oom-sintetico.md).
-**Revisión humana:** pendiente.
+**Revisión humana:** el alumno revisó el reporte final y confirmó el cierre de T-10 y T-11 el
+2026-11-28.
 
 ## 2026-11-28 — Agregación de alta cardinalidad (T-10)
 
 **Modelo:** GPT-6.2 Sol en Codex.
 **Prompt:** El alumno pidió terminar el ensayo planteado mientras dormía y dejarlo listo para incorporarlo a los entregables.
 **Resultado:** Calibración física y diagnóstico del bloqueo de acceso, con registro de los niveles completados. [Anexo](../report/oom-mongodb.md).
-**Revisión humana:** pendiente.
+**Revisión humana:** el alumno revisó el reporte final y confirmó el cierre de T-10 y T-11 el
+2026-11-28.
 
 ## 2026-11-28 — Reanudar la agregación de MongoDB (T-10)
 
 **Modelo:** GPT-6.2 Sol en Codex.
 **Prompt:** Reconexión de la Raspberry y autorización para comenzar de nuevo si hacía falta.
 **Resultado:** Se recuperó la conexión tras el reinicio y se reanudó desde el último prefijo válido. La prueba continua volvió a perder telemetría y acceso, con causa pendiente de corroborar. [Anexo](../report/oom-mongodb.md).
-**Revisión humana:** pendiente.
+**Revisión humana:** el alumno revisó el reporte final y confirmó el cierre de T-10 y T-11 el
+2026-11-28.
 
 ## 2026-11-28 — Ensayo comparativo de presión de memoria (T-10)
 
 **Modelo:** GPT-6.2 Sol en Codex.
 **Prompt:** Ejecutar de principio a fin la repetición de MongoDB y el ensayo equivalente de PostgreSQL.
 **Resultado:** Se conservaron los escalones medidos de MongoDB y el diagnóstico de la interrupción. Se ejecutaron el perfil original y el perfil de presión de PostgreSQL. El kernel confirmó un OOM del segundo perfil. [Anexo comparativo](../report/oom-comparativo.md).
-**Revisión humana:** pendiente.
+**Revisión humana:** el alumno revisó el reporte final y confirmó el cierre de T-10 y T-11 el
+2026-11-28.
 
 ## 2026-11-28 — Búsqueda de OOM de MongoDB con netconsole (T-10)
 
 **Modelo:** GPT-6.2 Sol en Codex.
 **Prompt:** Ejecutar el nuevo plan y resolver de forma autónoma si se pierde SSH.
 **Resultado:** Se probó la captura por netconsole y se ejecutaron el control y el primer escalón de dos clientes. [Anexo](../report/oom-mongodb-verificado.md).
-**Revisión humana:** pendiente.
+**Revisión humana:** el alumno revisó el reporte final y confirmó el cierre de T-10 y T-11 el
+2026-11-28.
 
 ## 2026-11-28 — Reporte V1 (T-11)
 
@@ -679,7 +686,8 @@ Primera corrida física pendiente de revisión del alumno.
 **Prompt:** Continuar desde el plan local con el reporte V1 de Raspberry A.
 **Resultado:** Fuente LaTeX, PDF para revisión, tablas y figuras regenerables
 y cotejo técnico de resultados y alcance.
-**Revisión humana:** pendiente.
+**Revisión humana:** el alumno revisó el reporte final y confirmó el cierre de T-10 y T-11 el
+2026-11-28.
 
 ## 2026-11-28 — Revisión del informe con el antecedente (T-11)
 
@@ -690,7 +698,8 @@ reporte anterior.
 definiciones de métricas, tabla de planes, recomendaciones vinculadas a
 resultados y mapa de evidencia. La fuente y el PDF quedaron en la misma rama
 local de revisión.
-**Revisión humana:** pendiente.
+**Revisión humana:** el alumno revisó el reporte final y confirmó el cierre de T-10 y T-11 el
+2026-11-28.
 
 ## 2026-11-28 — Revisión crítica y correcciones del reporte V1 (T-11)
 
@@ -707,7 +716,8 @@ falta de Raspberry B en M4 y saturación de MongoDB Q2. La revisión de la figur
 «caídas» de frecuencia de Q2 eran variaciones de milésimas de MHz y se igualó la escala. La carpeta
 `EDGE-DB-reporte-v1` era un worktree creado por Codex; se commiteó su contenido y se retiraron ese
 worktree y nueve más de `/tmp`, todos con ramas ya fusionadas.
-**Revisión humana:** pendiente. El alumno debe revisar cada commit del PR de T-11.
+**Revisión humana:** el alumno revisó el reporte final y confirmó el cierre de T-10 y T-11 el
+2026-11-28.
 
 ## 2026-11-28 — Huecos del reporte V1 sin acceso a la Pi (T-11)
 
@@ -742,4 +752,18 @@ se precisó el evento de referencia del OOM de MongoDB en el resumen, se aclarar
 se agregaron el objetivo y un glosario. Las escrituras de PostgreSQL Q1, la comparación de sistemas
 operativos y el efecto del disipador siguen como límites declarados. No se agregaron hipótesis formal
 ni marco teórico porque las instrucciones del profesor no los piden.
-**Revisión humana:** el alumno aprobó el plan; falta que revise el texto final del PR.
+**Revisión humana:** el alumno revisó el reporte final y confirmó el cierre de T-10 y T-11 el
+2026-11-28.
+## 2026-11-28 — Cierre de T-10 y T-11 y presentación del repositorio (T-11)
+
+**Modelo:** Claude Opus 5.5 en Claude Code (extensión de VS Code).
+**Prompt (literal, varios mensajes):** «quiero que prepares el repositorio, que se vea profesional para la
+entrega, un buen readme, etc etc, despues lo haremos publico»; «ya revisé el reporte, cerremos T-10 y
+T-11»; «apruebo las preguntas, regístralas y haz el pr».
+**Resultado:** Revisión previa a la publicación (gitleaks sin hallazgos en el historial, sin rutas
+personales ni GPS en las fotos), README nuevo, licencias MIT y CC BY 4.0, `CITATION.cff` y limpieza de
+las ramas fusionadas (D-56, PR #90). Se verificaron los criterios de cierre de T-10 y T-11: todo se
+regeneró desde `develop` sin diferencias. El cierre quedó en la bitácora con seis preguntas «Para
+defender».
+**Revisión humana:** el alumno eligió la licencia, el tratamiento del material de terceros y el momento
+del release; aprobó las preguntas «Para defender» y confirmó el cierre.
