@@ -1002,3 +1002,57 @@ la [auditoría](../ia/auditorias/reporte-v1.md). Se retiró el worktree `EDGE-DB
 commitear su contenido y nueve worktrees de `/tmp` con ramas ya fusionadas. Los cambios pendientes del
 checkout principal (registro de la sesión del 2026-11-27) se commitearon en la misma rama.
 Revisión del alumno pendiente.
+
+## 2026-11-28 — Cierre de T-10 y T-11 (etapa 6)
+
+El alumno revisó el reporte final y confirmó el cierre de T-10 y T-11. Para T-10 se regeneró todo
+desde `develop` limpio con `python -m report.generar`: las tablas y figuras salieron idénticas a las
+versionadas, y el texto del PDF recompilado también (solo cambió la fecha de creación). Para T-11, el
+PDF compila con los datos reales de la Raspberry A en 13 páginas. Antes del cierre se aplicaron las
+correcciones de D-51 a D-55, cada una con su auditoría. El criterio de T-11 en el plan se escribió antes
+de tener datos y se actualizó.
+[Reporte](../report/main.pdf) ·
+[Auditoría de la revisión externa](../ia/auditorias/2026-11-28-revision-externa.md) ·
+[Decisiones](../context/decisiones.md)
+
+### Para defender
+
+**T-10 · Análisis**
+
+1. **¿Cómo demuestras que ninguna cifra del reporte se ajustó a mano?** `report/generar.py` consolida
+   los CSV crudos de `results/raw/matriz/edge-a-20261127-v2` y escribe todas las tablas, figuras y
+   cifras en `report/generados/`. El `.tex` solo usa macros (regla 4, ADR-003). Si la matriz está
+   incompleta, o si un subconjunto no coincide con su huella SHA-256, el generador se detiene (D-51).
+   El 2026-11-28 se regeneró todo desde `develop` y salió idéntico a lo versionado.
+2. **¿Tus consultas mataron a MongoDB por falta de memoria?** No se puede afirmar. El kernel confirmó el
+   OOM de `mongod` 2 h 17 min 33 s después de iniciar el escalón de dos clientes, cuando ya habían
+   terminado la ventana y los plazos de los clientes. El contador del kernel ya traía en ese arranque el
+   OOM previo de PostgreSQL. El reporte confirma la muerte por falta de memoria, pero no la atribuye a
+   las agregaciones medidas. El OOM de la placa se caracterizó por separado con una carga sintética
+   (D-49). [Cronología](../report/oom-mongodb-verificado.md)
+3. **Si PostgreSQL es más rápido en Q2, ¿por qué deja de responder desde 125 000 visitas?** El límite
+   lo marca el plazo de 5 s por consulta (`QueryCanceled`), no una caída del motor ni un OOM. Al pasar
+   de 50 000 a 100 000 visitas, el P95 se multiplicó por 3,9. La telemetría descarta la memoria (324 MB
+   disponibles en ambos volúmenes) y la microSD (como máximo 0,34 MB leídos). Las corridas ocuparon un
+   solo núcleo con los dos volúmenes, así que eso tampoco explica el salto. Un cambio de plan sería
+   compatible, pero no se capturó el plan con 100 000 visitas (D-55).
+
+**T-11 · Reporte**
+
+1. **¿Dónde están los tres niveles de análisis que pidió el profesor?** El exploratorio presenta qué hay
+   y qué falló: 80 corridas válidas en 16 celdas y la campaña excluida, comparada con la final (fue
+   0,9 % y 4,8 % más lenta). El descriptivo da las tablas de rendimiento y recursos con mediana, IQR y
+   n por celda. El diagnóstico explica el porqué con evidencia: ordenamiento externo en Q1 y *top-N
+   heapsort* en Q2 según los planes de ejecución, y la sección «Qué cambió al escalar» con la
+   telemetría. Las hipótesis sin verificar están marcadas como tales.
+   [Instrucciones del profesor](README.md#fuentes)
+2. **¿Por qué MongoDB ocupa 7,1 veces menos disco que PostgreSQL?** La cifra compara datos más índices
+   después de sincronizar: `fsync` en MongoDB y `CHECKPOINT` en PostgreSQL, medidos en la validación del
+   paso 4.5 con los mismos subconjuntos de la matriz (D-51). La primera tabla se había medido antes de
+   sincronizar y no era comparable (D-50, reemplazada). El reporte no atribuye una causa: la compresión
+   de WiredTiger sería compatible, pero no se aisló.
+3. **¿Por qué no comparas la placa con y sin disipador?** El reporte caracteriza solo la Raspberry A
+   asignada (D-52, D-54). Además, el playbook §11 advierte que comparar A con disipador contra B sin
+   disipador confunde el efecto del disipador con la identidad de cada placa. Por eso no se atribuye
+   ningún efecto a la carcasa. Lo que sí se documenta: en las 80 corridas el firmware marcó
+   `throttled=0x0`, sin limitación térmica ni subvoltaje.
