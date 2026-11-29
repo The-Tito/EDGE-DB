@@ -70,6 +70,8 @@ paso a paso e ir auditoriando el avance, entonces quita de los planes realizarlo
 **Resultado:** se quitó Fable 5.2 del plan, de `ia/modelos.md` y del HANDOFF; se agregó a `CLAUDE.md` la
 forma de trabajo paso a paso (explicar, mostrar, esperar auditoría, preguntas para defender).
 **Revisión humana:** pendiente.
+**Cierre (2026-11-28):** el alumno confirmó esta forma de trabajo como D-11 y la aplicó en todo el
+experimento.
 
 ## 2026-11-19 — Plan de acción con la Raspberry en mano
 **Modelo:** Claude Opus 5.5
@@ -88,6 +90,8 @@ analisis»
 **Resultado:** tarea T-13 y etapa 1 «Sistema operativo» en el plan: criterios de descarte, candidatos,
 medición en reposo, elección por ADR y ajustes medidos antes y después.
 **Revisión humana:** pendiente.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-13 en
+la bitácora.
 
 ## 2026-11-19 — Planeación completa paso a paso
 **Modelo:** Claude Opus 5.5 (modo de planeación)
@@ -127,6 +131,8 @@ estara, planes, etc etc»
 commits en `feature/T-01-context`.
 **Revisión humana:** el alumno eligió las tres opciones recomendadas (alcance de `context/`, grafo ligero,
 HANDOFF local); revisión del PR pendiente.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-01 en
+la bitácora.
 
 ## 2026-11-21 — Análisis de la etapa 0 (T-01, T-02)
 **Modelo:** Claude Opus 5.5
@@ -143,6 +149,8 @@ versiones, «sí, empieza con la instalación».
 (`context/validar_kg.py`) y pruebas de bloqueo (llave falsa, token falso, arista rota), todas rechazadas.
 **Revisión humana:** el alumno aprobó la explicación y la instalación; revisión del PR y confirmación del
 cierre de T-01 pendientes.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-01 en
+la bitácora.
 
 ## 2026-11-21 — Paso 0.2: ADR esenciales (T-02)
 **Modelo:** Claude Opus 5.5
@@ -162,6 +170,8 @@ retirar el simulador (A-01).
 **Resultado:** `protocol/supuestos.md` (S1–S10 desde `context/analisis-inicial.md` §4 y §5.1, actualizados
 con ADR-001 a ADR-004) y `protocol/desviaciones.md` con DV-01.
 **Revisión humana:** pendiente (revisión del PR y confirmación del cierre de T-02 y de la etapa 0).
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-02 en
+la bitácora.
 
 ## 2026-11-21 — Inventario del material con fotos (T-03, paso 1.0)
 **Modelo:** Claude Opus 5.5
@@ -174,6 +184,8 @@ interruptor y el multímetro.
 S4, S5 y S6.
 **Revisión humana:** el alumno corrigió y completó la identificación (carcasa metálica, extremos del cable
 con interruptor, origen del material); revisión del inventario pendiente en el PR.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-03 en
+la bitácora.
 
 ## 2026-11-21 — Medidor, cable y computadora externa (T-03)
 **Modelo:** Claude Opus 5.5
@@ -204,6 +216,8 @@ Wi-Fi, hotspot y 3 arranques, y confirmó los candidatos.
 **Resultado:** `protocol/sistema-operativo.md` §1–§5 con fuentes oficiales y secundarias marcadas; los
 datos no confirmados quedan como «a verificar en la Pi» con su comando.
 **Revisión humana:** pendiente (revisión del PR).
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-13 en
+la bitácora.
 
 ## 2026-11-26 — Inicio de la etapa 2 e inventario (T-03)
 
@@ -249,6 +263,8 @@ sepas, como nuestra metodologia, estado del proyecto o algo asi?» y «hazlo».
 (`CLAUDE.md` no lo lee Codex, comandos y skills de `.claude/`, dos memorias privadas del asistente fuera
 del repo); `AGENTS.md`, las memorias pasadas a `CLAUDE.md` y D-36.
 **Revisión humana:** pendiente (revisión del PR).
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-01 en
+la bitácora.
 
 ## 2026-11-26 — Retomar y configurar modelos de Codex (T-01, T-13)
 **Modelo:** GPT-6 en Codex, identificador exacto pendiente de verificación.
@@ -259,6 +275,8 @@ alto para trabajo difícil.
 `AGENTS.md` (D-37) y recomendaciones aprobadas registradas en el protocolo (D-38).
 **Revisión humana:** el alumno confirmó los perfiles y las recomendaciones para 1.3. Revisión de los
 archivos pendiente.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-01 y T-13 en
+la bitácora.
 
 ## 2026-11-26 — Medición de Ubuntu (T-13)
 
@@ -280,6 +298,8 @@ archivos pendiente.
 **Prompt:** «ya esta en la rasp la memoria, de momento solo quiero que verifiques la instalacion, no hagas pruebas ya que haremos /cerrar una vez verifiques»
 **Resultado:** Arranque verificado y estado del asistente inicial registrado en protocol/bitacora.md.
 **Revisión humana:** Pendiente.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-13 en
+la bitácora.
 
 ## 2026-11-26 — Reanudación de la configuración inicial de DietPi (T-13)
 
@@ -287,6 +307,8 @@ archivos pendiente.
 **Prompt:** «continuamos», en respuesta a la propuesta de empezar por el asistente inicial.
 **Resultado:** Tras recuperar la conexión al hotspot, se completó la expansión de ext4 y la instalación mínima de DietPi 10.9.3. Se verificaron la etapa 2 y los ajustes frente a la referencia. El intercambio está desactivado y su comparación queda pendiente. Evidencia en `protocol/bitacora.md`.
 **Revisión humana:** El alumno confirmó la reconexión e introdujo las contraseñas en la terminal. Auditoría de la configuración pendiente.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-13 en
+la bitácora.
 
 ## 2026-11-26 — Línea base de DietPi sin intercambio (T-13, A-03)
 
@@ -311,6 +333,8 @@ reposo y con vmstat. Método y archivos de la prueba en `telemetry/overhead.md`.
 Ethernet por USB descrito en `telemetry/conexion.md`.
 **Revisión humana:** El alumno confirmó el montaje físico y que no vio un aviso de conexión
 USB en la Mac. Revisión de resultados pendiente.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-08 en
+la bitácora.
 
 ## 2026-11-26 — Corrección del montaje USB (T-08, paso 2.5)
 
@@ -319,6 +343,8 @@ USB en la Mac. Revisión de resultados pendiente.
 entre el cable de la Mac y la Pi. Preguntó si podía afectar la conexión.
 **Resultado:** Se corrigió el montaje registrado y se documentó la prueba directa como diagnóstico.
 **Revisión humana:** El alumno confirmó la presencia de HW-05. Prueba directa pendiente.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-08 en
+la bitácora.
 
 ## 2026-11-26 — Comparación con cable directo (T-08, paso 2.5)
 
@@ -327,6 +353,8 @@ entre el cable de la Mac y la Pi. Preguntó si podía afectar la conexión.
 **Resultado:** La Mac enumeró la Pi sin HW-05. Se verificó SSH por USB y se midieron ambos
 enlaces con el mismo cable y alimentación. Los datos quedaron en `telemetry/conexion.md`.
 **Revisión humana:** El alumno realizó el cambio físico. Comparación pendiente de revisión.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-08 en
+la bitácora.
 
 ## 2026-11-26 — Fase 0 por USB sin depender del hotspot (T-08, paso 2.6)
 
@@ -362,6 +390,8 @@ el subagente `analisis` en GPT-6.2 Sol (`gpt-6.2-sol`, esfuerzo `high`).
 **Resultado:** Cierre de la etapa 2 y T-03 en `context/kg.json` y `protocol/bitacora.md`.
 Propuesta de factibilidad en `context/etapas/etapa-3.md`. T-08 quedó en curso para el piloto (D-42).
 **Revisión humana:** El alumno confirmó el cierre de etapa 2. Aprobación de la etapa 3 pendiente.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-03, T-04, T-08 y T-14 en
+la bitácora.
 
 ## 2026-11-27 — Aprobación de la etapa 3 e investigación de MongoDB (T-14, paso 3.1)
 
@@ -372,6 +402,8 @@ subagente de análisis GPT-6.2 Sol (`gpt-6.2-sol`, esfuerzo `high`).
 ensayo en Raspberry A. Aprobación del plan registrada en `context/etapas/etapa-3.md` y la bitácora.
 **Revisión humana:** El alumno aprobó el plan. La revisión de 3.1 y la autorización del ensayo
 de los candidatos quedan pendientes.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-14 en
+la bitácora.
 
 ## 2026-11-27 — Validación de alternativas de la etapa 3 (T-14)
 
@@ -379,6 +411,8 @@ de los candidatos quedan pendientes.
 **Prompt:** «valida la investigacion que se realizo para la etapa 3 y si son las mejores opciones».
 **Resultado:** Auditoría documental e inspección estática registradas en `protocol/mongodb-opciones.md`.
 **Revisión humana:** Pendiente para este dictamen.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-14 en
+la bitácora.
 
 ## 2026-11-27 — Probar candidatos de MongoDB en Raspberry A (T-14, paso 3.2)
 
@@ -387,6 +421,8 @@ de los candidatos quedan pendientes.
 **Resultado:** Ensayo en Raspberry A de 9.0.8 oficial y 7.0.40 comunitario. Evidencia en
 `results/raw/analisis/mongodb/edge-a-20261127/` y registro en `protocol/factibilidad.md`.
 **Revisión humana:** El alumno reconectó la Pi y habilitó el hotspot. Revisión del resultado pendiente.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-14 en
+la bitácora.
 
 ## 2026-11-27 — Resolver la versión de MongoDB (T-14, paso 3.3)
 
@@ -402,6 +438,8 @@ de los candidatos quedan pendientes.
 **Resultado:** Se recuperó SSH por Ethernet USB desde el hotspot y se verificaron
 transferencias en ambos sentidos. El procedimiento quedó en `telemetry/conexion.md`.
 **Revisión humana:** Pendiente.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-14 en
+la bitácora.
 
 ## 2026-11-27 — Iniciar las sondas de Q1 y Q2 por USB (T-14)
 
@@ -409,6 +447,8 @@ transferencias en ambos sentidos. El procedimiento quedó en `telemetry/conexion
 **Prompt:** «iniciamos», tras recuperar Ethernet USB para probar Q1 y Q2 antes de PostgreSQL.
 **Resultado:** Sondas reproducibles y evidencia en `results/raw/analisis/mongodb/q1-q2-edge-a-20261127/`.
 **Revisión humana:** Pendiente.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-14 en
+la bitácora.
 
 ## 2026-11-27 — Preparar PostgreSQL para Raspberry A (A-08, paso 3.5)
 
@@ -417,6 +457,8 @@ transferencias en ambos sentidos. El procedimiento quedó en `telemetry/conexion
 **Resultado:** Comparación Debian y PGDG, comprobación de APT por USB y presupuesto
 de memoria propuesto en `protocol/postgresql-opciones.md`.
 **Revisión humana:** Pendiente.
+**Cierre (2026-11-28):** el alumno aprobó PostgreSQL para el piloto con D-45, fusionó los PR de este
+trabajo y confirmó el cierre de T-04 en la bitácora.
 
 ## 2026-11-27 — Segunda verificación de PostgreSQL (T-04)
 
@@ -425,6 +467,8 @@ de memoria propuesto en `protocol/postgresql-opciones.md`.
 **Resultado:** Candidato reconfirmado por USB y criterios de comparación con 18 y 19 en
 `protocol/postgresql-opciones.md`.
 **Revisión humana:** Pendiente.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-04 en
+la bitácora.
 
 ## 2026-11-27 — Factibilidad de PostgreSQL por USB (T-04, paso 3.6)
 
@@ -433,6 +477,8 @@ de memoria propuesto en `protocol/postgresql-opciones.md`.
 **Resultado:** Lote ARM64 verificado y transferido por USB. Instalación interrumpida
 durante el desempaquetado. Sondas y configuración preparadas en `provision/postgres/`.
 **Revisión humana:** Pendiente.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-04 en
+la bitácora.
 
 ## 2026-11-27 — Recuperar y comprobar PostgreSQL (T-04, paso 3.6)
 
@@ -442,6 +488,8 @@ durante el desempaquetado. Sondas y configuración preparadas en `provision/post
 persistencia, Q1, Q2 y telemetría. La evidencia queda en
 `results/raw/factibilidad/postgres/edge-a-20261127/` y la propuesta en ADR-007.
 **Revisión humana:** Pendiente.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-04 en
+la bitácora.
 
 ## 2026-11-27 — Aprobación de A-08 y publicación de cambios
 
@@ -458,6 +506,8 @@ para la etapa 2 y la evidencia acumulada de la etapa 3.
 **Resultado:** Se comprobó la integridad de las capturas de MongoDB y la limpieza
 por USB. Quedó identificado el trabajo de aprovisionamiento en `provision/mongo/`.
 **Revisión humana:** Pendiente.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-04 en
+la bitácora.
 
 ## 2026-11-27 — Fusionar PR y reproducir el ciclo de MongoDB
 
@@ -466,6 +516,8 @@ por USB. Quedó identificado el trabajo de aprovisionamiento en `provision/mongo
 **Resultado:** PR #22 a #25 fusionados y ciclo de MongoDB probado por USB.
 Se versionaron el montaje, la configuración, la prueba de humo y la limpieza.
 **Revisión humana:** Pendiente para el paso 3.7.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-04 en
+la bitácora.
 
 ## 2026-11-27 — Revisar factibilidad y preparar la etapa 4
 
@@ -475,6 +527,8 @@ Se versionaron el montaje, la configuración, la prueba de humo y la limpieza.
 3.7 y propuesta de plan para dataset y consultas.
 **Revisión humana:** El alumno confirmó la revisión de 3.7. Revisión del plan
 de la etapa 4 pendiente.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-04, T-14, T-06 y T-07 en
+la bitácora.
 
 ## 2026-11-27 — Cotejar la etapa 4 con el playbook (T-06, T-07)
 
@@ -484,6 +538,8 @@ de la etapa 4 pendiente.
 incorporó el promedio a Q1 y se precisaron Q2, los manifiestos y la validación
 entre motores.
 **Revisión humana:** Pendiente.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-06 y T-07 en
+la bitácora.
 
 ## 2026-11-27 — Analizar subconjuntos progresivos (T-06, paso 4.1)
 
@@ -519,6 +575,8 @@ referencia se conservan en `dataset/manifiestos/`. Revisión humana de 4.2 pendi
 y validación contra el manifiesto. El caso de fronteras se comprobó en ambos
 motores en Raspberry A por USB.
 **Revisión humana:** A-10 aprobada. Paso 4.4 pendiente de revisión.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-06 y T-07 en
+la bitácora.
 
 ## 2026-11-27 — Verificar Q1 y Q2 con los tamaños formales (T-06, T-07, paso 4.5)
 
@@ -538,6 +596,8 @@ antes de la matriz final.
 **Resultado:** Cierre de la etapa 4, contraste con fuentes primarias y propuesta
 de la etapa 5. Quedan 5.1, 5.2 y 5.3 antes de la matriz.
 **Revisión humana:** Etapa 4 revisada. Plan de etapa 5 pendiente.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-09 en
+la bitácora.
 
 ## 2026-11-27 — Implementar y probar el runner mínimo (T-09, paso 5.1)
 
@@ -562,6 +622,8 @@ había partido del HANDOFF viejo, que daba por pendientes las etapas 3 y 4. Se r
 bitácora. No se modificó código ni resultados y no se hizo commit.
 **Revisión humana:** Pendiente. El alumno debe contrastar la estimación con el piloto (A-11) y revisar el
 HANDOFF reconstruido.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-09 en
+la bitácora.
 
 ## 2026-11-27 — Concurrencia y recuperación del runner (T-09, paso 5.2)
 
@@ -572,6 +634,8 @@ volver a comprobar USB y ofreció el hotspot como respaldo.
 **Resultado:** USB recuperado. Campaña de 1, 2 y 5 clientes con interrupción
 real del túnel de datos, recuperación y prueba de relanzamiento sin duplicados.
 **Revisión humana:** Paso 5.2 pendiente de revisión.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-09 en
+la bitácora.
 
 ## 2026-11-27 — Ejecutar el piloto y proponer la matriz (T-08, T-09, A-11)
 
@@ -581,6 +645,8 @@ de `diagnostico` en GPT-6.2 Astra con esfuerzo alto.
 **Resultado:** Piloto de ambos motores por USB, con 48 corridas válidas
 y medición directa del costo del muestreador. Propuesta registrada en ADR-010.
 **Revisión humana:** Paso 5.2 revisado. Piloto y A-11 pendientes de revisión.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-08 y T-09 en
+la bitácora.
 
 ## 2026-11-27 — Validación de la propuesta de matriz (A-11)
 
@@ -612,6 +678,8 @@ el punto de entrada de la matriz con carga simulada y se verificaron
 16 celdas, 80 repeticiones, la pausa y la recuperación sin duplicados.
 **Revisión humana:** Plan revisado y fusionado. Configuración y pausa
 pendientes de revisión antes de ejecutar la matriz.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-09 en
+la bitácora.
 
 ## 2026-11-27 — Primera repetición de la matriz final (6.1)
 
@@ -623,6 +691,8 @@ primera repetición de Q1 con 1 000 visitas. Crudos en el commit
 persistido.
 **Revisión humana:** Configuración revisada y PR #38 fusionado.
 Primera corrida física pendiente de revisión del alumno.
+**Cierre (2026-11-28):** el alumno fusionó los PR de este trabajo y confirmó el cierre de T-09 en
+la bitácora.
 
 ## 2026-11-28 — Cierre del extra de capacidad (T-10)
 
@@ -791,3 +861,14 @@ desviación declarada (D-58), se registró la política del SO aplicada en la ma
 el motor alternativo quedó fuera del alcance (D-60, cierra A-07). La bitácora recibió seis preguntas
 «Para defender».
 **Revisión humana:** el alumno aprobó la opción de cierre, las tres decisiones y las seis preguntas.
+
+## 2026-11-28 — Cierre de las revisiones humanas pendientes del registro (T-11)
+
+**Modelo:** Claude Opus 5.5 en Claude Code (extensión de VS Code).
+**Prompt (resumen fiel):** el alumno eligió resolver con una nota de cierre factual las 35 entradas del
+16 al 27 de noviembre cuya revisión humana seguía pendiente.
+**Resultado:** Se conservó el texto original de cada entrada y se agregó una nota «Cierre (2026-11-28)»
+con hechos verificables. Los 93 PR fusionados del repositorio los fusionó la cuenta del alumno, y
+todas las tareas citadas quedaron cerradas con su confirmación en la bitácora. Las notas no afirman una
+revisión línea por línea.
+**Revisión humana:** el alumno eligió esta forma de cierre.
