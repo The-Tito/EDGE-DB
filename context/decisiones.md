@@ -68,6 +68,7 @@ decisiones no se borran: si cambian, se marca la anterior como `reemplazada` y s
 | D-52 | 2026-11-28 | Declarar en el reporte solo la Raspberry A, la única asignada al alumno, sin mencionar la Raspberry B; el diseño cruzado de disipadores queda fuera del alcance (cierra A-12) | alumno (indicación del profesor) | tomada | `report/main.tex` (M4) |
 | D-53 | 2026-11-28 | Quitar del reporte la mención del gobernador de frecuencia: el profesor lo mide por separado | alumno (indicación del profesor) | tomada | `report/main.tex` (firmware y frecuencia) |
 | D-54 | 2026-11-28 | Nombrar en el reporte «la placa» en lugar de «Raspberry A»: la etiqueta solo tiene sentido frente a la B, que quedó fuera (D-52). La sección 2 la identifica una vez como la Raspberry A del playbook entregada por el profesor y como `edge-a` en los archivos | alumno | tomada | `report/main.tex` |
+| D-55 | 2026-11-28 | Atender la revisión externa del reporte V1 con evidencia existente: acotar con telemetría el salto de PostgreSQL Q2 entre 50 000 y 100 000 visitas (cómputo en un núcleo, sin límite de memoria ni de microSD), comparar la campaña excluida con la matriz final, precisar el evento de referencia del OOM de MongoDB en el resumen, aclarar RSS y ventanas, y agregar objetivo y glosario. Sin hipótesis formal ni marco teórico, que las instrucciones del profesor no piden | alumno | tomada | `report/main.tex`, `report/generar.py` |
 
 ## Abiertas
 
