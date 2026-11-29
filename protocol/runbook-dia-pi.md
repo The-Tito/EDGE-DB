@@ -77,12 +77,11 @@ vez (regla 8). La fase 8 cierra la campaña.
 
 ## Fase 0 · Preparar la Mac
 
-1. **Clonar el repositorio** y usar la rama de la entrega (`main`, etiqueta `v1.0.0`; antes del release,
-   `develop`).
+1. **Clonar el repositorio** y usar la versión entregada: la etiqueta `v1.x.y` más reciente, que
+   está en `main`.
    ```sh
    mac$ git clone https://github.com/The-Tito/EDGE-DB.git && cd EDGE-DB
-   mac$ git tag --list 'v*'          # si aparece v1.0.0, el release existe
-   mac$ git checkout v1.0.0          # o, si todavía no existe: git checkout develop
+   mac$ git checkout "$(git tag --list 'v*' --sort=-v:refname | head -1)"
    ```
 
 2. **Entorno de Python 3.13**, idealmente 3.13.2, la versión con la que se generaron los manifiestos.
