@@ -767,3 +767,16 @@ regeneró desde `develop` sin diferencias. El cierre quedó en la bitácora con 
 defender».
 **Revisión humana:** el alumno eligió la licencia, el tratamiento del material de terceros y el momento
 del release; aprobó las preguntas «Para defender» y confirmó el cierre.
+
+## 2026-11-28 — Runbook sin acceso a la Pi (T-12, D-57)
+
+**Modelo:** Claude Opus 5.5 en Claude Code (extensión de VS Code), con agentes sin contexto para las
+lecturas en frío.
+**Prompt (literal, varios mensajes):** «sigamos con T-12»; «apruebo la opción A y el plan»; «apruebo el
+enfoque, reescribe el runbook»; «apruebo el cierre y las preguntas, haz el pr».
+**Resultado:** Análisis y D-57; `protocol/runbook-dia-pi.md` con ocho fases, cada paso con su
+evidencia; verificación de comandos en la Mac y tres lecturas en frío, que pasaron de 21 preguntas
+abiertas a ninguna bloqueante. La verificación encontró dos errores del runbook (nombres de paquetes y
+`%` del alias SSH) y dos limitaciones del repositorio, que quedaron declaradas.
+**Revisión humana:** el alumno aprobó la opción A, el borrador, el enfoque de la reescritura, el cierre y
+las preguntas «Para defender».
