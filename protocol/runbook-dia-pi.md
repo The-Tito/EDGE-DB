@@ -1,25 +1,41 @@
-# Runbook · Repetir el experimento en la Raspberry Pi Zero 2 W
+# Runbook · Repetir la matriz formal en la Raspberry Pi Zero 2 W
 
-Pasos para repetir la medición, desde grabar la microSD hasta regenerar el reporte. Reúne lo que se
-ejecutó en la Raspberry A del 2026-11-26 al 2026-11-28 y remite a los scripts del repositorio.
+Pasos para repetir la **matriz formal** del experimento (16 celdas, 80 corridas válidas), desde grabar la
+microSD hasta consolidar los resultados. Reúne lo que se ejecutó en la Raspberry A del 2026-11-26 al
+2026-11-28 y remite a los scripts del repositorio.
 
 > **Estado de verificación (D-57).** Cada paso cita la evidencia de su ejecución real en la Raspberry A.
-> Los comandos y sus opciones se comprobaron en la Mac el 2026-11-28: existen los scripts, aceptan las
-> opciones citadas, los bloques de shell tienen sintaxis válida, los enlaces y sus anclas existen y el
-> corpus regenerado reproduce las huellas de los manifiestos. El runbook completo **no se volvió
-> a ensayar en la placa**, porque desde esa fecha no hay acceso a ella. Los pasos marcados como
-> **[sin script]** se hicieron a mano y no dejaron un registro de sus comandos; para ellos se da la forma
-> compatible con la configuración registrada.
+> Los comandos se comprobaron en la Mac el 2026-11-28: los scripts existen y aceptan las opciones
+> citadas, los bloques de shell tienen sintaxis válida, los enlaces existen y el corpus regenerado
+> reproduce las huellas de los manifiestos. El runbook completo **no se volvió a ensayar en la placa**,
+> porque desde esa fecha no hay acceso a ella.
+>
+> Hay dos marcas:
+> - **[sin registro]** El paso se hizo, pero sus comandos no quedaron registrados. Se da la forma
+>   compatible con el resultado registrado.
+> - **[propuesta]** El comando se escribió para este runbook y nunca se ejecutó así. Es la forma estándar
+>   de lograr el estado que exige el paso siguiente.
+
+## Alcance
+
+- **Incluye** la preparación de la placa, la red, un motor a la vez, la carga del corpus, la matriz
+  formal, el retiro de cada motor y la consolidación de los resultados.
+- **No incluye** la selección del sistema operativo (`sistema-operativo.md`), la factibilidad de cada
+  motor (`factibilidad.md`) ni los ensayos de capacidad, presión de memoria y OOM. Cada uno tiene su
+  procedimiento en su carpeta de `report/` o `results/raw/`.
+- **El reporte LaTeX es de esta campaña.** `report/generar.py` combina la matriz con todos esos ensayos y
+  tiene escritas sus rutas. Con una campaña nueva, la fase 8 la consolida y grafica; no regenera el
+  reporte ([Limitaciones](#limitaciones)).
 
 ## Convenciones
 
 - `mac$` es una terminal en la Mac, en la raíz del repositorio. `pi$` es una sesión SSH en la Pi.
-- **Revisar** es el resultado esperado. Si no se cumple, no se avanza y se consulta la tabla
+  `<placa>` es el identificador de la campaña, por ejemplo `edge-a-20261127-v2`.
+- **Revisar** es el resultado esperado. Si no se cumple, no se avanza y se consulta
   [Si algo falla](#si-algo-falla).
-- Los tiempos salen de los registros de las corridas. Cuando un paso no dejó registro de duración, se
+- Los tiempos salen de los registros de las corridas. Si un paso no dejó registro de duración, se
   indica «sin registro».
-- Nunca se suben al repositorio la llave SSH, las contraseñas de los motores ni `dataset/data/`
-  (`.gitignore`, pre-commit con gitleaks).
+- Nunca se suben al repositorio la llave SSH, las contraseñas ni `dataset/data/`.
 
 ## Material
 
@@ -28,111 +44,195 @@ ejecutó en la Raspberry A del 2026-11-26 al 2026-11-28 y remite a los scripts d
 | Placa | Raspberry Pi Zero 2 W Rev 1.0 con la carcasa metálica disipadora cerrada | HW-01, HW-02 |
 | microSD | ADATA microSDHC de 32 GB, A1 | HW-03 |
 | Cable | USB-A a micro-USB **de datos**, conectado directo al puerto **USB** de la Pi, sin el cortacorriente HW-05 | HW-04 |
-| Mac | Apple Silicon con Python 3.13, Tectonic, pre-commit y Raspberry Pi Imager 2.0.12 | `CLAUDE.md` §Entorno |
-| Respaldo de red | Hotspot Wi-Fi de 2.4 GHz, solo para recuperar el enlace USB | D-31 |
+| Mac | Apple Silicon con Python 3.13.2, Tectonic, pre-commit, Git y Raspberry Pi Imager 2.0.12 | `CLAUDE.md` §Entorno |
+| Hotspot | Hotspot Wi-Fi de un celular en 2.4 GHz: para el primer arranque y para recuperar el acceso | D-31 |
+| Consola | Monitor mini-HDMI y teclado por OTG, solo si se pierden el USB y el Wi-Fi | [`hardware/README.md`](../hardware/README.md#acceso-a-raspberry-a) |
 
-El puerto **USB** de la Pi da datos y alimentación. **PWR IN** solo da alimentación y no sirve para
-este montaje ([conexión](../telemetry/conexion.md)).
+**Alimentación.** Durante la matriz, la Pi se alimenta por el puerto **USB**, que también lleva los datos
+(D-43). El puerto **PWR IN** solo da alimentación; se usó en la selección del sistema operativo (D-34),
+no en este montaje.
 
 ## Resumen de tiempos
 
 | Fase | Duración registrada | Evidencia |
 |---|---|---|
-| 1. microSD y DietPi | Sin registro de la grabación ni del primer arranque | [Bitácora 2026-11-26](bitacora.md) |
+| 1. microSD y DietPi | Sin registro | [Bitácora 2026-11-26](bitacora.md) |
 | 2. Red USB y acceso | Sin registro | [Conexión](../telemetry/conexion.md) |
 | 3. Línea base en reposo | 10 min (602 muestras) | [Fase 0](../telemetry/fase0.md) |
-| 4. Montaje de MongoDB | Sin registro | [Instalación](../results/raw/matriz/edge-a-20261127-v2/mongo-instalacion.txt) |
-| 5. Carga de 50 000 visitas | 7,6 s en MongoDB y 14,3 s en PostgreSQL, con verificación | [Recibos](../results/raw/matriz/edge-a-20261127-v2/recibos/) |
-| 6. Matriz por motor | Unas 1 h 44 min por motor: 1 h 43 min entre el inicio de la primera y el de la última corrida, más los 48 s de esa corrida | [Matriz v2](../results/raw/matriz/edge-a-20261127-v2/) |
-| 8. Regenerar el reporte | Minutos en la Mac, sin la Pi | [Reporte](../report/README.md) |
+| 4. Montaje de un motor | Sin registro | [Instalación](../results/raw/matriz/edge-a-20261127-v2/mongo-instalacion.txt) |
+| 5. Carga de 50 000 visitas | 7,6 s en MongoDB y 14,3 s en PostgreSQL | [Recibos](../results/raw/matriz/edge-a-20261127-v2/recibos/) |
+| 6. Matriz | Unos 1 h 44 min por motor | [Matriz v2](../results/raw/matriz/edge-a-20261127-v2/) |
+| 8. Consolidar | Minutos en la Mac | [`results/README.md`](../results/README.md) |
 
 Por celda, las cinco repeticiones tomaron unos 4 min con 1 000 visitas, 5 min con Q2 de 50 000 visitas
-y 27 min con Q1 de 50 000 visitas, desde el inicio de la primera hasta el final de la quinta. Las celdas de Q1 con 50 000 visitas dominan la campaña.
-El plan estimaba de 3,5 a 4 h en total para los dos motores, con la preparación incluida
+y 27 min con Q1 de 50 000 visitas. Con los dos motores y la preparación, el plan estimó de 3,5 a 4 h
 ([etapa 6](../context/etapas/etapa-6.md)).
+
+## Orden general
+
+Las fases 0 a 3 se hacen una vez. Las fases 4 a 7 se repiten **por motor**: primero MongoDB completo
+(montar, cargar, medir, retirar) y después PostgreSQL. Nunca hay dos motores instalados o activos a la
+vez (regla 8). La fase 8 cierra la campaña.
 
 ## Fase 0 · Preparar la Mac
 
-1. **Dependencias de Python.**
+1. **Clonar el repositorio** y usar la rama de la entrega (`main`, etiqueta `v1.0.0`; antes del release,
+   `develop`).
+   ```sh
+   mac$ git clone https://github.com/The-Tito/EDGE-DB.git && cd EDGE-DB
+   ```
+
+2. **Entorno de Python 3.13.2**, la versión con la que se generaron los manifiestos.
    ```sh
    mac$ python3.13 -m venv .venv
    mac$ .venv/bin/pip install -r runner/requirements.txt -r runner/requirements-figuras.txt
    mac$ pre-commit install
    ```
-   **Revisar:** `.venv/bin/python -m runner.final --help` muestra las opciones `--visitas`, `--consulta`,
-   `--carga`, `--salida` y `--revisada`.
+   **Revisar:** `.venv/bin/python -m runner.final --help` muestra `--visitas`, `--consulta`, `--carga`,
+   `--salida` y `--revisada`.
 
-2. **Corpus.** Se genera en la Mac con la semilla fija; no se versiona.
+3. **Corpus**, con la semilla fija `20261127`. No se versiona.
    ```sh
    mac$ .venv/bin/python -m dataset.generador
    ```
-   **Revisar:** existen `dataset/data/visitas-1000` y `dataset/data/visitas-50000`, y sus huellas
-   coinciden con [`dataset/manifiestos/`](../dataset/manifiestos/) ([verificación](../dataset/README.md#verificación)).
+   **Revisar:** el programa imprime una huella por tamaño. La de `visitas-1000` empieza por
+   `a5df9c1d…` y la de `visitas-50000`, por `5732e82b…`, igual que en
+   [`dataset/manifiestos/`](../dataset/manifiestos/). Tarda menos de un segundo.
 
-3. **Artefactos de MongoDB.** Descargar los dos archivos de
-   [`provision/mongo/artefactos.sha256`](../provision/mongo/artefactos.sha256) desde las fuentes de
+4. **Llave SSH dedicada [propuesta].** Si no existe `~/.ssh/edge_db`:
+   ```sh
+   mac$ ssh-keygen -t ed25519 -f ~/.ssh/edge_db -C edge-db
+   ```
+
+5. **Artefactos de MongoDB.** Descargar en una carpeta `<descargas>` los dos archivos de
+   [`artefactos.sha256`](../provision/mongo/artefactos.sha256), de las fuentes que da
    [`provision/mongo/README.md`](../provision/mongo/README.md).
    ```sh
-   mac$ (cd <descargas> && shasum -a 256 -c <repo>/provision/mongo/artefactos.sha256)
+   mac$ (cd <descargas> && shasum -a 256 -c "$OLDPWD/provision/mongo/artefactos.sha256")
    ```
    **Revisar:** los dos archivos dicen `OK`.
 
-4. **Paquetes de PostgreSQL.** La Pi no tiene salida a Internet por USB. Obtener la lista de los 25
-   paquetes de `postgresql-17` 17.12-0+deb13u1 con `apt-get --print-uris` y sus SHA-256 con
-   `apt-cache show`, descargarlos en la Mac y guardarlos en una carpeta `debs/`
-   ([procedimiento](../provision/postgres/README.md)).
+6. **Paquetes de PostgreSQL.** La Pi no tiene Internet por USB, así que el lote se descarga en la Mac. Las
+   25 URL exactas que eligió APT están registradas en
+   [`apt-uris.txt`](../results/raw/factibilidad/postgres/edge-a-20261127/apt-uris.txt), y sus SHA-256,
+   en [`sha256-debian.txt`](../results/raw/factibilidad/postgres/edge-a-20261127/sha256-debian.txt).
+   ```sh
+   mac$ E=results/raw/factibilidad/postgres/edge-a-20261127
+   mac$ mkdir -p debs && grep "^'http" "$E/apt-uris.txt" | cut -d"'" -f2 | (cd debs && xargs -n1 curl -fLO)
+   mac$ cp "$E/sha256-debian.txt" debs/ && (cd debs && shasum -a 256 -c sha256-debian.txt)
+   ```
+   **Revisar:** 25 archivos `.deb` y 25 líneas `OK`.
+   Si `deb.debian.org` ya no sirve alguna versión, se obtiene del archivo histórico
+   <https://snapshot.debian.org/> con el mismo nombre de archivo, y su SHA-256 debe coincidir.
 
-## Fase 1 · Grabar la microSD y ajustar DietPi
+## Fase 1 · Grabar la microSD y preparar DietPi
 
-1. **Imagen.** `DietPi_RPi234-ARMv8-Trixie.img.xz`, desde la URL de
+1. **Imagen.** `DietPi_RPi234-ARMv8-Trixie.img.xz`, de la URL de
    [`imagen.txt`](../results/raw/analisis/so/dietpi/imagen.txt).
    ```sh
    mac$ shasum -a 256 DietPi_RPi234-ARMv8-Trixie.img.xz
    ```
-   **Revisar:** el hash coincide con el registrado o con el que publica DietPi. Si DietPi publicó una
-   imagen nueva, anotar el nuevo hash: la versión final se fija en el paso 3.
+   **Revisar:** el hash del experimento empieza por `5235ae57…`. DietPi publica la imagen con un nombre
+   fijo y no conserva las anteriores: si el hash es otro, la imagen es más nueva. Anotar el hash nuevo
+   y seguir; las versiones se registran en el paso 3.
 
-2. **Grabar** con Raspberry Pi Imager. Antes del primer arranque, en `dietpi.txt` y `dietpi-wifi.txt`
-   de la partición de arranque, configurar: hostname `edge-a`, usuario `edge` con la llave pública de
-   `~/.ssh/edge_db`, zona `America/Mexico_City`, el Wi-Fi del hotspot y `AUTO_SETUP_SWAPFILE_SIZE=0`.
-   Mantener la autoactualización inicial ([protocolo del SO](sistema-operativo.md#62-procedimiento-por-candidato)).
+2. **Grabar** con Raspberry Pi Imager 2.0.12, eligiendo *Use custom* y la imagen. Antes del primer
+   arranque, editar en la partición de arranque de la microSD (en la Mac se monta como `/Volumes/bootfs`
+   o similar):
+   - **`dietpi.txt`:** `AUTO_SETUP_SWAPFILE_SIZE=0` (registrado). **[propuesta]** Además:
+     `AUTO_SETUP_NET_HOSTNAME=edge-a`, `AUTO_SETUP_TIMEZONE=America/Mexico_City`,
+     `AUTO_SETUP_NET_WIFI_ENABLED=1` y `AUTO_SETUP_SSH_PUBKEY=` con el contenido de `~/.ssh/edge_db.pub`.
+   - **`dietpi-wifi.txt`:** `aWIFI_SSID[0]` y `aWIFI_KEY[0]` del hotspot. La contraseña del Wi-Fi no se
+     guarda en el repositorio.
 
-3. **Primer arranque**, con la Pi alimentada por el puerto USB y conectada al hotspot. Esperar a que
-   DietPi termine su configuración inicial y se actualice a 10.9.3.
+3. **Primer arranque**, con la Pi conectada por el puerto USB a la Mac y el hotspot encendido.
+   - **Encontrar la Pi:** `mac$ ping edge-a.local`. Si no responde, buscar su IP en la red del hotspot con
+     `mac$ arp -a`.
+   - **Entrar como `root`:** con la llave si se configuró `AUTO_SETUP_SSH_PUBKEY`, o con la contraseña
+     inicial de DietPi, `dietpi`.
+   - **Lo que pasó en el experimento:** DietPi no terminó solo. Quedó en 10.8.2 y en la etapa 0, con la
+     raíz sin redimensionar.
+
+     **Raíz sin redimensionar.** Si `df -h /` muestra menos de 1 GiB:
+     ```sh
+     pi$ touch /boot/dietpi_skip_partition_resize
+     pi$ systemctl enable dietpi-fs_partition_resize.service && reboot
+     ```
+     Después del reinicio, `df -h /` debe mostrar unos 29 GB [sin registro: los comandos son la forma
+     compatible con lo registrado en la bitácora].
+
+     **Actualización a 10.9.3.** Se lanzó el actualizador como servicio transitorio, para que siguiera
+     aunque se cortara el SSH. Comando [propuesta]:
+     ```sh
+     pi$ systemd-run --unit=dietpi-update --wait /boot/dietpi/dietpi-update 1
+     ```
+   - **Asistente inicial** (en la sesión SSH de `root`): definir las contraseñas nuevas, elegir la
+     instalación mínima sin software adicional, conservar la consola UART y rechazar la encuesta.
+
+   **Revisar:**
    ```sh
    pi$ cat /boot/dietpi/.version; uname -r; cat /proc/swaps; df -h /
    ```
-   **Revisar:** DietPi 10.9.3, kernel `6.18.60+rpt-rpi-v8`, sin swap (solo el encabezado en
-   `/proc/swaps`) y la raíz de unos 29 GB.
-   **Trampa conocida:** el 2026-11-26 la raíz quedó en 933 MiB sin journal y el asistente se detuvo.
-   Se resolvió reactivando `dietpi-fs_partition_resize.service` ([bitácora](bitacora.md), entrada
-   «Recuperación del primer arranque de DietPi»).
+   Lo esperado es DietPi 10.9.3 con el kernel `6.18.60+rpt-rpi-v8`, sin swap (solo el encabezado en
+   `/proc/swaps`) y la raíz de unos 29 GB. **Si DietPi ya instala una versión posterior,** se acepta y
+   se registra en el inventario de la fase 3: el resultado deja de ser idéntico al del experimento, y
+   esa diferencia se declara.
 
-4. **Ajustes de DietPi**, iguales a los de la línea base (D-41,
-   [ajustes](sistema-operativo.md#8-ajustes-propuestos-para-dietpi-paso-15-a-03)).
-   **Revisar:** el ahorro de energía del Wi-Fi está desactivado, `journald` escribe en
-   `/run/log/journal`, `/var/log` está en tmpfs, los temporizadores de APT están enmascarados y la GPU
-   tiene 16 MiB.
+4. **Usuario `edge` [propuesta].** El experimento usó `edge`, con la llave dedicada y `sudo` sin
+   contraseña; DietPi no lo crea desde `dietpi.txt`.
+   ```sh
+   pi$ adduser --disabled-password --gecos "" edge
+   pi$ install -d -m 700 -o edge -g edge /home/edge/.ssh
+   pi$ install -m 600 -o edge -g edge /root/.ssh/authorized_keys /home/edge/.ssh/authorized_keys
+   pi$ echo 'edge ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/edge && chmod 440 /etc/sudoers.d/edge
+   ```
+   **Revisar:** `mac$ ssh -i ~/.ssh/edge_db edge@<ip> 'hostname; sudo -n id -u'` devuelve `edge-a` y `0`.
+
+5. **Comprobar el estado de DietPi.** No hay que cambiar nada: son los estados que se verificaron tras
+   la instalación mínima (D-41, [bitácora 2026-11-26](bitacora.md)).
+   ```sh
+   pi$ iw dev wlan0 get power_save; findmnt -no FSTYPE /var/log; ls -d /run/log/journal
+   pi$ systemctl is-enabled apt-daily.timer apt-daily-upgrade.timer; vcgencmd get_mem gpu
+   ```
+   **Revisar:** `Power save: off`, `tmpfs`, la carpeta existe, los temporizadores de APT aparecen como
+   `masked` y la GPU tiene `gpu=16M`. Si alguno difiere, se registra antes de medir.
+   [`sistema-operativo.md`](sistema-operativo.md#8-ajustes-propuestos-para-dietpi-paso-15-a-03) §8 es la
+   propuesta previa a esa verificación; no la sustituye.
 
 ## Fase 2 · Red USB y acceso desde la Mac
 
-1. **Modo periférico.** En el `config.txt` de la partición de arranque, agregar
-   `dtoverlay=dwc2,dr_mode=peripheral`.
-   Instalar y habilitar el servicio versionado:
+1. **Alias por el hotspot.** En `~/.ssh/config` de la Mac:
+   ```
+   Host edge-a
+       HostName <ip del hotspot>
+       User edge
+       IdentityFile ~/.ssh/edge_db
+       HostKeyAlias edge-a
+   ```
+   **Revisar:** `ssh edge-a hostname` devuelve `edge-a`.
+
+2. **Modo periférico.** Agregar al final de `/boot/config.txt` de la Pi la línea
+   `dtoverlay=dwc2,dr_mode=peripheral`, y antes respaldar el archivo como se hizo en el experimento
+   ([conexión](../telemetry/conexion.md#estado-de-ethernet-por-usb)):
+   ```sh
+   pi$ sudo cp /boot/config.txt /root/config.txt.antes
+   pi$ echo 'dtoverlay=dwc2,dr_mode=peripheral' | sudo tee -a /boot/config.txt
+   ```
+
+3. **Servicio de Ethernet por USB.**
    ```sh
    mac$ scp telemetry/edge-a-usb.service edge-a:/tmp/
    pi$  sudo install -m 644 /tmp/edge-a-usb.service /etc/systemd/system/
    pi$  sudo systemctl enable edge-a-usb.service && sudo reboot
    ```
-   Las direcciones MAC del servicio son las de la Raspberry A. En otra placa, cambiarlas en
-   [`edge-a-usb.service`](../telemetry/edge-a-usb.service) antes de instalarlo.
-   **Revisar:** tras el reinicio, `pi$ ip -br link show usb0` dice `UP`, y en la Mac
-   `networksetup -listallhardwareports` muestra el *RNDIS/Ethernet Gadget* (`en10` en la Mac del
-   experimento).
+   Las direcciones MAC del servicio son las que se fijaron para la Raspberry A. Con otra placa se pueden
+   conservar o sustituir por otras dos direcciones locales; lo importante es que no cambien entre
+   reinicios, para que la Mac reconozca siempre la misma interfaz.
+   **Revisar:** tras el reinicio, `pi$ ip -br link show usb0` dice `UP` y
+   `mac$ networksetup -listallhardwareports` muestra el *RNDIS/Ethernet Gadget*, que en la Mac del
+   experimento fue `en10`. Si macOS pide permitir el accesorio, aceptarlo.
 
-2. **Alias SSH.** En `~/.ssh/config` de la Mac, crear dos bloques: `edge-a` (por el hotspot) y
-   `edge-a-usb` (por la IPv6 de enlace local de `usb0`). Los dos usan el usuario `edge`, la llave
-   `~/.ssh/edge_db` y el mismo `HostKeyAlias`.
+4. **Alias por USB.**
    ```
    Host edge-a-usb
        HostName fe80::c89c:edff:fee1:68aa%en10
@@ -140,208 +240,301 @@ El plan estimaba de 3,5 a 4 h en total para los dos motores, con la preparación
        IdentityFile ~/.ssh/edge_db
        HostKeyAlias edge-a
    ```
-   La dirección sale de `pi$ ip -6 addr show usb0 scope link` y el sufijo `%en10`, del nombre de la
+   La dirección sale de `pi$ ip -6 addr show usb0 scope link`, y el sufijo `%en10`, del nombre de la
    interfaz en la Mac ([acceso sin hotspot](../telemetry/conexion.md#acceso-operativo-sin-hotspot--d-43)).
    **Revisar:** `ssh edge-a-usb hostname` devuelve `edge-a` y `ssh edge-a-usb 'sudo -n id -u'`
    devuelve `0`.
 
-3. **Apagar el Wi-Fi para medir.** Con el acceso USB comprobado, dejar `wlan0` abajo durante las
-   mediciones y conservar su configuración para recuperar el enlace.
+5. **Apagar el hotspot.** Con el acceso USB comprobado, se apaga el hotspot del celular: `wlan0` queda
+   abajo durante las mediciones y la Pi conserva su configuración de Wi-Fi. Para recuperar el acceso
+   basta con volver a encender el hotspot.
+   **Revisar:** `ssh edge-a-usb 'ip -br link show wlan0'` no dice `UP`.
 
 ## Fase 3 · Inventario, reloj y línea base
 
 1. **Inventario.**
    ```sh
+   mac$ mkdir -p results/raw/matriz/<placa>
    mac$ ssh edge-a-usb 'sudo -n bash -s -- --json' < hardware/inventario.sh > hardware/<placa>.json
    ```
    **Revisar:** el modelo, DietPi, el kernel, la RAM y la microSD coinciden con
-   [`edge-a.json`](../hardware/edge-a.json). Si difieren, registrarlo antes de medir.
+   [`edge-a.json`](../hardware/edge-a.json). Si difieren, se anota antes de medir.
 
-2. **RTT y reloj.**
+2. **Línea base en reposo** (fase 0 del playbook). Con la Pi recién reiniciada y sin sesiones abiertas
+   salvo la del muestreo:
    ```sh
-   mac$ .venv/bin/python telemetry/red.py edge-a-usb
+   mac$ scp telemetry/muestreador.sh edge-a-usb:/dev/shm/
+   mac$ ssh edge-a-usb 'mkdir /dev/shm/base && sudo -n bash /dev/shm/muestreador.sh 602 /dev/shm/base/muestras.csv'
+   mac$ mkdir -p results/raw/fase0/<placa> && scp edge-a-usb:/dev/shm/base/muestras.csv results/raw/fase0/<placa>/
+   mac$ python3 telemetry/resumir-fase0.py results/raw/fase0/<placa>/muestras.csv
    ```
-   **Revisar:** devuelve 20 filas. Por USB, el RTT medio fue de 0,88 ms
-   ([conexión](../telemetry/conexion.md#prueba-sin-el-cortacorriente)).
+   El muestreo dura unos 10 min y la sesión queda abierta mientras tanto. Se copia **antes de
+   reiniciar**, porque `/dev/shm` se borra.
+   **Revisar:** el resumen reporta unos 600 s, `throttled` en `0x0` y ningún OOM
+   ([fase 0](../telemetry/fase0.md)).
 
-3. **Línea base en reposo** (Fase 0 del playbook): 602 muestras a 1 Hz con
-   [`muestreador.sh`](../telemetry/muestreador.sh) sobre tmpfs, según
-   [Fase 0](../telemetry/fase0.md).
-   **Revisar:** `python3 telemetry/resumir-fase0.py <muestras.csv>` reporta unos 600 s, `throttled=0x0`
-   y ningún OOM.
-
-## Fase 4 · Montar un motor (uno a la vez)
-
-Nunca hay dos motores instalados o activos a la vez (regla 8). Se empieza por MongoDB, como en la
-matriz.
+## Fase 4 · Montar un motor
 
 ### MongoDB 7.0.40
 
-1. **Transferir e instalar** ([procedimiento](../provision/mongo/README.md)).
+1. **Preflight.** Se reinicia la Pi y se registra su estado, como al empezar la matriz v2
+   ([preflight](../results/raw/matriz/edge-a-20261127-v2/mongo-preflight.txt)):
+   ```sh
+   mac$ ssh edge-a-usb 'sudo -n reboot'
+   mac$ ssh edge-a-usb 'hostname; uname -m; uname -r; cat /proc/sys/kernel/random/boot_id; cat /proc/swaps;
+          df -h /; grep MemAvailable /proc/meminfo; vcgencmd measure_temp; vcgencmd get_throttled;
+          ip -br addr show usb0' > results/raw/matriz/<placa>/mongo-preflight.txt
+   mac$ .venv/bin/python telemetry/red.py edge-a-usb > results/raw/matriz/<placa>/mongo-red-antes.csv
+   ```
+   **Revisar:** `throttled=0x0`, unos 400 MB en `MemAvailable` y swap vacío. `red.py` escribe un CSV con
+   encabezado y 20 intercambios por SSH, con el RTT y el desfase de reloj de cada uno.
+
+2. **Transferir e instalar** ([procedimiento](../provision/mongo/README.md)).
    ```sh
    mac$ ssh edge-a-usb 'mkdir -p /var/tmp/edge-mongo-transfer'
-   mac$ scp <descargas>/* provision/mongo/* edge-a-usb:/var/tmp/edge-mongo-transfer/
-   pi$  cd /var/tmp/edge-mongo-transfer && montaje=$(bash instalar.sh .) && echo "$montaje"
+   mac$ scp <descargas>/* provision/mongo/*.sh provision/mongo/artefactos.sha256 provision/mongo/factibilidad.yaml \
+          edge-a-usb:/var/tmp/edge-mongo-transfer/
+   pi$  cd /var/tmp/edge-mongo-transfer && montaje=$(bash instalar.sh . 2> instalacion.txt) && echo "$montaje"
+   mac$ scp edge-a-usb:/var/tmp/edge-mongo-transfer/instalacion.txt results/raw/matriz/<placa>/mongo-instalacion.txt
    ```
-   `instalar.sh` imprime la ruta del montaje (`/var/tmp/edge-mongo-37.XXXXXXXX`). **Anotarla:** las
-   fases 4 y 7 la usan como `$montaje`, y la variable se pierde al abrir otra sesión SSH. En una sesión
-   nueva, volver a asignarla con `montaje=<ruta anotada>`.
-   **Revisar:** la salida empieza con «Sin procesos, paquetes, servicios ni puertos de ensayo de
+   `instalar.sh` imprime la ruta del montaje (`/var/tmp/edge-mongo-37.XXXXXXXX`). **Anotarla:** las fases 4
+   y 7 la usan como `$montaje`, y la variable se pierde al abrir otra sesión SSH. En una sesión nueva se
+   vuelve a asignar con `montaje=<ruta anotada>`.
+   **Revisar:** `instalacion.txt` empieza con «Sin procesos, paquetes, servicios ni puertos de ensayo de
    MongoDB o PostgreSQL», los dos hashes dicen `OK` y `mongod --version` informa `7.0.40`
    ([registro de la matriz](../results/raw/matriz/edge-a-20261127-v2/mongo-instalacion.txt)).
 
-2. **Iniciar el servidor [sin script].** Con la configuración versionada
-   [`factibilidad.yaml`](../provision/mongo/factibilidad.yaml): solo `127.0.0.1:27018` y una caché de
-   WiredTiger de 0,25 GiB. El comando es el de `iniciar()` en
-   [`probar.sh`](../provision/mongo/probar.sh), lanzado en segundo plano para que siga activo:
+3. **Iniciar el servidor [sin registro].** Con [`factibilidad.yaml`](../provision/mongo/factibilidad.yaml):
+   solo `127.0.0.1:27018` y una caché de WiredTiger de 0,25 GiB. El comando es el de `iniciar()` en
+   [`probar.sh`](../provision/mongo/probar.sh), lanzado en segundo plano para que siga activo. No se
+   ejecuta `probar.sh`, que es la prueba de factibilidad.
    ```sh
    pi$ cd "$montaje" && LD_LIBRARY_PATH="$PWD/openssl11" setsid ./mongod --config "$PWD/factibilidad.yaml" \
          --dbpath "$PWD/db" --logpath "$PWD/mongod.log" --logappend </dev/null >/dev/null 2>&1 &
    ```
-   **Revisar:** `pi$ ss -ltn` muestra `127.0.0.1:27018`, y el preflight de la matriz dio
-   `throttled=0x0` y unos 400 MB disponibles
-   ([preflight](../results/raw/matriz/edge-a-20261127-v2/mongo-preflight.txt)).
+   **Revisar:** `pi$ ss -ltn` muestra `127.0.0.1:27018`.
 
-3. **Túnel desde la Mac**, en una terminal aparte que queda abierta:
+4. **Túnel.** En una terminal que queda abierta toda la campaña:
    ```sh
    mac$ ssh -NT -L 127.0.0.1:37018:127.0.0.1:27018 edge-a-usb
+   ```
+   En la terminal donde corren el cargador y el runner (otra distinta):
+   ```sh
    mac$ export EDGE_MONGO_URI='mongodb://127.0.0.1:37018/?directConnection=true'
    ```
 
 ### PostgreSQL 17.12
 
-1. **Instalar desde los paquetes verificados** ([procedimiento](../provision/postgres/README.md)).
-   Guardar el inventario previo de paquetes, transferir `debs/` a `/var/tmp/edge-postgres-36`,
-   verificar los 25 SHA-256 en la Pi e instalar con `sudo dpkg -i ./*.deb`.
-   **Revisar:** `pi$ psql --version` informa 17.12 y existe el clúster `17/main`.
+Se monta solo después de retirar MongoDB (fase 7).
 
-2. **Configurar el clúster [sin script].** Aplicar los parámetros de
-   [`factibilidad.conf`](../provision/postgres/factibilidad.conf) (ADR-007): `shared_buffers` de 64 MB,
-   `work_mem` de 2 MB, `max_connections` de 8, `max_parallel_workers_per_gather = 0` y `jit = off`.
-   Para los clientes de la Mac, la escucha cambia de `''` a `localhost`. Crear el rol
-   `edge_experimento` con contraseña y permiso para crear bases, y permitirle en `pg_hba.conf` la
-   conexión por `127.0.0.1` con `scram-sha-256`. La contraseña va en `~/.pgpass` de la Mac, nunca en el
-   repositorio.
-   **Revisar:** los ajustes efectivos coinciden con los que guardó la validación en
-   [`postgres-resultados.json`](../results/raw/validacion/dataset-edge-a-20261127/visitas-50000/postgres-resultados.json)
-   (`shared_buffers` de 8192 × 8 kB, `work_mem` de 2048 kB, sin paralelismo).
-   **Guardar esos ajustes por corrida:** el ensayo de capacidad no los registró, y ADR-007 lo exige.
+1. **Preflight**, igual que el de MongoDB, guardado como `postgres-preflight.txt` y
+   `postgres-red-antes.csv`. Este registro no se conservó en la matriz v2 y debe hacerse.
+
+2. **Transferir, verificar e instalar** ([procedimiento](../provision/postgres/README.md)). La carpeta
+   tiene que ser `/var/tmp/edge-postgres-36`, porque `limpiar.sh` lo exige.
    ```sh
-   pi$ sudo -u postgres psql -Atc "select name, setting, unit from pg_settings where source <> 'default'"
+   mac$ ssh edge-a-usb 'mkdir -p /var/tmp/edge-postgres-36'
+   mac$ scp -r debs provision/postgres/limpiar.sh provision/postgres/factibilidad.conf \
+       provision/mongo/verificar_limpieza.sh edge-a-usb:/var/tmp/edge-postgres-36/
+   pi$  cd /var/tmp/edge-postgres-36
+   pi$  dpkg-query -W -f='${db:Status-Abbrev} ${Package}\n' > paquetes-antes.txt
+   pi$  (cd debs && sha256sum -c sha256-debian.txt) && sudo dpkg -i debs/*.deb
+   ```
+   **Revisar:** 25 líneas `OK`, `pi$ psql --version` informa 17.12 y `pi$ pg_lsclusters` muestra
+   `17 main 5432 online`.
+
+3. **Configurar el clúster [propuesta].** Los parámetros son los de
+   [`factibilidad.conf`](../provision/postgres/factibilidad.conf) (ADR-007), salvo la escucha: los
+   clientes de la Mac llegan por el túnel a `localhost`. El rol y la base de datos no quedaron
+   registrados.
+   ```sh
+   pi$ cd /var/tmp/edge-postgres-36
+   pi$ sed "s/^listen_addresses = ''/listen_addresses = 'localhost'/" factibilidad.conf \
+         | sudo tee /etc/postgresql/17/main/conf.d/edge.conf
+   pi$ echo 'host all edge_experimento 127.0.0.1/32 scram-sha-256' | sudo tee -a /etc/postgresql/17/main/pg_hba.conf
+   pi$ sudo systemctl restart postgresql@17-main
+   pi$ sudo -u postgres psql -c "CREATE ROLE edge_experimento LOGIN CREATEDB PASSWORD '<contraseña>'"
+   pi$ for n in 1000 50000; do sudo -u postgres createdb -O edge_experimento edge_visitas_$n; done
+   ```
+   Debian lee `conf.d/` al final de `postgresql.conf`, así que estos valores tienen prioridad. En la
+   Mac, `~/.pgpass` lleva la línea
+   `127.0.0.1:35432:*:edge_experimento:<contraseña>`, con el puerto del túnel, y permisos `600`.
+   **Revisar:** los ajustes efectivos coinciden con los que guardó la validación en
+   [`postgres-resultados.json`](../results/raw/validacion/dataset-edge-a-20261127/visitas-50000/postgres-resultados.json):
+   `shared_buffers` de 8192 × 8 kB, `work_mem` de 2048 kB, `hash_mem_multiplier` de 2,
+   `max_connections` de 8, `max_parallel_workers_per_gather` de 0 y `jit` en `off`.
+   **Registrarlos una vez por campaña**, antes de la primera corrida. El ensayo de capacidad no lo hizo,
+   y ADR-007 lo exige:
+   ```sh
+   mac$ ssh edge-a-usb "sudo -u postgres psql -Atc \"select name, setting, unit from pg_settings where source <> 'default'\"" \
+          > results/raw/matriz/<placa>/postgres-ajustes.txt
    ```
 
-3. **Túnel desde la Mac:**
+4. **Túnel**, en una terminal que queda abierta:
    ```sh
    mac$ ssh -NT -L 127.0.0.1:35432:127.0.0.1:5432 edge-a-usb
+   ```
+   Y en la terminal del cargador y del runner:
+   ```sh
    mac$ export EDGE_PG_DSN='host=127.0.0.1 port=35432 user=edge_experimento'
    ```
 
 ## Fase 5 · Cargar y verificar el corpus
 
-Una base nueva por motor y tamaño. El recibo es la entrada del runner.
+Una base nueva por motor y tamaño. En MongoDB, la base se crea al cargar; en PostgreSQL, se creó en la
+fase 4. Los recibos se guardan en la carpeta de la campaña, donde los busca la consolidación.
 
 ```sh
-mac$ mkdir -p recibos
-mac$ .venv/bin/python -m dataset.cargar mongo dataset/data/visitas-1000 --base edge_visitas_1000 > recibos/mongo-1000.json
-mac$ .venv/bin/python -m dataset.cargar mongo dataset/data/visitas-50000 --base edge_visitas_50000 > recibos/mongo-50000.json
+mac$ R=results/raw/matriz/<placa>/recibos && mkdir -p "$R"
+mac$ for n in 1000 50000; do
+       .venv/bin/python -m dataset.cargar mongo dataset/data/visitas-$n --base edge_visitas_$n > "$R/mongo-$n.json"
+     done
 ```
 
-Con PostgreSQL, igual, cambiando `mongo` por `postgres` en el motor y en el nombre del recibo.
+En PostgreSQL es igual, cambiando `mongo` por `postgres` en el motor y en el nombre del recibo.
 
-**Revisar:** cada recibo tiene el `dataset_sha256` del manifiesto. Por ejemplo, con 50 000 visitas
-empieza por `5732e82b…`, igual que el de la matriz
-([recibos](../results/raw/matriz/edge-a-20261127-v2/recibos/)). Para comprobar la equivalencia entre
-motores, el procedimiento es el de [`workloads/README.md`](../workloads/README.md) con
-`workloads.verificar capturar` y `comparar`.
+**Revisar:** cada recibo tiene el `dataset_sha256` de su tamaño: `a5df9c1d…` con 1 000 visitas y
+`5732e82b…` con 50 000 ([recibos de la matriz](../results/raw/matriz/edge-a-20261127-v2/recibos/)).
+El cargador verifica la carga contra el manifiesto antes de escribir el recibo.
+
+La equivalencia de las respuestas entre motores ya se demostró en la validación
+([evidencia](../results/raw/validacion/dataset-edge-a-20261127/)), y el runner compara cada respuesta
+con esa referencia. Repetirla es opcional. Si se repite, `workloads.verificar capturar` se ejecuta
+mientras el motor sigue montado, antes de la fase 7 ([procedimiento](../workloads/README.md)).
 
 ## Fase 6 · Ejecutar la matriz
 
-**Con otra placa,** cambiar antes en `runner/final.yaml` el bloque `dispositivo`: `host_ssh` (el alias
-SSH), `id` (el hostname que el runner comprueba antes de cada corrida) y `condicion_termica`. Si el
-hostname no coincide, el runner se detiene con «El dispositivo no coincide con la configuración».
+**Antes de empezar:**
+- La Mac no debe dormir durante cada campaña: se ejecuta `caffeinate -i` en otra terminal.
+- **Con otra placa,** hay que cambiar en `runner/final.yaml` el bloque `dispositivo`: `host_ssh` (el
+  alias SSH), `id` (el hostname que el runner comprueba antes de cada corrida) y `condicion_termica`
+  (`con_disipador` o `sin_disipador`). Si el hostname no coincide, el runner se detiene con «El
+  dispositivo no coincide con la configuración».
 
 La matriz tiene 16 celdas: 2 motores × {1 000 visitas: Q1 y Q2 con 1 cliente; 50 000: Q1 y Q2 con 1, 2
-y 5 clientes}, con 5 repeticiones válidas por celda. Los parámetros están en
-[`runner/final.yaml`](../runner/final.yaml) (D-48, ADR-010). Una campaña cubre un motor, un tamaño y
-una consulta, y recorre sus concurrencias:
+y 5 clientes} × 5 repeticiones válidas. Los parámetros están en
+[`runner/final.yaml`](../runner/final.yaml) (D-48, ADR-010). Hay cuatro campañas por motor (1 000/Q1,
+1 000/Q2, 50 000/Q1 y 50 000/Q2), y cada una recorre sus concurrencias:
 
 ```sh
 mac$ .venv/bin/python -m runner.final mongo --visitas 1000 --consulta q1 \
-       --carga recibos/mongo-1000.json --salida results/raw/matriz/<placa>
+       --carga results/raw/matriz/<placa>/recibos/mongo-1000.json --salida results/raw/matriz/<placa>
 ```
-
-Repetir con `--consulta q2` y luego con `--visitas 50000` y su recibo.
 
 | Código de salida | Significado | Qué hacer |
 |---|---|---|
-| 3 | Primera válida de una celda o cambio de concurrencia: el runner se pausa | Revisar en la ruta impresa `meta.json`, la telemetría y el número de respuestas. Si está bien, relanzar el mismo comando con `--revisada <RUN_ID>` |
+| 3 | Primera válida de una celda o de una concurrencia nueva: el runner se pausa e imprime la ruta del intento | Revisarla con los criterios de abajo. Si los cumple, relanzar el mismo comando con `--revisada <RUN_ID>`, donde el identificador es el nombre de la carpeta impresa |
 | 0 | La campaña completó todas sus repeticiones | Pasar a la siguiente campaña |
 | 1 | Fallo o interrupción, con el intento conservado | Resolver la causa y relanzar con la misma `--salida`: la campaña se reanuda |
 
-Antes de cada repetición, el runner exige tres lecturas del SoC a 46 °C o menos (con 90 s de espera
-como máximo), hace 12 s de calentamiento y 5 s de enfriamiento, e interrumpe a los 70 °C o ante un
+**Criterios para aprobar la primera corrida** ([etapa 6](../context/etapas/etapa-6.md), §6.1, pasos 4 y 5).
+En el `meta.json` de la ruta impresa:
+- `status` es `completed`;
+- `duracion_medida_s` cubre la ventana de `final.yaml`;
+- `intervalo_telemetria.muestras` tiene muestras y `estado_final.throttled` es `0x0`;
+- no hay OOM nuevo y la validación canónica pasó, porque un intento con una respuesta distinta queda
+  inválido.
+
+Si `consultas_completas` es menor que 100, el P99 tiene soporte limitado: se conserva el intento y se
+anota. Si una celda falla dos veces seguidas por la misma causa, se detiene la campaña y se diagnostica
+antes de reintentar.
+
+El runner exige, antes de cada repetición, tres lecturas del SoC a 46 °C o menos, con 90 s de espera como
+máximo. Después hace 12 s de calentamiento y 5 s de enfriamiento. Interrumpe a los 70 °C y ante un
 reinicio, un OOM, un aviso del firmware o la pérdida de la telemetría.
-**Revisar:** al terminar, cada celda tiene cinco intentos `completed`; los CSV tienen las 35 columnas
-del playbook §12.2, y las de energía vacías por DV-02 ([interpretar los archivos](../runner/README.md#interpretar-los-archivos)).
 
-## Fase 7 · Retirar el motor
+**Revisar al terminar un motor:**
+```sh
+mac$ grep -h '"status"' results/raw/matriz/<placa>/mongo/visitas-*/*/*/meta.json | sort | uniq -c
+```
+Debe haber al menos 40 `completed`: 8 celdas × 5. Los intentos fallidos o interrumpidos se conservan con
+su causa. Cada `matriz.csv` tiene las 35 columnas del playbook §12.2, con las de energía vacías por DV-02
+([interpretar los archivos](../runner/README.md#interpretar-los-archivos)).
 
-MongoDB, desde la Pi. Primero se exportan el log y la evidencia; `limpiar.sh` exige el servidor detenido:
+## Fase 7 · Exportar y retirar el motor
+
+### MongoDB
+
+1. **Exportar** el log del servidor a la carpeta de la campaña:
+   ```sh
+   mac$ scp edge-a-usb:"$montaje"/mongod.log results/raw/matriz/<placa>/mongo-mongod.log
+   ```
+   Aquí `$montaje` es la ruta anotada en la fase 4.
+2. **Detener, limpiar y verificar.** `limpiar.sh` exige el servidor detenido.
+   ```sh
+   pi$ pkill -TERM -x mongod; while pgrep -x mongod >/dev/null; do sleep 1; done
+   pi$ cd /var/tmp/edge-mongo-transfer
+   pi$ { bash limpiar.sh "$montaje"; bash verificar_limpieza.sh; vcgencmd get_throttled; } > /dev/shm/limpieza.txt 2>&1
+   mac$ scp edge-a-usb:/dev/shm/limpieza.txt results/raw/matriz/<placa>/mongo-limpieza.txt
+   pi$ cd / && rm -rf /var/tmp/edge-mongo-transfer
+   ```
+   **Revisar:** `mongo-limpieza.txt` contiene «Montaje temporal retirado.» y «Sin procesos, paquetes,
+   servicios ni puertos de ensayo de MongoDB o PostgreSQL»
+   ([registro de la matriz](../results/raw/matriz/edge-a-20261127-v2/mongo-limpieza.txt)).
+
+### PostgreSQL
 
 ```sh
-pi$ pkill -TERM -x mongod; while pgrep -x mongod >/dev/null; do sleep 1; done
-pi$ bash /var/tmp/edge-mongo-transfer/limpiar.sh "$montaje"
-pi$ bash /var/tmp/edge-mongo-transfer/verificar_limpieza.sh
+pi$ cd /var/tmp/edge-postgres-36 && sudo -n bash limpiar.sh > /dev/shm/limpieza.txt 2>&1
+pi$ bash verificar_limpieza.sh >> /dev/shm/limpieza.txt 2>&1; vcgencmd get_throttled >> /dev/shm/limpieza.txt
+mac$ scp edge-a-usb:/dev/shm/limpieza.txt results/raw/matriz/<placa>/postgres-limpieza.txt
+pi$ cd / && sudo rm -rf /var/tmp/edge-postgres-36
 ```
 
-PostgreSQL: `pi$ sudo -n bash limpiar.sh` desde `/var/tmp/edge-postgres-36`. Purga solo el lote del
-ensayo y compara el inventario de paquetes con el inicial.
+`verificar_limpieza.sh` es el de `provision/mongo/` y se copió en la fase 4. `limpiar.sh` borra el
+clúster, purga solo los 25 paquetes del lote y compara el inventario con `paquetes-antes.txt`.
+**Revisar:** el registro contiene «Sin proceso postgres ni puerto 5432. El inventario de paquetes
+coincide.» y después la línea de `verificar_limpieza.sh`
+([registro de la matriz](../results/raw/matriz/edge-a-20261127-v2/postgres-limpieza.txt)).
 
-**Revisar:** la verificación termina con «Sin procesos, paquetes, servicios ni puertos de ensayo de
-MongoDB o PostgreSQL» ([registro de MongoDB](../results/raw/matriz/edge-a-20261127-v2/mongo-limpieza.txt),
-[registro de PostgreSQL](../results/raw/matriz/edge-a-20261127-v2/postgres-limpieza.txt)). Solo entonces
-se monta el siguiente motor (Fase 4).
+## Fase 8 · Respaldar y consolidar
 
-## Fase 8 · Respaldar y regenerar el reporte
+1. **Respaldo.** El runner escribe en la Mac mientras mide. En la Pi solo quedan `/dev/shm` y los logs
+   que ya se exportaron en la fase 7. Se versiona la campaña como en la matriz v2: una rama
+   `feature/T-xx-<celda>` por celda y un commit `data(matriz): registra <motor>-<visitas>-<consulta>-c<clientes>`.
 
-1. **Respaldo.** El runner escribe en la Mac mientras mide, así que los resultados ya están fuera de la
-   Pi. Lo que vive en la Pi (`/dev/shm`, registros del motor) se copia **antes de reiniciar**, porque
-   `/dev/shm` se borra. Versionar los resultados con un commit `data(...)` y una rama por celda o por
-   campaña, como en la matriz v2.
-
-2. **Regenerar.**
+2. **Consolidar y graficar** ([`results/README.md`](../results/README.md)):
    ```sh
-   mac$ .venv/bin/python -m report.generar
-   mac$ (cd report && tectonic main.tex)
+   mac$ .venv/bin/python -m runner.consolidar results/raw/matriz/<placa> > results/processed/<placa>.json
+   mac$ .venv/bin/python -m runner.graficar results/processed/<placa>.json results/figures/<placa>
    ```
-   **Revisar:** el generador se detiene si la matriz está incompleta o si un recibo no coincide con su
-   huella. Con los datos versionados, las tablas y las figuras salen idénticas
-   ([cierre de T-10](bitacora.md)).
+   **Revisar:** `faltantes` vale `0` y cada celda tiene `validas` igual a 5. Con la matriz v2 se comprobó
+   así el 2026-11-28.
 
-   **Para una campaña nueva:** `report/generar.py` tiene escritas las rutas de esta campaña: la matriz
-   `edge-a-20261127-v2`, la validación, la campaña excluida y los ensayos de capacidad, presión de
-   memoria y OOM. Si no se cambian, el reporte se regenera con los datos anteriores **sin avisar**. Hay
-   que apuntar esas constantes y rutas a las carpetas nuevas antes de generar.
+3. **Reporte de esta campaña.** Con los datos versionados, el reporte se regenera sin la Pi:
+   ```sh
+   mac$ .venv/bin/python -m report.generar && (cd report && tectonic main.tex)
+   ```
+   Las tablas y las figuras salen idénticas a las versionadas ([cierre de T-10](bitacora.md)).
 
 ## Si algo falla
 
 | Síntoma | Causa y solución | Evidencia |
 |---|---|---|
-| `ssh edge-a-usb` da `No route to host` y la interfaz de la Mac está inactiva | El enlace USB no renegoció. Por el hotspot: `ssh edge-a 'sudo -n modprobe -r g_ether && sudo -n systemctl restart edge-a-usb.service'` | [Recuperar Ethernet USB](../telemetry/conexion.md#recuperar-ethernet-usb-desde-el-hotspot) |
+| `ssh edge-a-usb` da `No route to host` y la interfaz de la Mac está inactiva | El enlace USB no renegoció. Encender el hotspot y ejecutar `ssh edge-a 'sudo -n modprobe -r g_ether && sudo -n systemctl restart edge-a-usb.service'` | [Recuperar Ethernet USB](../telemetry/conexion.md#recuperar-ethernet-usb-desde-el-hotspot) |
+| Ni el USB ni el hotspot responden | Conectar el monitor por mini-HDMI y el teclado por OTG y entrar por la consola | [`hardware/README.md`](../hardware/README.md#acceso-a-raspberry-a) |
 | La Mac no enumera la Pi | El cable va por **PWR IN**, no es de datos o pasa por el cortacorriente HW-05 | [Prueba sin el cortacorriente](../telemetry/conexion.md#prueba-sin-el-cortacorriente) |
-| El asistente de DietPi no avanza en el primer arranque | Raíz sin redimensionar ni journal | [Bitácora 2026-11-26](bitacora.md) |
+| La IP del hotspot cambió | Buscarla de nuevo y actualizar `HostName` del bloque `edge-a`; `HostKeyAlias` conserva la identidad | [`hardware/README.md`](../hardware/README.md#acceso-a-raspberry-a) |
+| El asistente de DietPi no avanza | Raíz sin redimensionar ni journal: fase 1, paso 3 | [Bitácora 2026-11-26](bitacora.md) |
 | El binario oficial de MongoDB termina con «instrucción ilegal» | El Cortex-A53 es ARMv8.0 y MongoDB ≥ 5.0 exige ARMv8.2-A: usar la build comunitaria 7.0.40 | [ADR-006](decisiones/ADR-006-mongodb.md) |
 | El runner sale con 1 por pérdida de telemetría o de SSH | Revisar `oom_kill`, el arranque y el registro del kernel antes de reintentar; la Pi puede haber sufrido un OOM | [OOM de MongoDB](../report/oom-mongodb-verificado.md) |
 | La corrida espera la temperatura de inicio | El SoC está por encima de 46 °C: dejar enfriar la placa sin desconectarla | [`final.yaml`](../runner/final.yaml) |
+| `limpiar.sh` de PostgreSQL falla al empezar | Exige el hostname `edge-a`, la carpeta `/var/tmp/edge-postgres-36`, exactamente 25 paquetes y `paquetes-antes.txt` | [`limpiar.sh`](../provision/postgres/limpiar.sh) |
 | Se perdió un resultado al reiniciar | `/dev/shm` es volátil: copiar antes de reiniciar | [Fase 0](../telemetry/fase0.md) |
 
-## Pasos sin script
+## Limitaciones
 
-Para repetir el experimento con trazabilidad completa, estos pasos deberían convertirse en scripts:
-
-1. Arranque persistente de `mongod` para la matriz (Fase 4, MongoDB, paso 2).
-2. Configuración del clúster de PostgreSQL para TCP local y el rol `edge_experimento` (Fase 4,
-   PostgreSQL, paso 2), con el registro de sus ajustes efectivos por corrida.
-3. Ajustes de DietPi posteriores al primer arranque (Fase 1, paso 4).
-4. Selección de la campaña en `report/generar.py`: hoy sus rutas están escritas en el código (Fase 8);
-   deberían pasarse como argumento.
+1. **No se volvió a ensayar en la placa** (D-57). Los pasos marcados como [sin registro] o [propuesta]
+   son los menos seguros.
+2. **Pasos sin script:** el arranque persistente de `mongod`, la configuración de PostgreSQL por TCP con
+   su rol y sus bases, el usuario `edge` y la preparación de DietPi tras el primer arranque. Para una
+   repetición con trazabilidad completa deberían convertirse en scripts.
+3. **El reporte LaTeX es de esta campaña.** `report/generar.py` tiene escritas las rutas de la matriz
+   `edge-a-20261127-v2`, de la validación, de la campaña excluida y de los ensayos de capacidad, presión
+   de memoria, OOM y selección del SO. Con una campaña nueva, la fase 8 da el consolidado y las figuras;
+   para el reporte habría que generalizar el generador o repetir también esos ensayos.
+4. **Scripts atados a la Raspberry A:** `provision/postgres/limpiar.sh` exige el hostname `edge-a` y
+   exactamente 25 paquetes. Con otra placa o con otro lote de paquetes hay que ajustarlo.
+5. **Versiones que pueden cambiar:** DietPi publica la imagen con un nombre fijo y su actualizador
+   instala la versión vigente. PostgreSQL 17.12-0+deb13u1 puede salir de los espejos. Las diferencias se
+   registran en el inventario y se declaran.
